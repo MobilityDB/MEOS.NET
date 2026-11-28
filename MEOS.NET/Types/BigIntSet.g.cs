@@ -111,8 +111,14 @@ namespace MEOS.NET.Types
         public bool SameRid(TNPoint temp)
             => Meos.SameRidBigintsetTnpoint(this.Ptr, temp.Ptr);
 
-        public Set? ShiftScale(long shift, long width, bool hasshift, bool haswidth)
-            => MEOSFactory.WrapSet(Meos.BigintsetShiftScale(this.Ptr, shift, width, hasshift, haswidth));
+        public Set? Scale(long width)
+            => MEOSFactory.WrapSet(Meos.BigintsetScale(this.Ptr, width));
+
+        public Set? Shift(long shift)
+            => MEOSFactory.WrapSet(Meos.BigintsetShift(this.Ptr, shift));
+
+        public Set? ShiftScale(long shift, long width)
+            => MEOSFactory.WrapSet(Meos.BigintsetShiftScale(this.Ptr, shift, width));
 
         public long StartValue()
             => Meos.BigintsetStartValue(this.Ptr);

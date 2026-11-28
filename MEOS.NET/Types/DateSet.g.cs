@@ -57,6 +57,9 @@ namespace MEOS.NET.Types
         public Set? Minus(DateSet s2)
             => MEOSFactory.WrapSet(Meos.MinusSetSet(this.Ptr, s2.Ptr));
 
+        public Set? Origins(Text zone)
+            => MEOSFactory.WrapSet(Meos.DatesetOrigins(this.Ptr, zone.Ptr));
+
         public bool Overafter(DateOnly d)
             => Meos.OverafterSetDate(this.Ptr, MEOSConvert.ToDateADT(d));
 
@@ -99,8 +102,14 @@ namespace MEOS.NET.Types
         public Set? Runion(DateOnly d)
             => MEOSFactory.WrapSet(Meos.UnionDateSet(MEOSConvert.ToDateADT(d), this.Ptr));
 
-        public Set? ShiftScale(int shift, int width, bool hasshift, bool haswidth)
-            => MEOSFactory.WrapSet(Meos.DatesetShiftScale(this.Ptr, shift, width, hasshift, haswidth));
+        public Set? Scale(int width)
+            => MEOSFactory.WrapSet(Meos.DatesetScale(this.Ptr, width));
+
+        public Set? Shift(int shift)
+            => MEOSFactory.WrapSet(Meos.DatesetShift(this.Ptr, shift));
+
+        public Set? ShiftScale(int shift, int width)
+            => MEOSFactory.WrapSet(Meos.DatesetShiftScale(this.Ptr, shift, width));
 
         public DateOnly StartValue()
             => MEOSConvert.ToDateOnly(Meos.DatesetStartValue(this.Ptr));

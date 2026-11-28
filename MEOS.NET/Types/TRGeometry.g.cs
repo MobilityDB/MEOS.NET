@@ -296,6 +296,9 @@ namespace MEOS.NET.Types
             }
         }
 
+        public double SpaceTimeVolume()
+            => Meos.TrgeometrySpaceTimeVolume(this.Ptr);
+
         public Temporal? Speed()
             => MEOSFactory.WrapTemporal(Meos.TrgeometrySpeed(this.Ptr));
 

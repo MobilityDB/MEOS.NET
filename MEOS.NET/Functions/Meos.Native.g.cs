@@ -352,12 +352,6 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "meos_full_version", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr MeosFullVersion(out nuint size_out);
 
-            [LibraryImport(DllPath, EntryPoint = "mobilitydb_version", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr MobilitydbVersion(out nuint size_out);
-
-            [LibraryImport(DllPath, EntryPoint = "mobilitydb_full_version", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr MobilitydbFullVersion(out nuint size_out);
-
             [LibraryImport(DllPath, EntryPoint = "bigintset_in", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr BigintsetIn(string str);
 
@@ -526,6 +520,9 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "date_to_unix_days", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial int DateToUnixDays(int d);
 
+            [LibraryImport(DllPath, EntryPoint = "dateset_origins", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr DatesetOrigins(IntPtr s, IntPtr zone);
+
             [LibraryImport(DllPath, EntryPoint = "dateset_to_tstzset", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr DatesetToTstzset(IntPtr s);
 
@@ -614,6 +611,9 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "timestamptz_to_spanset", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TimestamptzToSpanset(long t);
 
+            [LibraryImport(DllPath, EntryPoint = "timestamptz_to_unix_ms", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial long TimestamptzToUnixMs(long t);
+
             [LibraryImport(DllPath, EntryPoint = "timestamptz_to_unix_us", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial long TimestamptzToUnixUs(long t);
 
@@ -628,6 +628,9 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "unix_days_to_date", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial int UnixDaysToDate(int days);
+
+            [LibraryImport(DllPath, EntryPoint = "unix_ms_to_timestamptz", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial long UnixMsToTimestamptz(long ms);
 
             [LibraryImport(DllPath, EntryPoint = "unix_us_to_timestamp", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial long UnixUsToTimestamp(long us);
@@ -896,23 +899,59 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "tstzspanset_upper", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial long TstzspansetUpper(IntPtr ss);
 
+            [LibraryImport(DllPath, EntryPoint = "bigintset_scale", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr BigintsetScale(IntPtr s, long width);
+
             [LibraryImport(DllPath, EntryPoint = "bigintset_shift_scale", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr BigintsetShiftScale(IntPtr s, long shift, long width, [MarshalAs(UnmanagedType.U1)] bool hasshift, [MarshalAs(UnmanagedType.U1)] bool haswidth);
+            internal static partial IntPtr BigintsetShiftScale(IntPtr s, long shift, long width);
+
+            [LibraryImport(DllPath, EntryPoint = "bigintset_shift", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr BigintsetShift(IntPtr s, long shift);
+
+            [LibraryImport(DllPath, EntryPoint = "bigintspan_scale", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr BigintspanScale(IntPtr s, long width);
 
             [LibraryImport(DllPath, EntryPoint = "bigintspan_shift_scale", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr BigintspanShiftScale(IntPtr s, long shift, long width, [MarshalAs(UnmanagedType.U1)] bool hasshift, [MarshalAs(UnmanagedType.U1)] bool haswidth);
+            internal static partial IntPtr BigintspanShiftScale(IntPtr s, long shift, long width);
+
+            [LibraryImport(DllPath, EntryPoint = "bigintspan_shift", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr BigintspanShift(IntPtr s, long shift);
+
+            [LibraryImport(DllPath, EntryPoint = "bigintspanset_scale", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr BigintspansetScale(IntPtr ss, long width);
 
             [LibraryImport(DllPath, EntryPoint = "bigintspanset_shift_scale", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr BigintspansetShiftScale(IntPtr ss, long shift, long width, [MarshalAs(UnmanagedType.U1)] bool hasshift, [MarshalAs(UnmanagedType.U1)] bool haswidth);
+            internal static partial IntPtr BigintspansetShiftScale(IntPtr ss, long shift, long width);
+
+            [LibraryImport(DllPath, EntryPoint = "bigintspanset_shift", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr BigintspansetShift(IntPtr ss, long shift);
+
+            [LibraryImport(DllPath, EntryPoint = "dateset_scale", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr DatesetScale(IntPtr s, int width);
 
             [LibraryImport(DllPath, EntryPoint = "dateset_shift_scale", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr DatesetShiftScale(IntPtr s, int shift, int width, [MarshalAs(UnmanagedType.U1)] bool hasshift, [MarshalAs(UnmanagedType.U1)] bool haswidth);
+            internal static partial IntPtr DatesetShiftScale(IntPtr s, int shift, int width);
+
+            [LibraryImport(DllPath, EntryPoint = "dateset_shift", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr DatesetShift(IntPtr s, int shift);
+
+            [LibraryImport(DllPath, EntryPoint = "datespan_scale", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr DatespanScale(IntPtr s, int width);
 
             [LibraryImport(DllPath, EntryPoint = "datespan_shift_scale", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr DatespanShiftScale(IntPtr s, int shift, int width, [MarshalAs(UnmanagedType.U1)] bool hasshift, [MarshalAs(UnmanagedType.U1)] bool haswidth);
+            internal static partial IntPtr DatespanShiftScale(IntPtr s, int shift, int width);
+
+            [LibraryImport(DllPath, EntryPoint = "datespan_shift", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr DatespanShift(IntPtr s, int shift);
+
+            [LibraryImport(DllPath, EntryPoint = "datespanset_scale", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr DatespansetScale(IntPtr ss, int width);
 
             [LibraryImport(DllPath, EntryPoint = "datespanset_shift_scale", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr DatespansetShiftScale(IntPtr ss, int shift, int width, [MarshalAs(UnmanagedType.U1)] bool hasshift, [MarshalAs(UnmanagedType.U1)] bool haswidth);
+            internal static partial IntPtr DatespansetShiftScale(IntPtr ss, int shift, int width);
+
+            [LibraryImport(DllPath, EntryPoint = "datespanset_shift", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr DatespansetShift(IntPtr ss, int shift);
 
             [LibraryImport(DllPath, EntryPoint = "floatset_ceil", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr FloatsetCeil(IntPtr s);
@@ -926,8 +965,14 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "floatset_radians", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr FloatsetRadians(IntPtr s);
 
+            [LibraryImport(DllPath, EntryPoint = "floatset_scale", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr FloatsetScale(IntPtr s, double width);
+
             [LibraryImport(DllPath, EntryPoint = "floatset_shift_scale", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr FloatsetShiftScale(IntPtr s, double shift, double width, [MarshalAs(UnmanagedType.U1)] bool hasshift, [MarshalAs(UnmanagedType.U1)] bool haswidth);
+            internal static partial IntPtr FloatsetShiftScale(IntPtr s, double shift, double width);
+
+            [LibraryImport(DllPath, EntryPoint = "floatset_shift", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr FloatsetShift(IntPtr s, double shift);
 
             [LibraryImport(DllPath, EntryPoint = "floatspan_ceil", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr FloatspanCeil(IntPtr s);
@@ -944,8 +989,14 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "floatspan_round", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr FloatspanRound(IntPtr s, int maxdd);
 
+            [LibraryImport(DllPath, EntryPoint = "floatspan_scale", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr FloatspanScale(IntPtr s, double width);
+
             [LibraryImport(DllPath, EntryPoint = "floatspan_shift_scale", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr FloatspanShiftScale(IntPtr s, double shift, double width, [MarshalAs(UnmanagedType.U1)] bool hasshift, [MarshalAs(UnmanagedType.U1)] bool haswidth);
+            internal static partial IntPtr FloatspanShiftScale(IntPtr s, double shift, double width);
+
+            [LibraryImport(DllPath, EntryPoint = "floatspan_shift", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr FloatspanShift(IntPtr s, double shift);
 
             [LibraryImport(DllPath, EntryPoint = "floatspanset_ceil", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr FloatspansetCeil(IntPtr ss);
@@ -962,17 +1013,41 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "floatspanset_round", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr FloatspansetRound(IntPtr ss, int maxdd);
 
+            [LibraryImport(DllPath, EntryPoint = "floatspanset_scale", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr FloatspansetScale(IntPtr ss, double width);
+
             [LibraryImport(DllPath, EntryPoint = "floatspanset_shift_scale", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr FloatspansetShiftScale(IntPtr ss, double shift, double width, [MarshalAs(UnmanagedType.U1)] bool hasshift, [MarshalAs(UnmanagedType.U1)] bool haswidth);
+            internal static partial IntPtr FloatspansetShiftScale(IntPtr ss, double shift, double width);
+
+            [LibraryImport(DllPath, EntryPoint = "floatspanset_shift", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr FloatspansetShift(IntPtr ss, double shift);
+
+            [LibraryImport(DllPath, EntryPoint = "intset_scale", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr IntsetScale(IntPtr s, int width);
 
             [LibraryImport(DllPath, EntryPoint = "intset_shift_scale", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr IntsetShiftScale(IntPtr s, int shift, int width, [MarshalAs(UnmanagedType.U1)] bool hasshift, [MarshalAs(UnmanagedType.U1)] bool haswidth);
+            internal static partial IntPtr IntsetShiftScale(IntPtr s, int shift, int width);
+
+            [LibraryImport(DllPath, EntryPoint = "intset_shift", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr IntsetShift(IntPtr s, int shift);
+
+            [LibraryImport(DllPath, EntryPoint = "intspan_scale", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr IntspanScale(IntPtr s, int width);
 
             [LibraryImport(DllPath, EntryPoint = "intspan_shift_scale", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr IntspanShiftScale(IntPtr s, int shift, int width, [MarshalAs(UnmanagedType.U1)] bool hasshift, [MarshalAs(UnmanagedType.U1)] bool haswidth);
+            internal static partial IntPtr IntspanShiftScale(IntPtr s, int shift, int width);
+
+            [LibraryImport(DllPath, EntryPoint = "intspan_shift", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr IntspanShift(IntPtr s, int shift);
+
+            [LibraryImport(DllPath, EntryPoint = "intspanset_scale", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr IntspansetScale(IntPtr ss, int width);
 
             [LibraryImport(DllPath, EntryPoint = "intspanset_shift_scale", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr IntspansetShiftScale(IntPtr ss, int shift, int width, [MarshalAs(UnmanagedType.U1)] bool hasshift, [MarshalAs(UnmanagedType.U1)] bool haswidth);
+            internal static partial IntPtr IntspansetShiftScale(IntPtr ss, int shift, int width);
+
+            [LibraryImport(DllPath, EntryPoint = "intspanset_shift", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr IntspansetShift(IntPtr ss, int shift);
 
             [LibraryImport(DllPath, EntryPoint = "tstzspan_expand", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TstzspanExpand(IntPtr s, IntPtr interv);
@@ -2776,11 +2851,23 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "tbox_round", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TboxRound(IntPtr box, int maxdd);
 
-            [LibraryImport(DllPath, EntryPoint = "tfloatbox_shift_scale", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TfloatboxShiftScale(IntPtr box, double shift, double width, [MarshalAs(UnmanagedType.U1)] bool hasshift, [MarshalAs(UnmanagedType.U1)] bool haswidth);
+            [LibraryImport(DllPath, EntryPoint = "tfloatbox_scale_value", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr TfloatboxScaleValue(IntPtr box, double width);
 
-            [LibraryImport(DllPath, EntryPoint = "tintbox_shift_scale", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TintboxShiftScale(IntPtr box, int shift, int width, [MarshalAs(UnmanagedType.U1)] bool hasshift, [MarshalAs(UnmanagedType.U1)] bool haswidth);
+            [LibraryImport(DllPath, EntryPoint = "tfloatbox_shift_scale_value", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr TfloatboxShiftScaleValue(IntPtr box, double shift, double width);
+
+            [LibraryImport(DllPath, EntryPoint = "tfloatbox_shift_value", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr TfloatboxShiftValue(IntPtr box, double shift);
+
+            [LibraryImport(DllPath, EntryPoint = "tintbox_scale_value", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr TintboxScaleValue(IntPtr box, int width);
+
+            [LibraryImport(DllPath, EntryPoint = "tintbox_shift_scale_value", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr TintboxShiftScaleValue(IntPtr box, int shift, int width);
+
+            [LibraryImport(DllPath, EntryPoint = "tintbox_shift_value", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr TintboxShiftValue(IntPtr box, int shift);
 
             [LibraryImport(DllPath, EntryPoint = "tbox_scale_time", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TboxScaleTime(IntPtr box, IntPtr duration);
@@ -2794,8 +2881,14 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "tbigintbox_expand", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TbigintboxExpand(IntPtr box, long i);
 
-            [LibraryImport(DllPath, EntryPoint = "tbigintbox_shift_scale", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TbigintboxShiftScale(IntPtr box, long shift, long width, [MarshalAs(UnmanagedType.U1)] bool hasshift, [MarshalAs(UnmanagedType.U1)] bool haswidth);
+            [LibraryImport(DllPath, EntryPoint = "tbigintbox_scale_value", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr TbigintboxScaleValue(IntPtr box, long width);
+
+            [LibraryImport(DllPath, EntryPoint = "tbigintbox_shift_scale_value", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr TbigintboxShiftScaleValue(IntPtr box, long shift, long width);
+
+            [LibraryImport(DllPath, EntryPoint = "tbigintbox_shift_value", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr TbigintboxShiftValue(IntPtr box, long shift);
 
             [LibraryImport(DllPath, EntryPoint = "union_tbox_tbox", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr UnionTboxTbox(IntPtr box1, IntPtr box2, [MarshalAs(UnmanagedType.U1)] bool strict);
@@ -3061,6 +3154,9 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "temporal_out", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TemporalOut(IntPtr temp, int maxdd, out nuint size_out);
+
+            [LibraryImport(DllPath, EntryPoint = "temparr_out", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr TemparrOut(IntPtr temparr, int count, int maxdd);
 
             [LibraryImport(DllPath, EntryPoint = "tfloat_from_mfjson", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TfloatFromMfjson(string str);
@@ -3464,6 +3560,15 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "temparr_round", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TemparrRound(IntPtr temparr, int count, int maxdd);
+
+            [LibraryImport(DllPath, EntryPoint = "temporal_occurrence", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr TemporalOccurrence(IntPtr temp, long @ref, long origin);
+
+            [LibraryImport(DllPath, EntryPoint = "temporal_occurrence_origins", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr TemporalOccurrenceOrigins(IntPtr temp, long @ref, IntPtr origins, IntPtr s);
+
+            [LibraryImport(DllPath, EntryPoint = "temporal_occurrences", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr TemporalOccurrences(IntPtr temp, long @ref, IntPtr origins, IntPtr s, IntPtr occ_origins, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "temporal_round", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TemporalRound(IntPtr temp, int maxdd);
@@ -5508,6 +5613,12 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "geo_as_ewkb", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr GeoAsEwkb(IntPtr gs, string endian, IntPtr size);
 
+            [LibraryImport(DllPath, EntryPoint = "geoarr_as_ewkt", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr GeoarrAsEwkt(IntPtr geoarr, int count, int precision);
+
+            [LibraryImport(DllPath, EntryPoint = "geoarr_as_text", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr GeoarrAsText(IntPtr geoarr, int count, int precision);
+
             [LibraryImport(DllPath, EntryPoint = "geo_as_ewkt", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr GeoAsEwkt(IntPtr gs, int precision, out nuint size_out);
 
@@ -6279,6 +6390,12 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "tspatial_as_text", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TspatialAsText(IntPtr temp, int maxdd, out nuint size_out);
 
+            [LibraryImport(DllPath, EntryPoint = "tspatialarr_as_ewkt", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr TspatialarrAsEwkt(IntPtr temparr, int count, int maxdd);
+
+            [LibraryImport(DllPath, EntryPoint = "tspatialarr_as_text", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr TspatialarrAsText(IntPtr temparr, int count, int maxdd);
+
             [LibraryImport(DllPath, EntryPoint = "tgeo_from_base_temp", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TgeoFromBaseTemp(IntPtr gs, IntPtr temp);
 
@@ -6380,6 +6497,9 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "tgeo_end_value", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TgeoEndValue(IntPtr temp);
 
+            [LibraryImport(DllPath, EntryPoint = "tgeo_space_time_volume", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial double TgeoSpaceTimeVolume(IntPtr temp, [MarshalAs(UnmanagedType.U1)] bool spheroid);
+
             [LibraryImport(DllPath, EntryPoint = "tgeo_start_value", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TgeoStartValue(IntPtr temp);
 
@@ -6424,6 +6544,9 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "tpoint_get_z", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TpointGetZ(IntPtr temp);
+
+            [LibraryImport(DllPath, EntryPoint = "tpoint_coords", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr TpointCoords(IntPtr temp, IntPtr ycoords, IntPtr zcoords, IntPtr times, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "tpoint_is_simple", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -7197,6 +7320,12 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "cbuffer_as_text", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr CbufferAsText(IntPtr cb, int maxdd, out nuint size_out);
 
+            [LibraryImport(DllPath, EntryPoint = "cbufferarr_as_ewkt", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr CbufferarrAsEwkt(IntPtr cbarr, int count, int maxdd);
+
+            [LibraryImport(DllPath, EntryPoint = "cbufferarr_as_text", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr CbufferarrAsText(IntPtr cbarr, int count, int maxdd);
+
             [LibraryImport(DllPath, EntryPoint = "cbuffer_as_wkb", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr CbufferAsWkb(IntPtr cb, byte variant, IntPtr size_out);
 
@@ -7415,6 +7544,9 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "tcbuffer_radius", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TcbufferRadius(IntPtr temp);
+
+            [LibraryImport(DllPath, EntryPoint = "tcbuffer_space_time_volume", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial double TcbufferSpaceTimeVolume(IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "tcbuffer_traversed_area", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TcbufferTraversedArea(IntPtr temp, [MarshalAs(UnmanagedType.U1)] bool unary_union);
@@ -8976,9 +9108,6 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "temporal_in", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TemporalIn(string str, int temptype);
-
-            [LibraryImport(DllPath, EntryPoint = "temparr_out", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TemparrOut(IntPtr temparr, int count, int maxdd);
 
             [LibraryImport(DllPath, EntryPoint = "tfloatinst_from_mfjson", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TfloatinstFromMfjson(IntPtr mfjson);
@@ -11221,6 +11350,12 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "npoint_as_text", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr NpointAsText(IntPtr np, int maxdd, out nuint size_out);
 
+            [LibraryImport(DllPath, EntryPoint = "npointarr_as_ewkt", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr NpointarrAsEwkt(IntPtr nparr, int count, int maxdd);
+
+            [LibraryImport(DllPath, EntryPoint = "npointarr_as_text", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr NpointarrAsText(IntPtr nparr, int count, int maxdd);
+
             [LibraryImport(DllPath, EntryPoint = "npoint_as_wkb", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr NpointAsWkb(IntPtr np, byte variant, IntPtr size_out);
 
@@ -12919,6 +13054,12 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "pose_as_text", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr PoseAsText(IntPtr pose, int maxdd, out nuint size_out);
 
+            [LibraryImport(DllPath, EntryPoint = "posearr_as_ewkt", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr PosearrAsEwkt(IntPtr posearr, int count, int maxdd);
+
+            [LibraryImport(DllPath, EntryPoint = "posearr_as_text", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr PosearrAsText(IntPtr posearr, int count, int maxdd);
+
             [LibraryImport(DllPath, EntryPoint = "pose_as_wkb", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr PoseAsWkb(IntPtr pose, byte variant, IntPtr size_out);
 
@@ -13401,6 +13542,12 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "posechain_as_text", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr PosechainAsText(IntPtr pc, int maxdd, out nuint size_out);
+
+            [LibraryImport(DllPath, EntryPoint = "posechainarr_as_ewkt", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr PosechainarrAsEwkt(IntPtr posechainarr, int count, int maxdd);
+
+            [LibraryImport(DllPath, EntryPoint = "posechainarr_as_text", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr PosechainarrAsText(IntPtr posechainarr, int count, int maxdd);
 
             [LibraryImport(DllPath, EntryPoint = "posechain_as_ewkb", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr PosechainAsEwkb(IntPtr pc, byte variant, IntPtr size_out);
@@ -14671,6 +14818,9 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "trgeometry_roll", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TrgeometryRoll(IntPtr temp);
+
+            [LibraryImport(DllPath, EntryPoint = "trgeometry_space_time_volume", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial double TrgeometrySpaceTimeVolume(IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "trgeometry_start_value", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TrgeometryStartValue(IntPtr temp);

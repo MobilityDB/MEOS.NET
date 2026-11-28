@@ -88,6 +88,24 @@ namespace MEOS.NET.Functions
             }
         }
 
+        public static byte[] CbufferarrAsEwkt(IntPtr cbarr, int count, int maxdd)
+        {
+            IntPtr _p = SafeExecution<IntPtr>(() => Native.CbufferarrAsEwkt(cbarr, count, maxdd));
+            int _n = count;
+            byte[] _out = new byte[_n];
+            Marshal.Copy(_p, _out, 0, _n);
+            return _out;
+        }
+
+        public static byte[] CbufferarrAsText(IntPtr cbarr, int count, int maxdd)
+        {
+            IntPtr _p = SafeExecution<IntPtr>(() => Native.CbufferarrAsText(cbarr, count, maxdd));
+            int _n = count;
+            byte[] _out = new byte[_n];
+            Marshal.Copy(_p, _out, 0, _n);
+            return _out;
+        }
+
         public static IntPtr CbufferAsWkb(IntPtr cb, byte variant, IntPtr size_out)
             => SafeExecution<IntPtr>(() => Native.CbufferAsWkb(cb, variant, size_out));
 
@@ -332,6 +350,9 @@ namespace MEOS.NET.Functions
 
         public static IntPtr TcbufferRadius(IntPtr temp)
             => SafeExecution<IntPtr>(() => Native.TcbufferRadius(temp));
+
+        public static double TcbufferSpaceTimeVolume(IntPtr temp)
+            => SafeExecution<double>(() => Native.TcbufferSpaceTimeVolume(temp));
 
         public static IntPtr TcbufferTraversedArea(IntPtr temp, bool unary_union)
             => SafeExecution<IntPtr>(() => Native.TcbufferTraversedArea(temp, unary_union));

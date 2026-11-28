@@ -10,14 +10,14 @@ A kind with no rows is a site the generators watch and that nothing reached in
 this run.  It prints so that an empty class reads as a measurement rather than
 as a class nobody looked at.
 
-Generated from `meos-idl.json` at MobilityDB `4fd2d9e6f4f9a3ce68ee986ac18409290ee950ab` by `tools/codegen.py`
+Generated from `meos-idl.json` at MobilityDB `83584b86c04883191fd2d2b11ee4a67b0a5d3f3d` by `tools/codegen.py`
 and `tools/objectgen.py`.  Do not edit.
 
 <!-- gap-ledger:begin flat surface -->
 
 ## The flat surface — `tools/codegen.py`
 
-### parameter nullability — 4482
+### parameter nullability — 4530
 
 `shape.nullable` names the parameters a function accepts NULL for, and the catalog carries no field saying a parameter is required. A pointer parameter named in neither reaches the surface with its contract unstated: the wrapper takes it, and nothing says whether zero is an argument or a fault.
 
@@ -430,6 +430,8 @@ and `tools/objectgen.py`.  Do not edit.
 | bigintset_end_value | s |
 | bigintset_in | str |
 | bigintset_make | values |
+| bigintset_scale | s |
+| bigintset_shift | s |
 | bigintset_shift_scale | s |
 | bigintset_start_value | s |
 | bigintset_value_n | s, result |
@@ -438,8 +440,10 @@ and `tools/objectgen.py`.  Do not edit.
 | bigintspan_expand | s |
 | bigintspan_in | str |
 | bigintspan_lower | s |
+| bigintspan_scale | s |
 | bigintspan_set_floatspan | s1, s2 |
 | bigintspan_set_intspan | s1, s2 |
+| bigintspan_shift | s |
 | bigintspan_shift_scale | s |
 | bigintspan_to_floatspan | s |
 | bigintspan_to_intspan | s |
@@ -448,6 +452,8 @@ and `tools/objectgen.py`.  Do not edit.
 | bigintspanset_bins | ss, count |
 | bigintspanset_in | str |
 | bigintspanset_lower | ss |
+| bigintspanset_scale | ss |
+| bigintspanset_shift | ss |
 | bigintspanset_shift_scale | ss |
 | bigintspanset_upper | ss |
 | bigintspanset_width | ss |
@@ -492,6 +498,8 @@ and `tools/objectgen.py`.  Do not edit.
 | cbuffer_transform_pipeline | cb, pipelinestr |
 | cbuffer_tstzspan_to_stbox | cb, s |
 | cbuffer_union_transfn | cb |
+| cbufferarr_as_ewkt | cbarr |
+| cbufferarr_as_text | cbarr |
 | cbufferarr_round | cbarr |
 | cbufferarr_to_geom | cbarr |
 | cbufferset_end_value | s |
@@ -644,6 +652,9 @@ and `tools/objectgen.py`.  Do not edit.
 | dateset_end_value | s |
 | dateset_in | str |
 | dateset_make | values |
+| dateset_origins | s, zone |
+| dateset_scale | s |
+| dateset_shift | s |
 | dateset_shift_scale | s |
 | dateset_start_value | s |
 | dateset_to_tstzset | s |
@@ -654,7 +665,9 @@ and `tools/objectgen.py`.  Do not edit.
 | datespan_get_bin | duration |
 | datespan_in | str |
 | datespan_lower | s |
+| datespan_scale | s |
 | datespan_set_tstzspan | s1, s2 |
+| datespan_shift | s |
 | datespan_shift_scale | s |
 | datespan_to_tstzspan | s |
 | datespan_upper | s |
@@ -666,6 +679,8 @@ and `tools/objectgen.py`.  Do not edit.
 | datespanset_in | str |
 | datespanset_lower | ss |
 | datespanset_num_dates | ss |
+| datespanset_scale | ss |
+| datespanset_shift | ss |
 | datespanset_shift_scale | ss |
 | datespanset_start_date | ss |
 | datespanset_to_tstzspanset | ss |
@@ -1004,6 +1019,8 @@ and `tools/objectgen.py`.  Do not edit.
 | floatset_in | str |
 | floatset_make | values |
 | floatset_radians | s |
+| floatset_scale | s |
+| floatset_shift | s |
 | floatset_shift_scale | s |
 | floatset_start_value | s |
 | floatset_to_intset | s |
@@ -1019,8 +1036,10 @@ and `tools/objectgen.py`.  Do not edit.
 | floatspan_radians | s |
 | floatspan_round | s |
 | floatspan_round_set | s, result |
+| floatspan_scale | s |
 | floatspan_set_bigintspan | s1, s2 |
 | floatspan_set_intspan | s1, s2 |
+| floatspan_shift | s |
 | floatspan_shift_scale | s |
 | floatspan_to_bigintspan | s |
 | floatspan_to_intspan | s |
@@ -1034,6 +1053,8 @@ and `tools/objectgen.py`.  Do not edit.
 | floatspanset_lower | ss |
 | floatspanset_radians | ss |
 | floatspanset_round | ss |
+| floatspanset_scale | ss |
+| floatspanset_shift | ss |
 | floatspanset_shift_scale | ss |
 | floatspanset_to_intspanset | ss |
 | floatspanset_upper | ss |
@@ -1134,6 +1155,8 @@ and `tools/objectgen.py`.  Do not edit.
 | geo_transscale | gs |
 | geo_tstzspan_to_stbox | gs, s |
 | geo_union_transfn | gs |
+| geoarr_as_ewkt | geoarr |
+| geoarr_as_text | geoarr |
 | geoarr_set_stbox | values, result |
 | geog_area | gs |
 | geog_array_union | gsarr |
@@ -1346,6 +1369,8 @@ and `tools/objectgen.py`.  Do not edit.
 | intset_end_value | s |
 | intset_in | str |
 | intset_make | values |
+| intset_scale | s |
+| intset_shift | s |
 | intset_shift_scale | s |
 | intset_start_value | s |
 | intset_to_floatset | s |
@@ -1355,8 +1380,10 @@ and `tools/objectgen.py`.  Do not edit.
 | intspan_expand | s |
 | intspan_in | str |
 | intspan_lower | s |
+| intspan_scale | s |
 | intspan_set_bigintspan | s1, s2 |
 | intspan_set_floatspan | s1, s2 |
+| intspan_shift | s |
 | intspan_shift_scale | s |
 | intspan_to_bigintspan | s |
 | intspan_to_floatspan | s |
@@ -1365,6 +1392,8 @@ and `tools/objectgen.py`.  Do not edit.
 | intspanset_bins | ss, count |
 | intspanset_in | str |
 | intspanset_lower | ss |
+| intspanset_scale | ss |
+| intspanset_shift | ss |
 | intspanset_shift_scale | ss |
 | intspanset_to_floatspanset | ss |
 | intspanset_upper | ss |
@@ -1653,8 +1682,6 @@ and `tools/objectgen.py`.  Do not edit.
 | minus_value_set | s |
 | minus_value_span | s |
 | minus_value_spanset | ss |
-| mobilitydb_full_version | size_out |
-| mobilitydb_version | size_out |
 | mul_bigint_tbigint | tnumber |
 | mul_float8_interval | interv |
 | mul_float_raster | rast |
@@ -1769,6 +1796,8 @@ and `tools/objectgen.py`.  Do not edit.
 | npoint_to_stbox | np |
 | npoint_tstzspan_to_stbox | np, s |
 | npoint_union_transfn | np |
+| npointarr_as_ewkt | nparr |
+| npointarr_as_text | nparr |
 | npointset_end_value | s |
 | npointset_in | str |
 | npointset_make | values |
@@ -2153,6 +2182,8 @@ and `tools/objectgen.py`.  Do not edit.
 | pose_union_transfn | pose |
 | pose_yaw | pose |
 | pose_ypr | pose, count |
+| posearr_as_ewkt | posearr |
+| posearr_as_text | posearr |
 | posearr_round | posearr |
 | posechain_append | pc, pose |
 | posechain_as_ewkb | pc, size_out |
@@ -2196,6 +2227,8 @@ and `tools/objectgen.py`.  Do not edit.
 | posechain_transform_pipeline | pc, pipelinestr |
 | posechain_tstzspan_to_stbox | pc, s |
 | posechain_union_transfn | pc |
+| posechainarr_as_ewkt | posechainarr |
+| posechainarr_as_text | posechainarr |
 | posechainset_end_value | s |
 | posechainset_in | str |
 | posechainset_make | values |
@@ -2772,7 +2805,9 @@ and `tools/objectgen.py`.  Do not edit.
 | tbigint_wmin_transfn | interv |
 | tbigint_wsum_transfn | interv |
 | tbigintbox_expand | box |
-| tbigintbox_shift_scale | box |
+| tbigintbox_scale_value | box |
+| tbigintbox_shift_scale_value | box |
+| tbigintbox_shift_value | box |
 | tbigintbox_time_tiles | box, duration, count |
 | tbigintbox_value_tiles | box, count |
 | tbigintbox_value_time_tiles | box, duration, count |
@@ -2893,6 +2928,7 @@ and `tools/objectgen.py`.  Do not edit.
 | tcbuffer_radius | temp |
 | tcbuffer_rotate | temp |
 | tcbuffer_rotate_z | temp |
+| tcbuffer_space_time_volume | temp |
 | tcbuffer_start_value | temp |
 | tcbuffer_to_tfloat | temp |
 | tcbuffer_to_tgeogpoint | temp |
@@ -3077,6 +3113,9 @@ and `tools/objectgen.py`.  Do not edit.
 | temporal_num_instants | temp |
 | temporal_num_sequences | temp |
 | temporal_num_timestamps | temp |
+| temporal_occurrence | temp |
+| temporal_occurrence_origins | temp, origins, s |
+| temporal_occurrences | temp, origins, s, occ_origins, count |
 | temporal_out | temp, size_out |
 | temporal_reachability_filter | temp |
 | temporal_reachability_filter_finalfn | state |
@@ -3284,7 +3323,9 @@ and `tools/objectgen.py`.  Do not edit.
 | tfloat_wmin_transfn | interv |
 | tfloat_wsum_transfn | interv |
 | tfloatbox_expand | box |
-| tfloatbox_shift_scale | box |
+| tfloatbox_scale_value | box |
+| tfloatbox_shift_scale_value | box |
+| tfloatbox_shift_value | box |
 | tfloatbox_time_tiles | box, duration, count |
 | tfloatbox_value_tiles | box, count |
 | tfloatbox_value_time_tiles | box, duration, count |
@@ -3344,6 +3385,7 @@ and `tools/objectgen.py`.  Do not edit.
 | tgeo_space_split | temp, sorigin, count |
 | tgeo_space_time_boxes | temp, duration, sorigin, count |
 | tgeo_space_time_split | temp, duration, sorigin, count |
+| tgeo_space_time_volume | temp |
 | tgeo_split_each_n_stboxes | temp, count |
 | tgeo_split_each_n_stboxes_intl | temp, count |
 | tgeo_split_n_stboxes | temp, count |
@@ -3606,7 +3648,9 @@ and `tools/objectgen.py`.  Do not edit.
 | tint_wmin_transfn | interv |
 | tint_wsum_transfn | interv |
 | tintbox_expand | box |
-| tintbox_shift_scale | box |
+| tintbox_scale_value | box |
+| tintbox_shift_scale_value | box |
+| tintbox_shift_value | box |
 | tintbox_time_tiles | box, duration, count |
 | tintbox_value_tiles | box, count |
 | tintbox_value_time_tiles | box, duration, count |
@@ -3970,6 +4014,7 @@ and `tools/objectgen.py`.  Do not edit.
 | tpoint_as_mvtgeom | temp, bounds, timesarr, count |
 | tpoint_at_elevation | temp, s |
 | tpoint_azimuth | temp |
+| tpoint_coords | temp, ycoords, zcoords, times, count |
 | tpoint_cumulative_length | temp |
 | tpoint_direction | temp, result |
 | tpoint_from_base_temp | gs, temp |
@@ -4156,6 +4201,7 @@ and `tools/objectgen.py`.  Do not edit.
 | trgeometry_rotate_z | temp |
 | trgeometry_space_boxes | temp, sorigin, count |
 | trgeometry_space_time_boxes | temp, duration, sorigin, count |
+| trgeometry_space_time_volume | temp |
 | trgeometry_speed | temp |
 | trgeometry_split_each_n_stboxes | temp, count |
 | trgeometry_split_n_stboxes | temp, count |
@@ -4339,6 +4385,8 @@ and `tools/objectgen.py`.  Do not edit.
 | tspatial_to_stbox | temp |
 | tspatial_transform | temp |
 | tspatial_transform_pipeline | temp, pipelinestr |
+| tspatialarr_as_ewkt | temparr |
+| tspatialarr_as_text | temparr |
 | tspatialinst_set_srid | inst |
 | tspatialinst_srid | inst |
 | tspatialseq_set_srid | seq |

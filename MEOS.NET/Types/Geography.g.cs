@@ -92,10 +92,16 @@ namespace MEOS.NET.Types
         public int Edwithin(TGeography temp, double dist, bool spheroid)
             => Meos.EdwithinGeoTgeo(this.Ptr, temp.Ptr, dist, spheroid);
 
+        public int Edwithin(TH3Index temp, double dist, bool spheroid)
+            => Meos.EdwithinGeoTgeo(this.Ptr, temp.Ptr, dist, spheroid);
+
         public int Edwithin(TPose temp, double dist, bool spheroid)
             => Meos.EdwithinGeoTgeo(this.Ptr, temp.Ptr, dist, spheroid);
 
         public int Edwithin(TPoseChain temp, double dist, bool spheroid)
+            => Meos.EdwithinGeoTgeo(this.Ptr, temp.Ptr, dist, spheroid);
+
+        public int Edwithin(TS2Cell temp, double dist, bool spheroid)
             => Meos.EdwithinGeoTgeo(this.Ptr, temp.Ptr, dist, spheroid);
 
         public int Eintersects(TGeogPoint temp)
@@ -104,10 +110,16 @@ namespace MEOS.NET.Types
         public int Eintersects(TGeography temp)
             => Meos.EintersectsGeoTgeo(this.Ptr, temp.Ptr);
 
+        public int Eintersects(TH3Index temp)
+            => Meos.EintersectsGeoTgeo(this.Ptr, temp.Ptr);
+
         public int Eintersects(TPose temp)
             => Meos.EintersectsGeoTgeo(this.Ptr, temp.Ptr);
 
         public int Eintersects(TPoseChain temp)
+            => Meos.EintersectsGeoTgeo(this.Ptr, temp.Ptr);
+
+        public int Eintersects(TS2Cell temp)
             => Meos.EintersectsGeoTgeo(this.Ptr, temp.Ptr);
 
         public int EverEq(TGeogPoint temp)

@@ -525,44 +525,6 @@ namespace MEOS.NET.Functions
             }
         }
 
-        public static string MobilitydbVersion()
-        {
-            nuint _size = 0;
-            IntPtr _p = SafeExecution<IntPtr>(() => Native.MobilitydbVersion(out _size));
-            if (_p == IntPtr.Zero)
-            {
-                return null!;
-            }
-
-            try
-            {
-                return Marshal.PtrToStringUTF8(_p, (int)_size - 1);
-            }
-            finally
-            {
-                Marshal.FreeCoTaskMem(_p);
-            }
-        }
-
-        public static string MobilitydbFullVersion()
-        {
-            nuint _size = 0;
-            IntPtr _p = SafeExecution<IntPtr>(() => Native.MobilitydbFullVersion(out _size));
-            if (_p == IntPtr.Zero)
-            {
-                return null!;
-            }
-
-            try
-            {
-                return Marshal.PtrToStringUTF8(_p, (int)_size - 1);
-            }
-            finally
-            {
-                Marshal.FreeCoTaskMem(_p);
-            }
-        }
-
         public static IntPtr BigintsetIn(string str)
             => SafeExecution<IntPtr>(() => Native.BigintsetIn(str));
 
@@ -827,6 +789,9 @@ namespace MEOS.NET.Functions
         public static int DateToUnixDays(int d)
             => SafeExecution<int>(() => Native.DateToUnixDays(d));
 
+        public static IntPtr DatesetOrigins(IntPtr s, IntPtr zone)
+            => SafeExecution<IntPtr>(() => Native.DatesetOrigins(s, zone));
+
         public static IntPtr DatesetToTstzset(IntPtr s)
             => SafeExecution<IntPtr>(() => Native.DatesetToTstzset(s));
 
@@ -914,6 +879,9 @@ namespace MEOS.NET.Functions
         public static IntPtr TimestamptzToSpanset(long t)
             => SafeExecution<IntPtr>(() => Native.TimestamptzToSpanset(t));
 
+        public static long TimestamptzToUnixMs(long t)
+            => SafeExecution<long>(() => Native.TimestamptzToUnixMs(t));
+
         public static long TimestamptzToUnixUs(long t)
             => SafeExecution<long>(() => Native.TimestamptzToUnixUs(t));
 
@@ -928,6 +896,9 @@ namespace MEOS.NET.Functions
 
         public static int UnixDaysToDate(int days)
             => SafeExecution<int>(() => Native.UnixDaysToDate(days));
+
+        public static long UnixMsToTimestamptz(long ms)
+            => SafeExecution<long>(() => Native.UnixMsToTimestamptz(ms));
 
         public static long UnixUsToTimestamp(long us)
             => SafeExecution<long>(() => Native.UnixUsToTimestamp(us));
@@ -1263,23 +1234,59 @@ namespace MEOS.NET.Functions
         public static long TstzspansetUpper(IntPtr ss)
             => SafeExecution<long>(() => Native.TstzspansetUpper(ss));
 
-        public static IntPtr BigintsetShiftScale(IntPtr s, long shift, long width, bool hasshift, bool haswidth)
-            => SafeExecution<IntPtr>(() => Native.BigintsetShiftScale(s, shift, width, hasshift, haswidth));
+        public static IntPtr BigintsetScale(IntPtr s, long width)
+            => SafeExecution<IntPtr>(() => Native.BigintsetScale(s, width));
 
-        public static IntPtr BigintspanShiftScale(IntPtr s, long shift, long width, bool hasshift, bool haswidth)
-            => SafeExecution<IntPtr>(() => Native.BigintspanShiftScale(s, shift, width, hasshift, haswidth));
+        public static IntPtr BigintsetShiftScale(IntPtr s, long shift, long width)
+            => SafeExecution<IntPtr>(() => Native.BigintsetShiftScale(s, shift, width));
 
-        public static IntPtr BigintspansetShiftScale(IntPtr ss, long shift, long width, bool hasshift, bool haswidth)
-            => SafeExecution<IntPtr>(() => Native.BigintspansetShiftScale(ss, shift, width, hasshift, haswidth));
+        public static IntPtr BigintsetShift(IntPtr s, long shift)
+            => SafeExecution<IntPtr>(() => Native.BigintsetShift(s, shift));
 
-        public static IntPtr DatesetShiftScale(IntPtr s, int shift, int width, bool hasshift, bool haswidth)
-            => SafeExecution<IntPtr>(() => Native.DatesetShiftScale(s, shift, width, hasshift, haswidth));
+        public static IntPtr BigintspanScale(IntPtr s, long width)
+            => SafeExecution<IntPtr>(() => Native.BigintspanScale(s, width));
 
-        public static IntPtr DatespanShiftScale(IntPtr s, int shift, int width, bool hasshift, bool haswidth)
-            => SafeExecution<IntPtr>(() => Native.DatespanShiftScale(s, shift, width, hasshift, haswidth));
+        public static IntPtr BigintspanShiftScale(IntPtr s, long shift, long width)
+            => SafeExecution<IntPtr>(() => Native.BigintspanShiftScale(s, shift, width));
 
-        public static IntPtr DatespansetShiftScale(IntPtr ss, int shift, int width, bool hasshift, bool haswidth)
-            => SafeExecution<IntPtr>(() => Native.DatespansetShiftScale(ss, shift, width, hasshift, haswidth));
+        public static IntPtr BigintspanShift(IntPtr s, long shift)
+            => SafeExecution<IntPtr>(() => Native.BigintspanShift(s, shift));
+
+        public static IntPtr BigintspansetScale(IntPtr ss, long width)
+            => SafeExecution<IntPtr>(() => Native.BigintspansetScale(ss, width));
+
+        public static IntPtr BigintspansetShiftScale(IntPtr ss, long shift, long width)
+            => SafeExecution<IntPtr>(() => Native.BigintspansetShiftScale(ss, shift, width));
+
+        public static IntPtr BigintspansetShift(IntPtr ss, long shift)
+            => SafeExecution<IntPtr>(() => Native.BigintspansetShift(ss, shift));
+
+        public static IntPtr DatesetScale(IntPtr s, int width)
+            => SafeExecution<IntPtr>(() => Native.DatesetScale(s, width));
+
+        public static IntPtr DatesetShiftScale(IntPtr s, int shift, int width)
+            => SafeExecution<IntPtr>(() => Native.DatesetShiftScale(s, shift, width));
+
+        public static IntPtr DatesetShift(IntPtr s, int shift)
+            => SafeExecution<IntPtr>(() => Native.DatesetShift(s, shift));
+
+        public static IntPtr DatespanScale(IntPtr s, int width)
+            => SafeExecution<IntPtr>(() => Native.DatespanScale(s, width));
+
+        public static IntPtr DatespanShiftScale(IntPtr s, int shift, int width)
+            => SafeExecution<IntPtr>(() => Native.DatespanShiftScale(s, shift, width));
+
+        public static IntPtr DatespanShift(IntPtr s, int shift)
+            => SafeExecution<IntPtr>(() => Native.DatespanShift(s, shift));
+
+        public static IntPtr DatespansetScale(IntPtr ss, int width)
+            => SafeExecution<IntPtr>(() => Native.DatespansetScale(ss, width));
+
+        public static IntPtr DatespansetShiftScale(IntPtr ss, int shift, int width)
+            => SafeExecution<IntPtr>(() => Native.DatespansetShiftScale(ss, shift, width));
+
+        public static IntPtr DatespansetShift(IntPtr ss, int shift)
+            => SafeExecution<IntPtr>(() => Native.DatespansetShift(ss, shift));
 
         public static IntPtr FloatsetCeil(IntPtr s)
             => SafeExecution<IntPtr>(() => Native.FloatsetCeil(s));
@@ -1293,8 +1300,14 @@ namespace MEOS.NET.Functions
         public static IntPtr FloatsetRadians(IntPtr s)
             => SafeExecution<IntPtr>(() => Native.FloatsetRadians(s));
 
-        public static IntPtr FloatsetShiftScale(IntPtr s, double shift, double width, bool hasshift, bool haswidth)
-            => SafeExecution<IntPtr>(() => Native.FloatsetShiftScale(s, shift, width, hasshift, haswidth));
+        public static IntPtr FloatsetScale(IntPtr s, double width)
+            => SafeExecution<IntPtr>(() => Native.FloatsetScale(s, width));
+
+        public static IntPtr FloatsetShiftScale(IntPtr s, double shift, double width)
+            => SafeExecution<IntPtr>(() => Native.FloatsetShiftScale(s, shift, width));
+
+        public static IntPtr FloatsetShift(IntPtr s, double shift)
+            => SafeExecution<IntPtr>(() => Native.FloatsetShift(s, shift));
 
         public static IntPtr FloatspanCeil(IntPtr s)
             => SafeExecution<IntPtr>(() => Native.FloatspanCeil(s));
@@ -1311,8 +1324,14 @@ namespace MEOS.NET.Functions
         public static IntPtr FloatspanRound(IntPtr s, int maxdd)
             => SafeExecution<IntPtr>(() => Native.FloatspanRound(s, maxdd));
 
-        public static IntPtr FloatspanShiftScale(IntPtr s, double shift, double width, bool hasshift, bool haswidth)
-            => SafeExecution<IntPtr>(() => Native.FloatspanShiftScale(s, shift, width, hasshift, haswidth));
+        public static IntPtr FloatspanScale(IntPtr s, double width)
+            => SafeExecution<IntPtr>(() => Native.FloatspanScale(s, width));
+
+        public static IntPtr FloatspanShiftScale(IntPtr s, double shift, double width)
+            => SafeExecution<IntPtr>(() => Native.FloatspanShiftScale(s, shift, width));
+
+        public static IntPtr FloatspanShift(IntPtr s, double shift)
+            => SafeExecution<IntPtr>(() => Native.FloatspanShift(s, shift));
 
         public static IntPtr FloatspansetCeil(IntPtr ss)
             => SafeExecution<IntPtr>(() => Native.FloatspansetCeil(ss));
@@ -1329,17 +1348,41 @@ namespace MEOS.NET.Functions
         public static IntPtr FloatspansetRound(IntPtr ss, int maxdd)
             => SafeExecution<IntPtr>(() => Native.FloatspansetRound(ss, maxdd));
 
-        public static IntPtr FloatspansetShiftScale(IntPtr ss, double shift, double width, bool hasshift, bool haswidth)
-            => SafeExecution<IntPtr>(() => Native.FloatspansetShiftScale(ss, shift, width, hasshift, haswidth));
+        public static IntPtr FloatspansetScale(IntPtr ss, double width)
+            => SafeExecution<IntPtr>(() => Native.FloatspansetScale(ss, width));
 
-        public static IntPtr IntsetShiftScale(IntPtr s, int shift, int width, bool hasshift, bool haswidth)
-            => SafeExecution<IntPtr>(() => Native.IntsetShiftScale(s, shift, width, hasshift, haswidth));
+        public static IntPtr FloatspansetShiftScale(IntPtr ss, double shift, double width)
+            => SafeExecution<IntPtr>(() => Native.FloatspansetShiftScale(ss, shift, width));
 
-        public static IntPtr IntspanShiftScale(IntPtr s, int shift, int width, bool hasshift, bool haswidth)
-            => SafeExecution<IntPtr>(() => Native.IntspanShiftScale(s, shift, width, hasshift, haswidth));
+        public static IntPtr FloatspansetShift(IntPtr ss, double shift)
+            => SafeExecution<IntPtr>(() => Native.FloatspansetShift(ss, shift));
 
-        public static IntPtr IntspansetShiftScale(IntPtr ss, int shift, int width, bool hasshift, bool haswidth)
-            => SafeExecution<IntPtr>(() => Native.IntspansetShiftScale(ss, shift, width, hasshift, haswidth));
+        public static IntPtr IntsetScale(IntPtr s, int width)
+            => SafeExecution<IntPtr>(() => Native.IntsetScale(s, width));
+
+        public static IntPtr IntsetShiftScale(IntPtr s, int shift, int width)
+            => SafeExecution<IntPtr>(() => Native.IntsetShiftScale(s, shift, width));
+
+        public static IntPtr IntsetShift(IntPtr s, int shift)
+            => SafeExecution<IntPtr>(() => Native.IntsetShift(s, shift));
+
+        public static IntPtr IntspanScale(IntPtr s, int width)
+            => SafeExecution<IntPtr>(() => Native.IntspanScale(s, width));
+
+        public static IntPtr IntspanShiftScale(IntPtr s, int shift, int width)
+            => SafeExecution<IntPtr>(() => Native.IntspanShiftScale(s, shift, width));
+
+        public static IntPtr IntspanShift(IntPtr s, int shift)
+            => SafeExecution<IntPtr>(() => Native.IntspanShift(s, shift));
+
+        public static IntPtr IntspansetScale(IntPtr ss, int width)
+            => SafeExecution<IntPtr>(() => Native.IntspansetScale(ss, width));
+
+        public static IntPtr IntspansetShiftScale(IntPtr ss, int shift, int width)
+            => SafeExecution<IntPtr>(() => Native.IntspansetShiftScale(ss, shift, width));
+
+        public static IntPtr IntspansetShift(IntPtr ss, int shift)
+            => SafeExecution<IntPtr>(() => Native.IntspansetShift(ss, shift));
 
         public static IntPtr TstzspanExpand(IntPtr s, IntPtr interv)
             => SafeExecution<IntPtr>(() => Native.TstzspanExpand(s, interv));
@@ -3185,11 +3228,23 @@ namespace MEOS.NET.Functions
         public static IntPtr TboxRound(IntPtr box, int maxdd)
             => SafeExecution<IntPtr>(() => Native.TboxRound(box, maxdd));
 
-        public static IntPtr TfloatboxShiftScale(IntPtr box, double shift, double width, bool hasshift, bool haswidth)
-            => SafeExecution<IntPtr>(() => Native.TfloatboxShiftScale(box, shift, width, hasshift, haswidth));
+        public static IntPtr TfloatboxScaleValue(IntPtr box, double width)
+            => SafeExecution<IntPtr>(() => Native.TfloatboxScaleValue(box, width));
 
-        public static IntPtr TintboxShiftScale(IntPtr box, int shift, int width, bool hasshift, bool haswidth)
-            => SafeExecution<IntPtr>(() => Native.TintboxShiftScale(box, shift, width, hasshift, haswidth));
+        public static IntPtr TfloatboxShiftScaleValue(IntPtr box, double shift, double width)
+            => SafeExecution<IntPtr>(() => Native.TfloatboxShiftScaleValue(box, shift, width));
+
+        public static IntPtr TfloatboxShiftValue(IntPtr box, double shift)
+            => SafeExecution<IntPtr>(() => Native.TfloatboxShiftValue(box, shift));
+
+        public static IntPtr TintboxScaleValue(IntPtr box, int width)
+            => SafeExecution<IntPtr>(() => Native.TintboxScaleValue(box, width));
+
+        public static IntPtr TintboxShiftScaleValue(IntPtr box, int shift, int width)
+            => SafeExecution<IntPtr>(() => Native.TintboxShiftScaleValue(box, shift, width));
+
+        public static IntPtr TintboxShiftValue(IntPtr box, int shift)
+            => SafeExecution<IntPtr>(() => Native.TintboxShiftValue(box, shift));
 
         public static IntPtr TboxScaleTime(IntPtr box, IntPtr duration)
             => SafeExecution<IntPtr>(() => Native.TboxScaleTime(box, duration));
@@ -3203,8 +3258,14 @@ namespace MEOS.NET.Functions
         public static IntPtr TbigintboxExpand(IntPtr box, long i)
             => SafeExecution<IntPtr>(() => Native.TbigintboxExpand(box, i));
 
-        public static IntPtr TbigintboxShiftScale(IntPtr box, long shift, long width, bool hasshift, bool haswidth)
-            => SafeExecution<IntPtr>(() => Native.TbigintboxShiftScale(box, shift, width, hasshift, haswidth));
+        public static IntPtr TbigintboxScaleValue(IntPtr box, long width)
+            => SafeExecution<IntPtr>(() => Native.TbigintboxScaleValue(box, width));
+
+        public static IntPtr TbigintboxShiftScaleValue(IntPtr box, long shift, long width)
+            => SafeExecution<IntPtr>(() => Native.TbigintboxShiftScaleValue(box, shift, width));
+
+        public static IntPtr TbigintboxShiftValue(IntPtr box, long shift)
+            => SafeExecution<IntPtr>(() => Native.TbigintboxShiftValue(box, shift));
 
         public static IntPtr UnionTboxTbox(IntPtr box1, IntPtr box2, bool strict)
             => SafeExecution<IntPtr>(() => Native.UnionTboxTbox(box1, box2, strict));
@@ -3462,6 +3523,15 @@ namespace MEOS.NET.Functions
             {
                 Marshal.FreeCoTaskMem(_p);
             }
+        }
+
+        public static byte[] TemparrOut(IntPtr temparr, int count, int maxdd)
+        {
+            IntPtr _p = SafeExecution<IntPtr>(() => Native.TemparrOut(temparr, count, maxdd));
+            int _n = count;
+            byte[] _out = new byte[_n];
+            Marshal.Copy(_p, _out, 0, _n);
+            return _out;
         }
 
         public static IntPtr TfloatFromMfjson(string str)
@@ -4062,6 +4132,35 @@ namespace MEOS.NET.Functions
             for (int _i = 0; _i < _n; _i++)
             { _out[_i] = Marshal.ReadIntPtr(_p, _i * IntPtr.Size); }
             return _out;
+        }
+
+        public static IntPtr TemporalOccurrence(IntPtr temp, long @ref, long origin)
+            => SafeExecution<IntPtr>(() => Native.TemporalOccurrence(temp, @ref, origin));
+
+        public static IntPtr TemporalOccurrenceOrigins(IntPtr temp, long @ref, IntPtr origins, IntPtr s)
+            => SafeExecution<IntPtr>(() => Native.TemporalOccurrenceOrigins(temp, @ref, origins, s));
+
+        public static (IntPtr[], long[]) TemporalOccurrences(IntPtr temp, long @ref, IntPtr origins, IntPtr s)
+        {
+            IntPtr _out_occ_origins = Marshal.AllocHGlobal(IntPtr.Size);
+            IntPtr _count_count = Marshal.AllocHGlobal(sizeof(int));
+            try
+            {
+                IntPtr _resultPtr = SafeExecution<IntPtr>(() => Native.TemporalOccurrences(temp, @ref, origins, s, _out_occ_origins, _count_count));
+                int _n = Marshal.ReadInt32(_count_count);
+                IntPtr[] _resultArr = new IntPtr[_n];
+                for (int _i = 0; _i < _n; _i++)
+                { _resultArr[_i] = Marshal.ReadIntPtr(_resultPtr, _i * IntPtr.Size); }
+                IntPtr __out_occ_origins_arr = Marshal.ReadIntPtr(_out_occ_origins);
+                long[] __out_occ_origins_out = new long[_n];
+                Marshal.Copy(__out_occ_origins_arr, __out_occ_origins_out, 0, _n);
+                return (_resultArr, __out_occ_origins_out);
+            }
+            finally
+            {
+            Marshal.FreeHGlobal(_out_occ_origins);
+            Marshal.FreeHGlobal(_count_count);
+            }
         }
 
         public static IntPtr TemporalRound(IntPtr temp, int maxdd)

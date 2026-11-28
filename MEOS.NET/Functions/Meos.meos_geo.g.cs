@@ -62,6 +62,24 @@ namespace MEOS.NET.Functions
         public static IntPtr GeoAsEwkb(IntPtr gs, string endian, IntPtr size)
             => SafeExecution<IntPtr>(() => Native.GeoAsEwkb(gs, endian, size));
 
+        public static byte[] GeoarrAsEwkt(IntPtr geoarr, int count, int precision)
+        {
+            IntPtr _p = SafeExecution<IntPtr>(() => Native.GeoarrAsEwkt(geoarr, count, precision));
+            int _n = count;
+            byte[] _out = new byte[_n];
+            Marshal.Copy(_p, _out, 0, _n);
+            return _out;
+        }
+
+        public static byte[] GeoarrAsText(IntPtr geoarr, int count, int precision)
+        {
+            IntPtr _p = SafeExecution<IntPtr>(() => Native.GeoarrAsText(geoarr, count, precision));
+            int _n = count;
+            byte[] _out = new byte[_n];
+            Marshal.Copy(_p, _out, 0, _n);
+            return _out;
+        }
+
         public static string GeoAsEwkt(IntPtr gs, int precision)
         {
             nuint _size = 0;
@@ -1160,6 +1178,24 @@ namespace MEOS.NET.Functions
             }
         }
 
+        public static byte[] TspatialarrAsEwkt(IntPtr temparr, int count, int maxdd)
+        {
+            IntPtr _p = SafeExecution<IntPtr>(() => Native.TspatialarrAsEwkt(temparr, count, maxdd));
+            int _n = count;
+            byte[] _out = new byte[_n];
+            Marshal.Copy(_p, _out, 0, _n);
+            return _out;
+        }
+
+        public static byte[] TspatialarrAsText(IntPtr temparr, int count, int maxdd)
+        {
+            IntPtr _p = SafeExecution<IntPtr>(() => Native.TspatialarrAsText(temparr, count, maxdd));
+            int _n = count;
+            byte[] _out = new byte[_n];
+            Marshal.Copy(_p, _out, 0, _n);
+            return _out;
+        }
+
         public static IntPtr TgeoFromBaseTemp(IntPtr gs, IntPtr temp)
             => SafeExecution<IntPtr>(() => Native.TgeoFromBaseTemp(gs, temp));
 
@@ -1281,6 +1317,9 @@ namespace MEOS.NET.Functions
         public static IntPtr TgeoEndValue(IntPtr temp)
             => SafeExecution<IntPtr>(() => Native.TgeoEndValue(temp));
 
+        public static double TgeoSpaceTimeVolume(IntPtr temp, bool spheroid)
+            => SafeExecution<double>(() => Native.TgeoSpaceTimeVolume(temp, spheroid));
+
         public static IntPtr TgeoStartValue(IntPtr temp)
             => SafeExecution<IntPtr>(() => Native.TgeoStartValue(temp));
 
@@ -1355,6 +1394,38 @@ namespace MEOS.NET.Functions
 
         public static IntPtr TpointGetZ(IntPtr temp)
             => SafeExecution<IntPtr>(() => Native.TpointGetZ(temp));
+
+        public static (double[], double[], double[], long[]) TpointCoords(IntPtr temp)
+        {
+            IntPtr _out_ycoords = Marshal.AllocHGlobal(IntPtr.Size);
+            IntPtr _out_zcoords = Marshal.AllocHGlobal(IntPtr.Size);
+            IntPtr _out_times = Marshal.AllocHGlobal(IntPtr.Size);
+            IntPtr _count_count = Marshal.AllocHGlobal(sizeof(int));
+            try
+            {
+                IntPtr _resultPtr = SafeExecution<IntPtr>(() => Native.TpointCoords(temp, _out_ycoords, _out_zcoords, _out_times, _count_count));
+                int _n = Marshal.ReadInt32(_count_count);
+                double[] _resultArr = new double[_n];
+                Marshal.Copy(_resultPtr, _resultArr, 0, _n);
+                IntPtr __out_ycoords_arr = Marshal.ReadIntPtr(_out_ycoords);
+                double[] __out_ycoords_out = new double[_n];
+                Marshal.Copy(__out_ycoords_arr, __out_ycoords_out, 0, _n);
+                IntPtr __out_zcoords_arr = Marshal.ReadIntPtr(_out_zcoords);
+                double[] __out_zcoords_out = new double[_n];
+                Marshal.Copy(__out_zcoords_arr, __out_zcoords_out, 0, _n);
+                IntPtr __out_times_arr = Marshal.ReadIntPtr(_out_times);
+                long[] __out_times_out = new long[_n];
+                Marshal.Copy(__out_times_arr, __out_times_out, 0, _n);
+                return (_resultArr, __out_ycoords_out, __out_zcoords_out, __out_times_out);
+            }
+            finally
+            {
+            Marshal.FreeHGlobal(_out_ycoords);
+            Marshal.FreeHGlobal(_out_zcoords);
+            Marshal.FreeHGlobal(_out_times);
+            Marshal.FreeHGlobal(_count_count);
+            }
+        }
 
         public static bool TpointIsSimple(IntPtr temp)
             => SafeExecution<bool>(() => Native.TpointIsSimple(temp));

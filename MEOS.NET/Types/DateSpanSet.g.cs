@@ -181,8 +181,14 @@ namespace MEOS.NET.Types
         public SpanSet? Runion(DateOnly d)
             => MEOSFactory.WrapSpanSet(Meos.UnionDateSpanset(MEOSConvert.ToDateADT(d), this.Ptr));
 
-        public SpanSet? ShiftScale(int shift, int width, bool hasshift, bool haswidth)
-            => MEOSFactory.WrapSpanSet(Meos.DatespansetShiftScale(this.Ptr, shift, width, hasshift, haswidth));
+        public SpanSet? Scale(int width)
+            => MEOSFactory.WrapSpanSet(Meos.DatespansetScale(this.Ptr, width));
+
+        public SpanSet? Shift(int shift)
+            => MEOSFactory.WrapSpanSet(Meos.DatespansetShift(this.Ptr, shift));
+
+        public SpanSet? ShiftScale(int shift, int width)
+            => MEOSFactory.WrapSpanSet(Meos.DatespansetShiftScale(this.Ptr, shift, width));
 
         public DateOnly StartDate()
             => MEOSConvert.ToDateOnly(Meos.DatespansetStartDate(this.Ptr));

@@ -88,6 +88,24 @@ namespace MEOS.NET.Functions
             }
         }
 
+        public static byte[] PosearrAsEwkt(IntPtr posearr, int count, int maxdd)
+        {
+            IntPtr _p = SafeExecution<IntPtr>(() => Native.PosearrAsEwkt(posearr, count, maxdd));
+            int _n = count;
+            byte[] _out = new byte[_n];
+            Marshal.Copy(_p, _out, 0, _n);
+            return _out;
+        }
+
+        public static byte[] PosearrAsText(IntPtr posearr, int count, int maxdd)
+        {
+            IntPtr _p = SafeExecution<IntPtr>(() => Native.PosearrAsText(posearr, count, maxdd));
+            int _n = count;
+            byte[] _out = new byte[_n];
+            Marshal.Copy(_p, _out, 0, _n);
+            return _out;
+        }
+
         public static IntPtr PoseAsWkb(IntPtr pose, byte variant, IntPtr size_out)
             => SafeExecution<IntPtr>(() => Native.PoseAsWkb(pose, variant, size_out));
 
@@ -787,6 +805,24 @@ namespace MEOS.NET.Functions
             {
                 Marshal.FreeCoTaskMem(_p);
             }
+        }
+
+        public static byte[] PosechainarrAsEwkt(IntPtr posechainarr, int count, int maxdd)
+        {
+            IntPtr _p = SafeExecution<IntPtr>(() => Native.PosechainarrAsEwkt(posechainarr, count, maxdd));
+            int _n = count;
+            byte[] _out = new byte[_n];
+            Marshal.Copy(_p, _out, 0, _n);
+            return _out;
+        }
+
+        public static byte[] PosechainarrAsText(IntPtr posechainarr, int count, int maxdd)
+        {
+            IntPtr _p = SafeExecution<IntPtr>(() => Native.PosechainarrAsText(posechainarr, count, maxdd));
+            int _n = count;
+            byte[] _out = new byte[_n];
+            Marshal.Copy(_p, _out, 0, _n);
+            return _out;
         }
 
         public static IntPtr PosechainAsEwkb(IntPtr pc, byte variant, IntPtr size_out)

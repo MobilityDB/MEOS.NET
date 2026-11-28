@@ -57,6 +57,18 @@ namespace MEOS.NET.Types
         public bool Contains(TS2Cell temp2)
             => Meos.ContainsTspatialTspatial(this.Ptr, temp2.Ptr);
 
+        public int Edwithin(Geography gs, double dist, bool spheroid)
+            => Meos.EdwithinTgeoGeo(this.Ptr, gs.Ptr, dist, spheroid);
+
+        public int Edwithin(TS2Cell temp2, double dist, bool spheroid)
+            => Meos.EdwithinTgeoTgeo(this.Ptr, temp2.Ptr, dist, spheroid);
+
+        public int Eintersects(Geography gs)
+            => Meos.EintersectsTgeoGeo(this.Ptr, gs.Ptr);
+
+        public int Eintersects(TS2Cell temp2)
+            => Meos.EintersectsTgeoTgeo(this.Ptr, temp2.Ptr);
+
         public S2Cell EndValue()
             => new S2Cell(Meos.Ts2cellEndValue(this.Ptr));
 

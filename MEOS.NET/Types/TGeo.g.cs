@@ -216,6 +216,9 @@ namespace MEOS.NET.Types
             }
         }
 
+        public double SpaceTimeVolume(bool spheroid)
+            => Meos.TgeoSpaceTimeVolume(this.Ptr, spheroid);
+
         public STBox?[] SplitEachNStboxes(int elem_count)
             => MEOSFactory.WrapSTBoxArray(Meos.TgeoSplitEachNStboxes(this.Ptr, elem_count));
 
