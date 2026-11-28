@@ -11,8 +11,9 @@ namespace MEOS.NET.Functions
     /// </summary>
     /// <remarks>
     /// The version is the one the assembly states, its informational version,
-    /// without the build metadata after a <c>+</c> (the commit the SDK appends);
-    /// a project stating no <c>Version</c> reads the SDK default, 1.0.0. The file
+    /// without the build metadata after a <c>+</c> (the commit the SDK appends):
+    /// the <c>Version</c> MEOS.NET.csproj states, the MEOS line this binding
+    /// implements. The file
     /// sits beside <c>MeosSafeExecution.cs</c>, the other hand-written part of
     /// this class, which the generator leaves in place.
     /// </remarks>
