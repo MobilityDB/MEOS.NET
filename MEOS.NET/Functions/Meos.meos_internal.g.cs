@@ -640,9 +640,6 @@ namespace MEOS.NET.Functions
         public static IntPtr TemporalIn(string str, int temptype)
             => SafeExecution<IntPtr>(() => Native.TemporalIn(str, temptype));
 
-        public static IntPtr TemparrOut(IntPtr temparr, int count, int maxdd)
-            => SafeExecution<IntPtr>(() => Native.TemparrOut(temparr, count, maxdd));
-
         public static IntPtr TfloatinstFromMfjson(IntPtr mfjson)
             => SafeExecution<IntPtr>(() => Native.TfloatinstFromMfjson(mfjson));
 

@@ -288,6 +288,9 @@ namespace MEOS.NET.Types
         public Geo? Shortestline(TCBuffer temp2)
             => MEOSFactory.WrapGeo(Meos.ShortestlineTcbufferTcbuffer(this.Ptr, temp2.Ptr));
 
+        public double SpaceTimeVolume()
+            => Meos.TcbufferSpaceTimeVolume(this.Ptr);
+
         public CBuffer? StartValue()
             => MEOSFactory.WrapCBuffer(Meos.TcbufferStartValue(this.Ptr));
 

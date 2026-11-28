@@ -120,6 +120,9 @@ namespace MEOS.NET.Functions
         public static IntPtr TrgeometryRoll(IntPtr temp)
             => SafeExecution<IntPtr>(() => Native.TrgeometryRoll(temp));
 
+        public static double TrgeometrySpaceTimeVolume(IntPtr temp)
+            => SafeExecution<double>(() => Native.TrgeometrySpaceTimeVolume(temp));
+
         public static IntPtr TrgeometryStartValue(IntPtr temp)
             => SafeExecution<IntPtr>(() => Native.TrgeometryStartValue(temp));
 

@@ -33,6 +33,13 @@ namespace MEOS.NET.Types
         public Temporal? Bearing(Geo gs)
             => MEOSFactory.WrapTemporal(Meos.BearingTpointPoint(this.Ptr, gs.Ptr));
 
+        public (double[], double[], double[], DateTime[]) Coords()
+        {
+            var _answered = Meos.TpointCoords(this.Ptr);
+
+            return (_answered.Item1, _answered.Item2, _answered.Item3, MEOSConvert.ToDateTimeArray(_answered.Item4));
+        }
+
         public Temporal? CumulativeLength(bool spheroid)
             => MEOSFactory.WrapTemporal(Meos.TpointCumulativeLength(this.Ptr, spheroid));
 

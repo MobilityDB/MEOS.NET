@@ -304,6 +304,19 @@ namespace MEOS.NET.Types
         public int NumTimestamps()
             => Meos.TemporalNumTimestamps(this.Ptr);
 
+        public Temporal? Occurrence(DateTime @ref, DateTime origin)
+            => MEOSFactory.WrapTemporal(Meos.TemporalOccurrence(this.Ptr, MEOSConvert.ToTimestampTz(@ref), MEOSConvert.ToTimestampTz(origin)));
+
+        public Set? OccurrenceOrigins(DateTime @ref, Set origins, Span s)
+            => MEOSFactory.WrapSet(Meos.TemporalOccurrenceOrigins(this.Ptr, MEOSConvert.ToTimestampTz(@ref), origins.Ptr, s.Ptr));
+
+        public (Temporal?[], DateTime[]) Occurrences(DateTime @ref, Set origins, Span s)
+        {
+            var _answered = Meos.TemporalOccurrences(this.Ptr, MEOSConvert.ToTimestampTz(@ref), origins.Ptr, s.Ptr);
+
+            return (MEOSFactory.WrapTemporalArray(_answered.Item1), MEOSConvert.ToDateTimeArray(_answered.Item2));
+        }
+
         public bool Overafter(TsTzSpan s)
             => Meos.OverafterTemporalTstzspan(this.Ptr, s.Ptr);
 

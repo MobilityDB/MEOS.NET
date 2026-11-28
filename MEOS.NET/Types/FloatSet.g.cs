@@ -111,8 +111,14 @@ namespace MEOS.NET.Types
         public Set? Runion(double d)
             => MEOSFactory.WrapSet(Meos.UnionFloatSet(d, this.Ptr));
 
-        public Set? ShiftScale(double shift, double width, bool hasshift, bool haswidth)
-            => MEOSFactory.WrapSet(Meos.FloatsetShiftScale(this.Ptr, shift, width, hasshift, haswidth));
+        public Set? Scale(double width)
+            => MEOSFactory.WrapSet(Meos.FloatsetScale(this.Ptr, width));
+
+        public Set? Shift(double shift)
+            => MEOSFactory.WrapSet(Meos.FloatsetShift(this.Ptr, shift));
+
+        public Set? ShiftScale(double shift, double width)
+            => MEOSFactory.WrapSet(Meos.FloatsetShiftScale(this.Ptr, shift, width));
 
         public double StartValue()
             => Meos.FloatsetStartValue(this.Ptr);

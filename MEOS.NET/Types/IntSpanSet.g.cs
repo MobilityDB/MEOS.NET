@@ -140,8 +140,14 @@ namespace MEOS.NET.Types
         public SpanSet? Runion(int i)
             => MEOSFactory.WrapSpanSet(Meos.UnionIntSpanset(i, this.Ptr));
 
-        public SpanSet? ShiftScale(int shift, int width, bool hasshift, bool haswidth)
-            => MEOSFactory.WrapSpanSet(Meos.IntspansetShiftScale(this.Ptr, shift, width, hasshift, haswidth));
+        public SpanSet? Scale(int width)
+            => MEOSFactory.WrapSpanSet(Meos.IntspansetScale(this.Ptr, width));
+
+        public SpanSet? Shift(int shift)
+            => MEOSFactory.WrapSpanSet(Meos.IntspansetShift(this.Ptr, shift));
+
+        public SpanSet? ShiftScale(int shift, int width)
+            => MEOSFactory.WrapSpanSet(Meos.IntspansetShiftScale(this.Ptr, shift, width));
 
         public SpanSet? ToFloatspanset()
             => MEOSFactory.WrapSpanSet(Meos.IntspansetToFloatspanset(this.Ptr));

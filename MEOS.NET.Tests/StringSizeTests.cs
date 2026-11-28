@@ -31,7 +31,7 @@ namespace MEOS.NET.Tests
         [TestMethod]
         public void AFunctionWhoseOnlyParameterIsTheSizeTakesNoArgument()
         {
-            StringAssert.StartsWith(Meos.MeosVersion(), "MobilityDB");
+            StringAssert.StartsWith(Meos.MeosVersion(), "MEOS ");
         }
     }
 }

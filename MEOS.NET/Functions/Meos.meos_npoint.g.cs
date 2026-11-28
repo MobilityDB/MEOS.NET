@@ -88,6 +88,24 @@ namespace MEOS.NET.Functions
             }
         }
 
+        public static byte[] NpointarrAsEwkt(IntPtr nparr, int count, int maxdd)
+        {
+            IntPtr _p = SafeExecution<IntPtr>(() => Native.NpointarrAsEwkt(nparr, count, maxdd));
+            int _n = count;
+            byte[] _out = new byte[_n];
+            Marshal.Copy(_p, _out, 0, _n);
+            return _out;
+        }
+
+        public static byte[] NpointarrAsText(IntPtr nparr, int count, int maxdd)
+        {
+            IntPtr _p = SafeExecution<IntPtr>(() => Native.NpointarrAsText(nparr, count, maxdd));
+            int _n = count;
+            byte[] _out = new byte[_n];
+            Marshal.Copy(_p, _out, 0, _n);
+            return _out;
+        }
+
         public static IntPtr NpointAsWkb(IntPtr np, byte variant, IntPtr size_out)
             => SafeExecution<IntPtr>(() => Native.NpointAsWkb(np, variant, size_out));
 

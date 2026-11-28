@@ -481,14 +481,14 @@ namespace MEOS.NET.Types
             }
         }
 
-        public TBox? ShiftScaleBigint(long shift, long width, bool hasshift, bool haswidth)
-            => MEOSFactory.WrapTBox(Meos.TbigintboxShiftScale(this.Ptr, shift, width, hasshift, haswidth));
+        public TBox? ScaleValueBigint(long width)
+            => MEOSFactory.WrapTBox(Meos.TbigintboxScaleValue(this.Ptr, width));
 
-        public TBox? ShiftScaleFloat(double shift, double width, bool hasshift, bool haswidth)
-            => MEOSFactory.WrapTBox(Meos.TfloatboxShiftScale(this.Ptr, shift, width, hasshift, haswidth));
+        public TBox? ScaleValueFloat(double width)
+            => MEOSFactory.WrapTBox(Meos.TfloatboxScaleValue(this.Ptr, width));
 
-        public TBox? ShiftScaleInt(int shift, int width, bool hasshift, bool haswidth)
-            => MEOSFactory.WrapTBox(Meos.TintboxShiftScale(this.Ptr, shift, width, hasshift, haswidth));
+        public TBox? ScaleValueInt(int width)
+            => MEOSFactory.WrapTBox(Meos.TintboxScaleValue(this.Ptr, width));
 
         public TBox? ShiftScaleTime(Interval shift, Interval duration)
         {
@@ -507,6 +507,15 @@ namespace MEOS.NET.Types
             }
         }
 
+        public TBox? ShiftScaleValueBigint(long shift, long width)
+            => MEOSFactory.WrapTBox(Meos.TbigintboxShiftScaleValue(this.Ptr, shift, width));
+
+        public TBox? ShiftScaleValueFloat(double shift, double width)
+            => MEOSFactory.WrapTBox(Meos.TfloatboxShiftScaleValue(this.Ptr, shift, width));
+
+        public TBox? ShiftScaleValueInt(int shift, int width)
+            => MEOSFactory.WrapTBox(Meos.TintboxShiftScaleValue(this.Ptr, shift, width));
+
         public TBox? ShiftTime(Interval shift)
         {
             IntPtr _shift = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
@@ -520,6 +529,15 @@ namespace MEOS.NET.Types
                 Marshal.FreeHGlobal(_shift);
             }
         }
+
+        public TBox? ShiftValueBigint(long shift)
+            => MEOSFactory.WrapTBox(Meos.TbigintboxShiftValue(this.Ptr, shift));
+
+        public TBox? ShiftValueFloat(double shift)
+            => MEOSFactory.WrapTBox(Meos.TfloatboxShiftValue(this.Ptr, shift));
+
+        public TBox? ShiftValueInt(int shift)
+            => MEOSFactory.WrapTBox(Meos.TintboxShiftValue(this.Ptr, shift));
 
         public byte[]? Sortkey()
         {
