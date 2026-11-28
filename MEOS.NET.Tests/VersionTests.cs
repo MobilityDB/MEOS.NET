@@ -16,8 +16,7 @@ namespace MEOS.NET.Tests
         {
             string own = Meos.MeosNetVersion();
 
-            StringAssert.StartsWith(own, "MEOS.NET ");
-            Assert.IsFalse(own.Contains('+'), own);
+            Assert.AreEqual("MEOS.NET 1.4.0", own);
         }
 
         [TestMethod]
