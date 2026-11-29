@@ -10,7 +10,7 @@ namespace MEOS.NET.Types
 {
     /// <summary>A TPCPatch of subtype TSequenceSet.</summary>
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
-    public class TPCPatchSeqSet : TPCPatch
+    public class TPCPatchSeqSet : TPCPatch, ITSequenceSet
     {
         internal TPCPatchSeqSet(IntPtr ptr) : base(ptr) { }
 

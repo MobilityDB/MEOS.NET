@@ -10,9 +10,12 @@ namespace MEOS.NET.Types
 {
     /// <summary>A TGeomPoint of subtype TInstant.</summary>
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
-    public class TGeomPointInst : TGeomPoint
+    public class TGeomPointInst : TGeomPoint, ITInstant
     {
         internal TGeomPointInst(IntPtr ptr) : base(ptr) { }
+
+        public DateTime Timestamptz()
+            => MEOSConvert.ToDateTime(Meos.TinstantTimestamptz(this.Ptr));
 
     }
 }

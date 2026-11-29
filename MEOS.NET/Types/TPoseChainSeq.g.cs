@@ -10,7 +10,7 @@ namespace MEOS.NET.Types
 {
     /// <summary>A TPoseChain of subtype TSequence.</summary>
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
-    public class TPoseChainSeq : TPoseChain
+    public class TPoseChainSeq : TPoseChain, ITSequence
     {
         internal TPoseChainSeq(IntPtr ptr) : base(ptr) { }
 

@@ -10,7 +10,7 @@ namespace MEOS.NET.Types
 {
     /// <summary>A TJsonb of subtype TSequenceSet.</summary>
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
-    public class TJsonbSeqSet : TJsonb
+    public class TJsonbSeqSet : TJsonb, ITSequenceSet
     {
         internal TJsonbSeqSet(IntPtr ptr) : base(ptr) { }
 

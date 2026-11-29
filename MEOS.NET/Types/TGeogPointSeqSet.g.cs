@@ -10,7 +10,7 @@ namespace MEOS.NET.Types
 {
     /// <summary>A TGeogPoint of subtype TSequenceSet.</summary>
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
-    public class TGeogPointSeqSet : TGeogPoint
+    public class TGeogPointSeqSet : TGeogPoint, ITSequenceSet
     {
         internal TGeogPointSeqSet(IntPtr ptr) : base(ptr) { }
 

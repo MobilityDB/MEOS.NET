@@ -10,9 +10,12 @@ namespace MEOS.NET.Types
 {
     /// <summary>A TQuadbin of subtype TInstant.</summary>
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
-    public class TQuadbinInst : TQuadbin
+    public class TQuadbinInst : TQuadbin, ITInstant
     {
         internal TQuadbinInst(IntPtr ptr) : base(ptr) { }
+
+        public DateTime Timestamptz()
+            => MEOSConvert.ToDateTime(Meos.TinstantTimestamptz(this.Ptr));
 
         public static Temporal? Make(Quadbin value, DateTime t)
             => MEOSFactory.WrapTemporal(Meos.TquadbininstMake(value.value, MEOSConvert.ToTimestampTz(t)));
