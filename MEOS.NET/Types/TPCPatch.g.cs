@@ -84,12 +84,12 @@ namespace MEOS.NET.Types
         public PCPatch? StartValue()
             => MEOSFactory.WrapPCPatch(Meos.TpcpatchStartValue(this.Ptr));
 
-        public Geo? Swath(Interval maxt)
+        public Geo? Swath(Interval? maxt)
         {
-            IntPtr _maxt = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
+            IntPtr _maxt = maxt is null ? IntPtr.Zero : Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
             try
             {
-                Marshal.StructureToPtr(maxt, _maxt, false);
+                if (maxt is not null) Marshal.StructureToPtr(maxt.Value, _maxt, false);
                 return MEOSFactory.WrapGeo(Meos.TpcpatchSwath(this.Ptr, _maxt));
             }
             finally

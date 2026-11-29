@@ -919,6 +919,9 @@ class Generator:
         input_arrays = (f.get("shape") or {}).get("inputArrays") or []
         counted = {codegen.csharp_param_name(a["param"]): a["element"]["canonical"]
                    for a in input_arrays}
+        # The parameters MEOS accepts as NULL, as the catalog states them.
+        nullable = {codegen.csharp_param_name(n)
+                    for n in (f.get("shape") or {}).get("nullable") or []}
         recv_ctype = self.m.ctype.get(cls)
 
         # The receiver is the parameter the method is called on: the first, or
@@ -1117,10 +1120,20 @@ class Generator:
             if (pname == other and refined and refined != typed
                     and typed in self.m.ancestors(refined)):
                 typed = refined
+            arg = mapped[1]
+            # A parameter the catalog states MEOS accepts as NULL
+            # (`shape.nullable`, from its @nullable) takes null, as
+            # #nullableParam of MEOS.js's codegen/ObjectGenerator.ts reads it: a
+            # class passes a null pointer, a value struct no block.
+            is_struct = arg == scratch(pname) and self.value_struct(c_by_name.get(pname, ""))
+            if pname in nullable and (arg == f"{pname}.Ptr" or is_struct):
+                typed += "?"
+                if not is_struct:
+                    arg = f"{pname}?.Ptr ?? IntPtr.Zero"
             sig.append((typed, pname))
-            args.append(mapped[1])
-            if mapped[1] == scratch(pname) and self.value_struct(c_by_name.get(pname, "")):
-                structs.append((pname, mapped[0]))
+            args.append(arg)
+            if is_struct:
+                structs.append((pname, typed))
 
         if not static:
             # Every other parameter gave the call one argument in its own place,
@@ -1663,12 +1676,22 @@ class Generator:
                 "",
             ]
         for name, struct in method.structs:
-            setup.append(
-                f"            IntPtr {scratch(name)} = "
-                f"Marshal.AllocHGlobal(Marshal.SizeOf<{struct}>());")
-            before.append(
-                f"                Marshal.StructureToPtr({ident(name)}, "
-                f"{scratch(name)}, false);")
+            if struct.endswith("?"):
+                # A null value struct reaches MEOS as no block at all; freeing
+                # IntPtr.Zero does nothing.
+                setup.append(
+                    f"            IntPtr {scratch(name)} = {ident(name)} is null ? IntPtr.Zero : "
+                    f"Marshal.AllocHGlobal(Marshal.SizeOf<{struct[:-1]}>());")
+                before.append(
+                    f"                if ({ident(name)} is not null) "
+                    f"Marshal.StructureToPtr({ident(name)}.Value, {scratch(name)}, false);")
+            else:
+                setup.append(
+                    f"            IntPtr {scratch(name)} = "
+                    f"Marshal.AllocHGlobal(Marshal.SizeOf<{struct}>());")
+                before.append(
+                    f"                Marshal.StructureToPtr({ident(name)}, "
+                    f"{scratch(name)}, false);")
             teardown.append(f"                Marshal.FreeHGlobal({scratch(name)});")
         for name, _struct in method.written:
             # The block and the strings in it are the call's own: MEOS copies

@@ -44,12 +44,12 @@ namespace MEOS.NET.Types
         public int AlwaysOverlaps(Temporal temp2)
             => Meos.AlwaysOverlapsTemporalTemporal(this.Ptr, temp2.Ptr);
 
-        public Temporal? AppendTinstant(Temporal inst, string interp, double maxdist, Interval maxt, bool expand)
+        public Temporal? AppendTinstant(Temporal inst, string interp, double maxdist, Interval? maxt, bool expand)
         {
-            IntPtr _maxt = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
+            IntPtr _maxt = maxt is null ? IntPtr.Zero : Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
             try
             {
-                Marshal.StructureToPtr(maxt, _maxt, false);
+                if (maxt is not null) Marshal.StructureToPtr(maxt.Value, _maxt, false);
                 return MEOSFactory.WrapTemporal(Meos.TemporalAppendTinstant(this.Ptr, inst.Ptr, Meos.InterptypeFromString(interp), maxdist, _maxt, expand));
             }
             finally
@@ -256,8 +256,8 @@ namespace MEOS.NET.Types
         public int MemSize()
             => Meos.TemporalMemSize(this.Ptr);
 
-        public Temporal? Merge(Temporal temp2)
-            => MEOSFactory.WrapTemporal(Meos.TemporalMerge(this.Ptr, temp2.Ptr));
+        public Temporal? Merge(Temporal? temp2)
+            => MEOSFactory.WrapTemporal(Meos.TemporalMerge(this.Ptr, temp2?.Ptr ?? IntPtr.Zero));
 
         public Span?[] MergeEachNSpans(int elem_count)
             => MEOSFactory.WrapSpanArray(Meos.TemporalMergeEachNSpans(this.Ptr, elem_count));

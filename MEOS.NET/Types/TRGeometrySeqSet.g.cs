@@ -33,9 +33,9 @@ namespace MEOS.NET.Types
             }
         }
 
-        public static Temporal? MakeGaps(Geo geom, Temporal[] instants, string interp, Interval maxt, double maxdist)
+        public static Temporal? MakeGaps(Geo geom, Temporal[] instants, string interp, Interval? maxt, double maxdist)
         {
-            IntPtr _maxt = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
+            IntPtr _maxt = maxt is null ? IntPtr.Zero : Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
             IntPtr[] _instantsValues = new IntPtr[instants.Length];
             for (int i = 0; i < instants.Length; i++)
             {
@@ -45,7 +45,7 @@ namespace MEOS.NET.Types
             GCHandle _instants = GCHandle.Alloc(_instantsValues, GCHandleType.Pinned);
             try
             {
-                Marshal.StructureToPtr(maxt, _maxt, false);
+                if (maxt is not null) Marshal.StructureToPtr(maxt.Value, _maxt, false);
                 return MEOSFactory.WrapTemporal(Meos.TrgeometryseqsetMakeGaps(geom.Ptr, _instants.AddrOfPinnedObject(), instants.Length, Meos.InterptypeFromString(interp), _maxt, maxdist));
             }
             finally

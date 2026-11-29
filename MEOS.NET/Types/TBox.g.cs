@@ -912,8 +912,8 @@ namespace MEOS.NET.Types
             }
         }
 
-        public static TBox? Make(Span s, Span p)
-            => MEOSFactory.WrapTBox(Meos.TboxMake(s.Ptr, p.Ptr));
+        public static TBox? Make(Span? s, Span? p)
+            => MEOSFactory.WrapTBox(Meos.TboxMake(s?.Ptr ?? IntPtr.Zero, p?.Ptr ?? IntPtr.Zero));
 
     }
 }

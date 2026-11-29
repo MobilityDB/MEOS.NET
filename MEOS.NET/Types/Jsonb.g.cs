@@ -285,7 +285,7 @@ namespace MEOS.NET.Types
         public Set? SetConcat(JsonbSet s)
             => MEOSFactory.WrapSet(Meos.ConcatJsonbJsonbset(this.Ptr, s.Ptr));
 
-        public Jsonb? SetLax(Text[] path_elems, Jsonb newjb, bool create, Text handle_null)
+        public Jsonb? SetLax(Text[] path_elems, Jsonb? newjb, bool create, Text handle_null)
         {
             IntPtr[] _path_elemsValues = new IntPtr[path_elems.Length];
             for (int i = 0; i < path_elems.Length; i++)
@@ -296,7 +296,7 @@ namespace MEOS.NET.Types
             GCHandle _path_elems = GCHandle.Alloc(_path_elemsValues, GCHandleType.Pinned);
             try
             {
-                return MEOSFactory.WrapJsonb(Meos.JsonbSetLax(this.Ptr, _path_elems.AddrOfPinnedObject(), path_elems.Length, newjb.Ptr, create, handle_null.Ptr));
+                return MEOSFactory.WrapJsonb(Meos.JsonbSetLax(this.Ptr, _path_elems.AddrOfPinnedObject(), path_elems.Length, newjb?.Ptr ?? IntPtr.Zero, create, handle_null.Ptr));
             }
             finally
             {
