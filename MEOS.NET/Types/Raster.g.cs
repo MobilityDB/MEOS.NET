@@ -257,8 +257,8 @@ namespace MEOS.NET.Types
         public int Height()
             => Meos.RasterHeight(this.Ptr);
 
-        public Raster? MapAlgebra(int band, string stat, string pixeltype, string extenttype, Raster customextent, int distancex, int distancey)
-            => MEOSFactory.WrapRaster(Meos.RasterMapAlgebra(this.Ptr, band, stat, pixeltype, extenttype, customextent.Ptr, distancex, distancey));
+        public Raster? MapAlgebra(int band, string stat, string pixeltype, string extenttype, Raster? customextent, int distancex, int distancey)
+            => MEOSFactory.WrapRaster(Meos.RasterMapAlgebra(this.Ptr, band, stat, pixeltype, extenttype, customextent?.Ptr ?? IntPtr.Zero, distancex, distancey));
 
         public int MemSize()
             => Meos.RasterMemSize(this.Ptr);
@@ -314,8 +314,8 @@ namespace MEOS.NET.Types
         public double SkewY()
             => Meos.RasterSkewY(this.Ptr);
 
-        public Raster? Slope(int band, Raster customextent, string pixeltype, string units, double scale, bool interpolate_nodata)
-            => MEOSFactory.WrapRaster(Meos.RasterSlope(this.Ptr, band, customextent.Ptr, pixeltype, units, scale, interpolate_nodata));
+        public Raster? Slope(int band, Raster? customextent, string pixeltype, string units, double scale, bool interpolate_nodata)
+            => MEOSFactory.WrapRaster(Meos.RasterSlope(this.Ptr, band, customextent?.Ptr ?? IntPtr.Zero, pixeltype, units, scale, interpolate_nodata));
 
         public Raster? Sub(double d)
             => MEOSFactory.WrapRaster(Meos.SubRasterFloat(this.Ptr, d));
@@ -329,8 +329,8 @@ namespace MEOS.NET.Types
         public STBox? ToStbox()
             => MEOSFactory.WrapSTBox(Meos.RasterToStbox(this.Ptr));
 
-        public Raster? Tpi(int band, Raster customextent, string pixeltype, bool interpolate_nodata)
-            => MEOSFactory.WrapRaster(Meos.RasterTpi(this.Ptr, band, customextent.Ptr, pixeltype, interpolate_nodata));
+        public Raster? Tpi(int band, Raster? customextent, string pixeltype, bool interpolate_nodata)
+            => MEOSFactory.WrapRaster(Meos.RasterTpi(this.Ptr, band, customextent?.Ptr ?? IntPtr.Zero, pixeltype, interpolate_nodata));
 
         public Raster? Transform(int srid, string algorithm, double max_err, double scale_x, double scale_y)
             => MEOSFactory.WrapRaster(Meos.RasterTransform(this.Ptr, srid, algorithm, max_err, scale_x, scale_y));
@@ -341,8 +341,8 @@ namespace MEOS.NET.Types
         public Raster? TransformRaster(Raster alignto, string algorithm, double max_err)
             => MEOSFactory.WrapRaster(Meos.RasterTransformRaster(this.Ptr, alignto.Ptr, algorithm, max_err));
 
-        public Raster? Tri(int band, Raster customextent, string pixeltype, bool interpolate_nodata)
-            => MEOSFactory.WrapRaster(Meos.RasterTri(this.Ptr, band, customextent.Ptr, pixeltype, interpolate_nodata));
+        public Raster? Tri(int band, Raster? customextent, string pixeltype, bool interpolate_nodata)
+            => MEOSFactory.WrapRaster(Meos.RasterTri(this.Ptr, band, customextent?.Ptr ?? IntPtr.Zero, pixeltype, interpolate_nodata));
 
         public double UpperLeftX()
             => Meos.RasterUpperLeftX(this.Ptr);

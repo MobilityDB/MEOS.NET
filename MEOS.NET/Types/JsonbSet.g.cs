@@ -220,7 +220,7 @@ namespace MEOS.NET.Types
             }
         }
 
-        public Set? SetLax(Text[] keys, Jsonb newjb, bool create, Text null_handle)
+        public Set? SetLax(Text[] keys, Jsonb? newjb, bool create, Text null_handle)
         {
             IntPtr[] _keysValues = new IntPtr[keys.Length];
             for (int i = 0; i < keys.Length; i++)
@@ -231,7 +231,7 @@ namespace MEOS.NET.Types
             GCHandle _keys = GCHandle.Alloc(_keysValues, GCHandleType.Pinned);
             try
             {
-                return MEOSFactory.WrapSet(Meos.JsonbsetSetLax(this.Ptr, _keys.AddrOfPinnedObject(), keys.Length, newjb.Ptr, create, null_handle.Ptr));
+                return MEOSFactory.WrapSet(Meos.JsonbsetSetLax(this.Ptr, _keys.AddrOfPinnedObject(), keys.Length, newjb?.Ptr ?? IntPtr.Zero, create, null_handle.Ptr));
             }
             finally
             {

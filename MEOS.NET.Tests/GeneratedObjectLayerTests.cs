@@ -55,6 +55,31 @@ namespace MEOS.NET.Tests
                 inst.Timestamptz().ToUniversalTime());
         }
 
+        /// A parameter MEOS accepts as NULL takes null, as #InstantReachesTheMembersOfItsSubtype
+        /// reads its value from the factory: a box of a value span and no time span.
+        [TestMethod]
+        public void NullArgumentReachesMeosAsNull()
+        {
+            Span? x = FloatSpan.FromText("[1, 2]");
+
+            TBox box = TBox.Make(x, null)!;
+
+            Assert.IsTrue(box.HasX());
+            Assert.IsFalse(box.HasT());
+        }
+
+        /// A value struct MEOS accepts as NULL takes null: no gap bound on the appended instant.
+        [TestMethod]
+        public void NullIntervalArgumentReachesMeosAsNull()
+        {
+            Temporal seq = TFloat.FromText(Sequence)!;
+            Temporal inst = TFloat.FromText("30.0@2024-12-08")!;
+
+            Temporal appended = seq.AppendTinstant(inst, "linear", 0.0, null, false)!;
+
+            Assert.AreEqual(3, appended.NumInstants());
+        }
+
         [TestMethod]
         public void SequenceHoldsItsTwoInstants()
         {
