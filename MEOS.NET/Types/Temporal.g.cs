@@ -304,15 +304,15 @@ namespace MEOS.NET.Types
         public int NumTimestamps()
             => Meos.TemporalNumTimestamps(this.Ptr);
 
-        public Temporal? Occurrence(DateTime @ref, DateTime origin)
-            => MEOSFactory.WrapTemporal(Meos.TemporalOccurrence(this.Ptr, MEOSConvert.ToTimestampTz(@ref), MEOSConvert.ToTimestampTz(origin)));
+        public Temporal? Occurrence(DateTime ref_, DateTime origin)
+            => MEOSFactory.WrapTemporal(Meos.TemporalOccurrence(this.Ptr, MEOSConvert.ToTimestampTz(ref_), MEOSConvert.ToTimestampTz(origin)));
 
-        public Set? OccurrenceOrigins(DateTime @ref, Set origins, Span s)
-            => MEOSFactory.WrapSet(Meos.TemporalOccurrenceOrigins(this.Ptr, MEOSConvert.ToTimestampTz(@ref), origins.Ptr, s.Ptr));
+        public Set? OccurrenceOrigins(DateTime ref_, Set origins, Span s)
+            => MEOSFactory.WrapSet(Meos.TemporalOccurrenceOrigins(this.Ptr, MEOSConvert.ToTimestampTz(ref_), origins.Ptr, s.Ptr));
 
-        public (Temporal?[], DateTime[]) Occurrences(DateTime @ref, Set origins, Span s)
+        public (Temporal?[], DateTime[]) Occurrences(DateTime ref_, Set origins, Span s)
         {
-            var _answered = Meos.TemporalOccurrences(this.Ptr, MEOSConvert.ToTimestampTz(@ref), origins.Ptr, s.Ptr);
+            var _answered = Meos.TemporalOccurrences(this.Ptr, MEOSConvert.ToTimestampTz(ref_), origins.Ptr, s.Ptr);
 
             return (MEOSFactory.WrapTemporalArray(_answered.Item1), MEOSConvert.ToDateTimeArray(_answered.Item2));
         }

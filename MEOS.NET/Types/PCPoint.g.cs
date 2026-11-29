@@ -74,19 +74,19 @@ namespace MEOS.NET.Types
 
         public double? GetDim(string name)
         {
-            IntPtr _out = Marshal.AllocHGlobal(8);
+            IntPtr _out_ = Marshal.AllocHGlobal(8);
             try
             {
-                if (!Meos.PcpointGetDim(this.Ptr, name, _out))
+                if (!Meos.PcpointGetDim(this.Ptr, name, _out_))
                 {
                     return null;
                 }
 
-                return Marshal.PtrToStructure<double>(_out);
+                return Marshal.PtrToStructure<double>(_out_);
             }
             finally
             {
-                Marshal.FreeHGlobal(_out);
+                Marshal.FreeHGlobal(_out_);
             }
         }
 
@@ -95,55 +95,55 @@ namespace MEOS.NET.Types
 
         public double? GetX()
         {
-            IntPtr _out = Marshal.AllocHGlobal(8);
+            IntPtr _out_ = Marshal.AllocHGlobal(8);
             try
             {
-                if (!Meos.PcpointGetX(this.Ptr, _out))
+                if (!Meos.PcpointGetX(this.Ptr, _out_))
                 {
                     return null;
                 }
 
-                return Marshal.PtrToStructure<double>(_out);
+                return Marshal.PtrToStructure<double>(_out_);
             }
             finally
             {
-                Marshal.FreeHGlobal(_out);
+                Marshal.FreeHGlobal(_out_);
             }
         }
 
         public double? GetY()
         {
-            IntPtr _out = Marshal.AllocHGlobal(8);
+            IntPtr _out_ = Marshal.AllocHGlobal(8);
             try
             {
-                if (!Meos.PcpointGetY(this.Ptr, _out))
+                if (!Meos.PcpointGetY(this.Ptr, _out_))
                 {
                     return null;
                 }
 
-                return Marshal.PtrToStructure<double>(_out);
+                return Marshal.PtrToStructure<double>(_out_);
             }
             finally
             {
-                Marshal.FreeHGlobal(_out);
+                Marshal.FreeHGlobal(_out_);
             }
         }
 
         public double? GetZ()
         {
-            IntPtr _out = Marshal.AllocHGlobal(8);
+            IntPtr _out_ = Marshal.AllocHGlobal(8);
             try
             {
-                if (!Meos.PcpointGetZ(this.Ptr, _out))
+                if (!Meos.PcpointGetZ(this.Ptr, _out_))
                 {
                     return null;
                 }
 
-                return Marshal.PtrToStructure<double>(_out);
+                return Marshal.PtrToStructure<double>(_out_);
             }
             finally
             {
-                Marshal.FreeHGlobal(_out);
+                Marshal.FreeHGlobal(_out_);
             }
         }
 

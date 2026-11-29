@@ -77,17 +77,17 @@ namespace MEOS.NET.Functions
         public static int PcpointMemSize(IntPtr pt)
             => SafeExecution<int>(() => Native.PcpointMemSize(pt));
 
-        public static bool PcpointGetX(IntPtr pt, IntPtr @out)
-            => SafeExecution<bool>(() => Native.PcpointGetX(pt, @out));
+        public static bool PcpointGetX(IntPtr pt, IntPtr out_)
+            => SafeExecution<bool>(() => Native.PcpointGetX(pt, out_));
 
-        public static bool PcpointGetY(IntPtr pt, IntPtr @out)
-            => SafeExecution<bool>(() => Native.PcpointGetY(pt, @out));
+        public static bool PcpointGetY(IntPtr pt, IntPtr out_)
+            => SafeExecution<bool>(() => Native.PcpointGetY(pt, out_));
 
-        public static bool PcpointGetZ(IntPtr pt, IntPtr @out)
-            => SafeExecution<bool>(() => Native.PcpointGetZ(pt, @out));
+        public static bool PcpointGetZ(IntPtr pt, IntPtr out_)
+            => SafeExecution<bool>(() => Native.PcpointGetZ(pt, out_));
 
-        public static bool PcpointGetDim(IntPtr pt, string name, IntPtr @out)
-            => SafeExecution<bool>(() => Native.PcpointGetDim(pt, name, @out));
+        public static bool PcpointGetDim(IntPtr pt, string name, IntPtr out_)
+            => SafeExecution<bool>(() => Native.PcpointGetDim(pt, name, out_));
 
         public static IntPtr PcpointToTpcbox(IntPtr pt)
             => SafeExecution<IntPtr>(() => Native.PcpointToTpcbox(pt));

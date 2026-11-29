@@ -380,8 +380,8 @@ namespace MEOS.NET.Functions
         public static IntPtr GeomBoundary(IntPtr gs)
             => SafeExecution<IntPtr>(() => Native.GeomBoundary(gs));
 
-        public static IntPtr GeomBuffer(IntPtr gs, double size, string @params)
-            => SafeExecution<IntPtr>(() => Native.GeomBuffer(gs, size, @params));
+        public static IntPtr GeomBuffer(IntPtr gs, double size, string params_)
+            => SafeExecution<IntPtr>(() => Native.GeomBuffer(gs, size, params_));
 
         public static IntPtr GeomConvexHull(IntPtr gs)
             => SafeExecution<IntPtr>(() => Native.GeomConvexHull(gs));

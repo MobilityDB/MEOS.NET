@@ -3562,13 +3562,13 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr TemparrRound(IntPtr temparr, int count, int maxdd);
 
             [LibraryImport(DllPath, EntryPoint = "temporal_occurrence", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TemporalOccurrence(IntPtr temp, long @ref, long origin);
+            internal static partial IntPtr TemporalOccurrence(IntPtr temp, long ref_, long origin);
 
             [LibraryImport(DllPath, EntryPoint = "temporal_occurrence_origins", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TemporalOccurrenceOrigins(IntPtr temp, long @ref, IntPtr origins, IntPtr s);
+            internal static partial IntPtr TemporalOccurrenceOrigins(IntPtr temp, long ref_, IntPtr origins, IntPtr s);
 
             [LibraryImport(DllPath, EntryPoint = "temporal_occurrences", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TemporalOccurrences(IntPtr temp, long @ref, IntPtr origins, IntPtr s, IntPtr occ_origins, IntPtr count);
+            internal static partial IntPtr TemporalOccurrences(IntPtr temp, long ref_, IntPtr origins, IntPtr s, IntPtr occ_origins, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "temporal_round", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TemporalRound(IntPtr temp, int maxdd);
@@ -5815,7 +5815,7 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr GeomBoundary(IntPtr gs);
 
             [LibraryImport(DllPath, EntryPoint = "geom_buffer", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr GeomBuffer(IntPtr gs, double size, string @params);
+            internal static partial IntPtr GeomBuffer(IntPtr gs, double size, string params_);
 
             [LibraryImport(DllPath, EntryPoint = "geom_convex_hull", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr GeomConvexHull(IntPtr gs);
@@ -11927,19 +11927,19 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "pcpoint_get_x", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool PcpointGetX(IntPtr pt, IntPtr @out);
+            internal static partial bool PcpointGetX(IntPtr pt, IntPtr out_);
 
             [LibraryImport(DllPath, EntryPoint = "pcpoint_get_y", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool PcpointGetY(IntPtr pt, IntPtr @out);
+            internal static partial bool PcpointGetY(IntPtr pt, IntPtr out_);
 
             [LibraryImport(DllPath, EntryPoint = "pcpoint_get_z", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool PcpointGetZ(IntPtr pt, IntPtr @out);
+            internal static partial bool PcpointGetZ(IntPtr pt, IntPtr out_);
 
             [LibraryImport(DllPath, EntryPoint = "pcpoint_get_dim", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool PcpointGetDim(IntPtr pt, string name, IntPtr @out);
+            internal static partial bool PcpointGetDim(IntPtr pt, string name, IntPtr out_);
 
             [LibraryImport(DllPath, EntryPoint = "pcpoint_to_tpcbox", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr PcpointToTpcbox(IntPtr pt);

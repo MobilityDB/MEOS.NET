@@ -155,10 +155,9 @@ def clean(c_type: str) -> str:
 def scratch(name: str) -> str:
     """The name of a local the body derives from a parameter's.
 
-    A parameter whose name is a C# keyword is escaped to `@out`, and `_@out` is
-    no identifier at all — the escape belongs at the START of a name or nowhere,
-    so a derived name drops it."""
-    return "_" + name.lstrip("@")
+    A parameter whose name is a C# keyword is `out_` (#ident), so the local
+    derived from it is `_out_`."""
+    return "_" + name
 
 
 def pascal(oo_name: str) -> str:
@@ -188,7 +187,9 @@ def error_member(code_name: str) -> str:
 
 
 def ident(name: str) -> str:
-    return f"@{name}" if name in RESERVED else name
+    """A parameter name clear of the C# keywords, by a trailing underscore
+    (`out_`), as #csharp_param_name of tools/codegen.py spells it."""
+    return name + "_" if name in RESERVED else name
 
 
 class Model:

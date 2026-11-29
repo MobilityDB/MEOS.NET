@@ -4134,19 +4134,19 @@ namespace MEOS.NET.Functions
             return _out;
         }
 
-        public static IntPtr TemporalOccurrence(IntPtr temp, long @ref, long origin)
-            => SafeExecution<IntPtr>(() => Native.TemporalOccurrence(temp, @ref, origin));
+        public static IntPtr TemporalOccurrence(IntPtr temp, long ref_, long origin)
+            => SafeExecution<IntPtr>(() => Native.TemporalOccurrence(temp, ref_, origin));
 
-        public static IntPtr TemporalOccurrenceOrigins(IntPtr temp, long @ref, IntPtr origins, IntPtr s)
-            => SafeExecution<IntPtr>(() => Native.TemporalOccurrenceOrigins(temp, @ref, origins, s));
+        public static IntPtr TemporalOccurrenceOrigins(IntPtr temp, long ref_, IntPtr origins, IntPtr s)
+            => SafeExecution<IntPtr>(() => Native.TemporalOccurrenceOrigins(temp, ref_, origins, s));
 
-        public static (IntPtr[], long[]) TemporalOccurrences(IntPtr temp, long @ref, IntPtr origins, IntPtr s)
+        public static (IntPtr[], long[]) TemporalOccurrences(IntPtr temp, long ref_, IntPtr origins, IntPtr s)
         {
             IntPtr _out_occ_origins = Marshal.AllocHGlobal(IntPtr.Size);
             IntPtr _count_count = Marshal.AllocHGlobal(sizeof(int));
             try
             {
-                IntPtr _resultPtr = SafeExecution<IntPtr>(() => Native.TemporalOccurrences(temp, @ref, origins, s, _out_occ_origins, _count_count));
+                IntPtr _resultPtr = SafeExecution<IntPtr>(() => Native.TemporalOccurrences(temp, ref_, origins, s, _out_occ_origins, _count_count));
                 int _n = Marshal.ReadInt32(_count_count);
                 IntPtr[] _resultArr = new IntPtr[_n];
                 for (int _i = 0; _i < _n; _i++)

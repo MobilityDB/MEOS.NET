@@ -143,8 +143,8 @@ namespace MEOS.NET.Types
         public Geo? Boundary()
             => MEOSFactory.WrapGeo(Meos.GeomBoundary(this.Ptr));
 
-        public Geo? Buffer(double size, string @params)
-            => MEOSFactory.WrapGeo(Meos.GeomBuffer(this.Ptr, size, @params));
+        public Geo? Buffer(double size, string params_)
+            => MEOSFactory.WrapGeo(Meos.GeomBuffer(this.Ptr, size, params_));
 
         public bool Contained(GeomSet s)
             => Meos.ContainedGeoSet(this.Ptr, s.Ptr);

@@ -474,7 +474,10 @@ def public_name(c_name: str) -> str:
 
 
 def csharp_param_name(name: str) -> str:
-    """Avoid C# reserved keywords as parameter names."""
+    """A parameter name clear of the C# keywords: a keyword takes a trailing
+    underscore (`out_`), as #_go_param_name of GoMEOS's tools/codegen.py keeps a
+    name clear of Go's, never the `@` of a verbatim identifier, since a binding
+    escapes no name it emits by quoting it."""
     reserved = {
         "string", "object", "params", "ref", "out", "in", "this", "base",
         "new", "is", "as", "class", "struct", "enum", "interface", "namespace",
@@ -490,7 +493,7 @@ def csharp_param_name(name: str) -> str:
         "long", "ulong", "float", "double", "decimal", "nint", "nuint",
         "const",
     }
-    return f"@{name}" if name in reserved else name
+    return name + "_" if name in reserved else name
 
 
 def gen_external_functions(funcs: list[dict]) -> str:
