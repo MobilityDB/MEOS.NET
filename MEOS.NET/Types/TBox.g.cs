@@ -233,17 +233,17 @@ namespace MEOS.NET.Types
         public bool Gt(TBox box2)
             => Meos.TboxGt(this.Ptr, box2.Ptr);
 
+        public bool HasT()
+            => Meos.TboxHast(this.Ptr);
+
+        public bool HasX()
+            => Meos.TboxHasx(this.Ptr);
+
         public uint Hash()
             => Meos.TboxHash(this.Ptr);
 
         public ulong HashExtended(ulong seed)
             => Meos.TboxHashExtended(this.Ptr, seed);
-
-        public bool Hast()
-            => Meos.TboxHast(this.Ptr);
-
-        public bool Hasx()
-            => Meos.TboxHasx(this.Ptr);
 
         public TBox? Intersection(TBox box2)
             => MEOSFactory.WrapTBox(Meos.IntersectionTboxTbox(this.Ptr, box2.Ptr));
@@ -560,6 +560,78 @@ namespace MEOS.NET.Types
             }
         }
 
+        public DateTime? TMax()
+        {
+            IntPtr _result = Marshal.AllocHGlobal(8);
+            try
+            {
+                if (!Meos.TboxTmax(this.Ptr, _result))
+                {
+                    return null;
+                }
+
+                return MEOSConvert.ToDateTime(Marshal.ReadInt64(_result));
+            }
+            finally
+            {
+                Marshal.FreeHGlobal(_result);
+            }
+        }
+
+        public bool? TMaxInc()
+        {
+            IntPtr _result = Marshal.AllocHGlobal(1);
+            try
+            {
+                if (!Meos.TboxTmaxInc(this.Ptr, _result))
+                {
+                    return null;
+                }
+
+                return Marshal.ReadByte(_result) != 0;
+            }
+            finally
+            {
+                Marshal.FreeHGlobal(_result);
+            }
+        }
+
+        public DateTime? TMin()
+        {
+            IntPtr _result = Marshal.AllocHGlobal(8);
+            try
+            {
+                if (!Meos.TboxTmin(this.Ptr, _result))
+                {
+                    return null;
+                }
+
+                return MEOSConvert.ToDateTime(Marshal.ReadInt64(_result));
+            }
+            finally
+            {
+                Marshal.FreeHGlobal(_result);
+            }
+        }
+
+        public bool? TMinInc()
+        {
+            IntPtr _result = Marshal.AllocHGlobal(1);
+            try
+            {
+                if (!Meos.TboxTminInc(this.Ptr, _result))
+                {
+                    return null;
+                }
+
+                return Marshal.ReadByte(_result) != 0;
+            }
+            finally
+            {
+                Marshal.FreeHGlobal(_result);
+            }
+        }
+
         public TBox?[] TimeTiles(Interval duration, DateTime torigin, bool border_inc)
         {
             IntPtr _duration = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
@@ -613,78 +685,6 @@ namespace MEOS.NET.Types
             finally
             {
                 Marshal.FreeHGlobal(_duration);
-            }
-        }
-
-        public DateTime? Tmax()
-        {
-            IntPtr _result = Marshal.AllocHGlobal(8);
-            try
-            {
-                if (!Meos.TboxTmax(this.Ptr, _result))
-                {
-                    return null;
-                }
-
-                return MEOSConvert.ToDateTime(Marshal.ReadInt64(_result));
-            }
-            finally
-            {
-                Marshal.FreeHGlobal(_result);
-            }
-        }
-
-        public bool? TmaxInc()
-        {
-            IntPtr _result = Marshal.AllocHGlobal(1);
-            try
-            {
-                if (!Meos.TboxTmaxInc(this.Ptr, _result))
-                {
-                    return null;
-                }
-
-                return Marshal.ReadByte(_result) != 0;
-            }
-            finally
-            {
-                Marshal.FreeHGlobal(_result);
-            }
-        }
-
-        public DateTime? Tmin()
-        {
-            IntPtr _result = Marshal.AllocHGlobal(8);
-            try
-            {
-                if (!Meos.TboxTmin(this.Ptr, _result))
-                {
-                    return null;
-                }
-
-                return MEOSConvert.ToDateTime(Marshal.ReadInt64(_result));
-            }
-            finally
-            {
-                Marshal.FreeHGlobal(_result);
-            }
-        }
-
-        public bool? TminInc()
-        {
-            IntPtr _result = Marshal.AllocHGlobal(1);
-            try
-            {
-                if (!Meos.TboxTminInc(this.Ptr, _result))
-                {
-                    return null;
-                }
-
-                return Marshal.ReadByte(_result) != 0;
-            }
-            finally
-            {
-                Marshal.FreeHGlobal(_result);
             }
         }
 
@@ -754,7 +754,7 @@ namespace MEOS.NET.Types
             }
         }
 
-        public double? Xmax()
+        public double? XMax()
         {
             IntPtr _result = Marshal.AllocHGlobal(8);
             try
@@ -772,7 +772,7 @@ namespace MEOS.NET.Types
             }
         }
 
-        public bool? XmaxInc()
+        public bool? XMaxInc()
         {
             IntPtr _result = Marshal.AllocHGlobal(1);
             try
@@ -790,7 +790,7 @@ namespace MEOS.NET.Types
             }
         }
 
-        public double? Xmin()
+        public double? XMin()
         {
             IntPtr _result = Marshal.AllocHGlobal(8);
             try
@@ -808,7 +808,7 @@ namespace MEOS.NET.Types
             }
         }
 
-        public bool? XminInc()
+        public bool? XMinInc()
         {
             IntPtr _result = Marshal.AllocHGlobal(1);
             try

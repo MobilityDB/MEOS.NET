@@ -72,7 +72,7 @@ namespace MEOS.NET.Types
         public int AlwaysOverlaps(TFloat temp2)
             => Meos.AlwaysOverlapsTemporalTemporal(this.Ptr, temp2.Ptr);
 
-        public string AsCoveragejson(Temporal traj)
+        public string AsCoverageJSON(Temporal traj)
             => Meos.TfloatAsCoveragejson(this.Ptr, traj.Ptr);
 
         public Temporal? AtValue(double d)
@@ -321,14 +321,14 @@ namespace MEOS.NET.Types
         public Temporal? Sub(TFloat tnumber2)
             => MEOSFactory.WrapTemporal(Meos.SubTnumberTnumber(this.Ptr, tnumber2.Ptr));
 
-        public Temporal? Tan()
-            => MEOSFactory.WrapTemporal(Meos.TfloatTan(this.Ptr));
-
-        public Temporal? Tdistance(double d)
+        public Temporal? TDistance(double d)
             => MEOSFactory.WrapTemporal(Meos.TdistanceTfloatFloat(this.Ptr, d));
 
-        public Temporal? Tdistance(TFloat temp2)
+        public Temporal? TDistance(TFloat temp2)
             => MEOSFactory.WrapTemporal(Meos.TdistanceTnumberTnumber(this.Ptr, temp2.Ptr));
+
+        public Temporal? Tan()
+            => MEOSFactory.WrapTemporal(Meos.TfloatTan(this.Ptr));
 
         public Temporal? Teq(double d)
             => MEOSFactory.WrapTemporal(Meos.TeqTfloatFloat(this.Ptr, d));

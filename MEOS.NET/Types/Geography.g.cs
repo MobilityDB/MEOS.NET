@@ -14,22 +14,22 @@ namespace MEOS.NET.Types
     {
         internal Geography(IntPtr ptr) : base(ptr) { }
 
-        public int Adisjoint(TGeogPoint temp)
+        public int ADisjoint(TGeogPoint temp)
             => Meos.AdisjointGeoTgeo(this.Ptr, temp.Ptr);
 
-        public int Adisjoint(TGeography temp)
+        public int ADisjoint(TGeography temp)
             => Meos.AdisjointGeoTgeo(this.Ptr, temp.Ptr);
 
-        public int Adwithin(TGeogPoint temp, double dist, bool spheroid)
+        public int ADwithin(TGeogPoint temp, double dist, bool spheroid)
             => Meos.AdwithinGeoTgeo(this.Ptr, temp.Ptr, dist, spheroid);
 
-        public int Adwithin(TGeography temp, double dist, bool spheroid)
+        public int ADwithin(TGeography temp, double dist, bool spheroid)
             => Meos.AdwithinGeoTgeo(this.Ptr, temp.Ptr, dist, spheroid);
 
-        public int Aintersects(TGeogPoint temp)
+        public int AIntersects(TGeogPoint temp)
             => Meos.AintersectsGeoTgeo(this.Ptr, temp.Ptr);
 
-        public int Aintersects(TGeography temp)
+        public int AIntersects(TGeography temp)
             => Meos.AintersectsGeoTgeo(this.Ptr, temp.Ptr);
 
         public int AlwaysEq(TGeogPoint temp)
@@ -80,46 +80,46 @@ namespace MEOS.NET.Types
         public bool Dwithin(Geo g2, double tolerance, bool use_spheroid)
             => Meos.GeogDwithin(this.Ptr, g2.Ptr, tolerance, use_spheroid);
 
-        public int Edisjoint(TGeogPoint temp)
+        public int EDisjoint(TGeogPoint temp)
             => Meos.EdisjointGeoTgeo(this.Ptr, temp.Ptr);
 
-        public int Edisjoint(TGeography temp)
+        public int EDisjoint(TGeography temp)
             => Meos.EdisjointGeoTgeo(this.Ptr, temp.Ptr);
 
-        public int Edwithin(TGeogPoint temp, double dist, bool spheroid)
+        public int EDwithin(TGeogPoint temp, double dist, bool spheroid)
             => Meos.EdwithinGeoTgeo(this.Ptr, temp.Ptr, dist, spheroid);
 
-        public int Edwithin(TGeography temp, double dist, bool spheroid)
+        public int EDwithin(TGeography temp, double dist, bool spheroid)
             => Meos.EdwithinGeoTgeo(this.Ptr, temp.Ptr, dist, spheroid);
 
-        public int Edwithin(TH3Index temp, double dist, bool spheroid)
+        public int EDwithin(TH3Index temp, double dist, bool spheroid)
             => Meos.EdwithinGeoTgeo(this.Ptr, temp.Ptr, dist, spheroid);
 
-        public int Edwithin(TPose temp, double dist, bool spheroid)
+        public int EDwithin(TPose temp, double dist, bool spheroid)
             => Meos.EdwithinGeoTgeo(this.Ptr, temp.Ptr, dist, spheroid);
 
-        public int Edwithin(TPoseChain temp, double dist, bool spheroid)
+        public int EDwithin(TPoseChain temp, double dist, bool spheroid)
             => Meos.EdwithinGeoTgeo(this.Ptr, temp.Ptr, dist, spheroid);
 
-        public int Edwithin(TS2Cell temp, double dist, bool spheroid)
+        public int EDwithin(TS2Cell temp, double dist, bool spheroid)
             => Meos.EdwithinGeoTgeo(this.Ptr, temp.Ptr, dist, spheroid);
 
-        public int Eintersects(TGeogPoint temp)
+        public int EIntersects(TGeogPoint temp)
             => Meos.EintersectsGeoTgeo(this.Ptr, temp.Ptr);
 
-        public int Eintersects(TGeography temp)
+        public int EIntersects(TGeography temp)
             => Meos.EintersectsGeoTgeo(this.Ptr, temp.Ptr);
 
-        public int Eintersects(TH3Index temp)
+        public int EIntersects(TH3Index temp)
             => Meos.EintersectsGeoTgeo(this.Ptr, temp.Ptr);
 
-        public int Eintersects(TPose temp)
+        public int EIntersects(TPose temp)
             => Meos.EintersectsGeoTgeo(this.Ptr, temp.Ptr);
 
-        public int Eintersects(TPoseChain temp)
+        public int EIntersects(TPoseChain temp)
             => Meos.EintersectsGeoTgeo(this.Ptr, temp.Ptr);
 
-        public int Eintersects(TS2Cell temp)
+        public int EIntersects(TS2Cell temp)
             => Meos.EintersectsGeoTgeo(this.Ptr, temp.Ptr);
 
         public int EverEq(TGeogPoint temp)
@@ -143,29 +143,29 @@ namespace MEOS.NET.Types
         public Set? Minus(GeogSet s)
             => MEOSFactory.WrapSet(Meos.MinusGeoSet(this.Ptr, s.Ptr));
 
-        public Temporal? Tdisjoint(TGeogPoint temp)
+        public Temporal? TDisjoint(TGeogPoint temp)
             => MEOSFactory.WrapTemporal(Meos.TdisjointGeoTgeo(this.Ptr, temp.Ptr));
 
-        public Temporal? Tdisjoint(TGeography temp)
+        public Temporal? TDisjoint(TGeography temp)
             => MEOSFactory.WrapTemporal(Meos.TdisjointGeoTgeo(this.Ptr, temp.Ptr));
 
-        public Temporal? Tdwithin(TGeogPoint temp, double dist, bool spheroid)
+        public Temporal? TDwithin(TGeogPoint temp, double dist, bool spheroid)
             => MEOSFactory.WrapTemporal(Meos.TdwithinGeoTgeo(this.Ptr, temp.Ptr, dist, spheroid));
 
-        public Temporal? Tdwithin(TGeography temp, double dist, bool spheroid)
+        public Temporal? TDwithin(TGeography temp, double dist, bool spheroid)
             => MEOSFactory.WrapTemporal(Meos.TdwithinGeoTgeo(this.Ptr, temp.Ptr, dist, spheroid));
+
+        public Temporal? TIntersects(TGeogPoint temp)
+            => MEOSFactory.WrapTemporal(Meos.TintersectsGeoTgeo(this.Ptr, temp.Ptr));
+
+        public Temporal? TIntersects(TGeography temp)
+            => MEOSFactory.WrapTemporal(Meos.TintersectsGeoTgeo(this.Ptr, temp.Ptr));
 
         public Temporal? Teq(TGeogPoint temp)
             => MEOSFactory.WrapTemporal(Meos.TeqGeoTgeo(this.Ptr, temp.Ptr));
 
         public Temporal? Teq(TGeography temp)
             => MEOSFactory.WrapTemporal(Meos.TeqGeoTgeo(this.Ptr, temp.Ptr));
-
-        public Temporal? Tintersects(TGeogPoint temp)
-            => MEOSFactory.WrapTemporal(Meos.TintersectsGeoTgeo(this.Ptr, temp.Ptr));
-
-        public Temporal? Tintersects(TGeography temp)
-            => MEOSFactory.WrapTemporal(Meos.TintersectsGeoTgeo(this.Ptr, temp.Ptr));
 
         public Temporal? Tne(TGeogPoint temp)
             => MEOSFactory.WrapTemporal(Meos.TneGeoTgeo(this.Ptr, temp.Ptr));

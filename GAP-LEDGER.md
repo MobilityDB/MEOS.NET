@@ -10,7 +10,7 @@ A kind with no rows is a site the generators watch and that nothing reached in
 this run.  It prints so that an empty class reads as a measurement rather than
 as a class nobody looked at.
 
-Generated from `meos-idl.json` at MobilityDB `83584b86c04883191fd2d2b11ee4a67b0a5d3f3d` by `tools/codegen.py`
+Generated from `meos-idl.json` at MobilityDB `6e2321b59bb32603d0d0407763f15b3b6db7e1f0` by `tools/codegen.py`
 and `tools/objectgen.py`.  Do not edit.
 
 <!-- gap-ledger:begin flat surface -->

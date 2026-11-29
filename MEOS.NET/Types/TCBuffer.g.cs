@@ -18,59 +18,68 @@ namespace MEOS.NET.Types
         public override string ToString()
             => this.AsText(15);
 
-        public bool Above(TCBuffer temp2)
-            => Meos.AboveTspatialTspatial(this.Ptr, temp2.Ptr);
-
-        public int Acontains(CBuffer cb)
+        public int AContains(CBuffer cb)
             => Meos.AcontainsTcbufferCbuffer(this.Ptr, cb.Ptr);
 
-        public int Acontains(Geometry gs)
+        public int AContains(Geometry gs)
             => Meos.AcontainsTcbufferGeo(this.Ptr, gs.Ptr);
 
-        public int Acontains(TCBuffer temp2)
+        public int AContains(TCBuffer temp2)
             => Meos.AcontainsTcbufferTcbuffer(this.Ptr, temp2.Ptr);
 
-        public int Acovers(CBuffer cb)
+        public int ACovers(CBuffer cb)
             => Meos.AcoversTcbufferCbuffer(this.Ptr, cb.Ptr);
 
-        public int Acovers(Geometry gs)
+        public int ACovers(Geometry gs)
             => Meos.AcoversTcbufferGeo(this.Ptr, gs.Ptr);
 
-        public int Acovers(TCBuffer temp2)
+        public int ACovers(TCBuffer temp2)
             => Meos.AcoversTcbufferTcbuffer(this.Ptr, temp2.Ptr);
 
-        public int Adisjoint(Geometry gs)
+        public int ADisjoint(Geometry gs)
             => Meos.AdisjointTcbufferGeo(this.Ptr, gs.Ptr);
 
-        public int Adisjoint(CBuffer cb)
+        public int ADisjoint(CBuffer cb)
             => Meos.AdisjointTcbufferCbuffer(this.Ptr, cb.Ptr);
 
-        public int Adisjoint(TCBuffer temp2)
+        public int ADisjoint(TCBuffer temp2)
             => Meos.AdisjointTcbufferTcbuffer(this.Ptr, temp2.Ptr);
+
+        public int ADwithin(Geometry gs, double dist)
+            => Meos.AdwithinTcbufferGeo(this.Ptr, gs.Ptr, dist);
+
+        public int ADwithin(CBuffer cb, double dist)
+            => Meos.AdwithinTcbufferCbuffer(this.Ptr, cb.Ptr, dist);
+
+        public int ADwithin(TCBuffer temp2, double dist)
+            => Meos.AdwithinTcbufferTcbuffer(this.Ptr, temp2.Ptr, dist);
+
+        public int AIntersects(Geometry gs)
+            => Meos.AintersectsTcbufferGeo(this.Ptr, gs.Ptr);
+
+        public int AIntersects(CBuffer cb)
+            => Meos.AintersectsTcbufferCbuffer(this.Ptr, cb.Ptr);
+
+        public int AIntersects(TCBuffer temp2)
+            => Meos.AintersectsTcbufferTcbuffer(this.Ptr, temp2.Ptr);
+
+        public int ATouches(Geometry gs)
+            => Meos.AtouchesTcbufferGeo(this.Ptr, gs.Ptr);
+
+        public int ATouches(CBuffer cb)
+            => Meos.AtouchesTcbufferCbuffer(this.Ptr, cb.Ptr);
+
+        public int ATouches(TCBuffer temp2)
+            => Meos.AtouchesTcbufferTcbuffer(this.Ptr, temp2.Ptr);
+
+        public bool Above(TCBuffer temp2)
+            => Meos.AboveTspatialTspatial(this.Ptr, temp2.Ptr);
 
         public bool Adjacent(TCBuffer temp2)
             => Meos.AdjacentTspatialTspatial(this.Ptr, temp2.Ptr);
 
-        public int Adwithin(Geometry gs, double dist)
-            => Meos.AdwithinTcbufferGeo(this.Ptr, gs.Ptr, dist);
-
-        public int Adwithin(CBuffer cb, double dist)
-            => Meos.AdwithinTcbufferCbuffer(this.Ptr, cb.Ptr, dist);
-
-        public int Adwithin(TCBuffer temp2, double dist)
-            => Meos.AdwithinTcbufferTcbuffer(this.Ptr, temp2.Ptr, dist);
-
         public bool After(TCBuffer temp2)
             => Meos.AfterTspatialTspatial(this.Ptr, temp2.Ptr);
-
-        public int Aintersects(Geometry gs)
-            => Meos.AintersectsTcbufferGeo(this.Ptr, gs.Ptr);
-
-        public int Aintersects(CBuffer cb)
-            => Meos.AintersectsTcbufferCbuffer(this.Ptr, cb.Ptr);
-
-        public int Aintersects(TCBuffer temp2)
-            => Meos.AintersectsTcbufferTcbuffer(this.Ptr, temp2.Ptr);
 
         public int AlwaysEq(CBuffer cb)
             => Meos.AlwaysEqTcbufferCbuffer(this.Ptr, cb.Ptr);
@@ -99,15 +108,6 @@ namespace MEOS.NET.Types
         public Temporal? AtStbox(STBox box, bool border_inc)
             => MEOSFactory.WrapTemporal(Meos.TcbufferAtStbox(this.Ptr, box.Ptr, border_inc));
 
-        public int Atouches(Geometry gs)
-            => Meos.AtouchesTcbufferGeo(this.Ptr, gs.Ptr);
-
-        public int Atouches(CBuffer cb)
-            => Meos.AtouchesTcbufferCbuffer(this.Ptr, cb.Ptr);
-
-        public int Atouches(TCBuffer temp2)
-            => Meos.AtouchesTcbufferTcbuffer(this.Ptr, temp2.Ptr);
-
         public bool Before(TCBuffer temp2)
             => Meos.BeforeTspatialTspatial(this.Ptr, temp2.Ptr);
 
@@ -123,62 +123,62 @@ namespace MEOS.NET.Types
         public Geo? ConvexHull()
             => MEOSFactory.WrapGeo(Meos.TcbufferConvexHull(this.Ptr));
 
-        public int Econtains(CBuffer cb)
+        public int EContains(CBuffer cb)
             => Meos.EcontainsTcbufferCbuffer(this.Ptr, cb.Ptr);
 
-        public int Econtains(Geometry gs)
+        public int EContains(Geometry gs)
             => Meos.EcontainsTcbufferGeo(this.Ptr, gs.Ptr);
 
-        public int Econtains(TCBuffer temp2)
+        public int EContains(TCBuffer temp2)
             => Meos.EcontainsTcbufferTcbuffer(this.Ptr, temp2.Ptr);
 
-        public int Ecovers(CBuffer cb)
+        public int ECovers(CBuffer cb)
             => Meos.EcoversTcbufferCbuffer(this.Ptr, cb.Ptr);
 
-        public int Ecovers(Geometry gs)
+        public int ECovers(Geometry gs)
             => Meos.EcoversTcbufferGeo(this.Ptr, gs.Ptr);
 
-        public int Ecovers(TCBuffer temp2)
+        public int ECovers(TCBuffer temp2)
             => Meos.EcoversTcbufferTcbuffer(this.Ptr, temp2.Ptr);
 
-        public int Edisjoint(Geometry gs)
+        public int EDisjoint(Geometry gs)
             => Meos.EdisjointTcbufferGeo(this.Ptr, gs.Ptr);
 
-        public int Edisjoint(CBuffer cb)
+        public int EDisjoint(CBuffer cb)
             => Meos.EdisjointTcbufferCbuffer(this.Ptr, cb.Ptr);
 
-        public int Edisjoint(TCBuffer temp2)
+        public int EDisjoint(TCBuffer temp2)
             => Meos.EdisjointTcbufferTcbuffer(this.Ptr, temp2.Ptr);
 
-        public int Edwithin(Geometry gs, double dist)
+        public int EDwithin(Geometry gs, double dist)
             => Meos.EdwithinTcbufferGeo(this.Ptr, gs.Ptr, dist);
 
-        public int Edwithin(CBuffer cb, double dist)
+        public int EDwithin(CBuffer cb, double dist)
             => Meos.EdwithinTcbufferCbuffer(this.Ptr, cb.Ptr, dist);
 
-        public int Edwithin(TCBuffer temp2, double dist)
+        public int EDwithin(TCBuffer temp2, double dist)
             => Meos.EdwithinTcbufferTcbuffer(this.Ptr, temp2.Ptr, dist);
 
-        public int Eintersects(Geometry gs)
+        public int EIntersects(Geometry gs)
             => Meos.EintersectsTcbufferGeo(this.Ptr, gs.Ptr);
 
-        public int Eintersects(CBuffer cb)
+        public int EIntersects(CBuffer cb)
             => Meos.EintersectsTcbufferCbuffer(this.Ptr, cb.Ptr);
 
-        public int Eintersects(TCBuffer temp2)
+        public int EIntersects(TCBuffer temp2)
             => Meos.EintersectsTcbufferTcbuffer(this.Ptr, temp2.Ptr);
+
+        public int ETouches(Geometry gs)
+            => Meos.EtouchesTcbufferGeo(this.Ptr, gs.Ptr);
+
+        public int ETouches(CBuffer cb)
+            => Meos.EtouchesTcbufferCbuffer(this.Ptr, cb.Ptr);
+
+        public int ETouches(TCBuffer temp2)
+            => Meos.EtouchesTcbufferTcbuffer(this.Ptr, temp2.Ptr);
 
         public CBuffer? EndValue()
             => MEOSFactory.WrapCBuffer(Meos.TcbufferEndValue(this.Ptr));
-
-        public int Etouches(Geometry gs)
-            => Meos.EtouchesTcbufferGeo(this.Ptr, gs.Ptr);
-
-        public int Etouches(CBuffer cb)
-            => Meos.EtouchesTcbufferCbuffer(this.Ptr, cb.Ptr);
-
-        public int Etouches(TCBuffer temp2)
-            => Meos.EtouchesTcbufferTcbuffer(this.Ptr, temp2.Ptr);
 
         public int EverEq(CBuffer cb)
             => Meos.EverEqTcbufferCbuffer(this.Ptr, cb.Ptr);
@@ -279,13 +279,13 @@ namespace MEOS.NET.Types
         public bool Same(TCBuffer temp2)
             => Meos.SameTspatialTspatial(this.Ptr, temp2.Ptr);
 
-        public Geo? Shortestline(CBuffer cb)
+        public Geo? ShortestLine(CBuffer cb)
             => MEOSFactory.WrapGeo(Meos.ShortestlineTcbufferCbuffer(this.Ptr, cb.Ptr));
 
-        public Geo? Shortestline(Geometry gs)
+        public Geo? ShortestLine(Geometry gs)
             => MEOSFactory.WrapGeo(Meos.ShortestlineTcbufferGeo(this.Ptr, gs.Ptr));
 
-        public Geo? Shortestline(TCBuffer temp2)
+        public Geo? ShortestLine(TCBuffer temp2)
             => MEOSFactory.WrapGeo(Meos.ShortestlineTcbufferTcbuffer(this.Ptr, temp2.Ptr));
 
         public double SpaceTimeVolume()
@@ -294,65 +294,74 @@ namespace MEOS.NET.Types
         public CBuffer? StartValue()
             => MEOSFactory.WrapCBuffer(Meos.TcbufferStartValue(this.Ptr));
 
-        public Temporal? Tcontains(Geometry gs)
+        public Temporal? TContains(Geometry gs)
             => MEOSFactory.WrapTemporal(Meos.TcontainsTcbufferGeo(this.Ptr, gs.Ptr));
 
-        public Temporal? Tcontains(CBuffer cb)
+        public Temporal? TContains(CBuffer cb)
             => MEOSFactory.WrapTemporal(Meos.TcontainsTcbufferCbuffer(this.Ptr, cb.Ptr));
 
-        public Temporal? Tcontains(TCBuffer temp2)
+        public Temporal? TContains(TCBuffer temp2)
             => MEOSFactory.WrapTemporal(Meos.TcontainsTcbufferTcbuffer(this.Ptr, temp2.Ptr));
 
-        public Temporal? Tcovers(Geometry gs)
+        public Temporal? TCovers(Geometry gs)
             => MEOSFactory.WrapTemporal(Meos.TcoversTcbufferGeo(this.Ptr, gs.Ptr));
 
-        public Temporal? Tcovers(CBuffer cb)
+        public Temporal? TCovers(CBuffer cb)
             => MEOSFactory.WrapTemporal(Meos.TcoversTcbufferCbuffer(this.Ptr, cb.Ptr));
 
-        public Temporal? Tcovers(TCBuffer temp2)
+        public Temporal? TCovers(TCBuffer temp2)
             => MEOSFactory.WrapTemporal(Meos.TcoversTcbufferTcbuffer(this.Ptr, temp2.Ptr));
 
-        public Temporal? Tdisjoint(Geometry gs)
+        public Temporal? TDisjoint(Geometry gs)
             => MEOSFactory.WrapTemporal(Meos.TdisjointTcbufferGeo(this.Ptr, gs.Ptr));
 
-        public Temporal? Tdisjoint(CBuffer cb)
+        public Temporal? TDisjoint(CBuffer cb)
             => MEOSFactory.WrapTemporal(Meos.TdisjointTcbufferCbuffer(this.Ptr, cb.Ptr));
 
-        public Temporal? Tdisjoint(TCBuffer temp2)
+        public Temporal? TDisjoint(TCBuffer temp2)
             => MEOSFactory.WrapTemporal(Meos.TdisjointTcbufferTcbuffer(this.Ptr, temp2.Ptr));
 
-        public Temporal? Tdistance(CBuffer cb)
+        public Temporal? TDistance(CBuffer cb)
             => MEOSFactory.WrapTemporal(Meos.TdistanceTcbufferCbuffer(this.Ptr, cb.Ptr));
 
-        public Temporal? Tdistance(Geometry gs)
+        public Temporal? TDistance(Geometry gs)
             => MEOSFactory.WrapTemporal(Meos.TdistanceTcbufferGeo(this.Ptr, gs.Ptr));
 
-        public Temporal? Tdistance(TCBuffer temp2)
+        public Temporal? TDistance(TCBuffer temp2)
             => MEOSFactory.WrapTemporal(Meos.TdistanceTcbufferTcbuffer(this.Ptr, temp2.Ptr));
 
-        public Temporal? Tdwithin(Geometry gs, double dist)
+        public Temporal? TDwithin(Geometry gs, double dist)
             => MEOSFactory.WrapTemporal(Meos.TdwithinTcbufferGeo(this.Ptr, gs.Ptr, dist));
 
-        public Temporal? Tdwithin(CBuffer cb, double dist)
+        public Temporal? TDwithin(CBuffer cb, double dist)
             => MEOSFactory.WrapTemporal(Meos.TdwithinTcbufferCbuffer(this.Ptr, cb.Ptr, dist));
 
-        public Temporal? Tdwithin(TCBuffer temp2, double dist)
+        public Temporal? TDwithin(TCBuffer temp2, double dist)
             => MEOSFactory.WrapTemporal(Meos.TdwithinTcbufferTcbuffer(this.Ptr, temp2.Ptr, dist));
+
+        public Temporal? TIntersects(Geometry gs)
+            => MEOSFactory.WrapTemporal(Meos.TintersectsTcbufferGeo(this.Ptr, gs.Ptr));
+
+        public Temporal? TIntersects(CBuffer cb)
+            => MEOSFactory.WrapTemporal(Meos.TintersectsTcbufferCbuffer(this.Ptr, cb.Ptr));
+
+        public Temporal? TIntersects(TCBuffer temp2)
+            => MEOSFactory.WrapTemporal(Meos.TintersectsTcbufferTcbuffer(this.Ptr, temp2.Ptr));
+
+        public Temporal? TTouches(Geometry gs)
+            => MEOSFactory.WrapTemporal(Meos.TtouchesTcbufferGeo(this.Ptr, gs.Ptr));
+
+        public Temporal? TTouches(CBuffer cb)
+            => MEOSFactory.WrapTemporal(Meos.TtouchesTcbufferCbuffer(this.Ptr, cb.Ptr));
+
+        public Temporal? TTouches(TCBuffer temp2)
+            => MEOSFactory.WrapTemporal(Meos.TtouchesTcbufferTcbuffer(this.Ptr, temp2.Ptr));
 
         public Temporal? Teq(CBuffer cb)
             => MEOSFactory.WrapTemporal(Meos.TeqTcbufferCbuffer(this.Ptr, cb.Ptr));
 
         public Temporal? Teq(TCBuffer temp2)
             => MEOSFactory.WrapTemporal(Meos.TeqTemporalTemporal(this.Ptr, temp2.Ptr));
-
-        public Temporal? Tintersects(Geometry gs)
-            => MEOSFactory.WrapTemporal(Meos.TintersectsTcbufferGeo(this.Ptr, gs.Ptr));
-
-        public Temporal? Tintersects(CBuffer cb)
-            => MEOSFactory.WrapTemporal(Meos.TintersectsTcbufferCbuffer(this.Ptr, cb.Ptr));
-
-        public Temporal? Tintersects(TCBuffer temp2)
-            => MEOSFactory.WrapTemporal(Meos.TintersectsTcbufferTcbuffer(this.Ptr, temp2.Ptr));
 
         public Temporal? Tne(CBuffer cb)
             => MEOSFactory.WrapTemporal(Meos.TneTcbufferCbuffer(this.Ptr, cb.Ptr));
@@ -374,15 +383,6 @@ namespace MEOS.NET.Types
 
         public Geo? TraversedArea(bool unary_union)
             => MEOSFactory.WrapGeo(Meos.TcbufferTraversedArea(this.Ptr, unary_union));
-
-        public Temporal? Ttouches(Geometry gs)
-            => MEOSFactory.WrapTemporal(Meos.TtouchesTcbufferGeo(this.Ptr, gs.Ptr));
-
-        public Temporal? Ttouches(CBuffer cb)
-            => MEOSFactory.WrapTemporal(Meos.TtouchesTcbufferCbuffer(this.Ptr, cb.Ptr));
-
-        public Temporal? Ttouches(TCBuffer temp2)
-            => MEOSFactory.WrapTemporal(Meos.TtouchesTcbufferTcbuffer(this.Ptr, temp2.Ptr));
 
         public (SpanSet?[], CBuffer?[]) Unnest()
         {

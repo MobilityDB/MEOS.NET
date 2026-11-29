@@ -90,16 +90,16 @@ namespace MEOS.NET.Types
         public Temporal? CumulativeLength()
             => MEOSFactory.WrapTemporal(Meos.TnpointCumulativeLength(this.Ptr));
 
-        public int Edwithin(Geometry gs, double dist, bool spheroid)
+        public int EDwithin(Geometry gs, double dist, bool spheroid)
             => Meos.EdwithinTgeoGeo(this.Ptr, gs.Ptr, dist, spheroid);
 
-        public int Edwithin(TNPoint temp2, double dist, bool spheroid)
+        public int EDwithin(TNPoint temp2, double dist, bool spheroid)
             => Meos.EdwithinTgeoTgeo(this.Ptr, temp2.Ptr, dist, spheroid);
 
-        public int Eintersects(Geometry gs)
+        public int EIntersects(Geometry gs)
             => Meos.EintersectsTgeoGeo(this.Ptr, gs.Ptr);
 
-        public int Eintersects(TNPoint temp2)
+        public int EIntersects(TNPoint temp2)
             => Meos.EintersectsTgeoTgeo(this.Ptr, temp2.Ptr);
 
         public NPoint? EndValue()
@@ -222,13 +222,13 @@ namespace MEOS.NET.Types
         public bool SameRid(TNPoint temp2)
             => Meos.SameRidTnpointTnpoint(this.Ptr, temp2.Ptr);
 
-        public Geo? Shortestline(Geometry gs)
+        public Geo? ShortestLine(Geometry gs)
             => MEOSFactory.WrapGeo(Meos.ShortestlineTnpointGeo(this.Ptr, gs.Ptr));
 
-        public Geo? Shortestline(NPoint np)
+        public Geo? ShortestLine(NPoint np)
             => MEOSFactory.WrapGeo(Meos.ShortestlineTnpointNpoint(this.Ptr, np.Ptr));
 
-        public Geo? Shortestline(TNPoint temp2)
+        public Geo? ShortestLine(TNPoint temp2)
             => MEOSFactory.WrapGeo(Meos.ShortestlineTnpointTnpoint(this.Ptr, temp2.Ptr));
 
         public Temporal? Speed()
@@ -237,13 +237,13 @@ namespace MEOS.NET.Types
         public NPoint? StartValue()
             => MEOSFactory.WrapNPoint(Meos.TnpointStartValue(this.Ptr));
 
-        public Temporal? Tdistance(NPoint np)
+        public Temporal? TDistance(NPoint np)
             => MEOSFactory.WrapTemporal(Meos.TdistanceTnpointNpoint(this.Ptr, np.Ptr));
 
-        public Temporal? Tdistance(Geometry gs)
+        public Temporal? TDistance(Geometry gs)
             => MEOSFactory.WrapTemporal(Meos.TdistanceTnpointGeo(this.Ptr, gs.Ptr));
 
-        public Temporal? Tdistance(TNPoint temp2)
+        public Temporal? TDistance(TNPoint temp2)
             => MEOSFactory.WrapTemporal(Meos.TdistanceTnpointTnpoint(this.Ptr, temp2.Ptr));
 
         public Temporal? Teq(NPoint np)
@@ -267,7 +267,7 @@ namespace MEOS.NET.Types
         public Geo? Trajectory()
             => MEOSFactory.WrapGeo(Meos.TnpointTrajectory(this.Ptr));
 
-        public Geo? Twcentroid()
+        public Geo? TwCentroid()
             => MEOSFactory.WrapGeo(Meos.TnpointTwcentroid(this.Ptr));
 
         public (SpanSet?[], NPoint?[]) Unnest()

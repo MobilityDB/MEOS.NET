@@ -14,9 +14,9 @@ namespace MEOS.NET.Tests
         {
             TBox box = TBox.FromText("TBOXFLOAT XT([1.0, 3.0],[2024-12-06, 2024-12-08])")!;
 
-            Assert.AreEqual(1.0, box.Xmin());
-            Assert.AreEqual(3.0, box.Xmax());
-            Assert.AreEqual(true, box.TminInc());
+            Assert.AreEqual(1.0, box.XMin());
+            Assert.AreEqual(3.0, box.XMax());
+            Assert.AreEqual(true, box.TMinInc());
         }
 
         [TestMethod]
@@ -51,9 +51,9 @@ namespace MEOS.NET.Tests
         {
             TBox box = TBox.FromText("TBOX T([2024-12-06, 2024-12-08])")!;
 
-            Assert.IsNull(box.Xmin());
-            Assert.IsNull(box.Xmax());
-            Assert.IsNotNull(box.TminInc());
+            Assert.IsNull(box.XMin());
+            Assert.IsNull(box.XMax());
+            Assert.IsNotNull(box.TMinInc());
         }
 
         [TestMethod]

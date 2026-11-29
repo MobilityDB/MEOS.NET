@@ -500,25 +500,25 @@ namespace MEOS.NET.Types
         public bool Gt(STBox box2)
             => Meos.StboxGt(this.Ptr, box2.Ptr);
 
+        public bool HasT()
+            => Meos.StboxHast(this.Ptr);
+
+        public bool HasX()
+            => Meos.StboxHasx(this.Ptr);
+
+        public bool HasZ()
+            => Meos.StboxHasz(this.Ptr);
+
         public uint Hash()
             => Meos.StboxHash(this.Ptr);
 
         public ulong HashExtended(ulong seed)
             => Meos.StboxHashExtended(this.Ptr, seed);
 
-        public bool Hast()
-            => Meos.StboxHast(this.Ptr);
-
-        public bool Hasx()
-            => Meos.StboxHasx(this.Ptr);
-
-        public bool Hasz()
-            => Meos.StboxHasz(this.Ptr);
-
         public STBox? Intersection(STBox box2)
             => MEOSFactory.WrapSTBox(Meos.IntersectionStboxStbox(this.Ptr, box2.Ptr));
 
-        public bool Isgeodetic()
+        public bool IsGeodetic()
             => Meos.StboxIsgeodetic(this.Ptr);
 
         public bool Le(STBox box2)
@@ -1072,21 +1072,7 @@ namespace MEOS.NET.Types
         public double SpatialDistance(STBox box2)
             => Meos.StboxSpatialDistance(this.Ptr, box2.Ptr);
 
-        public STBox?[] TimeTiles(Interval duration, DateTime torigin, bool border_inc)
-        {
-            IntPtr _duration = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
-            try
-            {
-                Marshal.StructureToPtr(duration, _duration, false);
-                return MEOSFactory.WrapSTBoxArray(Meos.StboxTimeTiles(this.Ptr, _duration, MEOSConvert.ToTimestampTz(torigin), border_inc));
-            }
-            finally
-            {
-                Marshal.FreeHGlobal(_duration);
-            }
-        }
-
-        public DateTime? Tmax()
+        public DateTime? TMax()
         {
             IntPtr _result = Marshal.AllocHGlobal(8);
             try
@@ -1104,7 +1090,7 @@ namespace MEOS.NET.Types
             }
         }
 
-        public bool? TmaxInc()
+        public bool? TMaxInc()
         {
             IntPtr _result = Marshal.AllocHGlobal(1);
             try
@@ -1122,7 +1108,7 @@ namespace MEOS.NET.Types
             }
         }
 
-        public DateTime? Tmin()
+        public DateTime? TMin()
         {
             IntPtr _result = Marshal.AllocHGlobal(8);
             try
@@ -1140,7 +1126,7 @@ namespace MEOS.NET.Types
             }
         }
 
-        public bool? TminInc()
+        public bool? TMinInc()
         {
             IntPtr _result = Marshal.AllocHGlobal(1);
             try
@@ -1155,6 +1141,20 @@ namespace MEOS.NET.Types
             finally
             {
                 Marshal.FreeHGlobal(_result);
+            }
+        }
+
+        public STBox?[] TimeTiles(Interval duration, DateTime torigin, bool border_inc)
+        {
+            IntPtr _duration = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
+            try
+            {
+                Marshal.StructureToPtr(duration, _duration, false);
+                return MEOSFactory.WrapSTBoxArray(Meos.StboxTimeTiles(this.Ptr, _duration, MEOSConvert.ToTimestampTz(torigin), border_inc));
+            }
+            finally
+            {
+                Marshal.FreeHGlobal(_duration);
             }
         }
 
@@ -1188,7 +1188,7 @@ namespace MEOS.NET.Types
         public double Volume()
             => Meos.StboxVolume(this.Ptr);
 
-        public double? Xmax()
+        public double? XMax()
         {
             IntPtr _result = Marshal.AllocHGlobal(8);
             try
@@ -1206,7 +1206,7 @@ namespace MEOS.NET.Types
             }
         }
 
-        public double? Xmin()
+        public double? XMin()
         {
             IntPtr _result = Marshal.AllocHGlobal(8);
             try
@@ -1224,7 +1224,7 @@ namespace MEOS.NET.Types
             }
         }
 
-        public double? Ymax()
+        public double? YMax()
         {
             IntPtr _result = Marshal.AllocHGlobal(8);
             try
@@ -1242,7 +1242,7 @@ namespace MEOS.NET.Types
             }
         }
 
-        public double? Ymin()
+        public double? YMin()
         {
             IntPtr _result = Marshal.AllocHGlobal(8);
             try
@@ -1260,7 +1260,7 @@ namespace MEOS.NET.Types
             }
         }
 
-        public double? Zmax()
+        public double? ZMax()
         {
             IntPtr _result = Marshal.AllocHGlobal(8);
             try
@@ -1278,7 +1278,7 @@ namespace MEOS.NET.Types
             }
         }
 
-        public double? Zmin()
+        public double? ZMin()
         {
             IntPtr _result = Marshal.AllocHGlobal(8);
             try

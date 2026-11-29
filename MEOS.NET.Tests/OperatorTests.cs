@@ -117,8 +117,8 @@ namespace MEOS.NET.Tests
             // float_to_tbox.
             TBox box = TBox.FromFloat(1.5)!;
 
-            Assert.AreEqual(1.5, box.Xmin());
-            Assert.AreEqual(1.5, box.Xmax());
+            Assert.AreEqual(1.5, box.XMin());
+            Assert.AreEqual(1.5, box.XMax());
         }
 
         [TestMethod]

@@ -111,11 +111,20 @@ namespace MEOS.NET.Types
         public bool StartValue()
             => Meos.TboolStartValue(this.Ptr);
 
-        public Temporal? Tand(bool b)
+        public Temporal? TAnd(bool b)
             => MEOSFactory.WrapTemporal(Meos.TandTboolBool(this.Ptr, b));
 
-        public Temporal? Tand(TBool temp2)
+        public Temporal? TAnd(TBool temp2)
             => MEOSFactory.WrapTemporal(Meos.TandTboolTbool(this.Ptr, temp2.Ptr));
+
+        public Temporal? TNot()
+            => MEOSFactory.WrapTemporal(Meos.TnotTbool(this.Ptr));
+
+        public Temporal? TOr(bool b)
+            => MEOSFactory.WrapTemporal(Meos.TorTboolBool(this.Ptr, b));
+
+        public Temporal? TOr(TBool temp2)
+            => MEOSFactory.WrapTemporal(Meos.TorTboolTbool(this.Ptr, temp2.Ptr));
 
         public Temporal? Teq(bool b)
             => MEOSFactory.WrapTemporal(Meos.TeqTboolBool(this.Ptr, b));
@@ -129,17 +138,8 @@ namespace MEOS.NET.Types
         public Temporal? Tne(TBool temp2)
             => MEOSFactory.WrapTemporal(Meos.TneTemporalTemporal(this.Ptr, temp2.Ptr));
 
-        public Temporal? Tnot()
-            => MEOSFactory.WrapTemporal(Meos.TnotTbool(this.Ptr));
-
         public Temporal? ToTint()
             => MEOSFactory.WrapTemporal(Meos.TboolToTint(this.Ptr));
-
-        public Temporal? Tor(bool b)
-            => MEOSFactory.WrapTemporal(Meos.TorTboolBool(this.Ptr, b));
-
-        public Temporal? Tor(TBool temp2)
-            => MEOSFactory.WrapTemporal(Meos.TorTboolTbool(this.Ptr, temp2.Ptr));
 
         public (SpanSet?[], bool[]) Unnest()
         {
