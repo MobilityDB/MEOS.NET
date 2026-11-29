@@ -217,6 +217,12 @@ namespace MEOS.NET.Types
         public Quadbin[] Values()
             => Array.ConvertAll(Meos.TquadbinValues(this.Ptr), v => new Quadbin(v));
 
+        public static int AlwaysEq(Quadbin cell, Temporal temp)
+            => Meos.AlwaysEqQuadbinTquadbin(cell.value, temp.Ptr);
+
+        public static int AlwaysNe(Quadbin cell, Temporal temp)
+            => Meos.AlwaysNeQuadbinTquadbin(cell.value, temp.Ptr);
+
         public static Temporal? AppendInstantAgg(TQuadbin[] values, string interp, double maxdist, Interval maxt)
         {
             IntPtr _maxt = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
@@ -247,6 +253,12 @@ namespace MEOS.NET.Types
 
             return MEOSFactory.WrapTemporal(Meos.TemporalAppendFinalfn(_state));
         }
+
+        public static int EverEq(Quadbin cell, Temporal temp)
+            => Meos.EverEqQuadbinTquadbin(cell.value, temp.Ptr);
+
+        public static int EverNe(Quadbin cell, Temporal temp)
+            => Meos.EverNeQuadbinTquadbin(cell.value, temp.Ptr);
 
         public static Temporal? FromBaseTemp(Quadbin value, Temporal temp)
             => MEOSFactory.WrapTemporal(Meos.TquadbinFromBaseTemp(value.value, temp.Ptr));

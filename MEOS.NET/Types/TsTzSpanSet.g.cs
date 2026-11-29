@@ -267,5 +267,14 @@ namespace MEOS.NET.Types
         public static SpanSet? FromTimestamptz(DateTime t)
             => MEOSFactory.WrapSpanSet(Meos.TimestamptzToSpanset(MEOSConvert.ToTimestampTz(t)));
 
+        public static SpanSet? Minus(DateTime t, SpanSet ss)
+            => MEOSFactory.WrapSpanSet(Meos.MinusTimestamptzSpanset(MEOSConvert.ToTimestampTz(t), ss.Ptr));
+
+        public static bool Overafter(DateTime t, SpanSet ss)
+            => Meos.OverafterTimestamptzSpanset(MEOSConvert.ToTimestampTz(t), ss.Ptr);
+
+        public static bool Overbefore(DateTime t, SpanSet ss)
+            => Meos.OverbeforeTimestamptzSpanset(MEOSConvert.ToTimestampTz(t), ss.Ptr);
+
     }
 }

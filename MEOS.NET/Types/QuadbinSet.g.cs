@@ -127,5 +127,8 @@ namespace MEOS.NET.Types
             }
         }
 
+        public static Set? Minus(Quadbin cell, Set s)
+            => MEOSFactory.WrapSet(Meos.MinusQuadbinSet(cell.value, s.Ptr));
+
     }
 }

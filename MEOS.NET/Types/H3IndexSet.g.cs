@@ -121,5 +121,8 @@ namespace MEOS.NET.Types
             }
         }
 
+        public static Set? Minus(H3Index cell, Set s)
+            => MEOSFactory.WrapSet(Meos.MinusH3indexSet(cell.value, s.Ptr));
+
     }
 }

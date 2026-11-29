@@ -163,5 +163,14 @@ namespace MEOS.NET.Types
             }
         }
 
+        public static Set? Minus(DateOnly d, Set s)
+            => MEOSFactory.WrapSet(Meos.MinusDateSet(MEOSConvert.ToDateADT(d), s.Ptr));
+
+        public static bool Overafter(DateOnly d, Set s)
+            => Meos.OverafterDateSet(MEOSConvert.ToDateADT(d), s.Ptr);
+
+        public static bool Overbefore(DateOnly d, Set s)
+            => Meos.OverbeforeDateSet(MEOSConvert.ToDateADT(d), s.Ptr);
+
     }
 }

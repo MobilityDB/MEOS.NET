@@ -877,5 +877,14 @@ namespace MEOS.NET.Types
         public static Span? Make(DateTime lower, DateTime upper, bool lower_inc, bool upper_inc)
             => MEOSFactory.WrapSpan(Meos.TstzspanMake(MEOSConvert.ToTimestampTz(lower), MEOSConvert.ToTimestampTz(upper), lower_inc, upper_inc));
 
+        public static SpanSet? Minus(DateTime t, Span s)
+            => MEOSFactory.WrapSpanSet(Meos.MinusTimestamptzSpan(MEOSConvert.ToTimestampTz(t), s.Ptr));
+
+        public static bool Overafter(DateTime t, Span s)
+            => Meos.OverafterTimestamptzSpan(MEOSConvert.ToTimestampTz(t), s.Ptr);
+
+        public static bool Overbefore(DateTime t, Span s)
+            => Meos.OverbeforeTimestamptzSpan(MEOSConvert.ToTimestampTz(t), s.Ptr);
+
     }
 }

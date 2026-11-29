@@ -124,5 +124,8 @@ namespace MEOS.NET.Types
             }
         }
 
+        public static Set? Minus(S2Cell cell, Set s)
+            => MEOSFactory.WrapSet(Meos.MinusS2cellSet(cell.value, s.Ptr));
+
     }
 }

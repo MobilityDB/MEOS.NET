@@ -169,5 +169,14 @@ namespace MEOS.NET.Types
             }
         }
 
+        public static Set? Minus(long i, Set s)
+            => MEOSFactory.WrapSet(Meos.MinusBigintSet(i, s.Ptr));
+
+        public static bool Overleft(long i, Set s)
+            => Meos.OverleftBigintSet(i, s.Ptr);
+
+        public static bool Overright(long i, Set s)
+            => Meos.OverrightBigintSet(i, s.Ptr);
+
     }
 }

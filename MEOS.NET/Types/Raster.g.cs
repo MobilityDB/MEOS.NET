@@ -502,6 +502,9 @@ namespace MEOS.NET.Types
             }
         }
 
+        public static Raster? Div(double d, Raster rast)
+            => MEOSFactory.WrapRaster(Meos.DivFloatRaster(d, rast.Ptr));
+
         public static int ETileValue(Temporal traj, RaQuet rq, Span vspan)
             => Meos.ErasterTileValue(traj.Ptr, rq.Ptr, vspan.Ptr);
 
@@ -704,6 +707,9 @@ namespace MEOS.NET.Types
 
             return Meos.RasterSameAlignmentFinalfn(_state);
         }
+
+        public static Raster? Sub(double d, Raster rast)
+            => MEOSFactory.WrapRaster(Meos.SubFloatRaster(d, rast.Ptr));
 
         public static BandStats? SummaryStatsAgg(Raster[] values, int band, bool exclude_nodata)
         {

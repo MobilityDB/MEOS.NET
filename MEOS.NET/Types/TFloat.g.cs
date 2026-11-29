@@ -478,6 +478,24 @@ namespace MEOS.NET.Types
         public double[] Values()
             => Meos.TfloatValues(this.Ptr);
 
+        public static int AlwaysEq(double d, Temporal temp)
+            => Meos.AlwaysEqFloatTfloat(d, temp.Ptr);
+
+        public static int AlwaysGe(double d, Temporal temp)
+            => Meos.AlwaysGeFloatTfloat(d, temp.Ptr);
+
+        public static int AlwaysGt(double d, Temporal temp)
+            => Meos.AlwaysGtFloatTfloat(d, temp.Ptr);
+
+        public static int AlwaysLe(double d, Temporal temp)
+            => Meos.AlwaysLeFloatTfloat(d, temp.Ptr);
+
+        public static int AlwaysLt(double d, Temporal temp)
+            => Meos.AlwaysLtFloatTfloat(d, temp.Ptr);
+
+        public static int AlwaysNe(double d, Temporal temp)
+            => Meos.AlwaysNeFloatTfloat(d, temp.Ptr);
+
         public static Temporal? AppendInstantAgg(TFloat[] values, string interp, double maxdist, Interval maxt)
         {
             IntPtr _maxt = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
@@ -509,6 +527,27 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TemporalAppendFinalfn(_state));
         }
 
+        public static Temporal? Div(double d, Temporal tnumber)
+            => MEOSFactory.WrapTemporal(Meos.DivFloatTfloat(d, tnumber.Ptr));
+
+        public static int EverEq(double d, Temporal temp)
+            => Meos.EverEqFloatTfloat(d, temp.Ptr);
+
+        public static int EverGe(double d, Temporal temp)
+            => Meos.EverGeFloatTfloat(d, temp.Ptr);
+
+        public static int EverGt(double d, Temporal temp)
+            => Meos.EverGtFloatTfloat(d, temp.Ptr);
+
+        public static int EverLe(double d, Temporal temp)
+            => Meos.EverLeFloatTfloat(d, temp.Ptr);
+
+        public static int EverLt(double d, Temporal temp)
+            => Meos.EverLtFloatTfloat(d, temp.Ptr);
+
+        public static int EverNe(double d, Temporal temp)
+            => Meos.EverNeFloatTfloat(d, temp.Ptr);
+
         public static Temporal? FromBaseTemp(double d, Temporal temp)
             => MEOSFactory.WrapTemporal(Meos.TfloatFromBaseTemp(d, temp.Ptr));
 
@@ -539,6 +578,9 @@ namespace MEOS.NET.Types
 
             return MEOSFactory.WrapTemporal(Meos.TemporalReachabilityFilterFinalfn(_state));
         }
+
+        public static Temporal? Sub(double d, Temporal tnumber)
+            => MEOSFactory.WrapTemporal(Meos.SubFloatTfloat(d, tnumber.Ptr));
 
         public static Temporal? TAvg(TFloat[] values)
         {
