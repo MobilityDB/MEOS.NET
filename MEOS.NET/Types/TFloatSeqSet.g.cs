@@ -10,7 +10,7 @@ namespace MEOS.NET.Types
 {
     /// <summary>A TFloat of subtype TSequenceSet.</summary>
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
-    public class TFloatSeqSet : TFloat
+    public class TFloatSeqSet : TFloat, ITSequenceSet
     {
         internal TFloatSeqSet(IntPtr ptr) : base(ptr) { }
 

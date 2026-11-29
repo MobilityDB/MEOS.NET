@@ -10,7 +10,7 @@ namespace MEOS.NET.Types
 {
     /// <summary>A TGeometry of subtype TSequenceSet.</summary>
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
-    public class TGeometrySeqSet : TGeometry
+    public class TGeometrySeqSet : TGeometry, ITSequenceSet
     {
         internal TGeometrySeqSet(IntPtr ptr) : base(ptr) { }
 

@@ -10,9 +10,12 @@ namespace MEOS.NET.Types
 {
     /// <summary>A TBigInt of subtype TInstant.</summary>
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
-    public class TBigIntInst : TBigInt
+    public class TBigIntInst : TBigInt, ITInstant
     {
         internal TBigIntInst(IntPtr ptr) : base(ptr) { }
+
+        public DateTime Timestamptz()
+            => MEOSConvert.ToDateTime(Meos.TinstantTimestamptz(this.Ptr));
 
         public static Temporal? Make(long i, DateTime t)
             => MEOSFactory.WrapTemporal(Meos.TbigintinstMake(i, MEOSConvert.ToTimestampTz(t)));

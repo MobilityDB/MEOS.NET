@@ -10,7 +10,7 @@ namespace MEOS.NET.Types
 {
     /// <summary>A TS2Cell of subtype TSequence.</summary>
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
-    public class TS2CellSeq : TS2Cell
+    public class TS2CellSeq : TS2Cell, ITSequence
     {
         internal TS2CellSeq(IntPtr ptr) : base(ptr) { }
 

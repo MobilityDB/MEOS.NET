@@ -10,7 +10,7 @@ namespace MEOS.NET.Types
 {
     /// <summary>A TBigInt of subtype TSequence.</summary>
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
-    public class TBigIntSeq : TBigInt
+    public class TBigIntSeq : TBigInt, ITSequence
     {
         internal TBigIntSeq(IntPtr ptr) : base(ptr) { }
 

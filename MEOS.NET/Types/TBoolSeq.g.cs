@@ -10,7 +10,7 @@ namespace MEOS.NET.Types
 {
     /// <summary>A TBool of subtype TSequence.</summary>
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
-    public class TBoolSeq : TBool
+    public class TBoolSeq : TBool, ITSequence
     {
         internal TBoolSeq(IntPtr ptr) : base(ptr) { }
 

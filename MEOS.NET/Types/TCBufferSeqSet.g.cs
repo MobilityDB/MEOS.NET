@@ -10,7 +10,7 @@ namespace MEOS.NET.Types
 {
     /// <summary>A TCBuffer of subtype TSequenceSet.</summary>
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
-    public class TCBufferSeqSet : TCBuffer
+    public class TCBufferSeqSet : TCBuffer, ITSequenceSet
     {
         internal TCBufferSeqSet(IntPtr ptr) : base(ptr) { }
 

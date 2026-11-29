@@ -10,7 +10,7 @@ namespace MEOS.NET.Types
 {
     /// <summary>A TPCPoint of subtype TSequence.</summary>
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
-    public class TPCPointSeq : TPCPoint
+    public class TPCPointSeq : TPCPoint, ITSequence
     {
         internal TPCPointSeq(IntPtr ptr) : base(ptr) { }
 

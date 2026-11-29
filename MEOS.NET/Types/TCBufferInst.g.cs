@@ -10,9 +10,12 @@ namespace MEOS.NET.Types
 {
     /// <summary>A TCBuffer of subtype TInstant.</summary>
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
-    public class TCBufferInst : TCBuffer
+    public class TCBufferInst : TCBuffer, ITInstant
     {
         internal TCBufferInst(IntPtr ptr) : base(ptr) { }
+
+        public DateTime Timestamptz()
+            => MEOSConvert.ToDateTime(Meos.TinstantTimestamptz(this.Ptr));
 
         public static Temporal? Make(CBuffer cb, DateTime t)
             => MEOSFactory.WrapTemporal(Meos.TcbufferinstMake(cb.Ptr, MEOSConvert.ToTimestampTz(t)));

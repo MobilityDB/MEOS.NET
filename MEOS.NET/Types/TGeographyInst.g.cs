@@ -10,9 +10,12 @@ namespace MEOS.NET.Types
 {
     /// <summary>A TGeography of subtype TInstant.</summary>
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
-    public class TGeographyInst : TGeography
+    public class TGeographyInst : TGeography, ITInstant
     {
         internal TGeographyInst(IntPtr ptr) : base(ptr) { }
+
+        public DateTime Timestamptz()
+            => MEOSConvert.ToDateTime(Meos.TinstantTimestamptz(this.Ptr));
 
     }
 }

@@ -10,7 +10,7 @@ namespace MEOS.NET.Types
 {
     /// <summary>A TInt of subtype TSequenceSet.</summary>
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
-    public class TIntSeqSet : TInt
+    public class TIntSeqSet : TInt, ITSequenceSet
     {
         internal TIntSeqSet(IntPtr ptr) : base(ptr) { }
 

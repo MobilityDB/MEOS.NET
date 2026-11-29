@@ -10,7 +10,7 @@ namespace MEOS.NET.Types
 {
     /// <summary>A TGeography of subtype TSequence.</summary>
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
-    public class TGeographySeq : TGeography
+    public class TGeographySeq : TGeography, ITSequence
     {
         internal TGeographySeq(IntPtr ptr) : base(ptr) { }
 

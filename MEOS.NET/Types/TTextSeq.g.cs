@@ -10,7 +10,7 @@ namespace MEOS.NET.Types
 {
     /// <summary>A TText of subtype TSequence.</summary>
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
-    public class TTextSeq : TText
+    public class TTextSeq : TText, ITSequence
     {
         internal TTextSeq(IntPtr ptr) : base(ptr) { }
 

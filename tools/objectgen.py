@@ -1488,6 +1488,29 @@ class Generator:
         paired = self.take_portable_names(cls, paired, entries)
         methods = [m for _f, m in paired if m]
         inherited_names = self.inherited_names(cls)
+        # A concrete class is the product of its leaf and its template subtype
+        # (Model.subtype_of), and C# spends its one base class on the leaf, so the
+        # subtype's members reach a value of the class only when the class carries
+        # them: a default member of the interface (#subtype_interface) is reachable
+        # only through a reference of the interface's type. The class takes each
+        # instance member of its subtype that no member of its own or of an
+        # ancestor already spells with the same parameter types; the subtype's
+        # constructors stay on the subtype's class.
+        subtype = self.m.subtype_of.get(cls)
+        if subtype:
+            spelled = {(m.name, tuple(t for t, _ in m.params)) for m in methods} | inherited_names
+            for e in self.m.om["classes"].get(subtype, {}).get("methods", []):
+                if e.get("ooExclude") or e.get("role") == "constructor":
+                    continue
+                m = self.method_for(cls, e)
+                if m is None or m.static:
+                    continue
+                key = (m.name, tuple(t for t, _ in m.params))
+                if key in spelled:
+                    continue
+                spelled.add(key)
+                paired.append((e["function"], m))
+                methods.append(m)
         for m in self.aggregate_methods(cls):
             if any(o.name == m.name for o in methods) or any(
                     name == m.name for name, _t in inherited_names):
@@ -1535,8 +1558,10 @@ class Generator:
         if cls in self.m.value_of.values():
             lines += self.value_head(cls)
         else:
+            implements = (f", I{self.m.subtype_of[cls]}"
+                          if cls in self.m.subtype_of else "")
             lines += [
-                f"    public class {cls} : {parent}",
+                f"    public class {cls} : {parent}{implements}",
                 "    {",
                 f"        internal {cls}(IntPtr ptr) : base(ptr) {{ }}",
                 "",
@@ -1554,6 +1579,34 @@ class Generator:
             else:
                 lines.append(f"            => {m.body};")
             lines.append("")
+        lines += ["    }", "}", ""]
+        return "\n".join(lines)
+
+    def subtype_interface(self, subtype: str) -> str:
+        """The interface of a template subtype, which each concrete class of the
+        subtype implements (`TFloatInst : TFloat, ITInstant`): the subtype's
+        instance members, so a parameter or a value typed as the subtype reaches
+        them on a value of any concrete class, as the subtype's own class, which no
+        value is an instance of, cannot."""
+        members = sorted((m for m in self.class_methods.get(subtype, {}).values() if not m.static),
+                         key=lambda m: (m.name, signature_of(m)))
+        lines = [
+            "#nullable enable",
+            "",
+            "using MEOS.NET.Enums;",
+            "using MEOS.NET.Structures;",
+            "",
+            f"namespace {NAMESPACE}",
+            "{",
+            f"    /// <summary>The members of a {subtype}, which every concrete class of the"
+            f" subtype carries.</summary>",
+            f'    [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "{GENERATOR_VERSION}")]',
+            f"    public interface I{subtype}",
+            "    {",
+        ]
+        for m in members:
+            args = ", ".join(f"{t} {ident(n)}" for t, n in m.params)
+            lines.append(f"        {m.ret} {m.name}({args});")
         lines += ["    }", "}", ""]
         return "\n".join(lines)
 
@@ -2522,6 +2575,8 @@ namespace {EXCEPTION_NAMESPACE}
         (out_dir / "MEOSConvert.g.cs").write_text(self.convert_file())
         for cls in self.m.classes():
             (out_dir / f"{cls}.g.cs").write_text(self.emit_class(cls))
+        for subtype in SUBTYPE_SUFFIX:
+            (out_dir / f"I{subtype}.g.cs").write_text(self.subtype_interface(subtype))
         for struct, fields in sorted(self.held_structs.items()):
             (out_dir / f"{struct}.g.cs").write_text(self.held_struct_file(struct, fields))
         for struct, (size, fields) in sorted(self.written_structs.items()):

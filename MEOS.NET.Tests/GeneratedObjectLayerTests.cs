@@ -33,6 +33,29 @@ namespace MEOS.NET.Tests
         }
 
         [TestMethod]
+        public void InstantReachesTheMembersOfItsSubtype()
+        {
+            Temporal? temp = TFloat.FromText("1.5@2020-01-01");
+
+            Assert.IsInstanceOfType(temp, typeof(TFloatInst));
+            var inst = (TFloatInst)temp!;
+            Assert.AreEqual(new DateTime(2020, 1, 1, 0, 0, 0, DateTimeKind.Utc),
+                inst.Timestamptz().ToUniversalTime());
+        }
+
+        [TestMethod]
+        public void ConcreteClassesImplementTheirSubtype()
+        {
+            Assert.IsInstanceOfType(TFloat.FromText(Instant), typeof(ITInstant));
+            Assert.IsInstanceOfType(TFloat.FromText(Sequence), typeof(ITSequence));
+            Assert.IsInstanceOfType(TFloat.FromText("{[1@2020-01-01, 2@2020-01-02]}"), typeof(ITSequenceSet));
+
+            ITInstant inst = (ITInstant)TFloat.FromText(Instant)!;
+            Assert.AreEqual(new DateTime(2024, 12, 6, 0, 0, 0, DateTimeKind.Utc),
+                inst.Timestamptz().ToUniversalTime());
+        }
+
+        [TestMethod]
         public void SequenceHoldsItsTwoInstants()
         {
             Temporal temp = TFloat.FromText(Sequence)!;

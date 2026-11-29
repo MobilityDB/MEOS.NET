@@ -10,7 +10,7 @@ namespace MEOS.NET.Types
 {
     /// <summary>A TRGeometry of subtype TSequence.</summary>
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
-    public class TRGeometrySeq : TRGeometry
+    public class TRGeometrySeq : TRGeometry, ITSequence
     {
         internal TRGeometrySeq(IntPtr ptr) : base(ptr) { }
 

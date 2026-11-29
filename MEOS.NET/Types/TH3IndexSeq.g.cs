@@ -10,7 +10,7 @@ namespace MEOS.NET.Types
 {
     /// <summary>A TH3Index of subtype TSequence.</summary>
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
-    public class TH3IndexSeq : TH3Index
+    public class TH3IndexSeq : TH3Index, ITSequence
     {
         internal TH3IndexSeq(IntPtr ptr) : base(ptr) { }
 

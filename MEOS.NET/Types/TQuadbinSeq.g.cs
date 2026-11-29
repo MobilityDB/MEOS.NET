@@ -10,7 +10,7 @@ namespace MEOS.NET.Types
 {
     /// <summary>A TQuadbin of subtype TSequence.</summary>
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
-    public class TQuadbinSeq : TQuadbin
+    public class TQuadbinSeq : TQuadbin, ITSequence
     {
         internal TQuadbinSeq(IntPtr ptr) : base(ptr) { }
 
