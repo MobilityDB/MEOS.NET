@@ -188,5 +188,14 @@ namespace MEOS.NET.Types
         public static SpanSet? FromText(string str)
             => MEOSFactory.WrapSpanSet(Meos.FloatspansetIn(str));
 
+        public static SpanSet? Minus(double d, SpanSet ss)
+            => MEOSFactory.WrapSpanSet(Meos.MinusFloatSpanset(d, ss.Ptr));
+
+        public static bool Overleft(double d, SpanSet ss)
+            => Meos.OverleftFloatSpanset(d, ss.Ptr);
+
+        public static bool Overright(double d, SpanSet ss)
+            => Meos.OverrightFloatSpanset(d, ss.Ptr);
+
     }
 }

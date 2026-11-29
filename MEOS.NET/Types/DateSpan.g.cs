@@ -198,5 +198,14 @@ namespace MEOS.NET.Types
         public static Span? Make(DateOnly lower, DateOnly upper, bool lower_inc, bool upper_inc)
             => MEOSFactory.WrapSpan(Meos.DatespanMake(MEOSConvert.ToDateADT(lower), MEOSConvert.ToDateADT(upper), lower_inc, upper_inc));
 
+        public static SpanSet? Minus(DateOnly d, Span s)
+            => MEOSFactory.WrapSpanSet(Meos.MinusDateSpan(MEOSConvert.ToDateADT(d), s.Ptr));
+
+        public static bool Overafter(DateOnly d, Span s)
+            => Meos.OverafterDateSpan(MEOSConvert.ToDateADT(d), s.Ptr);
+
+        public static bool Overbefore(DateOnly d, Span s)
+            => Meos.OverbeforeDateSpan(MEOSConvert.ToDateADT(d), s.Ptr);
+
     }
 }

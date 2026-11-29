@@ -48,11 +48,12 @@ namespace MEOS.NET.Tests
         }
 
         [TestMethod]
-        public void ReflectedSubtractionIsCalledOnTheRightOperand()
+        public void SubtractionFromAValueIsAStaticOfTheClass()
         {
-            // sub_float_tfloat(10, temp) is 10 - temp, so it starts at 9; the
+            // sub_float_tfloat(10, temp) is 10 - temp, the static TFloat.Sub
+            // taking its operands in SQL order, so it starts at 9; the
             // left-receiver sub_tfloat_float(temp, 10) starts at -9.
-            Assert.AreEqual(9.0, ((TFloat)Rising().Rsub(10.0)!).StartValue());
+            Assert.AreEqual(9.0, ((TFloat)TFloat.Sub(10.0, Rising())!).StartValue());
             Assert.AreEqual(-9.0, ((TFloat)Rising().Sub(10.0)!).StartValue());
         }
 

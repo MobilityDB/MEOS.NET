@@ -926,15 +926,22 @@ class Generator:
 
         # The receiver is the parameter the method is called on: the first, or
         # the second for an operator the model reflects onto its right operand
-        # (`receiver: right`, `sub_float_tfloat` is `TFloat.Rsub`).
+        # (`receiver: right`). An operator the model makes static (`receiver:
+        # none`, an operation with no SQL commutator onto its right operand) has
+        # none and takes its operands in SQL order: `sub_float_tfloat` is the
+        # static `TFloat.Sub(double, TFloat)`, beside the instance `Sub` of its
+        # forward overloads.
         operator = entry.get("role") == "operator"
+        no_receiver = operator and entry.get("receiver") == "none"
         at = 1 if entry.get("receiver") == "right" else 0
         params = list(wrapper_params)
         static = True
         args: list[str] = []
+        if no_receiver:
+            pass
         # A class held by value receives its own value rather than a pointer
         # to it (#class_for_value).
-        if (len(params) > at
+        elif (len(params) > at
                 and (clean(c_by_name.get(params[at][1], "")) == f"{recv_ctype} *"
                      or (by_value and value_by_name.get(params[at][1]) == cls
                          and "*" not in c_by_name.get(params[at][1], "")))):

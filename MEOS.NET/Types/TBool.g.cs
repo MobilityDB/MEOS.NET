@@ -193,6 +193,12 @@ namespace MEOS.NET.Types
         public SpanSet? WhenTrue()
             => MEOSFactory.WrapSpanSet(Meos.TboolWhenTrue(this.Ptr));
 
+        public static int AlwaysEq(bool b, Temporal temp)
+            => Meos.AlwaysEqBoolTbool(b, temp.Ptr);
+
+        public static int AlwaysNe(bool b, Temporal temp)
+            => Meos.AlwaysNeBoolTbool(b, temp.Ptr);
+
         public static Temporal? AppendInstantAgg(TBool[] values, string interp, double maxdist, Interval maxt)
         {
             IntPtr _maxt = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
@@ -223,6 +229,12 @@ namespace MEOS.NET.Types
 
             return MEOSFactory.WrapTemporal(Meos.TemporalAppendFinalfn(_state));
         }
+
+        public static int EverEq(bool b, Temporal temp)
+            => Meos.EverEqBoolTbool(b, temp.Ptr);
+
+        public static int EverNe(bool b, Temporal temp)
+            => Meos.EverNeBoolTbool(b, temp.Ptr);
 
         public static Temporal? FromBaseTemp(bool b, Temporal temp)
             => MEOSFactory.WrapTemporal(Meos.TboolFromBaseTemp(b, temp.Ptr));

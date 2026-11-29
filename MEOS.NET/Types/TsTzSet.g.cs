@@ -213,5 +213,14 @@ namespace MEOS.NET.Types
             }
         }
 
+        public static Set? Minus(DateTime t, Set s)
+            => MEOSFactory.WrapSet(Meos.MinusTimestamptzSet(MEOSConvert.ToTimestampTz(t), s.Ptr));
+
+        public static bool Overafter(DateTime t, Set s)
+            => Meos.OverafterTimestamptzSet(MEOSConvert.ToTimestampTz(t), s.Ptr);
+
+        public static bool Overbefore(DateTime t, Set s)
+            => Meos.OverbeforeTimestamptzSet(MEOSConvert.ToTimestampTz(t), s.Ptr);
+
     }
 }

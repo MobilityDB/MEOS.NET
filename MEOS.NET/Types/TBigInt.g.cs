@@ -451,6 +451,24 @@ namespace MEOS.NET.Types
         public long[] Values()
             => Meos.TbigintValues(this.Ptr);
 
+        public static int AlwaysEq(long i, Temporal temp)
+            => Meos.AlwaysEqBigintTbigint(i, temp.Ptr);
+
+        public static int AlwaysGe(long i, Temporal temp)
+            => Meos.AlwaysGeBigintTbigint(i, temp.Ptr);
+
+        public static int AlwaysGt(long i, Temporal temp)
+            => Meos.AlwaysGtBigintTbigint(i, temp.Ptr);
+
+        public static int AlwaysLe(long i, Temporal temp)
+            => Meos.AlwaysLeBigintTbigint(i, temp.Ptr);
+
+        public static int AlwaysLt(long i, Temporal temp)
+            => Meos.AlwaysLtBigintTbigint(i, temp.Ptr);
+
+        public static int AlwaysNe(long i, Temporal temp)
+            => Meos.AlwaysNeBigintTbigint(i, temp.Ptr);
+
         public static Temporal? AppendInstantAgg(TBigInt[] values, string interp, double maxdist, Interval maxt)
         {
             IntPtr _maxt = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
@@ -482,6 +500,27 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TemporalAppendFinalfn(_state));
         }
 
+        public static Temporal? Div(long i, Temporal tnumber)
+            => MEOSFactory.WrapTemporal(Meos.DivBigintTbigint(i, tnumber.Ptr));
+
+        public static int EverEq(long i, Temporal temp)
+            => Meos.EverEqBigintTbigint(i, temp.Ptr);
+
+        public static int EverGe(long i, Temporal temp)
+            => Meos.EverGeBigintTbigint(i, temp.Ptr);
+
+        public static int EverGt(long i, Temporal temp)
+            => Meos.EverGtBigintTbigint(i, temp.Ptr);
+
+        public static int EverLe(long i, Temporal temp)
+            => Meos.EverLeBigintTbigint(i, temp.Ptr);
+
+        public static int EverLt(long i, Temporal temp)
+            => Meos.EverLtBigintTbigint(i, temp.Ptr);
+
+        public static int EverNe(long i, Temporal temp)
+            => Meos.EverNeBigintTbigint(i, temp.Ptr);
+
         public static Temporal? FromBaseTemp(long i, Temporal temp)
             => MEOSFactory.WrapTemporal(Meos.TbigintFromBaseTemp(i, temp.Ptr));
 
@@ -501,6 +540,9 @@ namespace MEOS.NET.Types
 
             return MEOSFactory.WrapTemporal(Meos.TemporalTaggFinalfn(_state));
         }
+
+        public static Temporal? Sub(long i, Temporal tnumber)
+            => MEOSFactory.WrapTemporal(Meos.SubBigintTbigint(i, tnumber.Ptr));
 
         public static Temporal? TAvg(TBigInt[] values)
         {

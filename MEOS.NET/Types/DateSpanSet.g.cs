@@ -214,5 +214,14 @@ namespace MEOS.NET.Types
         public static SpanSet? FromText(string str)
             => MEOSFactory.WrapSpanSet(Meos.DatespansetIn(str));
 
+        public static SpanSet? Minus(DateOnly d, SpanSet ss)
+            => MEOSFactory.WrapSpanSet(Meos.MinusDateSpanset(MEOSConvert.ToDateADT(d), ss.Ptr));
+
+        public static bool Overafter(DateOnly d, SpanSet ss)
+            => Meos.OverafterDateSpanset(MEOSConvert.ToDateADT(d), ss.Ptr);
+
+        public static bool Overbefore(DateOnly d, SpanSet ss)
+            => Meos.OverbeforeDateSpanset(MEOSConvert.ToDateADT(d), ss.Ptr);
+
     }
 }

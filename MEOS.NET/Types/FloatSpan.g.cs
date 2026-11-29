@@ -200,5 +200,11 @@ namespace MEOS.NET.Types
         public static Span? Make(double lower, double upper, bool lower_inc, bool upper_inc)
             => MEOSFactory.WrapSpan(Meos.FloatspanMake(lower, upper, lower_inc, upper_inc));
 
+        public static bool Overleft(double d, Span s)
+            => Meos.OverleftFloatSpan(d, s.Ptr);
+
+        public static bool Overright(double d, Span s)
+            => Meos.OverrightFloatSpan(d, s.Ptr);
+
     }
 }

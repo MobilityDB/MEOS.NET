@@ -211,6 +211,12 @@ namespace MEOS.NET.Types
         public S2Cell[] Values()
             => Array.ConvertAll(Meos.Ts2cellValues(this.Ptr), v => new S2Cell(v));
 
+        public static int AlwaysEq(S2Cell cell, Temporal temp)
+            => Meos.AlwaysEqS2cellTs2cell(cell.value, temp.Ptr);
+
+        public static int AlwaysNe(S2Cell cell, Temporal temp)
+            => Meos.AlwaysNeS2cellTs2cell(cell.value, temp.Ptr);
+
         public static Temporal? AppendInstantAgg(TS2Cell[] values, string interp, double maxdist, Interval maxt)
         {
             IntPtr _maxt = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
@@ -241,6 +247,12 @@ namespace MEOS.NET.Types
 
             return MEOSFactory.WrapTemporal(Meos.TemporalAppendFinalfn(_state));
         }
+
+        public static int EverEq(S2Cell cell, Temporal temp)
+            => Meos.EverEqS2cellTs2cell(cell.value, temp.Ptr);
+
+        public static int EverNe(S2Cell cell, Temporal temp)
+            => Meos.EverNeS2cellTs2cell(cell.value, temp.Ptr);
 
         public static Temporal? FromBaseTemp(S2Cell value, Temporal temp)
             => MEOSFactory.WrapTemporal(Meos.Ts2cellFromBaseTemp(value.value, temp.Ptr));
