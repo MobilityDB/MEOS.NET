@@ -109,7 +109,7 @@ namespace MEOS.NET.Types
         public Geo? Trajectory(bool unary_union)
             => MEOSFactory.WrapGeo(Meos.TpointTrajectory(this.Ptr, unary_union));
 
-        public Geo? Twcentroid()
+        public Geo? TwCentroid()
             => MEOSFactory.WrapGeo(Meos.TpointTwcentroid(this.Ptr));
 
         public new static Temporal? FromBaseTemp(Geo gs, Temporal temp)

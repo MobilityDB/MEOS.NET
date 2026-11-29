@@ -291,7 +291,7 @@ namespace MEOS.NET.Types
         public Temporal? Sub(TBigInt tnumber2)
             => MEOSFactory.WrapTemporal(Meos.SubTnumberTnumber(this.Ptr, tnumber2.Ptr));
 
-        public Temporal? Tdistance(TBigInt temp2)
+        public Temporal? TDistance(TBigInt temp2)
             => MEOSFactory.WrapTemporal(Meos.TdistanceTnumberTnumber(this.Ptr, temp2.Ptr));
 
         public Temporal? Teq(long i)

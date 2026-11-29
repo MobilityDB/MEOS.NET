@@ -14,7 +14,7 @@ namespace MEOS.NET.Types
     {
         internal RaQuet(IntPtr ptr) : base(ptr) { }
 
-        public string AsCoveragejson()
+        public string AsCoverageJSON()
             => Meos.RaquetAsCoveragejson(this.Ptr);
 
         public string AsHexWKB(byte variant)
@@ -41,10 +41,10 @@ namespace MEOS.NET.Types
             }
         }
 
-        public bool BandHasNodataValue()
+        public bool BandHasNoDataValue()
             => Meos.RaquetBandHasNodataValue(this.Ptr);
 
-        public double? BandNodataValue()
+        public double? BandNoDataValue()
         {
             IntPtr _result = Marshal.AllocHGlobal(8);
             try

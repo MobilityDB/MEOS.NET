@@ -291,10 +291,10 @@ namespace MEOS.NET.Types
         public Temporal? Sub(TInt tnumber2)
             => MEOSFactory.WrapTemporal(Meos.SubTnumberTnumber(this.Ptr, tnumber2.Ptr));
 
-        public Temporal? Tdistance(int i)
+        public Temporal? TDistance(int i)
             => MEOSFactory.WrapTemporal(Meos.TdistanceTintInt(this.Ptr, i));
 
-        public Temporal? Tdistance(TInt temp2)
+        public Temporal? TDistance(TInt temp2)
             => MEOSFactory.WrapTemporal(Meos.TdistanceTnumberTnumber(this.Ptr, temp2.Ptr));
 
         public Temporal? Teq(int i)

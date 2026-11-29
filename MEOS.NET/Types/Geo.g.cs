@@ -18,17 +18,17 @@ namespace MEOS.NET.Types
         public override string ToString()
             => this.AsText(15);
 
-        public int Adisjoint(TGeo temp)
+        public int ADisjoint(TGeo temp)
             => Meos.AdisjointGeoTgeo(this.Ptr, temp.Ptr);
 
-        public int Adwithin(TGeo temp, double dist, bool spheroid)
+        public int ADwithin(TGeo temp, double dist, bool spheroid)
             => Meos.AdwithinGeoTgeo(this.Ptr, temp.Ptr, dist, spheroid);
+
+        public int AIntersects(TGeo temp)
+            => Meos.AintersectsGeoTgeo(this.Ptr, temp.Ptr);
 
         public Geo? Affine(double a, double b, double c, double d, double e, double f, double g, double h, double i, double xoff, double yoff, double zoff)
             => MEOSFactory.WrapGeo(Meos.GeoAffine(this.Ptr, a, b, c, d, e, f, g, h, i, xoff, yoff, zoff));
-
-        public int Aintersects(TGeo temp)
-            => Meos.AintersectsGeoTgeo(this.Ptr, temp.Ptr);
 
         public int AlwaysEq(TGeo temp)
             => Meos.AlwaysEqGeoTgeo(this.Ptr, temp.Ptr);
@@ -129,13 +129,13 @@ namespace MEOS.NET.Types
         public double Distance(Geo gs2, bool spheroid)
             => Meos.GeoDistance(this.Ptr, gs2.Ptr, spheroid);
 
-        public int Edisjoint(TGeo temp)
+        public int EDisjoint(TGeo temp)
             => Meos.EdisjointGeoTgeo(this.Ptr, temp.Ptr);
 
-        public int Edwithin(TSpatial temp, double dist, bool spheroid)
+        public int EDwithin(TSpatial temp, double dist, bool spheroid)
             => Meos.EdwithinGeoTgeo(this.Ptr, temp.Ptr, dist, spheroid);
 
-        public int Eintersects(TSpatial temp)
+        public int EIntersects(TSpatial temp)
             => Meos.EintersectsGeoTgeo(this.Ptr, temp.Ptr);
 
         public int Equals(Geo gs2)
@@ -234,7 +234,7 @@ namespace MEOS.NET.Types
         public Geo? SetSRID(int srid)
             => MEOSFactory.WrapGeo(Meos.GeoSetSrid(this.Ptr, srid));
 
-        public Geo? Shortestline(Geo gs2, bool spheroid)
+        public Geo? ShortestLine(Geo gs2, bool spheroid)
             => MEOSFactory.WrapGeo(Meos.GeoShortestline(this.Ptr, gs2.Ptr, spheroid));
 
         public STBox?[] SplitEachNStboxes(int elem_count)
@@ -246,20 +246,20 @@ namespace MEOS.NET.Types
         public STBox?[] Stboxes()
             => MEOSFactory.WrapSTBoxArray(Meos.GeoStboxes(this.Ptr));
 
-        public Temporal? Tdisjoint(TGeo temp)
+        public Temporal? TDisjoint(TGeo temp)
             => MEOSFactory.WrapTemporal(Meos.TdisjointGeoTgeo(this.Ptr, temp.Ptr));
 
-        public Temporal? Tdwithin(TGeo temp, double dist, bool spheroid)
+        public Temporal? TDwithin(TGeo temp, double dist, bool spheroid)
             => MEOSFactory.WrapTemporal(Meos.TdwithinGeoTgeo(this.Ptr, temp.Ptr, dist, spheroid));
+
+        public Temporal? TIntersects(TGeo temp)
+            => MEOSFactory.WrapTemporal(Meos.TintersectsGeoTgeo(this.Ptr, temp.Ptr));
 
         public Temporal? Teq(TGeo temp)
             => MEOSFactory.WrapTemporal(Meos.TeqGeoTgeo(this.Ptr, temp.Ptr));
 
         public STBox? TimestamptzToStbox(DateTime t)
             => MEOSFactory.WrapSTBox(Meos.GeoTimestamptzToStbox(this.Ptr, MEOSConvert.ToTimestampTz(t)));
-
-        public Temporal? Tintersects(TGeo temp)
-            => MEOSFactory.WrapTemporal(Meos.TintersectsGeoTgeo(this.Ptr, temp.Ptr));
 
         public Temporal? Tne(TGeo temp)
             => MEOSFactory.WrapTemporal(Meos.TneGeoTgeo(this.Ptr, temp.Ptr));
@@ -306,7 +306,7 @@ namespace MEOS.NET.Types
         public Set? Union(GeoSet s)
             => MEOSFactory.WrapSet(Meos.UnionGeoSet(this.Ptr, s.Ptr));
 
-        public static uint[] ClusterDbscan(Geo[] geoms, double tolerance, int minpoints)
+        public static uint[] ClusterDBSCAN(Geo[] geoms, double tolerance, int minpoints)
         {
             IntPtr[] _geomsValues = new IntPtr[geoms.Length];
             for (int i = 0; i < geoms.Length; i++)
@@ -344,7 +344,7 @@ namespace MEOS.NET.Types
             }
         }
 
-        public static int[] ClusterKmeans(Geo[] geoms, uint k)
+        public static int[] ClusterKMeans(Geo[] geoms, uint k)
         {
             IntPtr[] _geomsValues = new IntPtr[geoms.Length];
             for (int i = 0; i < geoms.Length; i++)

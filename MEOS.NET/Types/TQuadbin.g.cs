@@ -60,16 +60,16 @@ namespace MEOS.NET.Types
         public bool Contains(TQuadbin temp2)
             => Meos.ContainsTspatialTspatial(this.Ptr, temp2.Ptr);
 
-        public int Edwithin(Geometry gs, double dist, bool spheroid)
+        public int EDwithin(Geometry gs, double dist, bool spheroid)
             => Meos.EdwithinTgeoGeo(this.Ptr, gs.Ptr, dist, spheroid);
 
-        public int Edwithin(TQuadbin temp2, double dist, bool spheroid)
+        public int EDwithin(TQuadbin temp2, double dist, bool spheroid)
             => Meos.EdwithinTgeoTgeo(this.Ptr, temp2.Ptr, dist, spheroid);
 
-        public int Eintersects(Geometry gs)
+        public int EIntersects(Geometry gs)
             => Meos.EintersectsTgeoGeo(this.Ptr, gs.Ptr);
 
-        public int Eintersects(TQuadbin temp2)
+        public int EIntersects(TQuadbin temp2)
             => Meos.EintersectsTgeoTgeo(this.Ptr, temp2.Ptr);
 
         public Quadbin EndValue()

@@ -163,10 +163,10 @@ namespace MEOS.NET.Types
         public Interval? Duration(bool boundspan)
             => MEOSConvert.ToStruct<Interval>(Meos.TemporalDuration(this.Ptr, boundspan));
 
-        public double DyntimewarpDistance(Temporal temp2, bool spheroid)
+        public double DynTimeWarpDistance(Temporal temp2, bool spheroid)
             => Meos.TemporalDyntimewarpDistance(this.Ptr, temp2.Ptr, spheroid);
 
-        public Match[] DyntimewarpPath(Temporal temp2, bool spheroid)
+        public Match[] DynTimeWarpPath(Temporal temp2, bool spheroid)
             => MEOSConvert.ToStructArray<Match>(Meos.TemporalDyntimewarpPath(this.Ptr, temp2.Ptr, spheroid));
 
         public Temporal? EndInstant()

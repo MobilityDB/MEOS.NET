@@ -42,7 +42,7 @@ namespace MEOS.NET.Types
         public int AlwaysOverlaps(STBox box)
             => Meos.AlwaysOverlapsTposechainStbox(this.Ptr, box.Ptr);
 
-        public string AsGeopose(int precision)
+        public string AsGeoPose(int precision)
             => Meos.TposechainAsGeopose(this.Ptr, precision);
 
         public Temporal? AtStbox(STBox box, bool border_inc)
@@ -66,22 +66,22 @@ namespace MEOS.NET.Types
         public bool Contains(TPoseChain temp2)
             => Meos.ContainsTspatialTspatial(this.Ptr, temp2.Ptr);
 
-        public int Edwithin(Geography gs, double dist, bool spheroid)
+        public int EDwithin(Geography gs, double dist, bool spheroid)
             => Meos.EdwithinTgeoGeo(this.Ptr, gs.Ptr, dist, spheroid);
 
-        public int Edwithin(Geometry gs, double dist, bool spheroid)
+        public int EDwithin(Geometry gs, double dist, bool spheroid)
             => Meos.EdwithinTgeoGeo(this.Ptr, gs.Ptr, dist, spheroid);
 
-        public int Edwithin(TPoseChain temp2, double dist, bool spheroid)
+        public int EDwithin(TPoseChain temp2, double dist, bool spheroid)
             => Meos.EdwithinTgeoTgeo(this.Ptr, temp2.Ptr, dist, spheroid);
 
-        public int Eintersects(Geography gs)
+        public int EIntersects(Geography gs)
             => Meos.EintersectsTgeoGeo(this.Ptr, gs.Ptr);
 
-        public int Eintersects(Geometry gs)
+        public int EIntersects(Geometry gs)
             => Meos.EintersectsTgeoGeo(this.Ptr, gs.Ptr);
 
-        public int Eintersects(TPoseChain temp2)
+        public int EIntersects(TPoseChain temp2)
             => Meos.EintersectsTgeoTgeo(this.Ptr, temp2.Ptr);
 
         public PoseChain? EndValue()
@@ -195,37 +195,37 @@ namespace MEOS.NET.Types
         public bool Same(TPoseChain temp2)
             => Meos.SameTspatialTspatial(this.Ptr, temp2.Ptr);
 
-        public Geo? Shortestline(Geo gs)
+        public Geo? ShortestLine(Geo gs)
             => MEOSFactory.WrapGeo(Meos.ShortestlineTposechainGeo(this.Ptr, gs.Ptr));
 
-        public Geo? Shortestline(PoseChain pc)
+        public Geo? ShortestLine(PoseChain pc)
             => MEOSFactory.WrapGeo(Meos.ShortestlineTposechainPosechain(this.Ptr, pc.Ptr));
 
-        public Geo? Shortestline(TPoseChain temp2)
+        public Geo? ShortestLine(TPoseChain temp2)
             => MEOSFactory.WrapGeo(Meos.ShortestlineTposechainTposechain(this.Ptr, temp2.Ptr));
 
-        public Geo? Shortestline(Geography gs)
+        public Geo? ShortestLine(Geography gs)
             => MEOSFactory.WrapGeo(Meos.ShortestlineTposechainGeo(this.Ptr, gs.Ptr));
 
-        public Geo? Shortestline(Geometry gs)
+        public Geo? ShortestLine(Geometry gs)
             => MEOSFactory.WrapGeo(Meos.ShortestlineTposechainGeo(this.Ptr, gs.Ptr));
 
         public PoseChain? StartValue()
             => MEOSFactory.WrapPoseChain(Meos.TposechainStartValue(this.Ptr));
 
-        public Temporal? Tdistance(Geo gs)
+        public Temporal? TDistance(Geo gs)
             => MEOSFactory.WrapTemporal(Meos.TdistanceTposechainGeo(this.Ptr, gs.Ptr));
 
-        public Temporal? Tdistance(PoseChain pc)
+        public Temporal? TDistance(PoseChain pc)
             => MEOSFactory.WrapTemporal(Meos.TdistanceTposechainPosechain(this.Ptr, pc.Ptr));
 
-        public Temporal? Tdistance(TPoseChain temp2)
+        public Temporal? TDistance(TPoseChain temp2)
             => MEOSFactory.WrapTemporal(Meos.TdistanceTposechainTposechain(this.Ptr, temp2.Ptr));
 
-        public Temporal? Tdistance(Geography gs)
+        public Temporal? TDistance(Geography gs)
             => MEOSFactory.WrapTemporal(Meos.TdistanceTposechainGeo(this.Ptr, gs.Ptr));
 
-        public Temporal? Tdistance(Geometry gs)
+        public Temporal? TDistance(Geometry gs)
             => MEOSFactory.WrapTemporal(Meos.TdistanceTposechainGeo(this.Ptr, gs.Ptr));
 
         public Temporal? Teq(PoseChain posechain)
@@ -341,7 +341,7 @@ namespace MEOS.NET.Types
         public static Temporal? FromEWKT(string str)
             => TPoseChain.FromText(str);
 
-        public static Temporal? FromGeopose(string json)
+        public static Temporal? FromGeoPose(string json)
             => MEOSFactory.WrapTemporal(Meos.TposechainFromGeopose(json));
 
         public static Temporal? FromHexEWKB(string hexwkb)

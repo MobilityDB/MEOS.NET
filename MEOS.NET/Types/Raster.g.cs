@@ -26,7 +26,7 @@ namespace MEOS.NET.Types
         public Raster? AddBandRaster(Raster fromrast, int fromband, int toindex)
             => MEOSFactory.WrapRaster(Meos.RasterAddBandRaster(this.Ptr, fromrast.Ptr, fromband, toindex));
 
-        public string AsCoveragejson()
+        public string AsCoverageJSON()
             => Meos.RasterAsCoveragejson(this.Ptr);
 
         public byte[]? AsGdal(string format, Text[] options, int srid)
@@ -61,7 +61,7 @@ namespace MEOS.NET.Types
         public string AsHexWKB(byte variant)
             => Meos.RasterAsHexwkb(this.Ptr, variant);
 
-        public byte[]? AsJpeg(Text[] options)
+        public byte[]? AsJPEG(Text[] options)
         {
             IntPtr[] _optionsValues = new IntPtr[options.Length];
             for (int i = 0; i < options.Length; i++)
@@ -90,7 +90,7 @@ namespace MEOS.NET.Types
             }
         }
 
-        public byte[]? AsPng(Text[] options)
+        public byte[]? AsPNG(Text[] options)
         {
             IntPtr[] _optionsValues = new IntPtr[options.Length];
             for (int i = 0; i < options.Length; i++)
@@ -119,7 +119,7 @@ namespace MEOS.NET.Types
             }
         }
 
-        public byte[]? AsTiff(Text[] options, int srid)
+        public byte[]? AsTIFF(Text[] options, int srid)
         {
             IntPtr[] _optionsValues = new IntPtr[options.Length];
             for (int i = 0; i < options.Length; i++)
@@ -169,10 +169,10 @@ namespace MEOS.NET.Types
             }
         }
 
-        public bool BandHasNodataValue(int band)
+        public bool BandHasNoDataValue(int band)
             => Meos.RasterBandHasNodataValue(this.Ptr, band);
 
-        public double? BandNodataValue(int band)
+        public double? BandNoDataValue(int band)
         {
             IntPtr _result = Marshal.AllocHGlobal(8);
             try
@@ -278,23 +278,23 @@ namespace MEOS.NET.Types
         public Pixel[] PixelAsPoints(int band, bool exclude_nodata)
             => Pixel.FromAnswer(Meos.RasterPixelAsPoints(this.Ptr, band, exclude_nodata), (array, count) => Meos.PixelArrFree(array, count));
 
-        public Raster? Radd(double d)
+        public Raster? RAdd(double d)
             => MEOSFactory.WrapRaster(Meos.AddFloatRaster(d, this.Ptr));
 
-        public Raster? Rdiv(double d)
+        public Raster? RDiv(double d)
             => MEOSFactory.WrapRaster(Meos.DivFloatRaster(d, this.Ptr));
+
+        public Raster? RMul(double d)
+            => MEOSFactory.WrapRaster(Meos.MulFloatRaster(d, this.Ptr));
+
+        public Raster? RSub(double d)
+            => MEOSFactory.WrapRaster(Meos.SubFloatRaster(d, this.Ptr));
 
         public Raster? Reclass(int band, string expr, string pixeltype, bool has_nodata, double nodataval)
             => MEOSFactory.WrapRaster(Meos.RasterReclass(this.Ptr, band, expr, pixeltype, has_nodata, nodataval));
 
         public Raster? Rescale(double scale_x, double scale_y, string algorithm, double max_err)
             => MEOSFactory.WrapRaster(Meos.RasterRescale(this.Ptr, scale_x, scale_y, algorithm, max_err));
-
-        public Raster? Rmul(double d)
-            => MEOSFactory.WrapRaster(Meos.MulFloatRaster(d, this.Ptr));
-
-        public Raster? Rsub(double d)
-            => MEOSFactory.WrapRaster(Meos.SubFloatRaster(d, this.Ptr));
 
         public int SRID()
             => Meos.RasterSrid(this.Ptr);

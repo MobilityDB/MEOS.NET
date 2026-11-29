@@ -42,7 +42,7 @@ namespace MEOS.NET.Types
         public static Pcschema? Get(uint pcid)
             => MEOSFactory.WrapPcschema(Meos.MeosPcSchema(pcid));
 
-        public static int Ndims(uint pcid)
+        public static int NDims(uint pcid)
             => Meos.MeosPcSchemaNdims(pcid);
 
         public static void Register(uint pcid, Pcschema schema)

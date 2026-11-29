@@ -18,35 +18,38 @@ namespace MEOS.NET.Types
         public override string ToString()
             => this.AsText(15);
 
-        public bool Above(TRGeometry temp2)
-            => Meos.AboveTspatialTspatial(this.Ptr, temp2.Ptr);
-
-        public int Acovers(Geometry gs)
+        public int ACovers(Geometry gs)
             => Meos.AcoversTrgeometryGeo(this.Ptr, gs.Ptr);
 
-        public int Adisjoint(Geometry gs)
+        public int ADisjoint(Geometry gs)
             => Meos.AdisjointTrgeometryGeo(this.Ptr, gs.Ptr);
 
-        public int Adisjoint(TRGeometry temp2)
+        public int ADisjoint(TRGeometry temp2)
             => Meos.AdisjointTrgeometryTrgeometry(this.Ptr, temp2.Ptr);
+
+        public int ADwithin(Geometry gs, double dist)
+            => Meos.AdwithinTrgeometryGeo(this.Ptr, gs.Ptr, dist);
+
+        public int ADwithin(TRGeometry temp2, double dist)
+            => Meos.AdwithinTrgeometryTrgeometry(this.Ptr, temp2.Ptr, dist);
+
+        public int AIntersects(Geometry gs)
+            => Meos.AintersectsTrgeometryGeo(this.Ptr, gs.Ptr);
+
+        public int AIntersects(TRGeometry temp2)
+            => Meos.AintersectsTrgeometryTrgeometry(this.Ptr, temp2.Ptr);
+
+        public int ATouches(Geometry gs)
+            => Meos.AtouchesTrgeometryGeo(this.Ptr, gs.Ptr);
+
+        public bool Above(TRGeometry temp2)
+            => Meos.AboveTspatialTspatial(this.Ptr, temp2.Ptr);
 
         public bool Adjacent(TRGeometry temp2)
             => Meos.AdjacentTspatialTspatial(this.Ptr, temp2.Ptr);
 
-        public int Adwithin(Geometry gs, double dist)
-            => Meos.AdwithinTrgeometryGeo(this.Ptr, gs.Ptr, dist);
-
-        public int Adwithin(TRGeometry temp2, double dist)
-            => Meos.AdwithinTrgeometryTrgeometry(this.Ptr, temp2.Ptr, dist);
-
         public bool After(TRGeometry temp2)
             => Meos.AfterTspatialTspatial(this.Ptr, temp2.Ptr);
-
-        public int Aintersects(Geometry gs)
-            => Meos.AintersectsTrgeometryGeo(this.Ptr, gs.Ptr);
-
-        public int Aintersects(TRGeometry temp2)
-            => Meos.AintersectsTrgeometryTrgeometry(this.Ptr, temp2.Ptr);
 
         public int AlwaysEq(Geometry gs)
             => Meos.AlwaysEqTrgeometryGeo(this.Ptr, gs.Ptr);
@@ -90,9 +93,6 @@ namespace MEOS.NET.Types
         public Temporal? AtValue(Pose pose)
             => MEOSFactory.WrapTemporal(Meos.TrgeometryAtValue(this.Ptr, pose.Ptr));
 
-        public int Atouches(Geometry gs)
-            => Meos.AtouchesTrgeometryGeo(this.Ptr, gs.Ptr);
-
         public bool Back(TRGeometry temp2)
             => Meos.BackTspatialTspatial(this.Ptr, temp2.Ptr);
 
@@ -120,32 +120,32 @@ namespace MEOS.NET.Types
         public Temporal? CumulativeLength()
             => MEOSFactory.WrapTemporal(Meos.TrgeometryCumulativeLength(this.Ptr));
 
-        public int Ecovers(Geometry gs)
+        public int ECovers(Geometry gs)
             => Meos.EcoversTrgeometryGeo(this.Ptr, gs.Ptr);
 
-        public int Edisjoint(Geometry gs)
+        public int EDisjoint(Geometry gs)
             => Meos.EdisjointTrgeometryGeo(this.Ptr, gs.Ptr);
 
-        public int Edisjoint(TRGeometry temp2)
+        public int EDisjoint(TRGeometry temp2)
             => Meos.EdisjointTrgeometryTrgeometry(this.Ptr, temp2.Ptr);
 
-        public int Edwithin(Geometry gs, double dist)
+        public int EDwithin(Geometry gs, double dist)
             => Meos.EdwithinTrgeometryGeo(this.Ptr, gs.Ptr, dist);
 
-        public int Edwithin(TRGeometry temp2, double dist)
+        public int EDwithin(TRGeometry temp2, double dist)
             => Meos.EdwithinTrgeometryTrgeometry(this.Ptr, temp2.Ptr, dist);
 
-        public int Eintersects(Geometry gs)
+        public int EIntersects(Geometry gs)
             => Meos.EintersectsTrgeometryGeo(this.Ptr, gs.Ptr);
 
-        public int Eintersects(TRGeometry temp2)
+        public int EIntersects(TRGeometry temp2)
             => Meos.EintersectsTrgeometryTrgeometry(this.Ptr, temp2.Ptr);
+
+        public int ETouches(Geometry gs)
+            => Meos.EtouchesTrgeometryGeo(this.Ptr, gs.Ptr);
 
         public Geo? EndValue()
             => MEOSFactory.WrapGeo(Meos.TrgeometryEndValue(this.Ptr));
-
-        public int Etouches(Geometry gs)
-            => Meos.EtouchesTrgeometryGeo(this.Ptr, gs.Ptr);
 
         public int EverEq(Geometry gs)
             => Meos.EverEqTrgeometryGeo(this.Ptr, gs.Ptr);
@@ -162,7 +162,7 @@ namespace MEOS.NET.Types
         public int EverOverlaps(STBox box)
             => Meos.EverOverlapsTrgeometryStbox(this.Ptr, box.Ptr);
 
-        public Temporal? Force2d()
+        public Temporal? Force2D()
             => MEOSFactory.WrapTemporal(Meos.TrgeometryForce2d(this.Ptr));
 
         public bool Front(TRGeometry temp2)
@@ -270,13 +270,13 @@ namespace MEOS.NET.Types
         public bool Same(TRGeometry temp2)
             => Meos.SameTspatialTspatial(this.Ptr, temp2.Ptr);
 
-        public Geo? Shortestline(Geometry gs)
+        public Geo? ShortestLine(Geometry gs)
             => MEOSFactory.WrapGeo(Meos.ShortestlineTrgeometryGeo(this.Ptr, gs.Ptr));
 
-        public Geo? Shortestline(TGeomPoint temp2)
+        public Geo? ShortestLine(TGeomPoint temp2)
             => MEOSFactory.WrapGeo(Meos.ShortestlineTrgeometryTpoint(this.Ptr, temp2.Ptr));
 
-        public Geo? Shortestline(TRGeometry temp2)
+        public Geo? ShortestLine(TRGeometry temp2)
             => MEOSFactory.WrapGeo(Meos.ShortestlineTrgeometryTrgeometry(this.Ptr, temp2.Ptr));
 
         public STBox?[] SpaceBoxes(double xsize, double ysize, double zsize, Geo sorigin, bool bitmatrix, bool border_inc)
@@ -314,26 +314,32 @@ namespace MEOS.NET.Types
         public STBox?[] Stboxes()
             => MEOSFactory.WrapSTBoxArray(Meos.TrgeometryStboxes(this.Ptr));
 
-        public Temporal? Tdisjoint(Geometry gs)
+        public Temporal? TDisjoint(Geometry gs)
             => MEOSFactory.WrapTemporal(Meos.TdisjointTrgeometryGeo(this.Ptr, gs.Ptr));
 
-        public Temporal? Tdisjoint(TRGeometry temp2)
+        public Temporal? TDisjoint(TRGeometry temp2)
             => MEOSFactory.WrapTemporal(Meos.TdisjointTrgeometryTrgeometry(this.Ptr, temp2.Ptr));
 
-        public Temporal? Tdistance(Geometry gs)
+        public Temporal? TDistance(Geometry gs)
             => MEOSFactory.WrapTemporal(Meos.TdistanceTrgeometryGeo(this.Ptr, gs.Ptr));
 
-        public Temporal? Tdistance(TGeomPoint temp2)
+        public Temporal? TDistance(TGeomPoint temp2)
             => MEOSFactory.WrapTemporal(Meos.TdistanceTrgeometryTpoint(this.Ptr, temp2.Ptr));
 
-        public Temporal? Tdistance(TRGeometry temp2)
+        public Temporal? TDistance(TRGeometry temp2)
             => MEOSFactory.WrapTemporal(Meos.TdistanceTrgeometryTrgeometry(this.Ptr, temp2.Ptr));
 
-        public Temporal? Tdwithin(Geometry gs, double dist)
+        public Temporal? TDwithin(Geometry gs, double dist)
             => MEOSFactory.WrapTemporal(Meos.TdwithinTrgeometryGeo(this.Ptr, gs.Ptr, dist));
 
-        public Temporal? Tdwithin(TRGeometry temp2, double dist)
+        public Temporal? TDwithin(TRGeometry temp2, double dist)
             => MEOSFactory.WrapTemporal(Meos.TdwithinTrgeometryTrgeometry(this.Ptr, temp2.Ptr, dist));
+
+        public Temporal? TIntersects(Geometry gs)
+            => MEOSFactory.WrapTemporal(Meos.TintersectsTrgeometryGeo(this.Ptr, gs.Ptr));
+
+        public Temporal? TIntersects(TRGeometry temp2)
+            => MEOSFactory.WrapTemporal(Meos.TintersectsTrgeometryTrgeometry(this.Ptr, temp2.Ptr));
 
         public Temporal? Teq(Geometry gs)
             => MEOSFactory.WrapTemporal(Meos.TeqTrgeometryGeo(this.Ptr, gs.Ptr));
@@ -354,12 +360,6 @@ namespace MEOS.NET.Types
                 Marshal.FreeHGlobal(_duration);
             }
         }
-
-        public Temporal? Tintersects(Geometry gs)
-            => MEOSFactory.WrapTemporal(Meos.TintersectsTrgeometryGeo(this.Ptr, gs.Ptr));
-
-        public Temporal? Tintersects(TRGeometry temp2)
-            => MEOSFactory.WrapTemporal(Meos.TintersectsTrgeometryTrgeometry(this.Ptr, temp2.Ptr));
 
         public Temporal? Tne(Geometry gs)
             => MEOSFactory.WrapTemporal(Meos.TneTrgeometryGeo(this.Ptr, gs.Ptr));
@@ -388,7 +388,7 @@ namespace MEOS.NET.Types
         public Geo? TraversedArea(bool unary_union)
             => MEOSFactory.WrapGeo(Meos.TrgeometryTraversedArea(this.Ptr, unary_union));
 
-        public Geo? Twcentroid()
+        public Geo? TwCentroid()
             => MEOSFactory.WrapGeo(Meos.TrgeometryTwcentroid(this.Ptr));
 
         public (SpanSet?[], Geo?[]) Unnest()

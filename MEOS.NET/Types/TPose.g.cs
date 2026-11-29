@@ -51,16 +51,16 @@ namespace MEOS.NET.Types
         public Temporal? ApplyGeo(Geo body)
             => MEOSFactory.WrapTemporal(Meos.TposeApplyGeo(this.Ptr, body.Ptr));
 
-        public string AsGeopose(int conformance, int precision)
+        public string AsGeoPose(int conformance, int precision)
             => Meos.TposeAsGeopose(this.Ptr, conformance, precision);
 
-        public string AsGeoposeStream(int precision)
+        public string AsGeoPoseStream(int precision)
             => Meos.TposeAsGeoposeStream(this.Ptr, precision);
 
-        public string AsGeoposeStreamElement(Temporal inst, int precision)
+        public string AsGeoPoseStreamElement(Temporal inst, int precision)
             => Meos.TposeAsGeoposeStreamElement(this.Ptr, inst.Ptr, precision);
 
-        public string AsGeoposeStreamHeader(int precision)
+        public string AsGeoPoseStreamHeader(int precision)
             => Meos.TposeAsGeoposeStreamHeader(this.Ptr, precision);
 
         public Temporal? AtElevation(Span s)
@@ -96,22 +96,22 @@ namespace MEOS.NET.Types
         public bool Contains(TPose temp2)
             => Meos.ContainsTspatialTspatial(this.Ptr, temp2.Ptr);
 
-        public int Edwithin(Geography gs, double dist, bool spheroid)
+        public int EDwithin(Geography gs, double dist, bool spheroid)
             => Meos.EdwithinTgeoGeo(this.Ptr, gs.Ptr, dist, spheroid);
 
-        public int Edwithin(Geometry gs, double dist, bool spheroid)
+        public int EDwithin(Geometry gs, double dist, bool spheroid)
             => Meos.EdwithinTgeoGeo(this.Ptr, gs.Ptr, dist, spheroid);
 
-        public int Edwithin(TPose temp2, double dist, bool spheroid)
+        public int EDwithin(TPose temp2, double dist, bool spheroid)
             => Meos.EdwithinTgeoTgeo(this.Ptr, temp2.Ptr, dist, spheroid);
 
-        public int Eintersects(Geography gs)
+        public int EIntersects(Geography gs)
             => Meos.EintersectsTgeoGeo(this.Ptr, gs.Ptr);
 
-        public int Eintersects(Geometry gs)
+        public int EIntersects(Geometry gs)
             => Meos.EintersectsTgeoGeo(this.Ptr, gs.Ptr);
 
-        public int Eintersects(TPose temp2)
+        public int EIntersects(TPose temp2)
             => Meos.EintersectsTgeoTgeo(this.Ptr, temp2.Ptr);
 
         public Pose? EndValue()
@@ -135,7 +135,7 @@ namespace MEOS.NET.Types
         public int EverOverlaps(TPose temp2)
             => Meos.EverOverlapsTposeTpose(this.Ptr, temp2.Ptr);
 
-        public Temporal? Force2d()
+        public Temporal? Force2D()
             => MEOSFactory.WrapTemporal(Meos.TposeForce2d(this.Ptr));
 
         public bool Front(TPose temp2)
@@ -249,19 +249,19 @@ namespace MEOS.NET.Types
         public bool Same(TPose temp2)
             => Meos.SameTspatialTspatial(this.Ptr, temp2.Ptr);
 
-        public Geo? Shortestline(Geo gs)
+        public Geo? ShortestLine(Geo gs)
             => MEOSFactory.WrapGeo(Meos.ShortestlineTposeGeo(this.Ptr, gs.Ptr));
 
-        public Geo? Shortestline(Pose pose)
+        public Geo? ShortestLine(Pose pose)
             => MEOSFactory.WrapGeo(Meos.ShortestlineTposePose(this.Ptr, pose.Ptr));
 
-        public Geo? Shortestline(TPose temp2)
+        public Geo? ShortestLine(TPose temp2)
             => MEOSFactory.WrapGeo(Meos.ShortestlineTposeTpose(this.Ptr, temp2.Ptr));
 
-        public Geo? Shortestline(Geography gs)
+        public Geo? ShortestLine(Geography gs)
             => MEOSFactory.WrapGeo(Meos.ShortestlineTposeGeo(this.Ptr, gs.Ptr));
 
-        public Geo? Shortestline(Geometry gs)
+        public Geo? ShortestLine(Geometry gs)
             => MEOSFactory.WrapGeo(Meos.ShortestlineTposeGeo(this.Ptr, gs.Ptr));
 
         public Temporal? Speed()
@@ -270,19 +270,19 @@ namespace MEOS.NET.Types
         public Pose? StartValue()
             => MEOSFactory.WrapPose(Meos.TposeStartValue(this.Ptr));
 
-        public Temporal? Tdistance(Pose pose)
+        public Temporal? TDistance(Pose pose)
             => MEOSFactory.WrapTemporal(Meos.TdistanceTposePose(this.Ptr, pose.Ptr));
 
-        public Temporal? Tdistance(Geo gs)
+        public Temporal? TDistance(Geo gs)
             => MEOSFactory.WrapTemporal(Meos.TdistanceTposeGeo(this.Ptr, gs.Ptr));
 
-        public Temporal? Tdistance(TPose temp2)
+        public Temporal? TDistance(TPose temp2)
             => MEOSFactory.WrapTemporal(Meos.TdistanceTposeTpose(this.Ptr, temp2.Ptr));
 
-        public Temporal? Tdistance(Geography gs)
+        public Temporal? TDistance(Geography gs)
             => MEOSFactory.WrapTemporal(Meos.TdistanceTposeGeo(this.Ptr, gs.Ptr));
 
-        public Temporal? Tdistance(Geometry gs)
+        public Temporal? TDistance(Geometry gs)
             => MEOSFactory.WrapTemporal(Meos.TdistanceTposeGeo(this.Ptr, gs.Ptr));
 
         public Temporal? Teq(Pose pose)
@@ -404,7 +404,7 @@ namespace MEOS.NET.Types
         public static Temporal? FromEWKT(string str)
             => TPose.FromText(str);
 
-        public static Temporal? FromGeopose(string json)
+        public static Temporal? FromGeoPose(string json)
             => MEOSFactory.WrapTemporal(Meos.TposeFromGeopose(json));
 
         public static Temporal? FromHexEWKB(string hexwkb)

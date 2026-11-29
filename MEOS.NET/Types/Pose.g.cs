@@ -54,7 +54,7 @@ namespace MEOS.NET.Types
         public string AsEWKT(int maxdd)
             => Meos.PoseAsEwkt(this.Ptr, maxdd);
 
-        public string AsGeopose(int conformance, int precision)
+        public string AsGeoPose(int conformance, int precision)
             => Meos.PoseAsGeopose(this.Ptr, conformance, precision);
 
         public string AsHexEWKB(byte variant)
@@ -228,7 +228,7 @@ namespace MEOS.NET.Types
         public static Pose? FromEWKT(string str)
             => Pose.FromText(str);
 
-        public static Pose? FromGeopose(string json)
+        public static Pose? FromGeoPose(string json)
             => MEOSFactory.WrapPose(Meos.PoseFromGeopose(json));
 
         public static Pose? FromHexEWKB(string hexwkb)

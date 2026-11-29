@@ -27,7 +27,7 @@ namespace MEOS.NET.Tests
 
             Assert.IsTrue(Pcschema.RegisterDims(pcid, 4326, "none", Dims()));
 
-            Assert.AreEqual(3, Pcschema.Ndims(pcid));
+            Assert.AreEqual(3, Pcschema.NDims(pcid));
             Assert.AreEqual(4326, Pcschema.SRID(pcid));
             Assert.AreEqual("none", Pcschema.Compression(pcid));
             // The names and interpretations are the copies MEOS keeps, read back

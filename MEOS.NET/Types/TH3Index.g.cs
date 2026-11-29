@@ -84,20 +84,20 @@ namespace MEOS.NET.Types
         public Temporal? DirectedEdgeToBoundary()
             => MEOSFactory.WrapTemporal(Meos.Th3indexDirectedEdgeToBoundary(this.Ptr));
 
-        public Temporal? EdgeLength()
-            => MEOSFactory.WrapTemporal(Meos.Th3indexEdgeLength(this.Ptr));
-
-        public int Edwithin(Geography gs, double dist, bool spheroid)
+        public int EDwithin(Geography gs, double dist, bool spheroid)
             => Meos.EdwithinTgeoGeo(this.Ptr, gs.Ptr, dist, spheroid);
 
-        public int Edwithin(TH3Index temp2, double dist, bool spheroid)
+        public int EDwithin(TH3Index temp2, double dist, bool spheroid)
             => Meos.EdwithinTgeoTgeo(this.Ptr, temp2.Ptr, dist, spheroid);
 
-        public int Eintersects(Geography gs)
+        public int EIntersects(Geography gs)
             => Meos.EintersectsTgeoGeo(this.Ptr, gs.Ptr);
 
-        public int Eintersects(TH3Index temp2)
+        public int EIntersects(TH3Index temp2)
             => Meos.EintersectsTgeoTgeo(this.Ptr, temp2.Ptr);
+
+        public Temporal? EdgeLength()
+            => MEOSFactory.WrapTemporal(Meos.Th3indexEdgeLength(this.Ptr));
 
         public H3Index EndValue()
             => new H3Index(Meos.Th3indexEndValue(this.Ptr));

@@ -18,20 +18,23 @@ namespace MEOS.NET.Types
         public override string ToString()
             => this.AsText(15);
 
-        public int Acontains(TCBuffer temp)
+        public int AContains(TCBuffer temp)
             => Meos.AcontainsCbufferTcbuffer(this.Ptr, temp.Ptr);
 
-        public int Acovers(TCBuffer temp)
+        public int ACovers(TCBuffer temp)
             => Meos.AcoversCbufferTcbuffer(this.Ptr, temp.Ptr);
 
-        public int Adisjoint(TCBuffer temp)
+        public int ADisjoint(TCBuffer temp)
             => Meos.AdisjointCbufferTcbuffer(this.Ptr, temp.Ptr);
 
-        public int Adwithin(TCBuffer temp, double dist)
+        public int ADwithin(TCBuffer temp, double dist)
             => Meos.AdwithinCbufferTcbuffer(this.Ptr, temp.Ptr, dist);
 
-        public int Aintersects(TCBuffer temp)
+        public int AIntersects(TCBuffer temp)
             => Meos.AintersectsCbufferTcbuffer(this.Ptr, temp.Ptr);
+
+        public int ATouches(TCBuffer temp)
+            => Meos.AtouchesCbufferTcbuffer(this.Ptr, temp.Ptr);
 
         public int AlwaysEq(TCBuffer temp)
             => Meos.AlwaysEqCbufferTcbuffer(this.Ptr, temp.Ptr);
@@ -93,9 +96,6 @@ namespace MEOS.NET.Types
             }
         }
 
-        public int Atouches(TCBuffer temp)
-            => Meos.AtouchesCbufferTcbuffer(this.Ptr, temp.Ptr);
-
         public int Cmp(CBuffer cb2)
             => Meos.CbufferCmp(this.Ptr, cb2.Ptr);
 
@@ -126,26 +126,26 @@ namespace MEOS.NET.Types
         public int Dwithin(CBuffer cb2, double dist)
             => Meos.DwithinCbufferCbuffer(this.Ptr, cb2.Ptr, dist);
 
-        public int Econtains(TCBuffer temp)
+        public int EContains(TCBuffer temp)
             => Meos.EcontainsCbufferTcbuffer(this.Ptr, temp.Ptr);
 
-        public int Ecovers(TCBuffer temp)
+        public int ECovers(TCBuffer temp)
             => Meos.EcoversCbufferTcbuffer(this.Ptr, temp.Ptr);
 
-        public int Edisjoint(TCBuffer temp)
+        public int EDisjoint(TCBuffer temp)
             => Meos.EdisjointCbufferTcbuffer(this.Ptr, temp.Ptr);
 
-        public int Edwithin(TCBuffer temp, double dist)
+        public int EDwithin(TCBuffer temp, double dist)
             => Meos.EdwithinCbufferTcbuffer(this.Ptr, temp.Ptr, dist);
 
-        public int Eintersects(TCBuffer temp)
+        public int EIntersects(TCBuffer temp)
             => Meos.EintersectsCbufferTcbuffer(this.Ptr, temp.Ptr);
+
+        public int ETouches(TCBuffer temp)
+            => Meos.EtouchesCbufferTcbuffer(this.Ptr, temp.Ptr);
 
         public bool Eq(CBuffer cb2)
             => Meos.CbufferEq(this.Ptr, cb2.Ptr);
-
-        public int Etouches(TCBuffer temp)
-            => Meos.EtouchesCbufferTcbuffer(this.Ptr, temp.Ptr);
 
         public int EverEq(TCBuffer temp)
             => Meos.EverEqCbufferTcbuffer(this.Ptr, temp.Ptr);
@@ -204,26 +204,29 @@ namespace MEOS.NET.Types
         public CBuffer? SetSRID(int srid)
             => MEOSFactory.WrapCBuffer(Meos.CbufferSetSrid(this.Ptr, srid));
 
-        public Temporal? Tcontains(TCBuffer temp)
+        public Temporal? TContains(TCBuffer temp)
             => MEOSFactory.WrapTemporal(Meos.TcontainsCbufferTcbuffer(this.Ptr, temp.Ptr));
 
-        public Temporal? Tcovers(TCBuffer temp)
+        public Temporal? TCovers(TCBuffer temp)
             => MEOSFactory.WrapTemporal(Meos.TcoversCbufferTcbuffer(this.Ptr, temp.Ptr));
 
-        public Temporal? Tdisjoint(TCBuffer temp)
+        public Temporal? TDisjoint(TCBuffer temp)
             => MEOSFactory.WrapTemporal(Meos.TdisjointCbufferTcbuffer(this.Ptr, temp.Ptr));
 
-        public Temporal? Tdwithin(TCBuffer temp, double dist)
+        public Temporal? TDwithin(TCBuffer temp, double dist)
             => MEOSFactory.WrapTemporal(Meos.TdwithinCbufferTcbuffer(this.Ptr, temp.Ptr, dist));
+
+        public Temporal? TIntersects(TCBuffer temp)
+            => MEOSFactory.WrapTemporal(Meos.TintersectsCbufferTcbuffer(this.Ptr, temp.Ptr));
+
+        public Temporal? TTouches(TCBuffer temp)
+            => MEOSFactory.WrapTemporal(Meos.TtouchesCbufferTcbuffer(this.Ptr, temp.Ptr));
 
         public Temporal? Teq(TCBuffer temp)
             => MEOSFactory.WrapTemporal(Meos.TeqCbufferTcbuffer(this.Ptr, temp.Ptr));
 
         public STBox? TimestamptzToStbox(DateTime t)
             => MEOSFactory.WrapSTBox(Meos.CbufferTimestamptzToStbox(this.Ptr, MEOSConvert.ToTimestampTz(t)));
-
-        public Temporal? Tintersects(TCBuffer temp)
-            => MEOSFactory.WrapTemporal(Meos.TintersectsCbufferTcbuffer(this.Ptr, temp.Ptr));
 
         public Temporal? Tne(TCBuffer temp)
             => MEOSFactory.WrapTemporal(Meos.TneCbufferTcbuffer(this.Ptr, temp.Ptr));
@@ -251,9 +254,6 @@ namespace MEOS.NET.Types
 
         public STBox? TstzspanToStbox(Span s)
             => MEOSFactory.WrapSTBox(Meos.CbufferTstzspanToStbox(this.Ptr, s.Ptr));
-
-        public Temporal? Ttouches(TCBuffer temp)
-            => MEOSFactory.WrapTemporal(Meos.TtouchesCbufferTcbuffer(this.Ptr, temp.Ptr));
 
         public Set? Union(CBufferSet s)
             => MEOSFactory.WrapSet(Meos.UnionCbufferSet(this.Ptr, s.Ptr));

@@ -200,11 +200,11 @@ namespace MEOS.NET.Types
         public Temporal? Sub(TNumber tnumber2)
             => MEOSFactory.WrapTemporal(Meos.SubTnumberTnumber(this.Ptr, tnumber2.Ptr));
 
+        public Temporal? TDistance(TNumber temp2)
+            => MEOSFactory.WrapTemporal(Meos.TdistanceTnumberTnumber(this.Ptr, temp2.Ptr));
+
         public TBox?[] Tboxes()
             => MEOSFactory.WrapTBoxArray(Meos.TnumberTboxes(this.Ptr));
-
-        public Temporal? Tdistance(TNumber temp2)
-            => MEOSFactory.WrapTemporal(Meos.TdistanceTnumberTnumber(this.Ptr, temp2.Ptr));
 
         public Span? ToSpan()
             => MEOSFactory.WrapSpan(Meos.TnumberToSpan(this.Ptr));
@@ -215,7 +215,7 @@ namespace MEOS.NET.Types
         public Temporal? Trend()
             => MEOSFactory.WrapTemporal(Meos.TnumberTrend(this.Ptr));
 
-        public double Twavg()
+        public double TwAvg()
             => Meos.TnumberTwavg(this.Ptr);
 
         public SpanSet? Valuespans()
