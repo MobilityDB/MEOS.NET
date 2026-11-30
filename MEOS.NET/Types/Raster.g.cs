@@ -12,22 +12,44 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class Raster : Value
     {
-        internal Raster(IntPtr ptr) : base(ptr) { }
+        /// <summary>The value at <paramref name="ptr"/>, owned by
+        /// <paramref name="owner"/>, or by an owner that releases nothing
+        /// where none is given: the catalog states no release of it.</summary>
+        internal Raster(IntPtr ptr, MEOSHandle? owner = null)
+            : base(ptr, owner ?? MEOSHandle.Unreleased(ptr)) { }
 
         public Raster? Add(double d)
-            => MEOSFactory.WrapRaster(Meos.AddRasterFloat(this.Ptr, d));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapRaster(Meos.AddRasterFloat(this.Ptr, d));
+        }
 
         public Raster? Add(Raster rast2)
-            => MEOSFactory.WrapRaster(Meos.AddRasterRaster(this.Ptr, rast2.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, rast2);
+
+            return MEOSFactory.WrapRaster(Meos.AddRasterRaster(this.Ptr, rast2.Ptr));
+        }
 
         public Raster? AddBand(int index, string pixeltype, double initialvalue, double nodataval, bool has_nodata)
-            => MEOSFactory.WrapRaster(Meos.RasterAddBand(this.Ptr, index, pixeltype, initialvalue, nodataval, has_nodata));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapRaster(Meos.RasterAddBand(this.Ptr, index, pixeltype, initialvalue, nodataval, has_nodata));
+        }
 
         public Raster? AddBandRaster(Raster fromrast, int fromband, int toindex)
-            => MEOSFactory.WrapRaster(Meos.RasterAddBandRaster(this.Ptr, fromrast.Ptr, fromband, toindex));
+        {
+            using var _held = MEOSHold.Of(this, fromrast);
+
+            return MEOSFactory.WrapRaster(Meos.RasterAddBandRaster(this.Ptr, fromrast.Ptr, fromband, toindex));
+        }
 
         public byte[]? AsBinary(byte variant)
         {
+            using var _held = MEOSHold.Of(this);
+
             IntPtr _size_out = Marshal.AllocHGlobal(sizeof(long));
             try
             {
@@ -37,9 +59,16 @@ namespace MEOS.NET.Types
                     return null;
                 }
 
-                byte[] _wkb = new byte[Marshal.ReadInt64(_size_out)];
-                Marshal.Copy(_bytes, _wkb, 0, _wkb.Length);
-                return _wkb;
+                try
+                {
+                    byte[] _wkb = new byte[Marshal.ReadInt64(_size_out)];
+                    Marshal.Copy(_bytes, _wkb, 0, _wkb.Length);
+                    return _wkb;
+                }
+                finally
+                {
+                    MEOSHandle.FreeWithC(_bytes);
+                }
             }
             finally
             {
@@ -48,10 +77,16 @@ namespace MEOS.NET.Types
         }
 
         public string AsCoverageJSON()
-            => Meos.RasterAsCoveragejson(this.Ptr);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.RasterAsCoveragejson(this.Ptr);
+        }
 
         public byte[]? AsGdal(string format, Text[] options, int srid)
         {
+            using var _held = MEOSHold.Of([this, .. options]);
+
             IntPtr[] _optionsValues = new IntPtr[options.Length];
             for (int i = 0; i < options.Length; i++)
             {
@@ -68,9 +103,16 @@ namespace MEOS.NET.Types
                     return null;
                 }
 
-                byte[] _wkb = new byte[Marshal.ReadInt64(_size_out)];
-                Marshal.Copy(_bytes, _wkb, 0, _wkb.Length);
-                return _wkb;
+                try
+                {
+                    byte[] _wkb = new byte[Marshal.ReadInt64(_size_out)];
+                    Marshal.Copy(_bytes, _wkb, 0, _wkb.Length);
+                    return _wkb;
+                }
+                finally
+                {
+                    MEOSHandle.FreeWithC(_bytes);
+                }
             }
             finally
             {
@@ -80,10 +122,16 @@ namespace MEOS.NET.Types
         }
 
         public string AsHexWKB(byte variant)
-            => Meos.RasterAsHexwkb(this.Ptr, variant);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.RasterAsHexwkb(this.Ptr, variant);
+        }
 
         public byte[]? AsJPEG(Text[] options)
         {
+            using var _held = MEOSHold.Of([this, .. options]);
+
             IntPtr[] _optionsValues = new IntPtr[options.Length];
             for (int i = 0; i < options.Length; i++)
             {
@@ -100,9 +148,16 @@ namespace MEOS.NET.Types
                     return null;
                 }
 
-                byte[] _wkb = new byte[Marshal.ReadInt64(_size_out)];
-                Marshal.Copy(_bytes, _wkb, 0, _wkb.Length);
-                return _wkb;
+                try
+                {
+                    byte[] _wkb = new byte[Marshal.ReadInt64(_size_out)];
+                    Marshal.Copy(_bytes, _wkb, 0, _wkb.Length);
+                    return _wkb;
+                }
+                finally
+                {
+                    MEOSHandle.FreeWithC(_bytes);
+                }
             }
             finally
             {
@@ -113,6 +168,8 @@ namespace MEOS.NET.Types
 
         public byte[]? AsPNG(Text[] options)
         {
+            using var _held = MEOSHold.Of([this, .. options]);
+
             IntPtr[] _optionsValues = new IntPtr[options.Length];
             for (int i = 0; i < options.Length; i++)
             {
@@ -129,9 +186,16 @@ namespace MEOS.NET.Types
                     return null;
                 }
 
-                byte[] _wkb = new byte[Marshal.ReadInt64(_size_out)];
-                Marshal.Copy(_bytes, _wkb, 0, _wkb.Length);
-                return _wkb;
+                try
+                {
+                    byte[] _wkb = new byte[Marshal.ReadInt64(_size_out)];
+                    Marshal.Copy(_bytes, _wkb, 0, _wkb.Length);
+                    return _wkb;
+                }
+                finally
+                {
+                    MEOSHandle.FreeWithC(_bytes);
+                }
             }
             finally
             {
@@ -142,6 +206,8 @@ namespace MEOS.NET.Types
 
         public byte[]? AsTIFF(Text[] options, int srid)
         {
+            using var _held = MEOSHold.Of([this, .. options]);
+
             IntPtr[] _optionsValues = new IntPtr[options.Length];
             for (int i = 0; i < options.Length; i++)
             {
@@ -158,9 +224,16 @@ namespace MEOS.NET.Types
                     return null;
                 }
 
-                byte[] _wkb = new byte[Marshal.ReadInt64(_size_out)];
-                Marshal.Copy(_bytes, _wkb, 0, _wkb.Length);
-                return _wkb;
+                try
+                {
+                    byte[] _wkb = new byte[Marshal.ReadInt64(_size_out)];
+                    Marshal.Copy(_bytes, _wkb, 0, _wkb.Length);
+                    return _wkb;
+                }
+                finally
+                {
+                    MEOSHandle.FreeWithC(_bytes);
+                }
             }
             finally
             {
@@ -170,10 +243,16 @@ namespace MEOS.NET.Types
         }
 
         public bool BandHasNoDataValue(int band)
-            => Meos.RasterBandHasNodataValue(this.Ptr, band);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.RasterBandHasNodataValue(this.Ptr, band);
+        }
 
         public double? BandNoDataValue(int band)
         {
+            using var _held = MEOSHold.Of(this);
+
             IntPtr _result = Marshal.AllocHGlobal(8);
             try
             {
@@ -191,10 +270,16 @@ namespace MEOS.NET.Types
         }
 
         public string BandPixelType(int band)
-            => Meos.RasterBandPixelType(this.Ptr, band);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.RasterBandPixelType(this.Ptr, band);
+        }
 
         public byte[]? BandPixels(int band)
         {
+            using var _held = MEOSHold.Of(this);
+
             IntPtr _size_out = Marshal.AllocHGlobal(sizeof(long));
             try
             {
@@ -204,9 +289,16 @@ namespace MEOS.NET.Types
                     return null;
                 }
 
-                byte[] _wkb = new byte[Marshal.ReadInt64(_size_out)];
-                Marshal.Copy(_bytes, _wkb, 0, _wkb.Length);
-                return _wkb;
+                try
+                {
+                    byte[] _wkb = new byte[Marshal.ReadInt64(_size_out)];
+                    Marshal.Copy(_bytes, _wkb, 0, _wkb.Length);
+                    return _wkb;
+                }
+                finally
+                {
+                    MEOSHandle.FreeWithC(_bytes);
+                }
             }
             finally
             {
@@ -216,6 +308,8 @@ namespace MEOS.NET.Types
 
         public Raster? Clip(int[] bands, Geo gs, double[] nodata, bool crop, bool touched)
         {
+            using var _held = MEOSHold.Of(this, gs);
+
             GCHandle _bands = GCHandle.Alloc(bands, GCHandleType.Pinned);
             GCHandle _nodata = GCHandle.Alloc(nodata, GCHandleType.Pinned);
             try
@@ -230,120 +324,260 @@ namespace MEOS.NET.Types
         }
 
         public Raster? Copy()
-            => MEOSFactory.WrapRaster(Meos.RasterCopy(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapRaster(Meos.RasterCopy(this.Ptr));
+        }
 
         public Raster? Div(double d)
-            => MEOSFactory.WrapRaster(Meos.DivRasterFloat(this.Ptr, d));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapRaster(Meos.DivRasterFloat(this.Ptr, d));
+        }
 
         public Raster? Div(Raster rast2)
-            => MEOSFactory.WrapRaster(Meos.DivRasterRaster(this.Ptr, rast2.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, rast2);
+
+            return MEOSFactory.WrapRaster(Meos.DivRasterRaster(this.Ptr, rast2.Ptr));
+        }
 
         public GeomVal[] DumpAsPolygons(int band, bool exclude_nodata)
-            => GeomVal.FromAnswer(Meos.RasterDumpAsPolygons(this.Ptr, band, exclude_nodata), (array, count) => Meos.GeomvalArrFree(array, count));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return GeomVal.FromAnswer(Meos.RasterDumpAsPolygons(this.Ptr, band, exclude_nodata), (array, count) => Meos.GeomvalArrFree(array, count));
+        }
 
         public (double[], bool[]) DumpValues(int band, bool exclude_nodata)
         {
+            using var _held = MEOSHold.Of(this);
+
             var _answered = Meos.RasterDumpValues(this.Ptr, band, exclude_nodata);
 
             return (_answered.Item1, _answered.Item2);
         }
 
         public uint Hash()
-            => Meos.RasterHash(this.Ptr);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.RasterHash(this.Ptr);
+        }
 
         public ulong HashExtended(ulong seed)
-            => Meos.RasterHashExtended(this.Ptr, seed);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.RasterHashExtended(this.Ptr, seed);
+        }
 
         public int Height()
-            => Meos.RasterHeight(this.Ptr);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.RasterHeight(this.Ptr);
+        }
 
         public Raster? MapAlgebra(int band, string stat, string pixeltype, string extenttype, Raster? customextent, int distancex, int distancey)
-            => MEOSFactory.WrapRaster(Meos.RasterMapAlgebra(this.Ptr, band, stat, pixeltype, extenttype, customextent?.Ptr ?? IntPtr.Zero, distancex, distancey));
+        {
+            using var _held = MEOSHold.Of(this, customextent);
+
+            return MEOSFactory.WrapRaster(Meos.RasterMapAlgebra(this.Ptr, band, stat, pixeltype, extenttype, customextent?.Ptr ?? IntPtr.Zero, distancex, distancey));
+        }
 
         public int MemSize()
-            => Meos.RasterMemSize(this.Ptr);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.RasterMemSize(this.Ptr);
+        }
 
         public Raster? Mul(double d)
-            => MEOSFactory.WrapRaster(Meos.MulRasterFloat(this.Ptr, d));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapRaster(Meos.MulRasterFloat(this.Ptr, d));
+        }
 
         public Raster? Mul(Raster rast2)
-            => MEOSFactory.WrapRaster(Meos.MulRasterRaster(this.Ptr, rast2.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, rast2);
+
+            return MEOSFactory.WrapRaster(Meos.MulRasterRaster(this.Ptr, rast2.Ptr));
+        }
 
         public string NotSameAlignmentReason(Raster rast2)
-            => Meos.RasterNotSameAlignmentReason(this.Ptr, rast2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, rast2);
+
+            return Meos.RasterNotSameAlignmentReason(this.Ptr, rast2.Ptr);
+        }
 
         public int NumBands()
-            => Meos.RasterNumBands(this.Ptr);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.RasterNumBands(this.Ptr);
+        }
 
         public Pixel[] PixelAsPoints(int band, bool exclude_nodata)
-            => Pixel.FromAnswer(Meos.RasterPixelAsPoints(this.Ptr, band, exclude_nodata), (array, count) => Meos.PixelArrFree(array, count));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Pixel.FromAnswer(Meos.RasterPixelAsPoints(this.Ptr, band, exclude_nodata), (array, count) => Meos.PixelArrFree(array, count));
+        }
 
         public Raster? Reclass(int band, string expr, string pixeltype, bool has_nodata, double nodataval)
-            => MEOSFactory.WrapRaster(Meos.RasterReclass(this.Ptr, band, expr, pixeltype, has_nodata, nodataval));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapRaster(Meos.RasterReclass(this.Ptr, band, expr, pixeltype, has_nodata, nodataval));
+        }
 
         public Raster? Rescale(double scale_x, double scale_y, string algorithm, double max_err)
-            => MEOSFactory.WrapRaster(Meos.RasterRescale(this.Ptr, scale_x, scale_y, algorithm, max_err));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapRaster(Meos.RasterRescale(this.Ptr, scale_x, scale_y, algorithm, max_err));
+        }
 
         public int SRID()
-            => Meos.RasterSrid(this.Ptr);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.RasterSrid(this.Ptr);
+        }
 
         public bool SameAlignment(Raster rast2)
-            => Meos.RasterSameAlignment(this.Ptr, rast2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, rast2);
+
+            return Meos.RasterSameAlignment(this.Ptr, rast2.Ptr);
+        }
 
         public double ScaleX()
-            => Meos.RasterScaleX(this.Ptr);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.RasterScaleX(this.Ptr);
+        }
 
         public double ScaleY()
-            => Meos.RasterScaleY(this.Ptr);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.RasterScaleY(this.Ptr);
+        }
 
         public double SkewX()
-            => Meos.RasterSkewX(this.Ptr);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.RasterSkewX(this.Ptr);
+        }
 
         public double SkewY()
-            => Meos.RasterSkewY(this.Ptr);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.RasterSkewY(this.Ptr);
+        }
 
         public Raster? Slope(int band, Raster? customextent, string pixeltype, string units, double scale, bool interpolate_nodata)
-            => MEOSFactory.WrapRaster(Meos.RasterSlope(this.Ptr, band, customextent?.Ptr ?? IntPtr.Zero, pixeltype, units, scale, interpolate_nodata));
+        {
+            using var _held = MEOSHold.Of(this, customextent);
+
+            return MEOSFactory.WrapRaster(Meos.RasterSlope(this.Ptr, band, customextent?.Ptr ?? IntPtr.Zero, pixeltype, units, scale, interpolate_nodata));
+        }
 
         public Raster? Sub(double d)
-            => MEOSFactory.WrapRaster(Meos.SubRasterFloat(this.Ptr, d));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapRaster(Meos.SubRasterFloat(this.Ptr, d));
+        }
 
         public Raster? Sub(Raster rast2)
-            => MEOSFactory.WrapRaster(Meos.SubRasterRaster(this.Ptr, rast2.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, rast2);
+
+            return MEOSFactory.WrapRaster(Meos.SubRasterRaster(this.Ptr, rast2.Ptr));
+        }
 
         public BandStats? SummaryStats(int band, bool exclude_nodata)
-            => MEOSFactory.WrapBandStats(Meos.RasterSummaryStats(this.Ptr, band, exclude_nodata));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapBandStats(Meos.RasterSummaryStats(this.Ptr, band, exclude_nodata));
+        }
 
         public STBox? ToStbox()
-            => MEOSFactory.WrapSTBox(Meos.RasterToStbox(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSTBox(Meos.RasterToStbox(this.Ptr));
+        }
 
         public Raster? Tpi(int band, Raster? customextent, string pixeltype, bool interpolate_nodata)
-            => MEOSFactory.WrapRaster(Meos.RasterTpi(this.Ptr, band, customextent?.Ptr ?? IntPtr.Zero, pixeltype, interpolate_nodata));
+        {
+            using var _held = MEOSHold.Of(this, customextent);
+
+            return MEOSFactory.WrapRaster(Meos.RasterTpi(this.Ptr, band, customextent?.Ptr ?? IntPtr.Zero, pixeltype, interpolate_nodata));
+        }
 
         public Raster? Transform(int srid, string algorithm, double max_err, double scale_x, double scale_y)
-            => MEOSFactory.WrapRaster(Meos.RasterTransform(this.Ptr, srid, algorithm, max_err, scale_x, scale_y));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapRaster(Meos.RasterTransform(this.Ptr, srid, algorithm, max_err, scale_x, scale_y));
+        }
 
         public Raster? TransformPipeline(string pipelinestr, int srid, bool is_forward, string algorithm, double max_err, double scale_x, double scale_y)
-            => MEOSFactory.WrapRaster(Meos.RasterTransformPipeline(this.Ptr, pipelinestr, srid, is_forward, algorithm, max_err, scale_x, scale_y));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapRaster(Meos.RasterTransformPipeline(this.Ptr, pipelinestr, srid, is_forward, algorithm, max_err, scale_x, scale_y));
+        }
 
         public Raster? TransformRaster(Raster alignto, string algorithm, double max_err)
-            => MEOSFactory.WrapRaster(Meos.RasterTransformRaster(this.Ptr, alignto.Ptr, algorithm, max_err));
+        {
+            using var _held = MEOSHold.Of(this, alignto);
+
+            return MEOSFactory.WrapRaster(Meos.RasterTransformRaster(this.Ptr, alignto.Ptr, algorithm, max_err));
+        }
 
         public Raster? Tri(int band, Raster? customextent, string pixeltype, bool interpolate_nodata)
-            => MEOSFactory.WrapRaster(Meos.RasterTri(this.Ptr, band, customextent?.Ptr ?? IntPtr.Zero, pixeltype, interpolate_nodata));
+        {
+            using var _held = MEOSHold.Of(this, customextent);
+
+            return MEOSFactory.WrapRaster(Meos.RasterTri(this.Ptr, band, customextent?.Ptr ?? IntPtr.Zero, pixeltype, interpolate_nodata));
+        }
 
         public double UpperLeftX()
-            => Meos.RasterUpperLeftX(this.Ptr);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.RasterUpperLeftX(this.Ptr);
+        }
 
         public double UpperLeftY()
-            => Meos.RasterUpperLeftY(this.Ptr);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.RasterUpperLeftY(this.Ptr);
+        }
 
         public ValueCount[] ValueCount(int band, bool exclude_nodata, double[] searchvalues, double roundto)
         {
+            using var _held = MEOSHold.Of(this);
+
             GCHandle _searchvalues = GCHandle.Alloc(searchvalues, GCHandleType.Pinned);
             try
             {
-                return MEOSConvert.ToStructArray<ValueCount>(Meos.RasterValueCount(this.Ptr, band, exclude_nodata, _searchvalues.AddrOfPinnedObject(), searchvalues.Length, roundto));
+                return MEOSConvert.ToStructArray<ValueCount>(Meos.RasterValueCount(this.Ptr, band, exclude_nodata, _searchvalues.AddrOfPinnedObject(), searchvalues.Length, roundto), true);
             }
             finally
             {
@@ -352,13 +586,23 @@ namespace MEOS.NET.Types
         }
 
         public int Width()
-            => Meos.RasterWidth(this.Ptr);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.RasterWidth(this.Ptr);
+        }
 
         public static int ATileValue(Temporal traj, RaQuet rq, Span vspan)
-            => Meos.ArasterTileValue(traj.Ptr, rq.Ptr, vspan.Ptr);
+        {
+            using var _held = MEOSHold.Of(traj, rq, vspan);
+
+            return Meos.ArasterTileValue(traj.Ptr, rq.Ptr, vspan.Ptr);
+        }
 
         public static int ATileValueArray(Temporal traj, RaQuet[] rqarr, Span vspan)
         {
+            using var _held = MEOSHold.Of([traj, .. rqarr, vspan]);
+
             IntPtr[] _rqarrValues = new IntPtr[rqarr.Length];
             for (int i = 0; i < rqarr.Length; i++)
             {
@@ -378,6 +622,8 @@ namespace MEOS.NET.Types
 
         public static int ATileValueSeries(Temporal traj, RaQuet[] rqarr, Span[] spans, Span vspan)
         {
+            using var _held = MEOSHold.Of([traj, .. rqarr, .. spans, vspan]);
+
             if (rqarr.Length != spans.Length)
             {
                 throw new ArgumentException(
@@ -411,13 +657,23 @@ namespace MEOS.NET.Types
         }
 
         public static int AValue(Temporal traj, Raster rast, int band, Span vspan)
-            => Meos.ArasterValue(traj.Ptr, rast.Ptr, band, vspan.Ptr);
+        {
+            using var _held = MEOSHold.Of(traj, rast, vspan);
+
+            return Meos.ArasterValue(traj.Ptr, rast.Ptr, band, vspan.Ptr);
+        }
 
         public static int AValueGdal(Temporal traj, string path, int band, Span vspan)
-            => Meos.ArasterValueGdal(traj.Ptr, path, band, vspan.Ptr);
+        {
+            using var _held = MEOSHold.Of(traj, vspan);
+
+            return Meos.ArasterValueGdal(traj.Ptr, path, band, vspan.Ptr);
+        }
 
         public static int AValueSeries(Temporal traj, Raster[] rasts, Span[] spans, int band, Span vspan)
         {
+            using var _held = MEOSHold.Of([traj, .. rasts, .. spans, vspan]);
+
             if (rasts.Length != spans.Length)
             {
                 throw new ArgumentException(
@@ -451,13 +707,23 @@ namespace MEOS.NET.Types
         }
 
         public static Temporal? AtValue(Temporal traj, Raster rast, int band, Span vspan)
-            => MEOSFactory.WrapTemporal(Meos.RasterAtValue(traj.Ptr, rast.Ptr, band, vspan.Ptr));
+        {
+            using var _held = MEOSHold.Of(traj, rast, vspan);
+
+            return MEOSFactory.WrapTemporal(Meos.RasterAtValue(traj.Ptr, rast.Ptr, band, vspan.Ptr));
+        }
 
         public static Temporal? AtValueGdal(Temporal traj, string path, int band, Span vspan)
-            => MEOSFactory.WrapTemporal(Meos.RasterAtValueGdal(traj.Ptr, path, band, vspan.Ptr));
+        {
+            using var _held = MEOSHold.Of(traj, vspan);
+
+            return MEOSFactory.WrapTemporal(Meos.RasterAtValueGdal(traj.Ptr, path, band, vspan.Ptr));
+        }
 
         public static Temporal? AtValueSeries(Temporal traj, Raster[] rasts, Span[] spans, int band, Span vspan)
         {
+            using var _held = MEOSHold.Of([traj, .. rasts, .. spans, vspan]);
+
             if (rasts.Length != spans.Length)
             {
                 throw new ArgumentException(
@@ -491,13 +757,23 @@ namespace MEOS.NET.Types
         }
 
         public static Raster? Div(double d, Raster rast)
-            => MEOSFactory.WrapRaster(Meos.DivFloatRaster(d, rast.Ptr));
+        {
+            using var _held = MEOSHold.Of(rast);
+
+            return MEOSFactory.WrapRaster(Meos.DivFloatRaster(d, rast.Ptr));
+        }
 
         public static int ETileValue(Temporal traj, RaQuet rq, Span vspan)
-            => Meos.ErasterTileValue(traj.Ptr, rq.Ptr, vspan.Ptr);
+        {
+            using var _held = MEOSHold.Of(traj, rq, vspan);
+
+            return Meos.ErasterTileValue(traj.Ptr, rq.Ptr, vspan.Ptr);
+        }
 
         public static int ETileValueArray(Temporal traj, RaQuet[] rqarr, Span vspan)
         {
+            using var _held = MEOSHold.Of([traj, .. rqarr, vspan]);
+
             IntPtr[] _rqarrValues = new IntPtr[rqarr.Length];
             for (int i = 0; i < rqarr.Length; i++)
             {
@@ -517,6 +793,8 @@ namespace MEOS.NET.Types
 
         public static int ETileValueSeries(Temporal traj, RaQuet[] rqarr, Span[] spans, Span vspan)
         {
+            using var _held = MEOSHold.Of([traj, .. rqarr, .. spans, vspan]);
+
             if (rqarr.Length != spans.Length)
             {
                 throw new ArgumentException(
@@ -550,13 +828,23 @@ namespace MEOS.NET.Types
         }
 
         public static int EValue(Temporal traj, Raster rast, int band, Span vspan)
-            => Meos.ErasterValue(traj.Ptr, rast.Ptr, band, vspan.Ptr);
+        {
+            using var _held = MEOSHold.Of(traj, rast, vspan);
+
+            return Meos.ErasterValue(traj.Ptr, rast.Ptr, band, vspan.Ptr);
+        }
 
         public static int EValueGdal(Temporal traj, string path, int band, Span vspan)
-            => Meos.ErasterValueGdal(traj.Ptr, path, band, vspan.Ptr);
+        {
+            using var _held = MEOSHold.Of(traj, vspan);
+
+            return Meos.ErasterValueGdal(traj.Ptr, path, band, vspan.Ptr);
+        }
 
         public static int EValueSeries(Temporal traj, Raster[] rasts, Span[] spans, int band, Span vspan)
         {
+            using var _held = MEOSHold.Of([traj, .. rasts, .. spans, vspan]);
+
             if (rasts.Length != spans.Length)
             {
                 throw new ArgumentException(
@@ -635,13 +923,23 @@ namespace MEOS.NET.Types
             => MEOSFactory.WrapRaster(Meos.RasterMakeEmpty(width, height, upperleftx, upperlefty, scalex, scaley, skewx, skewy, srid));
 
         public static Temporal? MinusValue(Temporal traj, Raster rast, int band, Span vspan)
-            => MEOSFactory.WrapTemporal(Meos.RasterMinusValue(traj.Ptr, rast.Ptr, band, vspan.Ptr));
+        {
+            using var _held = MEOSHold.Of(traj, rast, vspan);
+
+            return MEOSFactory.WrapTemporal(Meos.RasterMinusValue(traj.Ptr, rast.Ptr, band, vspan.Ptr));
+        }
 
         public static Temporal? MinusValueGdal(Temporal traj, string path, int band, Span vspan)
-            => MEOSFactory.WrapTemporal(Meos.RasterMinusValueGdal(traj.Ptr, path, band, vspan.Ptr));
+        {
+            using var _held = MEOSHold.Of(traj, vspan);
+
+            return MEOSFactory.WrapTemporal(Meos.RasterMinusValueGdal(traj.Ptr, path, band, vspan.Ptr));
+        }
 
         public static Temporal? MinusValueSeries(Temporal traj, Raster[] rasts, Span[] spans, int band, Span vspan)
         {
+            using var _held = MEOSHold.Of([traj, .. rasts, .. spans, vspan]);
+
             if (rasts.Length != spans.Length)
             {
                 throw new ArgumentException(
@@ -676,6 +974,8 @@ namespace MEOS.NET.Types
 
         public static Raster? RasterUnion(Raster[] values, int band, string uniontype)
         {
+            using var _held = MEOSHold.Of([.. values]);
+
             IntPtr _state = IntPtr.Zero;
             foreach (var _v in values)
             {
@@ -687,6 +987,8 @@ namespace MEOS.NET.Types
 
         public static bool SameAlignmentAgg(Raster[] values)
         {
+            using var _held = MEOSHold.Of([.. values]);
+
             IntPtr _state = IntPtr.Zero;
             foreach (var _v in values)
             {
@@ -697,10 +999,16 @@ namespace MEOS.NET.Types
         }
 
         public static Raster? Sub(double d, Raster rast)
-            => MEOSFactory.WrapRaster(Meos.SubFloatRaster(d, rast.Ptr));
+        {
+            using var _held = MEOSHold.Of(rast);
+
+            return MEOSFactory.WrapRaster(Meos.SubFloatRaster(d, rast.Ptr));
+        }
 
         public static BandStats? SummaryStatsAgg(Raster[] values, int band, bool exclude_nodata)
         {
+            using var _held = MEOSHold.Of([.. values]);
+
             IntPtr _state = IntPtr.Zero;
             foreach (var _v in values)
             {
@@ -711,10 +1019,16 @@ namespace MEOS.NET.Types
         }
 
         public static Temporal? TileAtValue(Temporal traj, RaQuet rq, Span vspan)
-            => MEOSFactory.WrapTemporal(Meos.RasterTileAtValue(traj.Ptr, rq.Ptr, vspan.Ptr));
+        {
+            using var _held = MEOSHold.Of(traj, rq, vspan);
+
+            return MEOSFactory.WrapTemporal(Meos.RasterTileAtValue(traj.Ptr, rq.Ptr, vspan.Ptr));
+        }
 
         public static Temporal? TileAtValueArray(Temporal traj, RaQuet[] rqarr, Span vspan)
         {
+            using var _held = MEOSHold.Of([traj, .. rqarr, vspan]);
+
             IntPtr[] _rqarrValues = new IntPtr[rqarr.Length];
             for (int i = 0; i < rqarr.Length; i++)
             {
@@ -734,6 +1048,8 @@ namespace MEOS.NET.Types
 
         public static Temporal? TileAtValueSeries(Temporal traj, RaQuet[] rqarr, Span[] spans, Span vspan)
         {
+            using var _held = MEOSHold.Of([traj, .. rqarr, .. spans, vspan]);
+
             if (rqarr.Length != spans.Length)
             {
                 throw new ArgumentException(
@@ -767,10 +1083,16 @@ namespace MEOS.NET.Types
         }
 
         public static Temporal? TileMinusValue(Temporal traj, RaQuet rq, Span vspan)
-            => MEOSFactory.WrapTemporal(Meos.RasterTileMinusValue(traj.Ptr, rq.Ptr, vspan.Ptr));
+        {
+            using var _held = MEOSHold.Of(traj, rq, vspan);
+
+            return MEOSFactory.WrapTemporal(Meos.RasterTileMinusValue(traj.Ptr, rq.Ptr, vspan.Ptr));
+        }
 
         public static Temporal? TileMinusValueArray(Temporal traj, RaQuet[] rqarr, Span vspan)
         {
+            using var _held = MEOSHold.Of([traj, .. rqarr, vspan]);
+
             IntPtr[] _rqarrValues = new IntPtr[rqarr.Length];
             for (int i = 0; i < rqarr.Length; i++)
             {
@@ -790,6 +1112,8 @@ namespace MEOS.NET.Types
 
         public static Temporal? TileMinusValueSeries(Temporal traj, RaQuet[] rqarr, Span[] spans, Span vspan)
         {
+            using var _held = MEOSHold.Of([traj, .. rqarr, .. spans, vspan]);
+
             if (rqarr.Length != spans.Length)
             {
                 throw new ArgumentException(
@@ -823,10 +1147,16 @@ namespace MEOS.NET.Types
         }
 
         public static Temporal? TileValue(Temporal traj, RaQuet rq)
-            => MEOSFactory.WrapTemporal(Meos.RasterTileValue(traj.Ptr, rq.Ptr));
+        {
+            using var _held = MEOSHold.Of(traj, rq);
+
+            return MEOSFactory.WrapTemporal(Meos.RasterTileValue(traj.Ptr, rq.Ptr));
+        }
 
         public static Temporal? TileValueArray(Temporal traj, RaQuet[] rqarr)
         {
+            using var _held = MEOSHold.Of([traj, .. rqarr]);
+
             IntPtr[] _rqarrValues = new IntPtr[rqarr.Length];
             for (int i = 0; i < rqarr.Length; i++)
             {
@@ -846,6 +1176,8 @@ namespace MEOS.NET.Types
 
         public static Temporal? TileValueQuadbin(Temporal traj, byte[] pixels, int width, int height, Quadbin quadbin, string pixtype, double nodata, bool has_nodata)
         {
+            using var _held = MEOSHold.Of(traj);
+
             GCHandle _pixels = GCHandle.Alloc(pixels, GCHandleType.Pinned);
             try
             {
@@ -859,6 +1191,8 @@ namespace MEOS.NET.Types
 
         public static Temporal? TileValueSeries(Temporal traj, RaQuet[] rqarr, Span[] spans)
         {
+            using var _held = MEOSHold.Of([traj, .. rqarr, .. spans]);
+
             if (rqarr.Length != spans.Length)
             {
                 throw new ArgumentException(
@@ -892,13 +1226,23 @@ namespace MEOS.NET.Types
         }
 
         public static Temporal? Value(Temporal traj, Raster rast, int band, bool exclude_nodata, string resample)
-            => MEOSFactory.WrapTemporal(Meos.RasterValue(traj.Ptr, rast.Ptr, band, exclude_nodata, resample));
+        {
+            using var _held = MEOSHold.Of(traj, rast);
+
+            return MEOSFactory.WrapTemporal(Meos.RasterValue(traj.Ptr, rast.Ptr, band, exclude_nodata, resample));
+        }
 
         public static Temporal? ValueGdal(Temporal traj, string path, int band)
-            => MEOSFactory.WrapTemporal(Meos.RasterValueGdal(traj.Ptr, path, band));
+        {
+            using var _held = MEOSHold.Of(traj);
+
+            return MEOSFactory.WrapTemporal(Meos.RasterValueGdal(traj.Ptr, path, band));
+        }
 
         public static Temporal? ValueSeries(Temporal traj, Raster[] rasts, Span[] spans, int band)
         {
+            using var _held = MEOSHold.Of([traj, .. rasts, .. spans]);
+
             if (rasts.Length != spans.Length)
             {
                 throw new ArgumentException(

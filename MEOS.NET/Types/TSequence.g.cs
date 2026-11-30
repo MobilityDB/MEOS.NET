@@ -12,10 +12,12 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class TSequence : Temporal
     {
-        internal TSequence(IntPtr ptr) : base(ptr) { }
+        internal TSequence(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
 
         public static Temporal? Make(Temporal[] instants, bool lower_inc, bool upper_inc, string interp, bool normalize)
         {
+            using var _held = MEOSHold.Of([.. instants]);
+
             IntPtr[] _instantsValues = new IntPtr[instants.Length];
             for (int i = 0; i < instants.Length; i++)
             {

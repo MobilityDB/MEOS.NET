@@ -12,10 +12,14 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class TNPointSeqSet : TNPoint, ITSequenceSet
     {
-        internal TNPointSeqSet(IntPtr ptr) : base(ptr) { }
+        internal TNPointSeqSet(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
 
         public static Temporal? FromBaseTstzspanset(NPoint np, SpanSet ss, string interp)
-            => MEOSFactory.WrapTemporal(Meos.TnpointseqsetFromBaseTstzspanset(np.Ptr, ss.Ptr, Meos.InterptypeFromString(interp)));
+        {
+            using var _held = MEOSHold.Of(np, ss);
+
+            return MEOSFactory.WrapTemporal(Meos.TnpointseqsetFromBaseTstzspanset(np.Ptr, ss.Ptr, Meos.InterptypeFromString(interp)));
+        }
 
     }
 }

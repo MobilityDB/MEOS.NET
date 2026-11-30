@@ -12,10 +12,14 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class TGeometryInst : TGeometry, ITInstant
     {
-        internal TGeometryInst(IntPtr ptr) : base(ptr) { }
+        internal TGeometryInst(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
 
         public DateTime Timestamptz()
-            => MEOSConvert.ToDateTime(Meos.TinstantTimestamptz(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSConvert.ToDateTime(Meos.TinstantTimestamptz(this.Ptr));
+        }
 
     }
 }

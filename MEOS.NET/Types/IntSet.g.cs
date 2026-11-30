@@ -12,92 +12,198 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class IntSet : Set
     {
-        internal IntSet(IntPtr ptr) : base(ptr) { }
+        internal IntSet(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
 
         /// <summary>The text MEOS writes this value as.</summary>
         public override string ToString()
             => this.AsText(15);
 
         public bool Contained(IntSet s2)
-            => Meos.ContainedSetSet(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.ContainedSetSet(this.Ptr, s2.Ptr);
+        }
 
         public bool Contains(int i)
-            => Meos.ContainsSetInt(this.Ptr, i);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.ContainsSetInt(this.Ptr, i);
+        }
 
         public bool Contains(IntSet s2)
-            => Meos.ContainsSetSet(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.ContainsSetSet(this.Ptr, s2.Ptr);
+        }
 
         public int Distance(IntSet s2)
-            => Meos.DistanceIntsetIntset(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.DistanceIntsetIntset(this.Ptr, s2.Ptr);
+        }
 
         public int Distance(int i)
-            => Meos.DistanceSetInt(this.Ptr, i);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.DistanceSetInt(this.Ptr, i);
+        }
 
         public int EndValue()
-            => Meos.IntsetEndValue(this.Ptr);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.IntsetEndValue(this.Ptr);
+        }
 
         public Set? Intersection(int i)
-            => MEOSFactory.WrapSet(Meos.IntersectionSetInt(this.Ptr, i));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSet(Meos.IntersectionSetInt(this.Ptr, i));
+        }
 
         public Set? Intersection(IntSet s2)
-            => MEOSFactory.WrapSet(Meos.IntersectionSetSet(this.Ptr, s2.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return MEOSFactory.WrapSet(Meos.IntersectionSetSet(this.Ptr, s2.Ptr));
+        }
 
         public bool Left(int i)
-            => Meos.LeftSetInt(this.Ptr, i);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.LeftSetInt(this.Ptr, i);
+        }
 
         public bool Left(IntSet s2)
-            => Meos.LeftSetSet(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.LeftSetSet(this.Ptr, s2.Ptr);
+        }
 
         public Set? Minus(int i)
-            => MEOSFactory.WrapSet(Meos.MinusSetInt(this.Ptr, i));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSet(Meos.MinusSetInt(this.Ptr, i));
+        }
 
         public Set? Minus(IntSet s2)
-            => MEOSFactory.WrapSet(Meos.MinusSetSet(this.Ptr, s2.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return MEOSFactory.WrapSet(Meos.MinusSetSet(this.Ptr, s2.Ptr));
+        }
 
         public bool Overlaps(IntSet s2)
-            => Meos.OverlapsSetSet(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.OverlapsSetSet(this.Ptr, s2.Ptr);
+        }
 
         public bool Overleft(int i)
-            => Meos.OverleftSetInt(this.Ptr, i);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.OverleftSetInt(this.Ptr, i);
+        }
 
         public bool Overleft(IntSet s2)
-            => Meos.OverleftSetSet(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.OverleftSetSet(this.Ptr, s2.Ptr);
+        }
 
         public bool Overright(int i)
-            => Meos.OverrightSetInt(this.Ptr, i);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.OverrightSetInt(this.Ptr, i);
+        }
 
         public bool Overright(IntSet s2)
-            => Meos.OverrightSetSet(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.OverrightSetSet(this.Ptr, s2.Ptr);
+        }
 
         public bool Right(int i)
-            => Meos.RightSetInt(this.Ptr, i);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.RightSetInt(this.Ptr, i);
+        }
 
         public bool Right(IntSet s2)
-            => Meos.RightSetSet(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.RightSetSet(this.Ptr, s2.Ptr);
+        }
 
         public Set? Scale(int width)
-            => MEOSFactory.WrapSet(Meos.IntsetScale(this.Ptr, width));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSet(Meos.IntsetScale(this.Ptr, width));
+        }
 
         public Set? Shift(int shift)
-            => MEOSFactory.WrapSet(Meos.IntsetShift(this.Ptr, shift));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSet(Meos.IntsetShift(this.Ptr, shift));
+        }
 
         public Set? ShiftScale(int shift, int width)
-            => MEOSFactory.WrapSet(Meos.IntsetShiftScale(this.Ptr, shift, width));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSet(Meos.IntsetShiftScale(this.Ptr, shift, width));
+        }
 
         public int StartValue()
-            => Meos.IntsetStartValue(this.Ptr);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.IntsetStartValue(this.Ptr);
+        }
 
         public Set? ToFloatset()
-            => MEOSFactory.WrapSet(Meos.IntsetToFloatset(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSet(Meos.IntsetToFloatset(this.Ptr));
+        }
 
         public Set? Union(int i)
-            => MEOSFactory.WrapSet(Meos.UnionSetInt(this.Ptr, i));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSet(Meos.UnionSetInt(this.Ptr, i));
+        }
 
         public Set? Union(IntSet s2)
-            => MEOSFactory.WrapSet(Meos.UnionSetSet(this.Ptr, s2.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return MEOSFactory.WrapSet(Meos.UnionSetSet(this.Ptr, s2.Ptr));
+        }
 
         public int? ValueN(int n)
         {
+            using var _held = MEOSHold.Of(this);
+
             IntPtr _result = Marshal.AllocHGlobal(4);
             try
             {
@@ -115,7 +221,11 @@ namespace MEOS.NET.Types
         }
 
         public int[] Values()
-            => Meos.IntsetValues(this.Ptr);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.IntsetValues(this.Ptr);
+        }
 
         public static Set? FromInt(int i)
             => MEOSFactory.WrapSet(Meos.IntToSet(i));
@@ -137,13 +247,25 @@ namespace MEOS.NET.Types
         }
 
         public static Set? Minus(int i, Set s)
-            => MEOSFactory.WrapSet(Meos.MinusIntSet(i, s.Ptr));
+        {
+            using var _held = MEOSHold.Of(s);
+
+            return MEOSFactory.WrapSet(Meos.MinusIntSet(i, s.Ptr));
+        }
 
         public static bool Overleft(int i, Set s)
-            => Meos.OverleftIntSet(i, s.Ptr);
+        {
+            using var _held = MEOSHold.Of(s);
+
+            return Meos.OverleftIntSet(i, s.Ptr);
+        }
 
         public static bool Overright(int i, Set s)
-            => Meos.OverrightIntSet(i, s.Ptr);
+        {
+            using var _held = MEOSHold.Of(s);
+
+            return Meos.OverrightIntSet(i, s.Ptr);
+        }
 
     }
 }

@@ -12,13 +12,21 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class TJsonbInst : TJsonb, ITInstant
     {
-        internal TJsonbInst(IntPtr ptr) : base(ptr) { }
+        internal TJsonbInst(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
 
         public DateTime Timestamptz()
-            => MEOSConvert.ToDateTime(Meos.TinstantTimestamptz(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSConvert.ToDateTime(Meos.TinstantTimestamptz(this.Ptr));
+        }
 
         public static Temporal? Make(Jsonb jsonb, DateTime t)
-            => MEOSFactory.WrapTemporal(Meos.TjsonbinstMake(jsonb.Ptr, MEOSConvert.ToTimestampTz(t)));
+        {
+            using var _held = MEOSHold.Of(jsonb);
+
+            return MEOSFactory.WrapTemporal(Meos.TjsonbinstMake(jsonb.Ptr, MEOSConvert.ToTimestampTz(t)));
+        }
 
     }
 }

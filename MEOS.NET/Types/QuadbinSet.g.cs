@@ -12,68 +12,142 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class QuadbinSet : SpatialSet
     {
-        internal QuadbinSet(IntPtr ptr) : base(ptr) { }
+        internal QuadbinSet(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
 
         /// <summary>The text MEOS writes this value as.</summary>
         public override string ToString()
             => this.AsText(15);
 
         public int AlwaysEq(TQuadbin tqb)
-            => Meos.AlwaysEqQuadbinsetTquadbin(this.Ptr, tqb.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, tqb);
+
+            return Meos.AlwaysEqQuadbinsetTquadbin(this.Ptr, tqb.Ptr);
+        }
 
         public Set? CompactCells()
-            => MEOSFactory.WrapSet(Meos.QuadbinsetCompactCells(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSet(Meos.QuadbinsetCompactCells(this.Ptr));
+        }
 
         public bool Contained(QuadbinSet s2)
-            => Meos.ContainedSetSet(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.ContainedSetSet(this.Ptr, s2.Ptr);
+        }
 
         public bool Contains(Quadbin cell)
-            => Meos.ContainsSetQuadbin(this.Ptr, cell.value);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.ContainsSetQuadbin(this.Ptr, cell.value);
+        }
 
         public bool Contains(QuadbinSet s2)
-            => Meos.ContainsSetSet(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.ContainsSetSet(this.Ptr, s2.Ptr);
+        }
 
         public Set? CoverCells(int resolution)
-            => MEOSFactory.WrapSet(Meos.QuadbinsetCoverCells(this.Ptr, resolution));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSet(Meos.QuadbinsetCoverCells(this.Ptr, resolution));
+        }
 
         public Quadbin EndValue()
-            => new Quadbin(Meos.QuadbinsetEndValue(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return new Quadbin(Meos.QuadbinsetEndValue(this.Ptr));
+        }
 
         public int EverEq(TQuadbin tqb)
-            => Meos.EverEqQuadbinsetTquadbin(this.Ptr, tqb.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, tqb);
+
+            return Meos.EverEqQuadbinsetTquadbin(this.Ptr, tqb.Ptr);
+        }
 
         public Set? GridDisk(int k)
-            => MEOSFactory.WrapSet(Meos.QuadbinsetGridDisk(this.Ptr, k));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSet(Meos.QuadbinsetGridDisk(this.Ptr, k));
+        }
 
         public Set? Intersection(Quadbin cell)
-            => MEOSFactory.WrapSet(Meos.IntersectionSetQuadbin(this.Ptr, cell.value));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSet(Meos.IntersectionSetQuadbin(this.Ptr, cell.value));
+        }
 
         public Set? Intersection(QuadbinSet s2)
-            => MEOSFactory.WrapSet(Meos.IntersectionSetSet(this.Ptr, s2.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return MEOSFactory.WrapSet(Meos.IntersectionSetSet(this.Ptr, s2.Ptr));
+        }
 
         public Set? Minus(Quadbin cell)
-            => MEOSFactory.WrapSet(Meos.MinusSetQuadbin(this.Ptr, cell.value));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSet(Meos.MinusSetQuadbin(this.Ptr, cell.value));
+        }
 
         public Set? Minus(QuadbinSet s2)
-            => MEOSFactory.WrapSet(Meos.MinusSetSet(this.Ptr, s2.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return MEOSFactory.WrapSet(Meos.MinusSetSet(this.Ptr, s2.Ptr));
+        }
 
         public bool Overlaps(QuadbinSet s2)
-            => Meos.OverlapsSetSet(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.OverlapsSetSet(this.Ptr, s2.Ptr);
+        }
 
         public Quadbin StartValue()
-            => new Quadbin(Meos.QuadbinsetStartValue(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return new Quadbin(Meos.QuadbinsetStartValue(this.Ptr));
+        }
 
         public Set? UncompactCells(int resolution)
-            => MEOSFactory.WrapSet(Meos.QuadbinsetUncompactCells(this.Ptr, resolution));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSet(Meos.QuadbinsetUncompactCells(this.Ptr, resolution));
+        }
 
         public Set? Union(Quadbin cell)
-            => MEOSFactory.WrapSet(Meos.UnionSetQuadbin(this.Ptr, cell.value));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSet(Meos.UnionSetQuadbin(this.Ptr, cell.value));
+        }
 
         public Set? Union(QuadbinSet s2)
-            => MEOSFactory.WrapSet(Meos.UnionSetSet(this.Ptr, s2.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return MEOSFactory.WrapSet(Meos.UnionSetSet(this.Ptr, s2.Ptr));
+        }
 
         public Quadbin? ValueN(int n)
         {
+            using var _held = MEOSHold.Of(this);
+
             IntPtr _result = Marshal.AllocHGlobal(8);
             try
             {
@@ -91,7 +165,11 @@ namespace MEOS.NET.Types
         }
 
         public Quadbin[] Values()
-            => Array.ConvertAll(Meos.QuadbinsetValues(this.Ptr), v => new Quadbin(v));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Array.ConvertAll(Meos.QuadbinsetValues(this.Ptr), v => new Quadbin(v));
+        }
 
         public static Set? FromEWKB(byte[] wkb)
             => Set.FromBinary(wkb);
@@ -119,7 +197,11 @@ namespace MEOS.NET.Types
         }
 
         public static Set? Minus(Quadbin cell, Set s)
-            => MEOSFactory.WrapSet(Meos.MinusQuadbinSet(cell.value, s.Ptr));
+        {
+            using var _held = MEOSHold.Of(s);
+
+            return MEOSFactory.WrapSet(Meos.MinusQuadbinSet(cell.value, s.Ptr));
+        }
 
     }
 }

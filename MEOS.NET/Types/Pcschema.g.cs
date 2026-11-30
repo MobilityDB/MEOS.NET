@@ -12,7 +12,11 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class Pcschema : Value
     {
-        internal Pcschema(IntPtr ptr) : base(ptr) { }
+        /// <summary>The value at <paramref name="ptr"/>, owned by
+        /// <paramref name="owner"/>, or by an owner that releases nothing
+        /// where none is given: the catalog states no release of it.</summary>
+        internal Pcschema(IntPtr ptr, MEOSHandle? owner = null)
+            : base(ptr, owner ?? MEOSHandle.Unreleased(ptr)) { }
 
         public static void Clear()
             => Meos.MeosPcSchemaClear();
@@ -46,7 +50,11 @@ namespace MEOS.NET.Types
             => Meos.MeosPcSchemaNdims(pcid);
 
         public static void Register(uint pcid, Pcschema schema)
-            => Meos.MeosPcSchemaRegister(pcid, schema.Ptr);
+        {
+            using var _held = MEOSHold.Of(schema);
+
+            Meos.MeosPcSchemaRegister(pcid, schema.Ptr);
+        }
 
         public static bool RegisterDims(uint pcid, int srid, string compression, PCDimensionSpec[] dims)
         {
@@ -68,7 +76,11 @@ namespace MEOS.NET.Types
         }
 
         public static void RegisterXml(uint pcid, Pcschema schema, string xml_text)
-            => Meos.MeosPcSchemaRegisterXml(pcid, schema.Ptr, xml_text);
+        {
+            using var _held = MEOSHold.Of(schema);
+
+            Meos.MeosPcSchemaRegisterXml(pcid, schema.Ptr, xml_text);
+        }
 
         public static int SRID(uint pcid)
             => Meos.MeosPcSchemaSrid(pcid);

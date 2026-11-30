@@ -12,50 +12,100 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class PCPatchSet : SpatialSet
     {
-        internal PCPatchSet(IntPtr ptr) : base(ptr) { }
+        internal PCPatchSet(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
 
         /// <summary>The text MEOS writes this value as.</summary>
         public override string ToString()
             => this.AsText(15);
 
         public bool Contained(PCPatchSet s2)
-            => Meos.ContainedSetSet(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.ContainedSetSet(this.Ptr, s2.Ptr);
+        }
 
         public bool Contains(PCPatch pa)
-            => Meos.ContainsSetPcpatch(this.Ptr, pa.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, pa);
+
+            return Meos.ContainsSetPcpatch(this.Ptr, pa.Ptr);
+        }
 
         public bool Contains(PCPatchSet s2)
-            => Meos.ContainsSetSet(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.ContainsSetSet(this.Ptr, s2.Ptr);
+        }
 
         public PCPatch? EndValue()
-            => MEOSFactory.WrapPCPatch(Meos.PcpatchsetEndValue(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapPCPatch(Meos.PcpatchsetEndValue(this.Ptr));
+        }
 
         public Set? Intersection(PCPatch pa)
-            => MEOSFactory.WrapSet(Meos.IntersectionSetPcpatch(this.Ptr, pa.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, pa);
+
+            return MEOSFactory.WrapSet(Meos.IntersectionSetPcpatch(this.Ptr, pa.Ptr));
+        }
 
         public Set? Intersection(PCPatchSet s2)
-            => MEOSFactory.WrapSet(Meos.IntersectionSetSet(this.Ptr, s2.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return MEOSFactory.WrapSet(Meos.IntersectionSetSet(this.Ptr, s2.Ptr));
+        }
 
         public Set? Minus(PCPatch pa)
-            => MEOSFactory.WrapSet(Meos.MinusSetPcpatch(this.Ptr, pa.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, pa);
+
+            return MEOSFactory.WrapSet(Meos.MinusSetPcpatch(this.Ptr, pa.Ptr));
+        }
 
         public Set? Minus(PCPatchSet s2)
-            => MEOSFactory.WrapSet(Meos.MinusSetSet(this.Ptr, s2.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return MEOSFactory.WrapSet(Meos.MinusSetSet(this.Ptr, s2.Ptr));
+        }
 
         public bool Overlaps(PCPatchSet s2)
-            => Meos.OverlapsSetSet(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.OverlapsSetSet(this.Ptr, s2.Ptr);
+        }
 
         public PCPatch? StartValue()
-            => MEOSFactory.WrapPCPatch(Meos.PcpatchsetStartValue(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapPCPatch(Meos.PcpatchsetStartValue(this.Ptr));
+        }
 
         public Set? Union(PCPatch pa)
-            => MEOSFactory.WrapSet(Meos.UnionSetPcpatch(this.Ptr, pa.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, pa);
+
+            return MEOSFactory.WrapSet(Meos.UnionSetPcpatch(this.Ptr, pa.Ptr));
+        }
 
         public Set? Union(PCPatchSet s2)
-            => MEOSFactory.WrapSet(Meos.UnionSetSet(this.Ptr, s2.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return MEOSFactory.WrapSet(Meos.UnionSetSet(this.Ptr, s2.Ptr));
+        }
 
         public PCPatch? ValueN(int n)
         {
+            using var _held = MEOSHold.Of(this);
+
             IntPtr _result = Marshal.AllocHGlobal(8);
             try
             {
@@ -73,7 +123,11 @@ namespace MEOS.NET.Types
         }
 
         public PCPatch?[] Values()
-            => MEOSFactory.WrapPCPatchArray(Meos.PcpatchsetValues(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapPCPatchArray(Meos.PcpatchsetValues(this.Ptr));
+        }
 
         public static Set? FromEWKB(byte[] wkb)
             => Set.FromBinary(wkb);
@@ -89,6 +143,8 @@ namespace MEOS.NET.Types
 
         public static Set? Make(PCPatch[] values)
         {
+            using var _held = MEOSHold.Of([.. values]);
+
             IntPtr[] _valuesValues = new IntPtr[values.Length];
             for (int i = 0; i < values.Length; i++)
             {

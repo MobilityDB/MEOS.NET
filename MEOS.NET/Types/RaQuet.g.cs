@@ -12,10 +12,12 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class RaQuet : Value
     {
-        internal RaQuet(IntPtr ptr) : base(ptr) { }
+        internal RaQuet(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
 
         public byte[]? AsBinary(byte variant)
         {
+            using var _held = MEOSHold.Of(this);
+
             IntPtr _size_out = Marshal.AllocHGlobal(sizeof(long));
             try
             {
@@ -25,9 +27,16 @@ namespace MEOS.NET.Types
                     return null;
                 }
 
-                byte[] _wkb = new byte[Marshal.ReadInt64(_size_out)];
-                Marshal.Copy(_bytes, _wkb, 0, _wkb.Length);
-                return _wkb;
+                try
+                {
+                    byte[] _wkb = new byte[Marshal.ReadInt64(_size_out)];
+                    Marshal.Copy(_bytes, _wkb, 0, _wkb.Length);
+                    return _wkb;
+                }
+                finally
+                {
+                    MEOSHandle.FreeWithC(_bytes);
+                }
             }
             finally
             {
@@ -36,16 +45,30 @@ namespace MEOS.NET.Types
         }
 
         public string AsCoverageJSON()
-            => Meos.RaquetAsCoveragejson(this.Ptr);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.RaquetAsCoveragejson(this.Ptr);
+        }
 
         public string AsHexWKB(byte variant)
-            => Meos.RaquetAsHexwkb(this.Ptr, variant);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.RaquetAsHexwkb(this.Ptr, variant);
+        }
 
         public bool BandHasNoDataValue()
-            => Meos.RaquetBandHasNodataValue(this.Ptr);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.RaquetBandHasNodataValue(this.Ptr);
+        }
 
         public double? BandNoDataValue()
         {
+            using var _held = MEOSHold.Of(this);
+
             IntPtr _result = Marshal.AllocHGlobal(8);
             try
             {
@@ -63,46 +86,100 @@ namespace MEOS.NET.Types
         }
 
         public string BandPixelType()
-            => Meos.RaquetBandPixelType(this.Ptr);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.RaquetBandPixelType(this.Ptr);
+        }
 
         public int Cmp(RaQuet rq2)
-            => Meos.RaquetCmp(this.Ptr, rq2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, rq2);
+
+            return Meos.RaquetCmp(this.Ptr, rq2.Ptr);
+        }
 
         public RaQuet? Copy()
-            => MEOSFactory.WrapRaQuet(Meos.RaquetCopy(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapRaQuet(Meos.RaquetCopy(this.Ptr));
+        }
 
         public bool Eq(RaQuet rq2)
-            => Meos.RaquetEq(this.Ptr, rq2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, rq2);
+
+            return Meos.RaquetEq(this.Ptr, rq2.Ptr);
+        }
 
         public bool Ge(RaQuet rq2)
-            => Meos.RaquetGe(this.Ptr, rq2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, rq2);
+
+            return Meos.RaquetGe(this.Ptr, rq2.Ptr);
+        }
 
         public bool Gt(RaQuet rq2)
-            => Meos.RaquetGt(this.Ptr, rq2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, rq2);
+
+            return Meos.RaquetGt(this.Ptr, rq2.Ptr);
+        }
 
         public uint Hash()
-            => Meos.RaquetHash(this.Ptr);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.RaquetHash(this.Ptr);
+        }
 
         public ulong HashExtended(ulong seed)
-            => Meos.RaquetHashExtended(this.Ptr, seed);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.RaquetHashExtended(this.Ptr, seed);
+        }
 
         public int Height()
-            => Meos.RaquetHeight(this.Ptr);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.RaquetHeight(this.Ptr);
+        }
 
         public bool Le(RaQuet rq2)
-            => Meos.RaquetLe(this.Ptr, rq2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, rq2);
+
+            return Meos.RaquetLe(this.Ptr, rq2.Ptr);
+        }
 
         public bool Lt(RaQuet rq2)
-            => Meos.RaquetLt(this.Ptr, rq2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, rq2);
+
+            return Meos.RaquetLt(this.Ptr, rq2.Ptr);
+        }
 
         public int MemSize()
-            => Meos.RaquetMemSize(this.Ptr);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.RaquetMemSize(this.Ptr);
+        }
 
         public bool Ne(RaQuet rq2)
-            => Meos.RaquetNe(this.Ptr, rq2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, rq2);
+
+            return Meos.RaquetNe(this.Ptr, rq2.Ptr);
+        }
 
         public byte[]? Pixels()
         {
+            using var _held = MEOSHold.Of(this);
+
             IntPtr _size_out = Marshal.AllocHGlobal(sizeof(long));
             try
             {
@@ -112,9 +189,16 @@ namespace MEOS.NET.Types
                     return null;
                 }
 
-                byte[] _wkb = new byte[Marshal.ReadInt64(_size_out)];
-                Marshal.Copy(_bytes, _wkb, 0, _wkb.Length);
-                return _wkb;
+                try
+                {
+                    byte[] _wkb = new byte[Marshal.ReadInt64(_size_out)];
+                    Marshal.Copy(_bytes, _wkb, 0, _wkb.Length);
+                    return _wkb;
+                }
+                finally
+                {
+                    MEOSHandle.FreeWithC(_bytes);
+                }
             }
             finally
             {
@@ -123,10 +207,16 @@ namespace MEOS.NET.Types
         }
 
         public Quadbin Quadbin()
-            => new Quadbin(Meos.RaquetQuadbin(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return new Quadbin(Meos.RaquetQuadbin(this.Ptr));
+        }
 
         public byte[]? Sortkey()
         {
+            using var _held = MEOSHold.Of(this);
+
             IntPtr _size = Marshal.AllocHGlobal(sizeof(long));
             try
             {
@@ -136,9 +226,16 @@ namespace MEOS.NET.Types
                     return null;
                 }
 
-                byte[] _wkb = new byte[Marshal.ReadInt64(_size)];
-                Marshal.Copy(_bytes, _wkb, 0, _wkb.Length);
-                return _wkb;
+                try
+                {
+                    byte[] _wkb = new byte[Marshal.ReadInt64(_size)];
+                    Marshal.Copy(_bytes, _wkb, 0, _wkb.Length);
+                    return _wkb;
+                }
+                finally
+                {
+                    MEOSHandle.FreeWithC(_bytes);
+                }
             }
             finally
             {
@@ -147,10 +244,18 @@ namespace MEOS.NET.Types
         }
 
         public STBox? ToStbox()
-            => MEOSFactory.WrapSTBox(Meos.RaquetToStbox(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSTBox(Meos.RaquetToStbox(this.Ptr));
+        }
 
         public int Width()
-            => Meos.RaquetWidth(this.Ptr);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.RaquetWidth(this.Ptr);
+        }
 
         public static RaQuet? FromBinary(byte[] wkb)
         {

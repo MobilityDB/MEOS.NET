@@ -10,14 +10,14 @@ A kind with no rows is a site the generators watch and that nothing reached in
 this run.  It prints so that an empty class reads as a measurement rather than
 as a class nobody looked at.
 
-Generated from `meos-idl.json` at MobilityDB `43b3beb1271e8b0e9f8f62303805d83ceb8e473e` by `tools/codegen.py`
+Generated from `meos-idl.json` at MobilityDB `c849b6cbf9bd66d52ba330a1d32d86951a20f2cc` by `tools/codegen.py`
 and `tools/objectgen.py`.  Do not edit.
 
 <!-- gap-ledger:begin flat surface -->
 
 ## The flat surface — `tools/codegen.py`
 
-### parameter nullability — 4536
+### parameter nullability — 4535
 
 `shape.nullable` names the parameters a function accepts NULL for, and the catalog carries no field saying a parameter is required. A pointer parameter named in neither reaches the surface with its contract unstated: the wrapper takes it, and nothing says whether zero is an argument or a fault.
 
@@ -2559,7 +2559,6 @@ and `tools/objectgen.py`.  Do not edit.
 | shortestline_trgeometry_geo | temp, gs |
 | shortestline_trgeometry_tpoint | temp1, temp2 |
 | shortestline_trgeometry_trgeometry | temp1, temp2 |
-| skiplist_free | list |
 | skiplist_keys_values | list, values |
 | skiplist_make | comp_fn, merge_fn |
 | skiplist_search | list, key, value |
@@ -4673,6 +4672,24 @@ None in this run.
 ### aggregate argument or result needs marshalling — 0
 
 An argument of the transition or the result of the final function has no rule of this generator.
+
+None in this run.
+
+### takes the values of an array it is handed — 0
+
+The catalog states the function frees or replaces an array argument (`params[].ownership`), whose values are objects of this layer the caller still holds, each released by its owner (#MEOSHandle). The flat surface keeps the function.
+
+None in this run.
+
+### takes an argument, its answer read beside others — 0
+
+The catalog states the function frees or replaces an argument (`params[].ownership`), and its answer is read beside values it writes, which the body giving the argument up (#MEOSObject.Relinquish) does not read. The flat surface keeps the function.
+
+None in this run.
+
+### answers a value MEOS keeps — 0
+
+The catalog states MEOS keeps the answer (`ownership` borrowed), and a value of this layer is one its owner releases. The flat surface keeps the function.
 
 None in this run.
 

@@ -12,56 +12,114 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class NPointSet : SpatialSet
     {
-        internal NPointSet(IntPtr ptr) : base(ptr) { }
+        internal NPointSet(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
 
         /// <summary>The text MEOS writes this value as.</summary>
         public override string ToString()
             => this.AsText(15);
 
         public bool Contained(NPointSet s2)
-            => Meos.ContainedSetSet(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.ContainedSetSet(this.Ptr, s2.Ptr);
+        }
 
         public bool Contains(NPoint np)
-            => Meos.ContainsSetNpoint(this.Ptr, np.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, np);
+
+            return Meos.ContainsSetNpoint(this.Ptr, np.Ptr);
+        }
 
         public bool Contains(NPointSet s2)
-            => Meos.ContainsSetSet(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.ContainsSetSet(this.Ptr, s2.Ptr);
+        }
 
         public double Distance(NPointSet s2)
-            => Meos.DistanceNpointsetNpointset(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.DistanceNpointsetNpointset(this.Ptr, s2.Ptr);
+        }
 
         public NPoint? EndValue()
-            => MEOSFactory.WrapNPoint(Meos.NpointsetEndValue(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapNPoint(Meos.NpointsetEndValue(this.Ptr));
+        }
 
         public Set? Intersection(NPoint np)
-            => MEOSFactory.WrapSet(Meos.IntersectionSetNpoint(this.Ptr, np.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, np);
+
+            return MEOSFactory.WrapSet(Meos.IntersectionSetNpoint(this.Ptr, np.Ptr));
+        }
 
         public Set? Intersection(NPointSet s2)
-            => MEOSFactory.WrapSet(Meos.IntersectionSetSet(this.Ptr, s2.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return MEOSFactory.WrapSet(Meos.IntersectionSetSet(this.Ptr, s2.Ptr));
+        }
 
         public Set? Minus(NPoint np)
-            => MEOSFactory.WrapSet(Meos.MinusSetNpoint(this.Ptr, np.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, np);
+
+            return MEOSFactory.WrapSet(Meos.MinusSetNpoint(this.Ptr, np.Ptr));
+        }
 
         public Set? Minus(NPointSet s2)
-            => MEOSFactory.WrapSet(Meos.MinusSetSet(this.Ptr, s2.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return MEOSFactory.WrapSet(Meos.MinusSetSet(this.Ptr, s2.Ptr));
+        }
 
         public bool Overlaps(NPointSet s2)
-            => Meos.OverlapsSetSet(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.OverlapsSetSet(this.Ptr, s2.Ptr);
+        }
 
         public Set? Routes()
-            => MEOSFactory.WrapSet(Meos.NpointsetRoutes(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSet(Meos.NpointsetRoutes(this.Ptr));
+        }
 
         public NPoint? StartValue()
-            => MEOSFactory.WrapNPoint(Meos.NpointsetStartValue(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapNPoint(Meos.NpointsetStartValue(this.Ptr));
+        }
 
         public Set? Union(NPoint np)
-            => MEOSFactory.WrapSet(Meos.UnionSetNpoint(this.Ptr, np.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, np);
+
+            return MEOSFactory.WrapSet(Meos.UnionSetNpoint(this.Ptr, np.Ptr));
+        }
 
         public Set? Union(NPointSet s2)
-            => MEOSFactory.WrapSet(Meos.UnionSetSet(this.Ptr, s2.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return MEOSFactory.WrapSet(Meos.UnionSetSet(this.Ptr, s2.Ptr));
+        }
 
         public NPoint? ValueN(int n)
         {
+            using var _held = MEOSHold.Of(this);
+
             IntPtr _result = Marshal.AllocHGlobal(8);
             try
             {
@@ -79,7 +137,11 @@ namespace MEOS.NET.Types
         }
 
         public NPoint?[] Values()
-            => MEOSFactory.WrapNPointArray(Meos.NpointsetValues(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapNPointArray(Meos.NpointsetValues(this.Ptr));
+        }
 
         public static Set? FromEWKB(byte[] wkb)
             => Set.FromBinary(wkb);
@@ -95,6 +157,8 @@ namespace MEOS.NET.Types
 
         public static Set? Make(NPoint[] values)
         {
+            using var _held = MEOSHold.Of([.. values]);
+
             IntPtr _values = Marshal.AllocHGlobal(16 * Math.Max(values.Length, 1));
             byte[] _valuesValue = new byte[16];
             for (int i = 0; i < values.Length; i++)

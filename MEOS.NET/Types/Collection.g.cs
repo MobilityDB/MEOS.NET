@@ -12,7 +12,7 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class Collection : MEOSObject
     {
-        internal Collection(IntPtr ptr) : base(ptr) { }
+        internal Collection(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
 
     }
 }

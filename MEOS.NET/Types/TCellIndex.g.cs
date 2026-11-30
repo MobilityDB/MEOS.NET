@@ -12,31 +12,63 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class TCellIndex : TSpatial
     {
-        internal TCellIndex(IntPtr ptr) : base(ptr) { }
+        internal TCellIndex(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
 
         public Temporal? AtStbox(STBox bbox, bool border_inc)
-            => MEOSFactory.WrapTemporal(Meos.TcellindexAtStbox(this.Ptr, bbox.Ptr, border_inc));
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return MEOSFactory.WrapTemporal(Meos.TcellindexAtStbox(this.Ptr, bbox.Ptr, border_inc));
+        }
 
         public Temporal? CellArea()
-            => MEOSFactory.WrapTemporal(Meos.TcellindexCellArea(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.TcellindexCellArea(this.Ptr));
+        }
 
         public Temporal? CellToBoundary()
-            => MEOSFactory.WrapTemporal(Meos.TcellindexCellToBoundary(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.TcellindexCellToBoundary(this.Ptr));
+        }
 
         public Temporal? CellToParent(int resolution)
-            => MEOSFactory.WrapTemporal(Meos.TcellindexCellToParent(this.Ptr, resolution));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.TcellindexCellToParent(this.Ptr, resolution));
+        }
 
         public Temporal? CellToPoint()
-            => MEOSFactory.WrapTemporal(Meos.TcellindexCellToPoint(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.TcellindexCellToPoint(this.Ptr));
+        }
 
         public Temporal? GetResolution()
-            => MEOSFactory.WrapTemporal(Meos.TcellindexGetResolution(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.TcellindexGetResolution(this.Ptr));
+        }
 
         public Temporal? IsValidCell()
-            => MEOSFactory.WrapTemporal(Meos.TcellindexIsValidCell(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.TcellindexIsValidCell(this.Ptr));
+        }
 
         public Temporal? MinusStbox(STBox bbox, bool border_inc)
-            => MEOSFactory.WrapTemporal(Meos.TcellindexMinusStbox(this.Ptr, bbox.Ptr, border_inc));
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return MEOSFactory.WrapTemporal(Meos.TcellindexMinusStbox(this.Ptr, bbox.Ptr, border_inc));
+        }
 
     }
 }

@@ -12,20 +12,30 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class PCPatch : Value
     {
-        internal PCPatch(IntPtr ptr) : base(ptr) { }
+        internal PCPatch(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
 
         /// <summary>The text MEOS writes this value as.</summary>
         public override string ToString()
             => this.AsText(15);
 
         public int AlwaysEq(TPCPatch temp)
-            => Meos.AlwaysEqPcpatchTpcpatch(this.Ptr, temp.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AlwaysEqPcpatchTpcpatch(this.Ptr, temp.Ptr);
+        }
 
         public int AlwaysNe(TPCPatch temp)
-            => Meos.AlwaysNePcpatchTpcpatch(this.Ptr, temp.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AlwaysNePcpatchTpcpatch(this.Ptr, temp.Ptr);
+        }
 
         public byte[]? AsBinary(byte variant)
         {
+            using var _held = MEOSHold.Of(this);
+
             IntPtr _size_out = Marshal.AllocHGlobal(sizeof(long));
             try
             {
@@ -35,9 +45,16 @@ namespace MEOS.NET.Types
                     return null;
                 }
 
-                byte[] _wkb = new byte[Marshal.ReadInt64(_size_out)];
-                Marshal.Copy(_bytes, _wkb, 0, _wkb.Length);
-                return _wkb;
+                try
+                {
+                    byte[] _wkb = new byte[Marshal.ReadInt64(_size_out)];
+                    Marshal.Copy(_bytes, _wkb, 0, _wkb.Length);
+                    return _wkb;
+                }
+                finally
+                {
+                    MEOSHandle.FreeWithC(_bytes);
+                }
             }
             finally
             {
@@ -46,94 +63,214 @@ namespace MEOS.NET.Types
         }
 
         public string AsHexWKB(byte variant)
-            => Meos.PcpatchAsHexwkb(this.Ptr, variant);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.PcpatchAsHexwkb(this.Ptr, variant);
+        }
 
         public string AsText(int maxdd)
-            => Meos.PcpatchHexOut(this.Ptr, maxdd);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.PcpatchHexOut(this.Ptr, maxdd);
+        }
 
         public int Cmp(PCPatch pa2)
-            => Meos.PcpatchCmp(this.Ptr, pa2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, pa2);
+
+            return Meos.PcpatchCmp(this.Ptr, pa2.Ptr);
+        }
 
         public bool Contained(PCPatchSet s)
-            => Meos.ContainedPcpatchSet(this.Ptr, s.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s);
+
+            return Meos.ContainedPcpatchSet(this.Ptr, s.Ptr);
+        }
 
         public PCPatch? Copy()
-            => MEOSFactory.WrapPCPatch(Meos.PcpatchCopy(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapPCPatch(Meos.PcpatchCopy(this.Ptr));
+        }
 
         public bool Eq(PCPatch pa2)
-            => Meos.PcpatchEq(this.Ptr, pa2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, pa2);
+
+            return Meos.PcpatchEq(this.Ptr, pa2.Ptr);
+        }
 
         public int EverEq(TPCPatch temp)
-            => Meos.EverEqPcpatchTpcpatch(this.Ptr, temp.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.EverEqPcpatchTpcpatch(this.Ptr, temp.Ptr);
+        }
 
         public int EverNe(TPCPatch temp)
-            => Meos.EverNePcpatchTpcpatch(this.Ptr, temp.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.EverNePcpatchTpcpatch(this.Ptr, temp.Ptr);
+        }
 
         public bool Ge(PCPatch pa2)
-            => Meos.PcpatchGe(this.Ptr, pa2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, pa2);
+
+            return Meos.PcpatchGe(this.Ptr, pa2.Ptr);
+        }
 
         public uint GetPcid()
-            => Meos.PcpatchGetPcid(this.Ptr);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.PcpatchGetPcid(this.Ptr);
+        }
 
         public bool Gt(PCPatch pa2)
-            => Meos.PcpatchGt(this.Ptr, pa2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, pa2);
+
+            return Meos.PcpatchGt(this.Ptr, pa2.Ptr);
+        }
 
         public uint Hash()
-            => Meos.PcpatchHash(this.Ptr);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.PcpatchHash(this.Ptr);
+        }
 
         public ulong HashExtended(ulong seed)
-            => Meos.PcpatchHashExtended(this.Ptr, seed);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.PcpatchHashExtended(this.Ptr, seed);
+        }
 
         public Set? Intersection(PCPatchSet s)
-            => MEOSFactory.WrapSet(Meos.IntersectionPcpatchSet(this.Ptr, s.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, s);
+
+            return MEOSFactory.WrapSet(Meos.IntersectionPcpatchSet(this.Ptr, s.Ptr));
+        }
 
         public bool Le(PCPatch pa2)
-            => Meos.PcpatchLe(this.Ptr, pa2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, pa2);
+
+            return Meos.PcpatchLe(this.Ptr, pa2.Ptr);
+        }
 
         public bool Lt(PCPatch pa2)
-            => Meos.PcpatchLt(this.Ptr, pa2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, pa2);
+
+            return Meos.PcpatchLt(this.Ptr, pa2.Ptr);
+        }
 
         public int MemSize()
-            => Meos.PcpatchMemSize(this.Ptr);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.PcpatchMemSize(this.Ptr);
+        }
 
         public Set? Minus(PCPatchSet s)
-            => MEOSFactory.WrapSet(Meos.MinusPcpatchSet(this.Ptr, s.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, s);
+
+            return MEOSFactory.WrapSet(Meos.MinusPcpatchSet(this.Ptr, s.Ptr));
+        }
 
         public bool Ne(PCPatch pa2)
-            => Meos.PcpatchNe(this.Ptr, pa2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, pa2);
+
+            return Meos.PcpatchNe(this.Ptr, pa2.Ptr);
+        }
 
         public uint Npoints()
-            => Meos.PcpatchNpoints(this.Ptr);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.PcpatchNpoints(this.Ptr);
+        }
 
         public PCPoint? PointN(int n)
-            => MEOSFactory.WrapPCPoint(Meos.PcpatchPointN(this.Ptr, n));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapPCPoint(Meos.PcpatchPointN(this.Ptr, n));
+        }
 
         public PCPoint?[] Points()
-            => MEOSFactory.WrapPCPointArray(Meos.PcpatchPoints(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapPCPointArray(Meos.PcpatchPoints(this.Ptr));
+        }
 
         public Temporal? Teq(TPCPatch temp)
-            => MEOSFactory.WrapTemporal(Meos.TeqPcpatchTpcpatch(this.Ptr, temp.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSFactory.WrapTemporal(Meos.TeqPcpatchTpcpatch(this.Ptr, temp.Ptr));
+        }
 
         public Temporal? Tne(TPCPatch temp)
-            => MEOSFactory.WrapTemporal(Meos.TnePcpatchTpcpatch(this.Ptr, temp.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSFactory.WrapTemporal(Meos.TnePcpatchTpcpatch(this.Ptr, temp.Ptr));
+        }
 
         public Geo? ToGeog()
-            => MEOSFactory.WrapGeo(Meos.PcpatchToGeog(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapGeo(Meos.PcpatchToGeog(this.Ptr));
+        }
 
         public Geo? ToGeom()
-            => MEOSFactory.WrapGeo(Meos.PcpatchToGeom(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapGeo(Meos.PcpatchToGeom(this.Ptr));
+        }
 
         public Set? ToSet()
-            => MEOSFactory.WrapSet(Meos.PcpatchToSet(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSet(Meos.PcpatchToSet(this.Ptr));
+        }
 
         public TPCBox? ToTpcbox()
-            => MEOSFactory.WrapTPCBox(Meos.PcpatchToTpcbox(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTPCBox(Meos.PcpatchToTpcbox(this.Ptr));
+        }
 
         public PCPatch? Transform(uint pcid)
-            => MEOSFactory.WrapPCPatch(Meos.PcpatchTransform(this.Ptr, pcid));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapPCPatch(Meos.PcpatchTransform(this.Ptr, pcid));
+        }
 
         public Set? Union(PCPatchSet s)
-            => MEOSFactory.WrapSet(Meos.UnionPcpatchSet(this.Ptr, s.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, s);
+
+            return MEOSFactory.WrapSet(Meos.UnionPcpatchSet(this.Ptr, s.Ptr));
+        }
 
         public static PCPatch? FromBinary(byte[] wkb)
         {
@@ -156,6 +293,8 @@ namespace MEOS.NET.Types
 
         public static PCPatch? Make(PCPoint[] points)
         {
+            using var _held = MEOSHold.Of([.. points]);
+
             IntPtr[] _pointsValues = new IntPtr[points.Length];
             for (int i = 0; i < points.Length; i++)
             {
@@ -188,6 +327,8 @@ namespace MEOS.NET.Types
 
         public static Set? SetUnionAgg(PCPatch[] values)
         {
+            using var _held = MEOSHold.Of([.. values]);
+
             IntPtr _state = IntPtr.Zero;
             foreach (var _v in values)
             {

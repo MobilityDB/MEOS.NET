@@ -29,6 +29,10 @@ namespace MEOS.NET.Tests
             // The operator is passed by the name of its SQL function, which
             // indexsearchop_from_string reads.
             Assert.AreEqual(1, tree.Search("overlaps", second.Ptr, found!));
+            // An untyped pointer is handed over as it stands, so the test keeps
+            // the values it points at alive across the calls.
+            GC.KeepAlive(first);
+            GC.KeepAlive(second);
         }
 
         [TestMethod]

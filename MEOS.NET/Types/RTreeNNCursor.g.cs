@@ -12,13 +12,21 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class RTreeNNCursor : Value
     {
-        internal RTreeNNCursor(IntPtr ptr) : base(ptr) { }
+        /// <summary>The value at <paramref name="ptr"/>, owned by
+        /// <paramref name="owner"/>, or by a new owner releasing it with
+        /// <c>rtree_nn_cursor_close</c> where none is given.</summary>
+        internal RTreeNNCursor(IntPtr ptr, MEOSHandle? owner = null)
+            : base(ptr, owner ?? new MEOSHandle(ptr, static p => Meos.RtreeNnCursorClose(p))) { }
 
         public void Close()
-            => Meos.RtreeNnCursorClose(this.Ptr);
+        {
+            this.Dispose();
+        }
 
         public (long, double)? Next()
         {
+            using var _held = MEOSHold.Of(this);
+
             IntPtr _id_out = Marshal.AllocHGlobal(8);
             IntPtr _dist_out = Marshal.AllocHGlobal(8);
             try
@@ -38,7 +46,11 @@ namespace MEOS.NET.Types
         }
 
         public static RTreeNNCursor? Open(RTree rtree, IntPtr query)
-            => MEOSFactory.WrapRTreeNNCursor(Meos.RtreeNnCursorOpen(rtree.Ptr, query));
+        {
+            using var _held = MEOSHold.Of(rtree);
+
+            return MEOSObject.Keeping(MEOSFactory.WrapRTreeNNCursor(Meos.RtreeNnCursorOpen(rtree.Ptr, query)), [rtree]);
+        }
 
     }
 }

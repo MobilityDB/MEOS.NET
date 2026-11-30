@@ -12,53 +12,107 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class CBufferSet : SpatialSet
     {
-        internal CBufferSet(IntPtr ptr) : base(ptr) { }
+        internal CBufferSet(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
 
         /// <summary>The text MEOS writes this value as.</summary>
         public override string ToString()
             => this.AsText(15);
 
         public bool Contained(CBufferSet s2)
-            => Meos.ContainedSetSet(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.ContainedSetSet(this.Ptr, s2.Ptr);
+        }
 
         public bool Contains(CBuffer cb)
-            => Meos.ContainsSetCbuffer(this.Ptr, cb.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, cb);
+
+            return Meos.ContainsSetCbuffer(this.Ptr, cb.Ptr);
+        }
 
         public bool Contains(CBufferSet s2)
-            => Meos.ContainsSetSet(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.ContainsSetSet(this.Ptr, s2.Ptr);
+        }
 
         public double Distance(CBufferSet s2)
-            => Meos.DistanceCbuffersetCbufferset(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.DistanceCbuffersetCbufferset(this.Ptr, s2.Ptr);
+        }
 
         public CBuffer? EndValue()
-            => MEOSFactory.WrapCBuffer(Meos.CbuffersetEndValue(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapCBuffer(Meos.CbuffersetEndValue(this.Ptr));
+        }
 
         public Set? Intersection(CBuffer cb)
-            => MEOSFactory.WrapSet(Meos.IntersectionSetCbuffer(this.Ptr, cb.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, cb);
+
+            return MEOSFactory.WrapSet(Meos.IntersectionSetCbuffer(this.Ptr, cb.Ptr));
+        }
 
         public Set? Intersection(CBufferSet s2)
-            => MEOSFactory.WrapSet(Meos.IntersectionSetSet(this.Ptr, s2.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return MEOSFactory.WrapSet(Meos.IntersectionSetSet(this.Ptr, s2.Ptr));
+        }
 
         public Set? Minus(CBuffer cb)
-            => MEOSFactory.WrapSet(Meos.MinusSetCbuffer(this.Ptr, cb.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, cb);
+
+            return MEOSFactory.WrapSet(Meos.MinusSetCbuffer(this.Ptr, cb.Ptr));
+        }
 
         public Set? Minus(CBufferSet s2)
-            => MEOSFactory.WrapSet(Meos.MinusSetSet(this.Ptr, s2.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return MEOSFactory.WrapSet(Meos.MinusSetSet(this.Ptr, s2.Ptr));
+        }
 
         public bool Overlaps(CBufferSet s2)
-            => Meos.OverlapsSetSet(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.OverlapsSetSet(this.Ptr, s2.Ptr);
+        }
 
         public CBuffer? StartValue()
-            => MEOSFactory.WrapCBuffer(Meos.CbuffersetStartValue(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapCBuffer(Meos.CbuffersetStartValue(this.Ptr));
+        }
 
         public Set? Union(CBuffer cb)
-            => MEOSFactory.WrapSet(Meos.UnionSetCbuffer(this.Ptr, cb.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, cb);
+
+            return MEOSFactory.WrapSet(Meos.UnionSetCbuffer(this.Ptr, cb.Ptr));
+        }
 
         public Set? Union(CBufferSet s2)
-            => MEOSFactory.WrapSet(Meos.UnionSetSet(this.Ptr, s2.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return MEOSFactory.WrapSet(Meos.UnionSetSet(this.Ptr, s2.Ptr));
+        }
 
         public CBuffer? ValueN(int n)
         {
+            using var _held = MEOSHold.Of(this);
+
             IntPtr _result = Marshal.AllocHGlobal(8);
             try
             {
@@ -76,7 +130,11 @@ namespace MEOS.NET.Types
         }
 
         public CBuffer?[] Values()
-            => MEOSFactory.WrapCBufferArray(Meos.CbuffersetValues(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapCBufferArray(Meos.CbuffersetValues(this.Ptr));
+        }
 
         public static Set? FromEWKB(byte[] wkb)
             => Set.FromBinary(wkb);
@@ -92,6 +150,8 @@ namespace MEOS.NET.Types
 
         public static Set? Make(CBuffer[] values)
         {
+            using var _held = MEOSHold.Of([.. values]);
+
             IntPtr _values = Marshal.AllocHGlobal(32 * Math.Max(values.Length, 1));
             byte[] _valuesValue = new byte[32];
             for (int i = 0; i < values.Length; i++)

@@ -12,28 +12,56 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class SPTree : Value
     {
-        internal SPTree(IntPtr ptr) : base(ptr) { }
+        /// <summary>The value at <paramref name="ptr"/>, owned by
+        /// <paramref name="owner"/>, or by a new owner releasing it with
+        /// <c>sptree_free</c> where none is given.</summary>
+        internal SPTree(IntPtr ptr, MEOSHandle? owner = null)
+            : base(ptr, owner ?? new MEOSHandle(ptr, static p => Meos.SptreeFree(p))) { }
 
         public void Free()
-            => Meos.SptreeFree(this.Ptr);
+        {
+            this.Dispose();
+        }
 
         public int Height()
-            => Meos.SptreeHeight(this.Ptr);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.SptreeHeight(this.Ptr);
+        }
 
         public bool Insert(IntPtr bbox, long id)
-            => Meos.SptreeInsert(this.Ptr, bbox, id);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.SptreeInsert(this.Ptr, bbox, id);
+        }
 
         public bool InsertTemporal(Temporal temp, long id)
-            => Meos.SptreeInsertTemporal(this.Ptr, temp.Ptr, id);
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.SptreeInsertTemporal(this.Ptr, temp.Ptr, id);
+        }
 
         public bool InsertTemporalSplit(Temporal temp, long id, int maxboxes)
-            => Meos.SptreeInsertTemporalSplit(this.Ptr, temp.Ptr, id, maxboxes);
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.SptreeInsertTemporalSplit(this.Ptr, temp.Ptr, id, maxboxes);
+        }
 
         public int Join(SPTree sptree2, string op, MeosArray result)
-            => Meos.SptreeJoin(this.Ptr, sptree2.Ptr, Meos.IndexsearchopFromString(op), result.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, sptree2, result);
+
+            return Meos.SptreeJoin(this.Ptr, sptree2.Ptr, Meos.IndexsearchopFromString(op), result.Ptr);
+        }
 
         public bool Load(IntPtr boxes, long[] ids)
         {
+            using var _held = MEOSHold.Of(this);
+
             GCHandle _ids = GCHandle.Alloc(ids, GCHandleType.Pinned);
             try
             {
@@ -46,19 +74,39 @@ namespace MEOS.NET.Types
         }
 
         public long MemSize()
-            => Meos.SptreeMemSize(this.Ptr);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.SptreeMemSize(this.Ptr);
+        }
 
         public int NumEntries()
-            => Meos.SptreeNumEntries(this.Ptr);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.SptreeNumEntries(this.Ptr);
+        }
 
         public int Search(string op, IntPtr query, MeosArray result)
-            => Meos.SptreeSearch(this.Ptr, Meos.IndexsearchopFromString(op), query, result.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, result);
+
+            return Meos.SptreeSearch(this.Ptr, Meos.IndexsearchopFromString(op), query, result.Ptr);
+        }
 
         public int SearchTemporal(string op, Temporal temp, MeosArray result)
-            => Meos.SptreeSearchTemporal(this.Ptr, Meos.IndexsearchopFromString(op), temp.Ptr, result.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, temp, result);
+
+            return Meos.SptreeSearchTemporal(this.Ptr, Meos.IndexsearchopFromString(op), temp.Ptr, result.Ptr);
+        }
 
         public int SearchTemporalDedup(string op, Temporal temp, int maxboxes, MeosArray result)
-            => Meos.SptreeSearchTemporalDedup(this.Ptr, Meos.IndexsearchopFromString(op), temp.Ptr, maxboxes, result.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, temp, result);
+
+            return Meos.SptreeSearchTemporalDedup(this.Ptr, Meos.IndexsearchopFromString(op), temp.Ptr, maxboxes, result.Ptr);
+        }
 
         public static SPTree? CreateBigintspan(string kind)
             => MEOSFactory.WrapSPTree(Meos.SptreeCreateBigintspan(Meos.SptreekindFromString(kind)));

@@ -9,4 +9,9 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
 
+  <ItemGroup>
+    <!-- The tests read the count of values released (MEOSHandle.Released) -->
+    <InternalsVisibleTo Include="MEOS.NET.Tests" />
+  </ItemGroup>
+
 </Project>

@@ -12,62 +12,128 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class TJsonb : TAlpha
     {
-        internal TJsonb(IntPtr ptr) : base(ptr) { }
+        internal TJsonb(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
 
         /// <summary>The text MEOS writes this value as.</summary>
         public override string ToString()
             => this.AsText(15);
 
         public bool Adjacent(TJsonb temp2)
-            => Meos.AdjacentTemporalTemporal(this.Ptr, temp2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.AdjacentTemporalTemporal(this.Ptr, temp2.Ptr);
+        }
 
         public bool After(TJsonb temp2)
-            => Meos.AfterTemporalTemporal(this.Ptr, temp2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.AfterTemporalTemporal(this.Ptr, temp2.Ptr);
+        }
 
         public int AlwaysEq(Jsonb jb)
-            => Meos.AlwaysEqTjsonbJsonb(this.Ptr, jb.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, jb);
+
+            return Meos.AlwaysEqTjsonbJsonb(this.Ptr, jb.Ptr);
+        }
 
         public int AlwaysEq(TJsonb temp2)
-            => Meos.AlwaysEqTjsonbTjsonb(this.Ptr, temp2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.AlwaysEqTjsonbTjsonb(this.Ptr, temp2.Ptr);
+        }
 
         public int AlwaysNe(Jsonb jb)
-            => Meos.AlwaysNeTjsonbJsonb(this.Ptr, jb.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, jb);
+
+            return Meos.AlwaysNeTjsonbJsonb(this.Ptr, jb.Ptr);
+        }
 
         public int AlwaysNe(TJsonb temp2)
-            => Meos.AlwaysNeTjsonbTjsonb(this.Ptr, temp2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.AlwaysNeTjsonbTjsonb(this.Ptr, temp2.Ptr);
+        }
 
         public Temporal? ArrayElement(int idx, string null_handle)
-            => MEOSFactory.WrapTemporal(Meos.TjsonbArrayElement(this.Ptr, idx, Meos.NullhandletypeFromString(null_handle)));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.TjsonbArrayElement(this.Ptr, idx, Meos.NullhandletypeFromString(null_handle)));
+        }
 
         public Temporal? ArrayElementText(int idx, string null_handle)
-            => MEOSFactory.WrapTemporal(Meos.TjsonbArrayElementText(this.Ptr, idx, Meos.NullhandletypeFromString(null_handle)));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.TjsonbArrayElementText(this.Ptr, idx, Meos.NullhandletypeFromString(null_handle)));
+        }
 
         public Temporal? ArrayLength()
-            => MEOSFactory.WrapTemporal(Meos.TjsonbArrayLength(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.TjsonbArrayLength(this.Ptr));
+        }
 
         public Temporal? AtValue(Jsonb jsb)
-            => MEOSFactory.WrapTemporal(Meos.TjsonbAtValue(this.Ptr, jsb.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, jsb);
+
+            return MEOSFactory.WrapTemporal(Meos.TjsonbAtValue(this.Ptr, jsb.Ptr));
+        }
 
         public bool Before(TJsonb temp2)
-            => Meos.BeforeTemporalTemporal(this.Ptr, temp2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.BeforeTemporalTemporal(this.Ptr, temp2.Ptr);
+        }
 
         public Temporal? Concat(Jsonb jb)
-            => MEOSFactory.WrapTemporal(Meos.ConcatTjsonbJsonb(this.Ptr, jb.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, jb);
+
+            return MEOSFactory.WrapTemporal(Meos.ConcatTjsonbJsonb(this.Ptr, jb.Ptr));
+        }
 
         public Temporal? Concat(TJsonb temp2)
-            => MEOSFactory.WrapTemporal(Meos.ConcatTjsonbTjsonb(this.Ptr, temp2.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return MEOSFactory.WrapTemporal(Meos.ConcatTjsonbTjsonb(this.Ptr, temp2.Ptr));
+        }
 
         public bool Contained(TJsonb temp2)
-            => Meos.ContainedTemporalTemporal(this.Ptr, temp2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.ContainedTemporalTemporal(this.Ptr, temp2.Ptr);
+        }
 
         public bool Contains(TJsonb temp2)
-            => Meos.ContainsTemporalTemporal(this.Ptr, temp2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.ContainsTemporalTemporal(this.Ptr, temp2.Ptr);
+        }
 
         public Temporal? Delete(Text key)
-            => MEOSFactory.WrapTemporal(Meos.TjsonbDelete(this.Ptr, key.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, key);
+
+            return MEOSFactory.WrapTemporal(Meos.TjsonbDelete(this.Ptr, key.Ptr));
+        }
 
         public Temporal? DeleteArray(Text[] keys)
         {
+            using var _held = MEOSHold.Of([this, .. keys]);
+
             IntPtr[] _keysValues = new IntPtr[keys.Length];
             for (int i = 0; i < keys.Length; i++)
             {
@@ -86,10 +152,16 @@ namespace MEOS.NET.Types
         }
 
         public Temporal? DeleteIndex(int idx)
-            => MEOSFactory.WrapTemporal(Meos.TjsonbDeleteIndex(this.Ptr, idx));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.TjsonbDeleteIndex(this.Ptr, idx));
+        }
 
         public Temporal? DeletePath(Text[] path_elems)
         {
+            using var _held = MEOSHold.Of([this, .. path_elems]);
+
             IntPtr[] _path_elemsValues = new IntPtr[path_elems.Length];
             for (int i = 0; i < path_elems.Length; i++)
             {
@@ -108,25 +180,51 @@ namespace MEOS.NET.Types
         }
 
         public Jsonb? EndValue()
-            => MEOSFactory.WrapJsonb(Meos.TjsonbEndValue(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapJsonb(Meos.TjsonbEndValue(this.Ptr));
+        }
 
         public int EverEq(Jsonb jb)
-            => Meos.EverEqTjsonbJsonb(this.Ptr, jb.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, jb);
+
+            return Meos.EverEqTjsonbJsonb(this.Ptr, jb.Ptr);
+        }
 
         public int EverEq(TJsonb temp2)
-            => Meos.EverEqTjsonbTjsonb(this.Ptr, temp2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.EverEqTjsonbTjsonb(this.Ptr, temp2.Ptr);
+        }
 
         public int EverNe(Jsonb jb)
-            => Meos.EverNeTjsonbJsonb(this.Ptr, jb.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, jb);
+
+            return Meos.EverNeTjsonbJsonb(this.Ptr, jb.Ptr);
+        }
 
         public int EverNe(TJsonb temp2)
-            => Meos.EverNeTjsonbTjsonb(this.Ptr, temp2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.EverNeTjsonbTjsonb(this.Ptr, temp2.Ptr);
+        }
 
         public Temporal? Exists(Text key)
-            => MEOSFactory.WrapTemporal(Meos.TjsonbExists(this.Ptr, key.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, key);
+
+            return MEOSFactory.WrapTemporal(Meos.TjsonbExists(this.Ptr, key.Ptr));
+        }
 
         public Temporal? ExistsAll(Text[] keys)
         {
+            using var _held = MEOSHold.Of([this, .. keys]);
+
             IntPtr[] _keysValues = new IntPtr[keys.Length];
             for (int i = 0; i < keys.Length; i++)
             {
@@ -146,6 +244,8 @@ namespace MEOS.NET.Types
 
         public Temporal? ExistsAny(Text[] keys)
         {
+            using var _held = MEOSHold.Of([this, .. keys]);
+
             IntPtr[] _keysValues = new IntPtr[keys.Length];
             for (int i = 0; i < keys.Length; i++)
             {
@@ -165,6 +265,8 @@ namespace MEOS.NET.Types
 
         public Temporal? ExistsArray(Text[] keys, bool any)
         {
+            using var _held = MEOSHold.Of([this, .. keys]);
+
             IntPtr[] _keysValues = new IntPtr[keys.Length];
             for (int i = 0; i < keys.Length; i++)
             {
@@ -184,6 +286,8 @@ namespace MEOS.NET.Types
 
         public Temporal? ExtractPath(Text[] path_elems, string null_handle)
         {
+            using var _held = MEOSHold.Of([this, .. path_elems]);
+
             IntPtr[] _path_elemsValues = new IntPtr[path_elems.Length];
             for (int i = 0; i < path_elems.Length; i++)
             {
@@ -203,6 +307,8 @@ namespace MEOS.NET.Types
 
         public Temporal? ExtractPathText(Text[] path_elems, string null_handle)
         {
+            using var _held = MEOSHold.Of([this, .. path_elems]);
+
             IntPtr[] _path_elemsValues = new IntPtr[path_elems.Length];
             for (int i = 0; i < path_elems.Length; i++)
             {
@@ -222,6 +328,8 @@ namespace MEOS.NET.Types
 
         public Temporal? Insert(Text[] keys, Jsonb newjb, bool after)
         {
+            using var _held = MEOSHold.Of([this, .. keys, newjb]);
+
             IntPtr[] _keysValues = new IntPtr[keys.Length];
             for (int i = 0; i < keys.Length; i++)
             {
@@ -240,43 +348,93 @@ namespace MEOS.NET.Types
         }
 
         public Temporal? MinusValue(Jsonb jsb)
-            => MEOSFactory.WrapTemporal(Meos.TjsonbMinusValue(this.Ptr, jsb.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, jsb);
+
+            return MEOSFactory.WrapTemporal(Meos.TjsonbMinusValue(this.Ptr, jsb.Ptr));
+        }
 
         public Temporal? ObjectField(Text key, string null_handle)
-            => MEOSFactory.WrapTemporal(Meos.TjsonbObjectField(this.Ptr, key.Ptr, Meos.NullhandletypeFromString(null_handle)));
+        {
+            using var _held = MEOSHold.Of(this, key);
+
+            return MEOSFactory.WrapTemporal(Meos.TjsonbObjectField(this.Ptr, key.Ptr, Meos.NullhandletypeFromString(null_handle)));
+        }
 
         public Temporal? ObjectFieldText(Text key, string null_handle)
-            => MEOSFactory.WrapTemporal(Meos.TjsonbObjectFieldText(this.Ptr, key.Ptr, Meos.NullhandletypeFromString(null_handle)));
+        {
+            using var _held = MEOSHold.Of(this, key);
+
+            return MEOSFactory.WrapTemporal(Meos.TjsonbObjectFieldText(this.Ptr, key.Ptr, Meos.NullhandletypeFromString(null_handle)));
+        }
 
         public bool Overafter(TJsonb temp2)
-            => Meos.OverafterTemporalTemporal(this.Ptr, temp2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.OverafterTemporalTemporal(this.Ptr, temp2.Ptr);
+        }
 
         public bool Overbefore(TJsonb temp2)
-            => Meos.OverbeforeTemporalTemporal(this.Ptr, temp2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.OverbeforeTemporalTemporal(this.Ptr, temp2.Ptr);
+        }
 
         public bool Overlaps(TJsonb temp2)
-            => Meos.OverlapsTemporalTemporal(this.Ptr, temp2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.OverlapsTemporalTemporal(this.Ptr, temp2.Ptr);
+        }
 
         public Temporal? PathExists(JsonPath jp, Jsonb vars, bool silent, bool tz)
-            => MEOSFactory.WrapTemporal(Meos.TjsonbPathExists(this.Ptr, jp.Ptr, vars.Ptr, silent, tz));
+        {
+            using var _held = MEOSHold.Of(this, jp, vars);
+
+            return MEOSFactory.WrapTemporal(Meos.TjsonbPathExists(this.Ptr, jp.Ptr, vars.Ptr, silent, tz));
+        }
 
         public Temporal? PathMatch(JsonPath jp, Jsonb vars, bool silent, bool tz)
-            => MEOSFactory.WrapTemporal(Meos.TjsonbPathMatch(this.Ptr, jp.Ptr, vars.Ptr, silent, tz));
+        {
+            using var _held = MEOSHold.Of(this, jp, vars);
+
+            return MEOSFactory.WrapTemporal(Meos.TjsonbPathMatch(this.Ptr, jp.Ptr, vars.Ptr, silent, tz));
+        }
 
         public Temporal? PathQueryArray(JsonPath jp, Jsonb vars, bool silent, bool tz)
-            => MEOSFactory.WrapTemporal(Meos.TjsonbPathQueryArray(this.Ptr, jp.Ptr, vars.Ptr, silent, tz));
+        {
+            using var _held = MEOSHold.Of(this, jp, vars);
+
+            return MEOSFactory.WrapTemporal(Meos.TjsonbPathQueryArray(this.Ptr, jp.Ptr, vars.Ptr, silent, tz));
+        }
 
         public Temporal? PathQueryFirst(JsonPath jp, Jsonb vars, bool silent, bool tz)
-            => MEOSFactory.WrapTemporal(Meos.TjsonbPathQueryFirst(this.Ptr, jp.Ptr, vars.Ptr, silent, tz));
+        {
+            using var _held = MEOSHold.Of(this, jp, vars);
+
+            return MEOSFactory.WrapTemporal(Meos.TjsonbPathQueryFirst(this.Ptr, jp.Ptr, vars.Ptr, silent, tz));
+        }
 
         public Temporal? Pretty()
-            => MEOSFactory.WrapTemporal(Meos.TjsonbPretty(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.TjsonbPretty(this.Ptr));
+        }
 
         public bool Same(TJsonb temp2)
-            => Meos.SameTemporalTemporal(this.Ptr, temp2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.SameTemporalTemporal(this.Ptr, temp2.Ptr);
+        }
 
         public Temporal? Set(Text[] keys, Jsonb newjb, bool create)
         {
+            using var _held = MEOSHold.Of([this, .. keys, newjb]);
+
             IntPtr[] _keysValues = new IntPtr[keys.Length];
             for (int i = 0; i < keys.Length; i++)
             {
@@ -296,6 +454,8 @@ namespace MEOS.NET.Types
 
         public Temporal? SetLax(Text[] keys, Jsonb? newjb, bool create, Text null_handle)
         {
+            using var _held = MEOSHold.Of([this, .. keys, newjb, null_handle]);
+
             IntPtr[] _keysValues = new IntPtr[keys.Length];
             for (int i = 0; i < keys.Length; i++)
             {
@@ -314,77 +474,165 @@ namespace MEOS.NET.Types
         }
 
         public Jsonb? StartValue()
-            => MEOSFactory.WrapJsonb(Meos.TjsonbStartValue(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapJsonb(Meos.TjsonbStartValue(this.Ptr));
+        }
 
         public Temporal? StripNulls(bool strip_in_arrays)
-            => MEOSFactory.WrapTemporal(Meos.TjsonbStripNulls(this.Ptr, strip_in_arrays));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.TjsonbStripNulls(this.Ptr, strip_in_arrays));
+        }
 
         public Temporal? Teq(Jsonb jb)
-            => MEOSFactory.WrapTemporal(Meos.TeqTjsonbJsonb(this.Ptr, jb.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, jb);
+
+            return MEOSFactory.WrapTemporal(Meos.TeqTjsonbJsonb(this.Ptr, jb.Ptr));
+        }
 
         public Temporal? Teq(TJsonb temp2)
-            => MEOSFactory.WrapTemporal(Meos.TeqTemporalTemporal(this.Ptr, temp2.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return MEOSFactory.WrapTemporal(Meos.TeqTemporalTemporal(this.Ptr, temp2.Ptr));
+        }
 
         public Temporal? TjsonbContained(Jsonb jb)
-            => MEOSFactory.WrapTemporal(Meos.ContainedTjsonbJsonb(this.Ptr, jb.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, jb);
+
+            return MEOSFactory.WrapTemporal(Meos.ContainedTjsonbJsonb(this.Ptr, jb.Ptr));
+        }
 
         public Temporal? TjsonbContained(TJsonb temp2)
-            => MEOSFactory.WrapTemporal(Meos.ContainedTjsonbTjsonb(this.Ptr, temp2.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return MEOSFactory.WrapTemporal(Meos.ContainedTjsonbTjsonb(this.Ptr, temp2.Ptr));
+        }
 
         public Temporal? TjsonbContains(Jsonb jb)
-            => MEOSFactory.WrapTemporal(Meos.ContainsTjsonbJsonb(this.Ptr, jb.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, jb);
+
+            return MEOSFactory.WrapTemporal(Meos.ContainsTjsonbJsonb(this.Ptr, jb.Ptr));
+        }
 
         public Temporal? TjsonbContains(TJsonb temp2)
-            => MEOSFactory.WrapTemporal(Meos.ContainsTjsonbTjsonb(this.Ptr, temp2.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return MEOSFactory.WrapTemporal(Meos.ContainsTjsonbTjsonb(this.Ptr, temp2.Ptr));
+        }
 
         public Temporal? Tne(Jsonb jb)
-            => MEOSFactory.WrapTemporal(Meos.TneTjsonbJsonb(this.Ptr, jb.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, jb);
+
+            return MEOSFactory.WrapTemporal(Meos.TneTjsonbJsonb(this.Ptr, jb.Ptr));
+        }
 
         public Temporal? Tne(TJsonb temp2)
-            => MEOSFactory.WrapTemporal(Meos.TneTemporalTemporal(this.Ptr, temp2.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return MEOSFactory.WrapTemporal(Meos.TneTemporalTemporal(this.Ptr, temp2.Ptr));
+        }
 
         public Temporal? ToTbigint(string key, string null_handle)
-            => MEOSFactory.WrapTemporal(Meos.TjsonbToTbigint(this.Ptr, key, Meos.NullhandletypeFromString(null_handle)));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.TjsonbToTbigint(this.Ptr, key, Meos.NullhandletypeFromString(null_handle)));
+        }
 
         public Temporal? ToTbool(string key, string null_handle)
-            => MEOSFactory.WrapTemporal(Meos.TjsonbToTbool(this.Ptr, key, Meos.NullhandletypeFromString(null_handle)));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.TjsonbToTbool(this.Ptr, key, Meos.NullhandletypeFromString(null_handle)));
+        }
 
         public Temporal? ToTfloat(string key, string interp, string null_handle)
-            => MEOSFactory.WrapTemporal(Meos.TjsonbToTfloat(this.Ptr, key, Meos.InterptypeFromString(interp), Meos.NullhandletypeFromString(null_handle)));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.TjsonbToTfloat(this.Ptr, key, Meos.InterptypeFromString(interp), Meos.NullhandletypeFromString(null_handle)));
+        }
 
         public Temporal? ToTgeogpoint(string key, string interp, string null_handle)
-            => MEOSFactory.WrapTemporal(Meos.TjsonbToTgeogpoint(this.Ptr, key, Meos.InterptypeFromString(interp), Meos.NullhandletypeFromString(null_handle)));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.TjsonbToTgeogpoint(this.Ptr, key, Meos.InterptypeFromString(interp), Meos.NullhandletypeFromString(null_handle)));
+        }
 
         public Temporal? ToTgeography(string key, string null_handle)
-            => MEOSFactory.WrapTemporal(Meos.TjsonbToTgeography(this.Ptr, key, Meos.NullhandletypeFromString(null_handle)));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.TjsonbToTgeography(this.Ptr, key, Meos.NullhandletypeFromString(null_handle)));
+        }
 
         public Temporal? ToTgeometry(string key, string null_handle)
-            => MEOSFactory.WrapTemporal(Meos.TjsonbToTgeometry(this.Ptr, key, Meos.NullhandletypeFromString(null_handle)));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.TjsonbToTgeometry(this.Ptr, key, Meos.NullhandletypeFromString(null_handle)));
+        }
 
         public Temporal? ToTgeompoint(string key, string interp, string null_handle)
-            => MEOSFactory.WrapTemporal(Meos.TjsonbToTgeompoint(this.Ptr, key, Meos.InterptypeFromString(interp), Meos.NullhandletypeFromString(null_handle)));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.TjsonbToTgeompoint(this.Ptr, key, Meos.InterptypeFromString(interp), Meos.NullhandletypeFromString(null_handle)));
+        }
 
         public Temporal? ToTint(string key, string null_handle)
-            => MEOSFactory.WrapTemporal(Meos.TjsonbToTint(this.Ptr, key, Meos.NullhandletypeFromString(null_handle)));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.TjsonbToTint(this.Ptr, key, Meos.NullhandletypeFromString(null_handle)));
+        }
 
         public Temporal? ToTtext()
-            => MEOSFactory.WrapTemporal(Meos.TjsonbToTtext(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.TjsonbToTtext(this.Ptr));
+        }
 
         public Temporal? ToTtextKey(string key, string null_handle)
-            => MEOSFactory.WrapTemporal(Meos.TjsonbToTtextKey(this.Ptr, key, Meos.NullhandletypeFromString(null_handle)));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.TjsonbToTtextKey(this.Ptr, key, Meos.NullhandletypeFromString(null_handle)));
+        }
 
         public (SpanSet?[], Jsonb?[]) Unnest()
         {
+            using var _held = MEOSHold.Of(this);
+
             var _answered = Meos.TjsonbUnnest(this.Ptr);
 
             return (MEOSFactory.WrapSpanSetArray(_answered.Item1), MEOSFactory.WrapJsonbArray(_answered.Item2));
         }
 
         public Jsonb? Value()
-            => MEOSFactory.WrapJsonb(Meos.TjsonbValue(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapJsonb(Meos.TjsonbValue(this.Ptr));
+        }
 
         public Jsonb? ValueAtTimestamptz(DateTime t, bool strict)
         {
+            using var _held = MEOSHold.Of(this);
+
             IntPtr _value = Marshal.AllocHGlobal(8);
             try
             {
@@ -403,6 +651,8 @@ namespace MEOS.NET.Types
 
         public Jsonb? ValueN(int n)
         {
+            using var _held = MEOSHold.Of(this);
+
             IntPtr _result = Marshal.AllocHGlobal(8);
             try
             {
@@ -420,10 +670,16 @@ namespace MEOS.NET.Types
         }
 
         public Jsonb?[] Values()
-            => MEOSFactory.WrapJsonbArray(Meos.TjsonbValues(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapJsonbArray(Meos.TjsonbValues(this.Ptr));
+        }
 
         public static Temporal? AppendInstantAgg(TJsonb[] values, string interp, double maxdist, Interval maxt)
         {
+            using var _held = MEOSHold.Of([.. values]);
+
             IntPtr _maxt = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
             try
             {
@@ -444,6 +700,8 @@ namespace MEOS.NET.Types
 
         public static Temporal? AppendSequenceAgg(TJsonb[] values)
         {
+            using var _held = MEOSHold.Of([.. values]);
+
             IntPtr _state = IntPtr.Zero;
             foreach (var _v in values)
             {
@@ -454,7 +712,11 @@ namespace MEOS.NET.Types
         }
 
         public static Temporal? FromBaseTemp(Jsonb jsonb, Temporal temp)
-            => MEOSFactory.WrapTemporal(Meos.TjsonbFromBaseTemp(jsonb.Ptr, temp.Ptr));
+        {
+            using var _held = MEOSHold.Of(jsonb, temp);
+
+            return MEOSFactory.WrapTemporal(Meos.TjsonbFromBaseTemp(jsonb.Ptr, temp.Ptr));
+        }
 
         public static Temporal? FromMFJSON(string str)
             => MEOSFactory.WrapTemporal(Meos.TjsonbFromMfjson(str));
@@ -464,6 +726,8 @@ namespace MEOS.NET.Types
 
         public static Temporal? MergeAgg(TJsonb[] values)
         {
+            using var _held = MEOSHold.Of([.. values]);
+
             IntPtr _state = IntPtr.Zero;
             foreach (var _v in values)
             {
@@ -475,6 +739,8 @@ namespace MEOS.NET.Types
 
         public static Temporal? TCount(TJsonb[] values)
         {
+            using var _held = MEOSHold.Of([.. values]);
+
             IntPtr _state = IntPtr.Zero;
             foreach (var _v in values)
             {
@@ -486,6 +752,8 @@ namespace MEOS.NET.Types
 
         public static Temporal? WCount(TJsonb[] values, Interval interv)
         {
+            using var _held = MEOSHold.Of([.. values]);
+
             IntPtr _interv = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
             try
             {

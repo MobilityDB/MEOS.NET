@@ -40,6 +40,7 @@ namespace MEOS.NET.Tests
 
             (IntPtr[] fragments, IntPtr[] bins) = Meos.TgeoSpaceSplit(
                 trip.Ptr, 2.0, 2.0, 2.0, origin, false, true);
+            GC.KeepAlive(trip);
 
             Assert.AreEqual(fragments.Length, bins.Length);
             Assert.IsTrue(fragments.Length > 0, $"count was {fragments.Length}");
@@ -58,6 +59,7 @@ namespace MEOS.NET.Tests
             Jsonb jb = Jsonb.FromText("{\"a\": 1, \"b\": \"two\"}")!;
 
             (IntPtr[] keys, IntPtr[] values) = Meos.JsonbEach(jb.Ptr);
+            GC.KeepAlive(jb);
 
             Assert.AreEqual(2, keys.Length);
             Assert.AreEqual(keys.Length, values.Length);

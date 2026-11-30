@@ -12,13 +12,19 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class TS2CellSeqSet : TS2Cell, ITSequenceSet
     {
-        internal TS2CellSeqSet(IntPtr ptr) : base(ptr) { }
+        internal TS2CellSeqSet(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
 
         public static Temporal? FromBaseTstzspanset(S2Cell value, SpanSet ss)
-            => MEOSFactory.WrapTemporal(Meos.Ts2cellseqsetFromBaseTstzspanset(value.value, ss.Ptr));
+        {
+            using var _held = MEOSHold.Of(ss);
+
+            return MEOSFactory.WrapTemporal(Meos.Ts2cellseqsetFromBaseTstzspanset(value.value, ss.Ptr));
+        }
 
         public static Temporal? Make(Temporal[] sequences)
         {
+            using var _held = MEOSHold.Of([.. sequences]);
+
             IntPtr[] _sequencesValues = new IntPtr[sequences.Length];
             for (int i = 0; i < sequences.Length; i++)
             {

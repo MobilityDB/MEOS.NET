@@ -2149,9 +2149,6 @@ namespace MEOS.NET.Functions
         public static int SkiplistSearch(IntPtr list, IntPtr key, IntPtr value)
             => SafeExecution<int>(() => Native.SkiplistSearch(list, key, value));
 
-        public static void SkiplistFree(IntPtr list)
-            => SafeExecution(() => Native.SkiplistFree(list));
-
         public static void SkiplistSplice(IntPtr list, IntPtr keys, IntPtr values, int count, IntPtr aggfunc, bool crossings, int sktype)
             => SafeExecution(() => Native.SkiplistSplice(list, keys, values, count, aggfunc, crossings, sktype));
 

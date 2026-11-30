@@ -12,7 +12,7 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class Value : MEOSObject
     {
-        internal Value(IntPtr ptr) : base(ptr) { }
+        internal Value(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
 
     }
 }

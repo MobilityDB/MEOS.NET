@@ -12,13 +12,21 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class TPoseChainSeq : TPoseChain, ITSequence
     {
-        internal TPoseChainSeq(IntPtr ptr) : base(ptr) { }
+        internal TPoseChainSeq(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
 
         public static Temporal? FromBaseTstzset(PoseChain pc, Set s)
-            => MEOSFactory.WrapTemporal(Meos.TposechainseqFromBaseTstzset(pc.Ptr, s.Ptr));
+        {
+            using var _held = MEOSHold.Of(pc, s);
+
+            return MEOSFactory.WrapTemporal(Meos.TposechainseqFromBaseTstzset(pc.Ptr, s.Ptr));
+        }
 
         public static Temporal? FromBaseTstzspan(PoseChain pc, Span s, string interp)
-            => MEOSFactory.WrapTemporal(Meos.TposechainseqFromBaseTstzspan(pc.Ptr, s.Ptr, Meos.InterptypeFromString(interp)));
+        {
+            using var _held = MEOSHold.Of(pc, s);
+
+            return MEOSFactory.WrapTemporal(Meos.TposechainseqFromBaseTstzspan(pc.Ptr, s.Ptr, Meos.InterptypeFromString(interp)));
+        }
 
     }
 }

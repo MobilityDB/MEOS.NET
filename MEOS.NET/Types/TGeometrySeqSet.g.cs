@@ -12,7 +12,7 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class TGeometrySeqSet : TGeometry, ITSequenceSet
     {
-        internal TGeometrySeqSet(IntPtr ptr) : base(ptr) { }
+        internal TGeometrySeqSet(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
 
     }
 }

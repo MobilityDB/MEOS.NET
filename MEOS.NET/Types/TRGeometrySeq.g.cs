@@ -12,10 +12,12 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class TRGeometrySeq : TRGeometry, ITSequence
     {
-        internal TRGeometrySeq(IntPtr ptr) : base(ptr) { }
+        internal TRGeometrySeq(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
 
         public static Temporal? Make(Geo geom, Temporal[] instants, bool lower_inc, bool upper_inc, string interp, bool normalize)
         {
+            using var _held = MEOSHold.Of([geom, .. instants]);
+
             IntPtr[] _instantsValues = new IntPtr[instants.Length];
             for (int i = 0; i < instants.Length; i++)
             {

@@ -12,10 +12,12 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class Set : Collection
     {
-        internal Set(IntPtr ptr) : base(ptr) { }
+        internal Set(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
 
         public byte[]? AsBinary(byte variant)
         {
+            using var _held = MEOSHold.Of(this);
+
             IntPtr _size_out = Marshal.AllocHGlobal(sizeof(long));
             try
             {
@@ -25,9 +27,16 @@ namespace MEOS.NET.Types
                     return null;
                 }
 
-                byte[] _wkb = new byte[Marshal.ReadInt64(_size_out)];
-                Marshal.Copy(_bytes, _wkb, 0, _wkb.Length);
-                return _wkb;
+                try
+                {
+                    byte[] _wkb = new byte[Marshal.ReadInt64(_size_out)];
+                    Marshal.Copy(_bytes, _wkb, 0, _wkb.Length);
+                    return _wkb;
+                }
+                finally
+                {
+                    MEOSHandle.FreeWithC(_bytes);
+                }
             }
             finally
             {
@@ -36,88 +45,198 @@ namespace MEOS.NET.Types
         }
 
         public string AsHexWKB(byte variant)
-            => Meos.SetAsHexwkb(this.Ptr, variant);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.SetAsHexwkb(this.Ptr, variant);
+        }
 
         public string AsText(int maxdd)
-            => Meos.SetOut(this.Ptr, maxdd);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.SetOut(this.Ptr, maxdd);
+        }
 
         public int Cmp(Set s2)
-            => Meos.SetCmp(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.SetCmp(this.Ptr, s2.Ptr);
+        }
 
         public bool Contained(Set s2)
-            => Meos.ContainedSetSet(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.ContainedSetSet(this.Ptr, s2.Ptr);
+        }
 
         public bool Contains(Set s2)
-            => Meos.ContainsSetSet(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.ContainsSetSet(this.Ptr, s2.Ptr);
+        }
 
         public Set? Copy()
-            => MEOSFactory.WrapSet(Meos.SetCopy(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSet(Meos.SetCopy(this.Ptr));
+        }
 
         public bool Eq(Set s2)
-            => Meos.SetEq(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.SetEq(this.Ptr, s2.Ptr);
+        }
 
         public bool Ge(Set s2)
-            => Meos.SetGe(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.SetGe(this.Ptr, s2.Ptr);
+        }
 
         public bool Gt(Set s2)
-            => Meos.SetGt(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.SetGt(this.Ptr, s2.Ptr);
+        }
 
         public uint Hash()
-            => Meos.SetHash(this.Ptr);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.SetHash(this.Ptr);
+        }
 
         public ulong HashExtended(ulong seed)
-            => Meos.SetHashExtended(this.Ptr, seed);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.SetHashExtended(this.Ptr, seed);
+        }
 
         public Set? Intersection(Set s2)
-            => MEOSFactory.WrapSet(Meos.IntersectionSetSet(this.Ptr, s2.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return MEOSFactory.WrapSet(Meos.IntersectionSetSet(this.Ptr, s2.Ptr));
+        }
 
         public bool Le(Set s2)
-            => Meos.SetLe(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.SetLe(this.Ptr, s2.Ptr);
+        }
 
         public bool Left(Set s2)
-            => Meos.LeftSetSet(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.LeftSetSet(this.Ptr, s2.Ptr);
+        }
 
         public bool Lt(Set s2)
-            => Meos.SetLt(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.SetLt(this.Ptr, s2.Ptr);
+        }
 
         public int MemSize()
-            => Meos.SetMemSize(this.Ptr);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.SetMemSize(this.Ptr);
+        }
 
         public Span?[] MergeEachNSpans(int elems_per_span)
-            => MEOSFactory.WrapSpanArray(Meos.SetMergeEachNSpans(this.Ptr, elems_per_span));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSpanBlock(Meos.SetMergeEachNSpans(this.Ptr, elems_per_span));
+        }
 
         public Span?[] MergeNSpans(int span_count)
-            => MEOSFactory.WrapSpanArray(Meos.SetMergeNSpans(this.Ptr, span_count));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSpanBlock(Meos.SetMergeNSpans(this.Ptr, span_count));
+        }
 
         public Span?[] MergeQuerySpans(Span query)
-            => MEOSFactory.WrapSpanArray(Meos.SetMergeQuerySpans(this.Ptr, query.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, query);
+
+            return MEOSFactory.WrapSpanBlock(Meos.SetMergeQuerySpans(this.Ptr, query.Ptr));
+        }
 
         public Set? Minus(Set s2)
-            => MEOSFactory.WrapSet(Meos.MinusSetSet(this.Ptr, s2.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return MEOSFactory.WrapSet(Meos.MinusSetSet(this.Ptr, s2.Ptr));
+        }
 
         public bool Ne(Set s2)
-            => Meos.SetNe(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.SetNe(this.Ptr, s2.Ptr);
+        }
 
         public int NumValues()
-            => Meos.SetNumValues(this.Ptr);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.SetNumValues(this.Ptr);
+        }
 
         public bool Overlaps(Set s2)
-            => Meos.OverlapsSetSet(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.OverlapsSetSet(this.Ptr, s2.Ptr);
+        }
 
         public bool Overleft(Set s2)
-            => Meos.OverleftSetSet(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.OverleftSetSet(this.Ptr, s2.Ptr);
+        }
 
         public bool Overright(Set s2)
-            => Meos.OverrightSetSet(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.OverrightSetSet(this.Ptr, s2.Ptr);
+        }
 
         public bool Right(Set s2)
-            => Meos.RightSetSet(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.RightSetSet(this.Ptr, s2.Ptr);
+        }
 
         public Set? Round(int maxdd)
-            => MEOSFactory.WrapSet(Meos.SetRound(this.Ptr, maxdd));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSet(Meos.SetRound(this.Ptr, maxdd));
+        }
 
         public byte[]? Sortkey()
         {
+            using var _held = MEOSHold.Of(this);
+
             IntPtr _size = Marshal.AllocHGlobal(sizeof(long));
             try
             {
@@ -127,9 +246,16 @@ namespace MEOS.NET.Types
                     return null;
                 }
 
-                byte[] _wkb = new byte[Marshal.ReadInt64(_size)];
-                Marshal.Copy(_bytes, _wkb, 0, _wkb.Length);
-                return _wkb;
+                try
+                {
+                    byte[] _wkb = new byte[Marshal.ReadInt64(_size)];
+                    Marshal.Copy(_bytes, _wkb, 0, _wkb.Length);
+                    return _wkb;
+                }
+                finally
+                {
+                    MEOSHandle.FreeWithC(_bytes);
+                }
             }
             finally
             {
@@ -138,25 +264,53 @@ namespace MEOS.NET.Types
         }
 
         public Span?[] Spans()
-            => MEOSFactory.WrapSpanArray(Meos.SetSpans(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSpanBlock(Meos.SetSpans(this.Ptr));
+        }
 
         public Span?[] SplitEachNSpans(int elems_per_span)
-            => MEOSFactory.WrapSpanArray(Meos.SetSplitEachNSpans(this.Ptr, elems_per_span));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSpanBlock(Meos.SetSplitEachNSpans(this.Ptr, elems_per_span));
+        }
 
         public Span?[] SplitNSpans(int span_count)
-            => MEOSFactory.WrapSpanArray(Meos.SetSplitNSpans(this.Ptr, span_count));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSpanBlock(Meos.SetSplitNSpans(this.Ptr, span_count));
+        }
 
         public Span? ToSpan()
-            => MEOSFactory.WrapSpan(Meos.SetToSpan(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSpan(Meos.SetToSpan(this.Ptr));
+        }
 
         public SpanSet? ToSpanset()
-            => MEOSFactory.WrapSpanSet(Meos.SetToSpanset(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSpanSet(Meos.SetToSpanset(this.Ptr));
+        }
 
         public TBox? ToTbox()
-            => MEOSFactory.WrapTBox(Meos.SetToTbox(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTBox(Meos.SetToTbox(this.Ptr));
+        }
 
         public Set? Union(Set s2)
-            => MEOSFactory.WrapSet(Meos.UnionSetSet(this.Ptr, s2.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return MEOSFactory.WrapSet(Meos.UnionSetSet(this.Ptr, s2.Ptr));
+        }
 
         public static Set? FromBinary(byte[] wkb)
         {
@@ -176,6 +330,8 @@ namespace MEOS.NET.Types
 
         public static Set? SetUnionAgg(Set[] values)
         {
+            using var _held = MEOSHold.Of([.. values]);
+
             IntPtr _state = IntPtr.Zero;
             foreach (var _v in values)
             {
@@ -187,6 +343,8 @@ namespace MEOS.NET.Types
 
         public static Temporal? TCount(Set[] values)
         {
+            using var _held = MEOSHold.Of([.. values]);
+
             IntPtr _state = IntPtr.Zero;
             foreach (var _v in values)
             {

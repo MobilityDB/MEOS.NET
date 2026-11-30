@@ -12,10 +12,12 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class SpatialSet : Set
     {
-        internal SpatialSet(IntPtr ptr) : base(ptr) { }
+        internal SpatialSet(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
 
         public byte[]? AsEWKB(byte variant)
         {
+            using var _held = MEOSHold.Of(this);
+
             IntPtr _size_out = Marshal.AllocHGlobal(sizeof(long));
             try
             {
@@ -25,9 +27,16 @@ namespace MEOS.NET.Types
                     return null;
                 }
 
-                byte[] _wkb = new byte[Marshal.ReadInt64(_size_out)];
-                Marshal.Copy(_bytes, _wkb, 0, _wkb.Length);
-                return _wkb;
+                try
+                {
+                    byte[] _wkb = new byte[Marshal.ReadInt64(_size_out)];
+                    Marshal.Copy(_bytes, _wkb, 0, _wkb.Length);
+                    return _wkb;
+                }
+                finally
+                {
+                    MEOSHandle.FreeWithC(_bytes);
+                }
             }
             finally
             {
@@ -36,28 +45,60 @@ namespace MEOS.NET.Types
         }
 
         public string AsEWKT(int maxdd)
-            => Meos.SpatialsetAsEwkt(this.Ptr, maxdd);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.SpatialsetAsEwkt(this.Ptr, maxdd);
+        }
 
         public string AsHexEWKB(byte variant)
-            => Meos.SpatialsetAsHexewkb(this.Ptr, variant);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.SpatialsetAsHexewkb(this.Ptr, variant);
+        }
 
         public new string AsText(int maxdd)
-            => Meos.SpatialsetAsText(this.Ptr, maxdd);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.SpatialsetAsText(this.Ptr, maxdd);
+        }
 
         public int SRID()
-            => Meos.SpatialsetSrid(this.Ptr);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.SpatialsetSrid(this.Ptr);
+        }
 
         public Set? SetSRID(int srid)
-            => MEOSFactory.WrapSet(Meos.SpatialsetSetSrid(this.Ptr, srid));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSet(Meos.SpatialsetSetSrid(this.Ptr, srid));
+        }
 
         public STBox? ToStbox()
-            => MEOSFactory.WrapSTBox(Meos.SpatialsetToStbox(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSTBox(Meos.SpatialsetToStbox(this.Ptr));
+        }
 
         public Set? Transform(int srid)
-            => MEOSFactory.WrapSet(Meos.SpatialsetTransform(this.Ptr, srid));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSet(Meos.SpatialsetTransform(this.Ptr, srid));
+        }
 
         public Set? TransformPipeline(string pipelinestr, int srid, bool is_forward)
-            => MEOSFactory.WrapSet(Meos.SpatialsetTransformPipeline(this.Ptr, pipelinestr, srid, is_forward));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSet(Meos.SpatialsetTransformPipeline(this.Ptr, pipelinestr, srid, is_forward));
+        }
 
     }
 }

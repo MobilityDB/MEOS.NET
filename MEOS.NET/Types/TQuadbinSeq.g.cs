@@ -12,13 +12,21 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class TQuadbinSeq : TQuadbin, ITSequence
     {
-        internal TQuadbinSeq(IntPtr ptr) : base(ptr) { }
+        internal TQuadbinSeq(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
 
         public static Temporal? FromBaseTstzset(Quadbin value, Set s)
-            => MEOSFactory.WrapTemporal(Meos.TquadbinseqFromBaseTstzset(value.value, s.Ptr));
+        {
+            using var _held = MEOSHold.Of(s);
+
+            return MEOSFactory.WrapTemporal(Meos.TquadbinseqFromBaseTstzset(value.value, s.Ptr));
+        }
 
         public static Temporal? FromBaseTstzspan(Quadbin value, Span s)
-            => MEOSFactory.WrapTemporal(Meos.TquadbinseqFromBaseTstzspan(value.value, s.Ptr));
+        {
+            using var _held = MEOSHold.Of(s);
+
+            return MEOSFactory.WrapTemporal(Meos.TquadbinseqFromBaseTstzspan(value.value, s.Ptr));
+        }
 
         public static Temporal? Make(Quadbin[] values, long[] times, bool lower_inc, bool upper_inc)
         {

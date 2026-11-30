@@ -4936,6 +4936,9 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "nad_tint_tint", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial int NadTintTint(IntPtr temp1, IntPtr temp2);
 
+            [LibraryImport(DllPath, EntryPoint = "skiplist_free", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial void SkiplistFree(IntPtr list);
+
             [LibraryImport(DllPath, EntryPoint = "taggstate_deserialize", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TaggstateDeserialize(IntPtr bytes, ulong size);
 
@@ -10089,9 +10092,6 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "skiplist_search", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial int SkiplistSearch(IntPtr list, IntPtr key, IntPtr value);
-
-            [LibraryImport(DllPath, EntryPoint = "skiplist_free", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial void SkiplistFree(IntPtr list);
 
             [LibraryImport(DllPath, EntryPoint = "skiplist_splice", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial void SkiplistSplice(IntPtr list, IntPtr keys, IntPtr values, int count, IntPtr aggfunc, [MarshalAs(UnmanagedType.U1)] bool crossings, int sktype);
