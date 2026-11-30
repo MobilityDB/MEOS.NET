@@ -14,13 +14,7 @@ namespace MEOS.NET.Types
     {
         internal RaQuet(IntPtr ptr) : base(ptr) { }
 
-        public string AsCoverageJSON()
-            => Meos.RaquetAsCoveragejson(this.Ptr);
-
-        public string AsHexWKB(byte variant)
-            => Meos.RaquetAsHexwkb(this.Ptr, variant);
-
-        public byte[]? AsWKB(byte variant)
+        public byte[]? AsBinary(byte variant)
         {
             IntPtr _size_out = Marshal.AllocHGlobal(sizeof(long));
             try
@@ -40,6 +34,12 @@ namespace MEOS.NET.Types
                 Marshal.FreeHGlobal(_size_out);
             }
         }
+
+        public string AsCoverageJSON()
+            => Meos.RaquetAsCoveragejson(this.Ptr);
+
+        public string AsHexWKB(byte variant)
+            => Meos.RaquetAsHexwkb(this.Ptr, variant);
 
         public bool BandHasNoDataValue()
             => Meos.RaquetBandHasNodataValue(this.Ptr);
@@ -152,6 +152,19 @@ namespace MEOS.NET.Types
         public int Width()
             => Meos.RaquetWidth(this.Ptr);
 
+        public static RaQuet? FromBinary(byte[] wkb)
+        {
+            GCHandle _wkb = GCHandle.Alloc(wkb, GCHandleType.Pinned);
+            try
+            {
+                return MEOSFactory.WrapRaQuet(Meos.RaquetFromWkb(_wkb.AddrOfPinnedObject(), (ulong) wkb.Length));
+            }
+            finally
+            {
+                _wkb.Free();
+            }
+        }
+
         public static RaQuet? FromHexWKB(string hexwkb)
             => MEOSFactory.WrapRaQuet(Meos.RaquetFromHexwkb(hexwkb));
 
@@ -165,19 +178,6 @@ namespace MEOS.NET.Types
             finally
             {
                 _data.Free();
-            }
-        }
-
-        public static RaQuet? FromWKB(byte[] wkb)
-        {
-            GCHandle _wkb = GCHandle.Alloc(wkb, GCHandleType.Pinned);
-            try
-            {
-                return MEOSFactory.WrapRaQuet(Meos.RaquetFromWkb(_wkb.AddrOfPinnedObject(), (ulong) wkb.Length));
-            }
-            finally
-            {
-                _wkb.Free();
             }
         }
 

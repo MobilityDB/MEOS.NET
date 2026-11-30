@@ -14,13 +14,7 @@ namespace MEOS.NET.Types
     {
         internal Set(IntPtr ptr) : base(ptr) { }
 
-        public string AsHexWKB(byte variant)
-            => Meos.SetAsHexwkb(this.Ptr, variant);
-
-        public string AsText(int maxdd)
-            => Meos.SetOut(this.Ptr, maxdd);
-
-        public byte[]? AsWKB(byte variant)
+        public byte[]? AsBinary(byte variant)
         {
             IntPtr _size_out = Marshal.AllocHGlobal(sizeof(long));
             try
@@ -40,6 +34,12 @@ namespace MEOS.NET.Types
                 Marshal.FreeHGlobal(_size_out);
             }
         }
+
+        public string AsHexWKB(byte variant)
+            => Meos.SetAsHexwkb(this.Ptr, variant);
+
+        public string AsText(int maxdd)
+            => Meos.SetOut(this.Ptr, maxdd);
 
         public int Cmp(Set s2)
             => Meos.SetCmp(this.Ptr, s2.Ptr);
@@ -158,10 +158,7 @@ namespace MEOS.NET.Types
         public Set? Union(Set s2)
             => MEOSFactory.WrapSet(Meos.UnionSetSet(this.Ptr, s2.Ptr));
 
-        public static Set? FromHexWKB(string hexwkb)
-            => MEOSFactory.WrapSet(Meos.SetFromHexwkb(hexwkb));
-
-        public static Set? FromWKB(byte[] wkb)
+        public static Set? FromBinary(byte[] wkb)
         {
             GCHandle _wkb = GCHandle.Alloc(wkb, GCHandleType.Pinned);
             try
@@ -173,6 +170,9 @@ namespace MEOS.NET.Types
                 _wkb.Free();
             }
         }
+
+        public static Set? FromHexWKB(string hexwkb)
+            => MEOSFactory.WrapSet(Meos.SetFromHexwkb(hexwkb));
 
         public static Set? SetUnionAgg(Set[] values)
         {

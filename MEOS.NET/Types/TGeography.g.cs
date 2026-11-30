@@ -203,7 +203,7 @@ namespace MEOS.NET.Types
         }
 
         public static Temporal? FromEWKB(byte[] wkb)
-            => Temporal.FromWKB(wkb);
+            => Temporal.FromBinary(wkb);
 
         public static Temporal? FromEWKT(string str)
             => TGeography.FromText(str);

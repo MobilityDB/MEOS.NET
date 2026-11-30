@@ -77,17 +77,17 @@ namespace MEOS.NET.Functions
         public static int PcpointMemSize(IntPtr pt)
             => SafeExecution<int>(() => Native.PcpointMemSize(pt));
 
-        public static bool PcpointGetX(IntPtr pt, IntPtr @out)
-            => SafeExecution<bool>(() => Native.PcpointGetX(pt, @out));
+        public static bool PcpointGetX(IntPtr pt, IntPtr output)
+            => SafeExecution<bool>(() => Native.PcpointGetX(pt, output));
 
-        public static bool PcpointGetY(IntPtr pt, IntPtr @out)
-            => SafeExecution<bool>(() => Native.PcpointGetY(pt, @out));
+        public static bool PcpointGetY(IntPtr pt, IntPtr output)
+            => SafeExecution<bool>(() => Native.PcpointGetY(pt, output));
 
-        public static bool PcpointGetZ(IntPtr pt, IntPtr @out)
-            => SafeExecution<bool>(() => Native.PcpointGetZ(pt, @out));
+        public static bool PcpointGetZ(IntPtr pt, IntPtr output)
+            => SafeExecution<bool>(() => Native.PcpointGetZ(pt, output));
 
-        public static bool PcpointGetDim(IntPtr pt, string name, IntPtr @out)
-            => SafeExecution<bool>(() => Native.PcpointGetDim(pt, name, @out));
+        public static bool PcpointGetDim(IntPtr pt, string name, IntPtr output)
+            => SafeExecution<bool>(() => Native.PcpointGetDim(pt, name, output));
 
         public static IntPtr PcpointToTpcbox(IntPtr pt)
             => SafeExecution<IntPtr>(() => Native.PcpointToTpcbox(pt));
@@ -403,13 +403,13 @@ namespace MEOS.NET.Functions
         public static IntPtr PointcloudsetTransform(IntPtr s, uint pcid)
             => SafeExecution<IntPtr>(() => Native.PointcloudsetTransform(s, pcid));
 
-        public static IntPtr TpcboxAsEwkb(IntPtr box, byte variant, IntPtr size_out)
-            => SafeExecution<IntPtr>(() => Native.TpcboxAsEwkb(box, variant, size_out));
+        public static IntPtr TpcboxAsEwkb(IntPtr bbox, byte variant, IntPtr size_out)
+            => SafeExecution<IntPtr>(() => Native.TpcboxAsEwkb(bbox, variant, size_out));
 
-        public static string TpcboxAsHexewkb(IntPtr box, byte variant)
+        public static string TpcboxAsHexewkb(IntPtr bbox, byte variant)
         {
             nuint _size = 0;
-            IntPtr _p = SafeExecution<IntPtr>(() => Native.TpcboxAsHexewkb(box, variant, out _size));
+            IntPtr _p = SafeExecution<IntPtr>(() => Native.TpcboxAsHexewkb(bbox, variant, out _size));
             if (_p == IntPtr.Zero)
             {
                 return null!;
@@ -425,10 +425,10 @@ namespace MEOS.NET.Functions
             }
         }
 
-        public static string TpcboxAsHexwkb(IntPtr box, byte variant)
+        public static string TpcboxAsHexwkb(IntPtr bbox, byte variant)
         {
             nuint _size = 0;
-            IntPtr _p = SafeExecution<IntPtr>(() => Native.TpcboxAsHexwkb(box, variant, out _size));
+            IntPtr _p = SafeExecution<IntPtr>(() => Native.TpcboxAsHexwkb(bbox, variant, out _size));
             if (_p == IntPtr.Zero)
             {
                 return null!;
@@ -444,8 +444,8 @@ namespace MEOS.NET.Functions
             }
         }
 
-        public static IntPtr TpcboxAsWkb(IntPtr box, byte variant, IntPtr size_out)
-            => SafeExecution<IntPtr>(() => Native.TpcboxAsWkb(box, variant, size_out));
+        public static IntPtr TpcboxAsWkb(IntPtr bbox, byte variant, IntPtr size_out)
+            => SafeExecution<IntPtr>(() => Native.TpcboxAsWkb(bbox, variant, size_out));
 
         public static IntPtr TpcboxFromHexwkb(string hexwkb)
             => SafeExecution<IntPtr>(() => Native.TpcboxFromHexwkb(hexwkb));
@@ -453,10 +453,10 @@ namespace MEOS.NET.Functions
         public static IntPtr TpcboxFromWkb(IntPtr wkb, ulong size)
             => SafeExecution<IntPtr>(() => Native.TpcboxFromWkb(wkb, size));
 
-        public static string TpcboxAsText(IntPtr box, int maxdd)
+        public static string TpcboxAsText(IntPtr bbox, int maxdd)
         {
             nuint _size = 0;
-            IntPtr _p = SafeExecution<IntPtr>(() => Native.TpcboxAsText(box, maxdd, out _size));
+            IntPtr _p = SafeExecution<IntPtr>(() => Native.TpcboxAsText(bbox, maxdd, out _size));
             if (_p == IntPtr.Zero)
             {
                 return null!;
@@ -475,10 +475,10 @@ namespace MEOS.NET.Functions
         public static IntPtr TpcboxIn(string str)
             => SafeExecution<IntPtr>(() => Native.TpcboxIn(str));
 
-        public static string TpcboxOut(IntPtr box, int maxdd)
+        public static string TpcboxOut(IntPtr bbox, int maxdd)
         {
             nuint _size = 0;
-            IntPtr _p = SafeExecution<IntPtr>(() => Native.TpcboxOut(box, maxdd, out _size));
+            IntPtr _p = SafeExecution<IntPtr>(() => Native.TpcboxOut(bbox, maxdd, out _size));
             if (_p == IntPtr.Zero)
             {
                 return null!;
@@ -497,8 +497,8 @@ namespace MEOS.NET.Functions
         public static IntPtr TpcboxMake(bool hasx, bool hasz, bool geodetic, uint pcid, double xmin, double xmax, double ymin, double ymax, double zmin, double zmax, IntPtr period)
             => SafeExecution<IntPtr>(() => Native.TpcboxMake(hasx, hasz, geodetic, pcid, xmin, xmax, ymin, ymax, zmin, zmax, period));
 
-        public static IntPtr TpcboxCopy(IntPtr box)
-            => SafeExecution<IntPtr>(() => Native.TpcboxCopy(box));
+        public static IntPtr TpcboxCopy(IntPtr bbox)
+            => SafeExecution<IntPtr>(() => Native.TpcboxCopy(bbox));
 
         public static IntPtr PcpatchToTpcbox(IntPtr pa)
             => SafeExecution<IntPtr>(() => Native.PcpatchToTpcbox(pa));
@@ -599,62 +599,62 @@ namespace MEOS.NET.Functions
             finally { Marshal.FreeHGlobal(_cnt); }
         }
 
-        public static bool TpcboxHasx(IntPtr box)
-            => SafeExecution<bool>(() => Native.TpcboxHasx(box));
+        public static bool TpcboxHasx(IntPtr bbox)
+            => SafeExecution<bool>(() => Native.TpcboxHasx(bbox));
 
-        public static bool TpcboxHasz(IntPtr box)
-            => SafeExecution<bool>(() => Native.TpcboxHasz(box));
+        public static bool TpcboxHasz(IntPtr bbox)
+            => SafeExecution<bool>(() => Native.TpcboxHasz(bbox));
 
-        public static bool TpcboxHast(IntPtr box)
-            => SafeExecution<bool>(() => Native.TpcboxHast(box));
+        public static bool TpcboxHast(IntPtr bbox)
+            => SafeExecution<bool>(() => Native.TpcboxHast(bbox));
 
-        public static bool TpcboxGeodetic(IntPtr box)
-            => SafeExecution<bool>(() => Native.TpcboxGeodetic(box));
+        public static bool TpcboxGeodetic(IntPtr bbox)
+            => SafeExecution<bool>(() => Native.TpcboxGeodetic(bbox));
 
-        public static bool TpcboxXmin(IntPtr box, IntPtr result)
-            => SafeExecution<bool>(() => Native.TpcboxXmin(box, result));
+        public static bool TpcboxXmin(IntPtr bbox, IntPtr result)
+            => SafeExecution<bool>(() => Native.TpcboxXmin(bbox, result));
 
-        public static bool TpcboxXmax(IntPtr box, IntPtr result)
-            => SafeExecution<bool>(() => Native.TpcboxXmax(box, result));
+        public static bool TpcboxXmax(IntPtr bbox, IntPtr result)
+            => SafeExecution<bool>(() => Native.TpcboxXmax(bbox, result));
 
-        public static bool TpcboxYmin(IntPtr box, IntPtr result)
-            => SafeExecution<bool>(() => Native.TpcboxYmin(box, result));
+        public static bool TpcboxYmin(IntPtr bbox, IntPtr result)
+            => SafeExecution<bool>(() => Native.TpcboxYmin(bbox, result));
 
-        public static bool TpcboxYmax(IntPtr box, IntPtr result)
-            => SafeExecution<bool>(() => Native.TpcboxYmax(box, result));
+        public static bool TpcboxYmax(IntPtr bbox, IntPtr result)
+            => SafeExecution<bool>(() => Native.TpcboxYmax(bbox, result));
 
-        public static bool TpcboxZmin(IntPtr box, IntPtr result)
-            => SafeExecution<bool>(() => Native.TpcboxZmin(box, result));
+        public static bool TpcboxZmin(IntPtr bbox, IntPtr result)
+            => SafeExecution<bool>(() => Native.TpcboxZmin(bbox, result));
 
-        public static bool TpcboxZmax(IntPtr box, IntPtr result)
-            => SafeExecution<bool>(() => Native.TpcboxZmax(box, result));
+        public static bool TpcboxZmax(IntPtr bbox, IntPtr result)
+            => SafeExecution<bool>(() => Native.TpcboxZmax(bbox, result));
 
-        public static bool TpcboxTmin(IntPtr box, IntPtr result)
-            => SafeExecution<bool>(() => Native.TpcboxTmin(box, result));
+        public static bool TpcboxTmin(IntPtr bbox, IntPtr result)
+            => SafeExecution<bool>(() => Native.TpcboxTmin(bbox, result));
 
-        public static bool TpcboxTminInc(IntPtr box, IntPtr result)
-            => SafeExecution<bool>(() => Native.TpcboxTminInc(box, result));
+        public static bool TpcboxTminInc(IntPtr bbox, IntPtr result)
+            => SafeExecution<bool>(() => Native.TpcboxTminInc(bbox, result));
 
-        public static bool TpcboxTmax(IntPtr box, IntPtr result)
-            => SafeExecution<bool>(() => Native.TpcboxTmax(box, result));
+        public static bool TpcboxTmax(IntPtr bbox, IntPtr result)
+            => SafeExecution<bool>(() => Native.TpcboxTmax(bbox, result));
 
-        public static bool TpcboxTmaxInc(IntPtr box, IntPtr result)
-            => SafeExecution<bool>(() => Native.TpcboxTmaxInc(box, result));
+        public static bool TpcboxTmaxInc(IntPtr bbox, IntPtr result)
+            => SafeExecution<bool>(() => Native.TpcboxTmaxInc(bbox, result));
 
-        public static int TpcboxSrid(IntPtr box)
-            => SafeExecution<int>(() => Native.TpcboxSrid(box));
+        public static int TpcboxSrid(IntPtr bbox)
+            => SafeExecution<int>(() => Native.TpcboxSrid(bbox));
 
-        public static uint TpcboxPcid(IntPtr box)
-            => SafeExecution<uint>(() => Native.TpcboxPcid(box));
+        public static uint TpcboxPcid(IntPtr bbox)
+            => SafeExecution<uint>(() => Native.TpcboxPcid(bbox));
 
-        public static IntPtr TpcboxToStbox(IntPtr box)
-            => SafeExecution<IntPtr>(() => Native.TpcboxToStbox(box));
+        public static IntPtr TpcboxToStbox(IntPtr bbox)
+            => SafeExecution<IntPtr>(() => Native.TpcboxToStbox(bbox));
 
-        public static IntPtr TpcboxRound(IntPtr box, int maxdd)
-            => SafeExecution<IntPtr>(() => Native.TpcboxRound(box, maxdd));
+        public static IntPtr TpcboxRound(IntPtr bbox, int maxdd)
+            => SafeExecution<IntPtr>(() => Native.TpcboxRound(bbox, maxdd));
 
-        public static IntPtr TpcboxTransform(IntPtr box, uint pcid)
-            => SafeExecution<IntPtr>(() => Native.TpcboxTransform(box, pcid));
+        public static IntPtr TpcboxTransform(IntPtr bbox, uint pcid)
+            => SafeExecution<IntPtr>(() => Native.TpcboxTransform(bbox, pcid));
 
         public static IntPtr UnionTpcboxTpcbox(IntPtr box1, IntPtr box2, bool strict)
             => SafeExecution<IntPtr>(() => Native.UnionTpcboxTpcbox(box1, box2, strict));
@@ -689,8 +689,8 @@ namespace MEOS.NET.Functions
         public static bool TpcboxNe(IntPtr box1, IntPtr box2)
             => SafeExecution<bool>(() => Native.TpcboxNe(box1, box2));
 
-        public static IntPtr TpcboxSortkey(IntPtr box, IntPtr size)
-            => SafeExecution<IntPtr>(() => Native.TpcboxSortkey(box, size));
+        public static IntPtr TpcboxSortkey(IntPtr bbox, IntPtr size)
+            => SafeExecution<IntPtr>(() => Native.TpcboxSortkey(bbox, size));
 
         public static bool TpcboxLt(IntPtr box1, IntPtr box2)
             => SafeExecution<bool>(() => Native.TpcboxLt(box1, box2));
@@ -800,11 +800,11 @@ namespace MEOS.NET.Functions
         public static IntPtr TpcpointseqFromBaseTstzset(IntPtr pt, IntPtr s)
             => SafeExecution<IntPtr>(() => Native.TpcpointseqFromBaseTstzset(pt, s));
 
-        public static IntPtr TpcpointseqFromBaseTstzspan(IntPtr pt, IntPtr sp)
-            => SafeExecution<IntPtr>(() => Native.TpcpointseqFromBaseTstzspan(pt, sp));
+        public static IntPtr TpcpointseqFromBaseTstzspan(IntPtr pt, IntPtr sp, int interp)
+            => SafeExecution<IntPtr>(() => Native.TpcpointseqFromBaseTstzspan(pt, sp, interp));
 
-        public static IntPtr TpcpointseqsetFromBaseTstzspanset(IntPtr pt, IntPtr ss)
-            => SafeExecution<IntPtr>(() => Native.TpcpointseqsetFromBaseTstzspanset(pt, ss));
+        public static IntPtr TpcpointseqsetFromBaseTstzspanset(IntPtr pt, IntPtr ss, int interp)
+            => SafeExecution<IntPtr>(() => Native.TpcpointseqsetFromBaseTstzspanset(pt, ss, interp));
 
         public static IntPtr TpcpointFromBaseTemp(IntPtr pt, IntPtr temp)
             => SafeExecution<IntPtr>(() => Native.TpcpointFromBaseTemp(pt, temp));
@@ -881,11 +881,11 @@ namespace MEOS.NET.Functions
         public static IntPtr TpcpointMinusValue(IntPtr temp, IntPtr pt)
             => SafeExecution<IntPtr>(() => Native.TpcpointMinusValue(temp, pt));
 
-        public static IntPtr TpcpointAtTpcbox(IntPtr temp, IntPtr box, bool border_inc)
-            => SafeExecution<IntPtr>(() => Native.TpcpointAtTpcbox(temp, box, border_inc));
+        public static IntPtr TpcpointAtTpcbox(IntPtr temp, IntPtr bbox, bool border_inc)
+            => SafeExecution<IntPtr>(() => Native.TpcpointAtTpcbox(temp, bbox, border_inc));
 
-        public static IntPtr TpcpointMinusTpcbox(IntPtr temp, IntPtr box, bool border_inc)
-            => SafeExecution<IntPtr>(() => Native.TpcpointMinusTpcbox(temp, box, border_inc));
+        public static IntPtr TpcpointMinusTpcbox(IntPtr temp, IntPtr bbox, bool border_inc)
+            => SafeExecution<IntPtr>(() => Native.TpcpointMinusTpcbox(temp, bbox, border_inc));
 
         public static uint TpcpointPcid(IntPtr temp)
             => SafeExecution<uint>(() => Native.TpcpointPcid(temp));
@@ -965,17 +965,17 @@ namespace MEOS.NET.Functions
         public static IntPtr TpcpatchMinusValue(IntPtr temp, IntPtr pa)
             => SafeExecution<IntPtr>(() => Native.TpcpatchMinusValue(temp, pa));
 
-        public static IntPtr TpcpatchAtTpcbox(IntPtr temp, IntPtr box, bool border_inc)
-            => SafeExecution<IntPtr>(() => Native.TpcpatchAtTpcbox(temp, box, border_inc));
+        public static IntPtr TpcpatchAtTpcbox(IntPtr temp, IntPtr bbox, bool border_inc)
+            => SafeExecution<IntPtr>(() => Native.TpcpatchAtTpcbox(temp, bbox, border_inc));
 
-        public static IntPtr TpcpatchMinusTpcbox(IntPtr temp, IntPtr box, bool border_inc)
-            => SafeExecution<IntPtr>(() => Native.TpcpatchMinusTpcbox(temp, box, border_inc));
+        public static IntPtr TpcpatchMinusTpcbox(IntPtr temp, IntPtr bbox, bool border_inc)
+            => SafeExecution<IntPtr>(() => Native.TpcpatchMinusTpcbox(temp, bbox, border_inc));
 
-        public static IntPtr TpcpatchAtTpcboxFine(IntPtr temp, IntPtr box, bool border_inc)
-            => SafeExecution<IntPtr>(() => Native.TpcpatchAtTpcboxFine(temp, box, border_inc));
+        public static IntPtr TpcpatchAtTpcboxFine(IntPtr temp, IntPtr bbox, bool border_inc)
+            => SafeExecution<IntPtr>(() => Native.TpcpatchAtTpcboxFine(temp, bbox, border_inc));
 
-        public static IntPtr TpcpatchMinusTpcboxFine(IntPtr temp, IntPtr box, bool border_inc)
-            => SafeExecution<IntPtr>(() => Native.TpcpatchMinusTpcboxFine(temp, box, border_inc));
+        public static IntPtr TpcpatchMinusTpcboxFine(IntPtr temp, IntPtr bbox, bool border_inc)
+            => SafeExecution<IntPtr>(() => Native.TpcpatchMinusTpcboxFine(temp, bbox, border_inc));
 
         public static uint TpcpatchPcid(IntPtr temp)
             => SafeExecution<uint>(() => Native.TpcpatchPcid(temp));
@@ -1028,17 +1028,17 @@ namespace MEOS.NET.Functions
         public static int AlwaysNeTpcpointTpcpoint(IntPtr temp1, IntPtr temp2)
             => SafeExecution<int>(() => Native.AlwaysNeTpcpointTpcpoint(temp1, temp2));
 
-        public static int EverOverlapsTpcboxTpcpoint(IntPtr box, IntPtr temp)
-            => SafeExecution<int>(() => Native.EverOverlapsTpcboxTpcpoint(box, temp));
+        public static int EverOverlapsTpcboxTpcpoint(IntPtr bbox, IntPtr temp)
+            => SafeExecution<int>(() => Native.EverOverlapsTpcboxTpcpoint(bbox, temp));
 
-        public static int EverOverlapsTpcpointTpcbox(IntPtr temp, IntPtr box)
-            => SafeExecution<int>(() => Native.EverOverlapsTpcpointTpcbox(temp, box));
+        public static int EverOverlapsTpcpointTpcbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<int>(() => Native.EverOverlapsTpcpointTpcbox(temp, bbox));
 
-        public static int AlwaysOverlapsTpcboxTpcpoint(IntPtr box, IntPtr temp)
-            => SafeExecution<int>(() => Native.AlwaysOverlapsTpcboxTpcpoint(box, temp));
+        public static int AlwaysOverlapsTpcboxTpcpoint(IntPtr bbox, IntPtr temp)
+            => SafeExecution<int>(() => Native.AlwaysOverlapsTpcboxTpcpoint(bbox, temp));
 
-        public static int AlwaysOverlapsTpcpointTpcbox(IntPtr temp, IntPtr box)
-            => SafeExecution<int>(() => Native.AlwaysOverlapsTpcpointTpcbox(temp, box));
+        public static int AlwaysOverlapsTpcpointTpcbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<int>(() => Native.AlwaysOverlapsTpcpointTpcbox(temp, bbox));
 
         public static int EverEqPcpatchTpcpatch(IntPtr pa, IntPtr temp)
             => SafeExecution<int>(() => Native.EverEqPcpatchTpcpatch(pa, temp));
@@ -1076,17 +1076,17 @@ namespace MEOS.NET.Functions
         public static int AlwaysNeTpcpatchTpcpatch(IntPtr temp1, IntPtr temp2)
             => SafeExecution<int>(() => Native.AlwaysNeTpcpatchTpcpatch(temp1, temp2));
 
-        public static int EverOverlapsTpcboxTpcpatch(IntPtr box, IntPtr temp)
-            => SafeExecution<int>(() => Native.EverOverlapsTpcboxTpcpatch(box, temp));
+        public static int EverOverlapsTpcboxTpcpatch(IntPtr bbox, IntPtr temp)
+            => SafeExecution<int>(() => Native.EverOverlapsTpcboxTpcpatch(bbox, temp));
 
-        public static int EverOverlapsTpcpatchTpcbox(IntPtr temp, IntPtr box)
-            => SafeExecution<int>(() => Native.EverOverlapsTpcpatchTpcbox(temp, box));
+        public static int EverOverlapsTpcpatchTpcbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<int>(() => Native.EverOverlapsTpcpatchTpcbox(temp, bbox));
 
-        public static int AlwaysOverlapsTpcboxTpcpatch(IntPtr box, IntPtr temp)
-            => SafeExecution<int>(() => Native.AlwaysOverlapsTpcboxTpcpatch(box, temp));
+        public static int AlwaysOverlapsTpcboxTpcpatch(IntPtr bbox, IntPtr temp)
+            => SafeExecution<int>(() => Native.AlwaysOverlapsTpcboxTpcpatch(bbox, temp));
 
-        public static int AlwaysOverlapsTpcpatchTpcbox(IntPtr temp, IntPtr box)
-            => SafeExecution<int>(() => Native.AlwaysOverlapsTpcpatchTpcbox(temp, box));
+        public static int AlwaysOverlapsTpcpatchTpcbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<int>(() => Native.AlwaysOverlapsTpcpatchTpcbox(temp, bbox));
 
         public static IntPtr TeqPcpointTpcpoint(IntPtr pt, IntPtr temp)
             => SafeExecution<IntPtr>(() => Native.TeqPcpointTpcpoint(pt, temp));
@@ -1112,191 +1112,191 @@ namespace MEOS.NET.Functions
         public static IntPtr TneTpcpatchPcpatch(IntPtr temp, IntPtr pa)
             => SafeExecution<IntPtr>(() => Native.TneTpcpatchPcpatch(temp, pa));
 
-        public static bool AdjacentTpcboxTpointcloud(IntPtr box, IntPtr temp)
-            => SafeExecution<bool>(() => Native.AdjacentTpcboxTpointcloud(box, temp));
+        public static bool AdjacentTpcboxTpointcloud(IntPtr bbox, IntPtr temp)
+            => SafeExecution<bool>(() => Native.AdjacentTpcboxTpointcloud(bbox, temp));
 
-        public static bool AdjacentTpointcloudTpcbox(IntPtr temp, IntPtr box)
-            => SafeExecution<bool>(() => Native.AdjacentTpointcloudTpcbox(temp, box));
+        public static bool AdjacentTpointcloudTpcbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.AdjacentTpointcloudTpcbox(temp, bbox));
 
         public static bool AdjacentTpointcloudTpointcloud(IntPtr temp1, IntPtr temp2)
             => SafeExecution<bool>(() => Native.AdjacentTpointcloudTpointcloud(temp1, temp2));
 
-        public static bool ContainedTpcboxTpointcloud(IntPtr box, IntPtr temp)
-            => SafeExecution<bool>(() => Native.ContainedTpcboxTpointcloud(box, temp));
+        public static bool ContainedTpcboxTpointcloud(IntPtr bbox, IntPtr temp)
+            => SafeExecution<bool>(() => Native.ContainedTpcboxTpointcloud(bbox, temp));
 
-        public static bool ContainedTpointcloudTpcbox(IntPtr temp, IntPtr box)
-            => SafeExecution<bool>(() => Native.ContainedTpointcloudTpcbox(temp, box));
+        public static bool ContainedTpointcloudTpcbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.ContainedTpointcloudTpcbox(temp, bbox));
 
         public static bool ContainedTpointcloudTpointcloud(IntPtr temp1, IntPtr temp2)
             => SafeExecution<bool>(() => Native.ContainedTpointcloudTpointcloud(temp1, temp2));
 
-        public static bool ContainsTpcboxTpointcloud(IntPtr box, IntPtr temp)
-            => SafeExecution<bool>(() => Native.ContainsTpcboxTpointcloud(box, temp));
+        public static bool ContainsTpcboxTpointcloud(IntPtr bbox, IntPtr temp)
+            => SafeExecution<bool>(() => Native.ContainsTpcboxTpointcloud(bbox, temp));
 
-        public static bool ContainsTpointcloudTpcbox(IntPtr temp, IntPtr box)
-            => SafeExecution<bool>(() => Native.ContainsTpointcloudTpcbox(temp, box));
+        public static bool ContainsTpointcloudTpcbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.ContainsTpointcloudTpcbox(temp, bbox));
 
         public static bool ContainsTpointcloudTpointcloud(IntPtr temp1, IntPtr temp2)
             => SafeExecution<bool>(() => Native.ContainsTpointcloudTpointcloud(temp1, temp2));
 
-        public static bool OverlapsTpcboxTpointcloud(IntPtr box, IntPtr temp)
-            => SafeExecution<bool>(() => Native.OverlapsTpcboxTpointcloud(box, temp));
+        public static bool OverlapsTpcboxTpointcloud(IntPtr bbox, IntPtr temp)
+            => SafeExecution<bool>(() => Native.OverlapsTpcboxTpointcloud(bbox, temp));
 
-        public static bool OverlapsTpointcloudTpcbox(IntPtr temp, IntPtr box)
-            => SafeExecution<bool>(() => Native.OverlapsTpointcloudTpcbox(temp, box));
+        public static bool OverlapsTpointcloudTpcbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.OverlapsTpointcloudTpcbox(temp, bbox));
 
         public static bool OverlapsTpointcloudTpointcloud(IntPtr temp1, IntPtr temp2)
             => SafeExecution<bool>(() => Native.OverlapsTpointcloudTpointcloud(temp1, temp2));
 
-        public static bool SameTpcboxTpointcloud(IntPtr box, IntPtr temp)
-            => SafeExecution<bool>(() => Native.SameTpcboxTpointcloud(box, temp));
+        public static bool SameTpcboxTpointcloud(IntPtr bbox, IntPtr temp)
+            => SafeExecution<bool>(() => Native.SameTpcboxTpointcloud(bbox, temp));
 
-        public static bool SameTpointcloudTpcbox(IntPtr temp, IntPtr box)
-            => SafeExecution<bool>(() => Native.SameTpointcloudTpcbox(temp, box));
+        public static bool SameTpointcloudTpcbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.SameTpointcloudTpcbox(temp, bbox));
 
         public static bool SameTpointcloudTpointcloud(IntPtr temp1, IntPtr temp2)
             => SafeExecution<bool>(() => Native.SameTpointcloudTpointcloud(temp1, temp2));
 
-        public static bool LeftTpcboxTpointcloud(IntPtr box, IntPtr temp)
-            => SafeExecution<bool>(() => Native.LeftTpcboxTpointcloud(box, temp));
+        public static bool LeftTpcboxTpointcloud(IntPtr bbox, IntPtr temp)
+            => SafeExecution<bool>(() => Native.LeftTpcboxTpointcloud(bbox, temp));
 
-        public static bool LeftTpointcloudTpcbox(IntPtr temp, IntPtr box)
-            => SafeExecution<bool>(() => Native.LeftTpointcloudTpcbox(temp, box));
+        public static bool LeftTpointcloudTpcbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.LeftTpointcloudTpcbox(temp, bbox));
 
         public static bool LeftTpointcloudTpointcloud(IntPtr temp1, IntPtr temp2)
             => SafeExecution<bool>(() => Native.LeftTpointcloudTpointcloud(temp1, temp2));
 
-        public static bool OverleftTpcboxTpointcloud(IntPtr box, IntPtr temp)
-            => SafeExecution<bool>(() => Native.OverleftTpcboxTpointcloud(box, temp));
+        public static bool OverleftTpcboxTpointcloud(IntPtr bbox, IntPtr temp)
+            => SafeExecution<bool>(() => Native.OverleftTpcboxTpointcloud(bbox, temp));
 
-        public static bool OverleftTpointcloudTpcbox(IntPtr temp, IntPtr box)
-            => SafeExecution<bool>(() => Native.OverleftTpointcloudTpcbox(temp, box));
+        public static bool OverleftTpointcloudTpcbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.OverleftTpointcloudTpcbox(temp, bbox));
 
         public static bool OverleftTpointcloudTpointcloud(IntPtr temp1, IntPtr temp2)
             => SafeExecution<bool>(() => Native.OverleftTpointcloudTpointcloud(temp1, temp2));
 
-        public static bool RightTpcboxTpointcloud(IntPtr box, IntPtr temp)
-            => SafeExecution<bool>(() => Native.RightTpcboxTpointcloud(box, temp));
+        public static bool RightTpcboxTpointcloud(IntPtr bbox, IntPtr temp)
+            => SafeExecution<bool>(() => Native.RightTpcboxTpointcloud(bbox, temp));
 
-        public static bool RightTpointcloudTpcbox(IntPtr temp, IntPtr box)
-            => SafeExecution<bool>(() => Native.RightTpointcloudTpcbox(temp, box));
+        public static bool RightTpointcloudTpcbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.RightTpointcloudTpcbox(temp, bbox));
 
         public static bool RightTpointcloudTpointcloud(IntPtr temp1, IntPtr temp2)
             => SafeExecution<bool>(() => Native.RightTpointcloudTpointcloud(temp1, temp2));
 
-        public static bool OverrightTpcboxTpointcloud(IntPtr box, IntPtr temp)
-            => SafeExecution<bool>(() => Native.OverrightTpcboxTpointcloud(box, temp));
+        public static bool OverrightTpcboxTpointcloud(IntPtr bbox, IntPtr temp)
+            => SafeExecution<bool>(() => Native.OverrightTpcboxTpointcloud(bbox, temp));
 
-        public static bool OverrightTpointcloudTpcbox(IntPtr temp, IntPtr box)
-            => SafeExecution<bool>(() => Native.OverrightTpointcloudTpcbox(temp, box));
+        public static bool OverrightTpointcloudTpcbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.OverrightTpointcloudTpcbox(temp, bbox));
 
         public static bool OverrightTpointcloudTpointcloud(IntPtr temp1, IntPtr temp2)
             => SafeExecution<bool>(() => Native.OverrightTpointcloudTpointcloud(temp1, temp2));
 
-        public static bool BelowTpcboxTpointcloud(IntPtr box, IntPtr temp)
-            => SafeExecution<bool>(() => Native.BelowTpcboxTpointcloud(box, temp));
+        public static bool BelowTpcboxTpointcloud(IntPtr bbox, IntPtr temp)
+            => SafeExecution<bool>(() => Native.BelowTpcboxTpointcloud(bbox, temp));
 
-        public static bool BelowTpointcloudTpcbox(IntPtr temp, IntPtr box)
-            => SafeExecution<bool>(() => Native.BelowTpointcloudTpcbox(temp, box));
+        public static bool BelowTpointcloudTpcbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.BelowTpointcloudTpcbox(temp, bbox));
 
         public static bool BelowTpointcloudTpointcloud(IntPtr temp1, IntPtr temp2)
             => SafeExecution<bool>(() => Native.BelowTpointcloudTpointcloud(temp1, temp2));
 
-        public static bool OverbelowTpcboxTpointcloud(IntPtr box, IntPtr temp)
-            => SafeExecution<bool>(() => Native.OverbelowTpcboxTpointcloud(box, temp));
+        public static bool OverbelowTpcboxTpointcloud(IntPtr bbox, IntPtr temp)
+            => SafeExecution<bool>(() => Native.OverbelowTpcboxTpointcloud(bbox, temp));
 
-        public static bool OverbelowTpointcloudTpcbox(IntPtr temp, IntPtr box)
-            => SafeExecution<bool>(() => Native.OverbelowTpointcloudTpcbox(temp, box));
+        public static bool OverbelowTpointcloudTpcbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.OverbelowTpointcloudTpcbox(temp, bbox));
 
         public static bool OverbelowTpointcloudTpointcloud(IntPtr temp1, IntPtr temp2)
             => SafeExecution<bool>(() => Native.OverbelowTpointcloudTpointcloud(temp1, temp2));
 
-        public static bool AboveTpcboxTpointcloud(IntPtr box, IntPtr temp)
-            => SafeExecution<bool>(() => Native.AboveTpcboxTpointcloud(box, temp));
+        public static bool AboveTpcboxTpointcloud(IntPtr bbox, IntPtr temp)
+            => SafeExecution<bool>(() => Native.AboveTpcboxTpointcloud(bbox, temp));
 
-        public static bool AboveTpointcloudTpcbox(IntPtr temp, IntPtr box)
-            => SafeExecution<bool>(() => Native.AboveTpointcloudTpcbox(temp, box));
+        public static bool AboveTpointcloudTpcbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.AboveTpointcloudTpcbox(temp, bbox));
 
         public static bool AboveTpointcloudTpointcloud(IntPtr temp1, IntPtr temp2)
             => SafeExecution<bool>(() => Native.AboveTpointcloudTpointcloud(temp1, temp2));
 
-        public static bool OveraboveTpcboxTpointcloud(IntPtr box, IntPtr temp)
-            => SafeExecution<bool>(() => Native.OveraboveTpcboxTpointcloud(box, temp));
+        public static bool OveraboveTpcboxTpointcloud(IntPtr bbox, IntPtr temp)
+            => SafeExecution<bool>(() => Native.OveraboveTpcboxTpointcloud(bbox, temp));
 
-        public static bool OveraboveTpointcloudTpcbox(IntPtr temp, IntPtr box)
-            => SafeExecution<bool>(() => Native.OveraboveTpointcloudTpcbox(temp, box));
+        public static bool OveraboveTpointcloudTpcbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.OveraboveTpointcloudTpcbox(temp, bbox));
 
         public static bool OveraboveTpointcloudTpointcloud(IntPtr temp1, IntPtr temp2)
             => SafeExecution<bool>(() => Native.OveraboveTpointcloudTpointcloud(temp1, temp2));
 
-        public static bool FrontTpcboxTpointcloud(IntPtr box, IntPtr temp)
-            => SafeExecution<bool>(() => Native.FrontTpcboxTpointcloud(box, temp));
+        public static bool FrontTpcboxTpointcloud(IntPtr bbox, IntPtr temp)
+            => SafeExecution<bool>(() => Native.FrontTpcboxTpointcloud(bbox, temp));
 
-        public static bool FrontTpointcloudTpcbox(IntPtr temp, IntPtr box)
-            => SafeExecution<bool>(() => Native.FrontTpointcloudTpcbox(temp, box));
+        public static bool FrontTpointcloudTpcbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.FrontTpointcloudTpcbox(temp, bbox));
 
         public static bool FrontTpointcloudTpointcloud(IntPtr temp1, IntPtr temp2)
             => SafeExecution<bool>(() => Native.FrontTpointcloudTpointcloud(temp1, temp2));
 
-        public static bool OverfrontTpcboxTpointcloud(IntPtr box, IntPtr temp)
-            => SafeExecution<bool>(() => Native.OverfrontTpcboxTpointcloud(box, temp));
+        public static bool OverfrontTpcboxTpointcloud(IntPtr bbox, IntPtr temp)
+            => SafeExecution<bool>(() => Native.OverfrontTpcboxTpointcloud(bbox, temp));
 
-        public static bool OverfrontTpointcloudTpcbox(IntPtr temp, IntPtr box)
-            => SafeExecution<bool>(() => Native.OverfrontTpointcloudTpcbox(temp, box));
+        public static bool OverfrontTpointcloudTpcbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.OverfrontTpointcloudTpcbox(temp, bbox));
 
         public static bool OverfrontTpointcloudTpointcloud(IntPtr temp1, IntPtr temp2)
             => SafeExecution<bool>(() => Native.OverfrontTpointcloudTpointcloud(temp1, temp2));
 
-        public static bool BackTpcboxTpointcloud(IntPtr box, IntPtr temp)
-            => SafeExecution<bool>(() => Native.BackTpcboxTpointcloud(box, temp));
+        public static bool BackTpcboxTpointcloud(IntPtr bbox, IntPtr temp)
+            => SafeExecution<bool>(() => Native.BackTpcboxTpointcloud(bbox, temp));
 
-        public static bool BackTpointcloudTpcbox(IntPtr temp, IntPtr box)
-            => SafeExecution<bool>(() => Native.BackTpointcloudTpcbox(temp, box));
+        public static bool BackTpointcloudTpcbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.BackTpointcloudTpcbox(temp, bbox));
 
         public static bool BackTpointcloudTpointcloud(IntPtr temp1, IntPtr temp2)
             => SafeExecution<bool>(() => Native.BackTpointcloudTpointcloud(temp1, temp2));
 
-        public static bool OverbackTpcboxTpointcloud(IntPtr box, IntPtr temp)
-            => SafeExecution<bool>(() => Native.OverbackTpcboxTpointcloud(box, temp));
+        public static bool OverbackTpcboxTpointcloud(IntPtr bbox, IntPtr temp)
+            => SafeExecution<bool>(() => Native.OverbackTpcboxTpointcloud(bbox, temp));
 
-        public static bool OverbackTpointcloudTpcbox(IntPtr temp, IntPtr box)
-            => SafeExecution<bool>(() => Native.OverbackTpointcloudTpcbox(temp, box));
+        public static bool OverbackTpointcloudTpcbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.OverbackTpointcloudTpcbox(temp, bbox));
 
         public static bool OverbackTpointcloudTpointcloud(IntPtr temp1, IntPtr temp2)
             => SafeExecution<bool>(() => Native.OverbackTpointcloudTpointcloud(temp1, temp2));
 
-        public static bool BeforeTpcboxTpointcloud(IntPtr box, IntPtr temp)
-            => SafeExecution<bool>(() => Native.BeforeTpcboxTpointcloud(box, temp));
+        public static bool BeforeTpcboxTpointcloud(IntPtr bbox, IntPtr temp)
+            => SafeExecution<bool>(() => Native.BeforeTpcboxTpointcloud(bbox, temp));
 
-        public static bool BeforeTpointcloudTpcbox(IntPtr temp, IntPtr box)
-            => SafeExecution<bool>(() => Native.BeforeTpointcloudTpcbox(temp, box));
+        public static bool BeforeTpointcloudTpcbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.BeforeTpointcloudTpcbox(temp, bbox));
 
         public static bool BeforeTpointcloudTpointcloud(IntPtr temp1, IntPtr temp2)
             => SafeExecution<bool>(() => Native.BeforeTpointcloudTpointcloud(temp1, temp2));
 
-        public static bool OverbeforeTpcboxTpointcloud(IntPtr box, IntPtr temp)
-            => SafeExecution<bool>(() => Native.OverbeforeTpcboxTpointcloud(box, temp));
+        public static bool OverbeforeTpcboxTpointcloud(IntPtr bbox, IntPtr temp)
+            => SafeExecution<bool>(() => Native.OverbeforeTpcboxTpointcloud(bbox, temp));
 
-        public static bool OverbeforeTpointcloudTpcbox(IntPtr temp, IntPtr box)
-            => SafeExecution<bool>(() => Native.OverbeforeTpointcloudTpcbox(temp, box));
+        public static bool OverbeforeTpointcloudTpcbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.OverbeforeTpointcloudTpcbox(temp, bbox));
 
         public static bool OverbeforeTpointcloudTpointcloud(IntPtr temp1, IntPtr temp2)
             => SafeExecution<bool>(() => Native.OverbeforeTpointcloudTpointcloud(temp1, temp2));
 
-        public static bool AfterTpcboxTpointcloud(IntPtr box, IntPtr temp)
-            => SafeExecution<bool>(() => Native.AfterTpcboxTpointcloud(box, temp));
+        public static bool AfterTpcboxTpointcloud(IntPtr bbox, IntPtr temp)
+            => SafeExecution<bool>(() => Native.AfterTpcboxTpointcloud(bbox, temp));
 
-        public static bool AfterTpointcloudTpcbox(IntPtr temp, IntPtr box)
-            => SafeExecution<bool>(() => Native.AfterTpointcloudTpcbox(temp, box));
+        public static bool AfterTpointcloudTpcbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.AfterTpointcloudTpcbox(temp, bbox));
 
         public static bool AfterTpointcloudTpointcloud(IntPtr temp1, IntPtr temp2)
             => SafeExecution<bool>(() => Native.AfterTpointcloudTpointcloud(temp1, temp2));
 
-        public static bool OverafterTpcboxTpointcloud(IntPtr box, IntPtr temp)
-            => SafeExecution<bool>(() => Native.OverafterTpcboxTpointcloud(box, temp));
+        public static bool OverafterTpcboxTpointcloud(IntPtr bbox, IntPtr temp)
+            => SafeExecution<bool>(() => Native.OverafterTpcboxTpointcloud(bbox, temp));
 
-        public static bool OverafterTpointcloudTpcbox(IntPtr temp, IntPtr box)
-            => SafeExecution<bool>(() => Native.OverafterTpointcloudTpcbox(temp, box));
+        public static bool OverafterTpointcloudTpcbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.OverafterTpointcloudTpcbox(temp, bbox));
 
         public static bool OverafterTpointcloudTpointcloud(IntPtr temp1, IntPtr temp2)
             => SafeExecution<bool>(() => Native.OverafterTpointcloudTpointcloud(temp1, temp2));
@@ -1304,8 +1304,8 @@ namespace MEOS.NET.Functions
         public static double NadTpcboxTpcbox(IntPtr box1, IntPtr box2)
             => SafeExecution<double>(() => Native.NadTpcboxTpcbox(box1, box2));
 
-        public static double NadTpointcloudTpcbox(IntPtr temp, IntPtr box)
-            => SafeExecution<double>(() => Native.NadTpointcloudTpcbox(temp, box));
+        public static double NadTpointcloudTpcbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<double>(() => Native.NadTpointcloudTpcbox(temp, bbox));
 
         public static double NadTpointcloudTpointcloud(IntPtr temp1, IntPtr temp2)
             => SafeExecution<double>(() => Native.NadTpointcloudTpointcloud(temp1, temp2));
@@ -1313,8 +1313,8 @@ namespace MEOS.NET.Functions
         public static IntPtr TpcExtentTransfn(IntPtr state, IntPtr temp)
             => SafeExecution<IntPtr>(() => Native.TpcExtentTransfn(state, temp));
 
-        public static IntPtr TpcboxExtentTransfn(IntPtr state, IntPtr box)
-            => SafeExecution<IntPtr>(() => Native.TpcboxExtentTransfn(state, box));
+        public static IntPtr TpcboxExtentTransfn(IntPtr state, IntPtr bbox)
+            => SafeExecution<IntPtr>(() => Native.TpcboxExtentTransfn(state, bbox));
 
         public static IntPtr TpcpatchTdensityTransfn(IntPtr state, IntPtr temp)
             => SafeExecution<IntPtr>(() => Native.TpcpatchTdensityTransfn(state, temp));

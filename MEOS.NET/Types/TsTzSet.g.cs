@@ -72,32 +72,8 @@ namespace MEOS.NET.Types
         public bool Overright(TsTzSet s2)
             => Meos.OverrightSetSet(this.Ptr, s2.Ptr);
 
-        public bool Rafter(DateTime t)
-            => Meos.AfterTimestamptzSet(MEOSConvert.ToTimestampTz(t), this.Ptr);
-
-        public bool Rbefore(DateTime t)
-            => Meos.BeforeTimestamptzSet(MEOSConvert.ToTimestampTz(t), this.Ptr);
-
-        public bool Rcontained(DateTime t)
-            => Meos.ContainedTimestamptzSet(MEOSConvert.ToTimestampTz(t), this.Ptr);
-
         public bool Right(TsTzSet s2)
             => Meos.RightSetSet(this.Ptr, s2.Ptr);
-
-        public Set? Rintersection(DateTime t)
-            => MEOSFactory.WrapSet(Meos.IntersectionTimestamptzSet(MEOSConvert.ToTimestampTz(t), this.Ptr));
-
-        public Set? Rminus(DateTime t)
-            => MEOSFactory.WrapSet(Meos.MinusTimestamptzSet(MEOSConvert.ToTimestampTz(t), this.Ptr));
-
-        public bool Roverafter(DateTime t)
-            => Meos.OverafterTimestamptzSet(MEOSConvert.ToTimestampTz(t), this.Ptr);
-
-        public bool Roverbefore(DateTime t)
-            => Meos.OverbeforeTimestamptzSet(MEOSConvert.ToTimestampTz(t), this.Ptr);
-
-        public Set? Runion(DateTime t)
-            => MEOSFactory.WrapSet(Meos.UnionTimestamptzSet(MEOSConvert.ToTimestampTz(t), this.Ptr));
 
         public Set? Scale(Interval duration)
         {

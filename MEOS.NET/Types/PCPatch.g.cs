@@ -24,13 +24,7 @@ namespace MEOS.NET.Types
         public int AlwaysNe(TPCPatch temp)
             => Meos.AlwaysNePcpatchTpcpatch(this.Ptr, temp.Ptr);
 
-        public string AsHexWKB(byte variant)
-            => Meos.PcpatchAsHexwkb(this.Ptr, variant);
-
-        public string AsText(int maxdd)
-            => Meos.PcpatchHexOut(this.Ptr, maxdd);
-
-        public byte[]? AsWKB(byte variant)
+        public byte[]? AsBinary(byte variant)
         {
             IntPtr _size_out = Marshal.AllocHGlobal(sizeof(long));
             try
@@ -50,6 +44,12 @@ namespace MEOS.NET.Types
                 Marshal.FreeHGlobal(_size_out);
             }
         }
+
+        public string AsHexWKB(byte variant)
+            => Meos.PcpatchAsHexwkb(this.Ptr, variant);
+
+        public string AsText(int maxdd)
+            => Meos.PcpatchHexOut(this.Ptr, maxdd);
 
         public int Cmp(PCPatch pa2)
             => Meos.PcpatchCmp(this.Ptr, pa2.Ptr);
@@ -135,13 +135,7 @@ namespace MEOS.NET.Types
         public Set? Union(PCPatchSet s)
             => MEOSFactory.WrapSet(Meos.UnionPcpatchSet(this.Ptr, s.Ptr));
 
-        public static PCPatch? FromHexWKB(string hexwkb)
-            => MEOSFactory.WrapPCPatch(Meos.PcpatchFromHexwkb(hexwkb));
-
-        public static PCPatch? FromText(string str)
-            => MEOSFactory.WrapPCPatch(Meos.PcpatchHexIn(str));
-
-        public static PCPatch? FromWKB(byte[] wkb)
+        public static PCPatch? FromBinary(byte[] wkb)
         {
             GCHandle _wkb = GCHandle.Alloc(wkb, GCHandleType.Pinned);
             try
@@ -153,6 +147,12 @@ namespace MEOS.NET.Types
                 _wkb.Free();
             }
         }
+
+        public static PCPatch? FromHexWKB(string hexwkb)
+            => MEOSFactory.WrapPCPatch(Meos.PcpatchFromHexwkb(hexwkb));
+
+        public static PCPatch? FromText(string str)
+            => MEOSFactory.WrapPCPatch(Meos.PcpatchHexIn(str));
 
         public static PCPatch? Make(PCPoint[] points)
         {

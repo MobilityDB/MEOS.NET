@@ -15,10 +15,10 @@ namespace MEOS.NET.Functions
         public static IntPtr Box3dIn(string str)
             => SafeExecution<IntPtr>(() => Native.Box3dIn(str));
 
-        public static string Box3dOut(IntPtr box, int maxdd)
+        public static string Box3dOut(IntPtr bbox, int maxdd)
         {
             nuint _size = 0;
-            IntPtr _p = SafeExecution<IntPtr>(() => Native.Box3dOut(box, maxdd, out _size));
+            IntPtr _p = SafeExecution<IntPtr>(() => Native.Box3dOut(bbox, maxdd, out _size));
             if (_p == IntPtr.Zero)
             {
                 return null!;
@@ -40,10 +40,10 @@ namespace MEOS.NET.Functions
         public static IntPtr GboxIn(string str)
             => SafeExecution<IntPtr>(() => Native.GboxIn(str));
 
-        public static string GboxOut(IntPtr box, int maxdd)
+        public static string GboxOut(IntPtr bbox, int maxdd)
         {
             nuint _size = 0;
-            IntPtr _p = SafeExecution<IntPtr>(() => Native.GboxOut(box, maxdd, out _size));
+            IntPtr _p = SafeExecution<IntPtr>(() => Native.GboxOut(bbox, maxdd, out _size));
             if (_p == IntPtr.Zero)
             {
                 return null!;
@@ -59,8 +59,8 @@ namespace MEOS.NET.Functions
             }
         }
 
-        public static IntPtr GeoAsEwkb(IntPtr gs, string endian, IntPtr size)
-            => SafeExecution<IntPtr>(() => Native.GeoAsEwkb(gs, endian, size));
+        public static IntPtr GeoAsEwkb(IntPtr gs, byte variant, IntPtr size)
+            => SafeExecution<IntPtr>(() => Native.GeoAsEwkb(gs, variant, size));
 
         public static byte[] GeoarrAsEwkt(IntPtr geoarr, int count, int precision)
         {
@@ -118,10 +118,10 @@ namespace MEOS.NET.Functions
             }
         }
 
-        public static string GeoAsHexewkb(IntPtr gs, string endian)
+        public static string GeoAsHexewkb(IntPtr gs, byte variant)
         {
             nuint _size = 0;
-            IntPtr _p = SafeExecution<IntPtr>(() => Native.GeoAsHexewkb(gs, endian, out _size));
+            IntPtr _p = SafeExecution<IntPtr>(() => Native.GeoAsHexewkb(gs, variant, out _size));
             if (_p == IntPtr.Zero)
             {
                 return null!;
@@ -137,10 +137,10 @@ namespace MEOS.NET.Functions
             }
         }
 
-        public static string GeoAsHexwkb(IntPtr gs, string endian)
+        public static string GeoAsHexwkb(IntPtr gs, byte variant)
         {
             nuint _size = 0;
-            IntPtr _p = SafeExecution<IntPtr>(() => Native.GeoAsHexwkb(gs, endian, out _size));
+            IntPtr _p = SafeExecution<IntPtr>(() => Native.GeoAsHexwkb(gs, variant, out _size));
             if (_p == IntPtr.Zero)
             {
                 return null!;
@@ -175,8 +175,8 @@ namespace MEOS.NET.Functions
             }
         }
 
-        public static IntPtr GeoAsWkb(IntPtr gs, string endian, IntPtr size)
-            => SafeExecution<IntPtr>(() => Native.GeoAsWkb(gs, endian, size));
+        public static IntPtr GeoAsWkb(IntPtr gs, byte variant, IntPtr size)
+            => SafeExecution<IntPtr>(() => Native.GeoAsWkb(gs, variant, size));
 
         public static IntPtr GeoFromEwkb(IntPtr wkb, ulong wkb_size, int srid)
             => SafeExecution<IntPtr>(() => Native.GeoFromEwkb(wkb, wkb_size, srid));
@@ -272,8 +272,8 @@ namespace MEOS.NET.Functions
         public static double GeoPerimeter(IntPtr gs, bool spheroid)
             => SafeExecution<double>(() => Native.GeoPerimeter(gs, spheroid));
 
-        public static string? GeoTypename(int type)
-            => Marshal.PtrToStringUTF8(SafeExecution<IntPtr>(() => Native.GeoTypename(type)));
+        public static string? GeoTypename(int geotype)
+            => Marshal.PtrToStringUTF8(SafeExecution<IntPtr>(() => Native.GeoTypename(geotype)));
 
         public static bool GeomAzimuth(IntPtr gs1, IntPtr gs2, IntPtr result)
             => SafeExecution<bool>(() => Native.GeomAzimuth(gs1, gs2, result));
@@ -380,8 +380,8 @@ namespace MEOS.NET.Functions
         public static IntPtr GeomBoundary(IntPtr gs)
             => SafeExecution<IntPtr>(() => Native.GeomBoundary(gs));
 
-        public static IntPtr GeomBuffer(IntPtr gs, double size, string @params)
-            => SafeExecution<IntPtr>(() => Native.GeomBuffer(gs, size, @params));
+        public static IntPtr GeomBuffer(IntPtr gs, double size, string options)
+            => SafeExecution<IntPtr>(() => Native.GeomBuffer(gs, size, options));
 
         public static IntPtr GeomConvexHull(IntPtr gs)
             => SafeExecution<IntPtr>(() => Native.GeomConvexHull(gs));
@@ -425,8 +425,8 @@ namespace MEOS.NET.Functions
         public static double LineLocatePoint(IntPtr gs1, IntPtr gs2)
             => SafeExecution<double>(() => Native.LineLocatePoint(gs1, gs2));
 
-        public static IntPtr LineSubstring(IntPtr gs, double from, double to)
-            => SafeExecution<IntPtr>(() => Native.LineSubstring(gs, from, to));
+        public static IntPtr LineSubstring(IntPtr gs, double origin, double to)
+            => SafeExecution<IntPtr>(() => Native.LineSubstring(gs, origin, to));
 
         public static bool GeogDwithin(IntPtr g1, IntPtr g2, double tolerance, bool use_spheroid)
             => SafeExecution<bool>(() => Native.GeogDwithin(g1, g2, tolerance, use_spheroid));
@@ -747,13 +747,13 @@ namespace MEOS.NET.Functions
         public static IntPtr SpatialsetTransformPipeline(IntPtr s, string pipelinestr, int srid, bool is_forward)
             => SafeExecution<IntPtr>(() => Native.SpatialsetTransformPipeline(s, pipelinestr, srid, is_forward));
 
-        public static IntPtr StboxAsEwkb(IntPtr box, byte variant, IntPtr size_out)
-            => SafeExecution<IntPtr>(() => Native.StboxAsEwkb(box, variant, size_out));
+        public static IntPtr StboxAsEwkb(IntPtr bbox, byte variant, IntPtr size_out)
+            => SafeExecution<IntPtr>(() => Native.StboxAsEwkb(bbox, variant, size_out));
 
-        public static string StboxAsHexewkb(IntPtr box, byte variant)
+        public static string StboxAsHexewkb(IntPtr bbox, byte variant)
         {
             nuint _size = 0;
-            IntPtr _p = SafeExecution<IntPtr>(() => Native.StboxAsHexewkb(box, variant, out _size));
+            IntPtr _p = SafeExecution<IntPtr>(() => Native.StboxAsHexewkb(bbox, variant, out _size));
             if (_p == IntPtr.Zero)
             {
                 return null!;
@@ -769,10 +769,10 @@ namespace MEOS.NET.Functions
             }
         }
 
-        public static string StboxAsHexwkb(IntPtr box, byte variant)
+        public static string StboxAsHexwkb(IntPtr bbox, byte variant)
         {
             nuint _size = 0;
-            IntPtr _p = SafeExecution<IntPtr>(() => Native.StboxAsHexwkb(box, variant, out _size));
+            IntPtr _p = SafeExecution<IntPtr>(() => Native.StboxAsHexwkb(bbox, variant, out _size));
             if (_p == IntPtr.Zero)
             {
                 return null!;
@@ -788,10 +788,10 @@ namespace MEOS.NET.Functions
             }
         }
 
-        public static string StboxAsText(IntPtr box, int maxdd)
+        public static string StboxAsText(IntPtr bbox, int maxdd)
         {
             nuint _size = 0;
-            IntPtr _p = SafeExecution<IntPtr>(() => Native.StboxAsText(box, maxdd, out _size));
+            IntPtr _p = SafeExecution<IntPtr>(() => Native.StboxAsText(bbox, maxdd, out _size));
             if (_p == IntPtr.Zero)
             {
                 return null!;
@@ -807,8 +807,8 @@ namespace MEOS.NET.Functions
             }
         }
 
-        public static IntPtr StboxAsWkb(IntPtr box, byte variant, IntPtr size_out)
-            => SafeExecution<IntPtr>(() => Native.StboxAsWkb(box, variant, size_out));
+        public static IntPtr StboxAsWkb(IntPtr bbox, byte variant, IntPtr size_out)
+            => SafeExecution<IntPtr>(() => Native.StboxAsWkb(bbox, variant, size_out));
 
         public static IntPtr StboxFromHexwkb(string hexwkb)
             => SafeExecution<IntPtr>(() => Native.StboxFromHexwkb(hexwkb));
@@ -819,10 +819,10 @@ namespace MEOS.NET.Functions
         public static IntPtr StboxIn(string str)
             => SafeExecution<IntPtr>(() => Native.StboxIn(str));
 
-        public static string StboxOut(IntPtr box, int maxdd)
+        public static string StboxOut(IntPtr bbox, int maxdd)
         {
             nuint _size = 0;
-            IntPtr _p = SafeExecution<IntPtr>(() => Native.StboxOut(box, maxdd, out _size));
+            IntPtr _p = SafeExecution<IntPtr>(() => Native.StboxOut(bbox, maxdd, out _size));
             if (_p == IntPtr.Zero)
             {
                 return null!;
@@ -844,8 +844,8 @@ namespace MEOS.NET.Functions
         public static IntPtr GeoTstzspanToStbox(IntPtr gs, IntPtr s)
             => SafeExecution<IntPtr>(() => Native.GeoTstzspanToStbox(gs, s));
 
-        public static IntPtr StboxCopy(IntPtr box)
-            => SafeExecution<IntPtr>(() => Native.StboxCopy(box));
+        public static IntPtr StboxCopy(IntPtr bbox)
+            => SafeExecution<IntPtr>(() => Native.StboxCopy(bbox));
 
         public static IntPtr StboxMake(bool hasx, bool hasz, bool geodetic, int srid, double xmin, double xmax, double ymin, double ymax, double zmin, double zmax, IntPtr s)
             => SafeExecution<IntPtr>(() => Native.StboxMake(hasx, hasz, geodetic, srid, xmin, xmax, ymin, ymax, zmin, zmax, s));
@@ -856,23 +856,23 @@ namespace MEOS.NET.Functions
         public static IntPtr SpatialsetToStbox(IntPtr s)
             => SafeExecution<IntPtr>(() => Native.SpatialsetToStbox(s));
 
-        public static IntPtr StboxToBox3d(IntPtr box)
-            => SafeExecution<IntPtr>(() => Native.StboxToBox3d(box));
+        public static IntPtr StboxToBox3d(IntPtr bbox)
+            => SafeExecution<IntPtr>(() => Native.StboxToBox3d(bbox));
 
-        public static IntPtr StboxToGbox(IntPtr box)
-            => SafeExecution<IntPtr>(() => Native.StboxToGbox(box));
+        public static IntPtr StboxToGbox(IntPtr bbox)
+            => SafeExecution<IntPtr>(() => Native.StboxToGbox(bbox));
 
-        public static IntPtr StboxToGeo(IntPtr box)
-            => SafeExecution<IntPtr>(() => Native.StboxToGeo(box));
+        public static IntPtr StboxToGeo(IntPtr bbox)
+            => SafeExecution<IntPtr>(() => Native.StboxToGeo(bbox));
 
-        public static IntPtr StboxToGeom(IntPtr box)
-            => SafeExecution<IntPtr>(() => Native.StboxToGeom(box));
+        public static IntPtr StboxToGeom(IntPtr bbox)
+            => SafeExecution<IntPtr>(() => Native.StboxToGeom(bbox));
 
-        public static IntPtr StboxToGeog(IntPtr box)
-            => SafeExecution<IntPtr>(() => Native.StboxToGeog(box));
+        public static IntPtr StboxToGeog(IntPtr bbox)
+            => SafeExecution<IntPtr>(() => Native.StboxToGeog(bbox));
 
-        public static IntPtr StboxToTstzspan(IntPtr box)
-            => SafeExecution<IntPtr>(() => Native.StboxToTstzspan(box));
+        public static IntPtr StboxToTstzspan(IntPtr bbox)
+            => SafeExecution<IntPtr>(() => Native.StboxToTstzspan(bbox));
 
         public static IntPtr TimestamptzToStbox(long t)
             => SafeExecution<IntPtr>(() => Native.TimestamptzToStbox(t));
@@ -886,78 +886,78 @@ namespace MEOS.NET.Functions
         public static IntPtr TstzspansetToStbox(IntPtr ss)
             => SafeExecution<IntPtr>(() => Native.TstzspansetToStbox(ss));
 
-        public static double StboxArea(IntPtr box, bool spheroid)
-            => SafeExecution<double>(() => Native.StboxArea(box, spheroid));
+        public static double StboxArea(IntPtr bbox, bool spheroid)
+            => SafeExecution<double>(() => Native.StboxArea(bbox, spheroid));
 
-        public static uint StboxHash(IntPtr box)
-            => SafeExecution<uint>(() => Native.StboxHash(box));
+        public static uint StboxHash(IntPtr bbox)
+            => SafeExecution<uint>(() => Native.StboxHash(bbox));
 
-        public static ulong StboxHashExtended(IntPtr box, ulong seed)
-            => SafeExecution<ulong>(() => Native.StboxHashExtended(box, seed));
+        public static ulong StboxHashExtended(IntPtr bbox, ulong seed)
+            => SafeExecution<ulong>(() => Native.StboxHashExtended(bbox, seed));
 
-        public static bool StboxHast(IntPtr box)
-            => SafeExecution<bool>(() => Native.StboxHast(box));
+        public static bool StboxHast(IntPtr bbox)
+            => SafeExecution<bool>(() => Native.StboxHast(bbox));
 
-        public static bool StboxHasx(IntPtr box)
-            => SafeExecution<bool>(() => Native.StboxHasx(box));
+        public static bool StboxHasx(IntPtr bbox)
+            => SafeExecution<bool>(() => Native.StboxHasx(bbox));
 
-        public static bool StboxHasz(IntPtr box)
-            => SafeExecution<bool>(() => Native.StboxHasz(box));
+        public static bool StboxHasz(IntPtr bbox)
+            => SafeExecution<bool>(() => Native.StboxHasz(bbox));
 
-        public static bool StboxIsgeodetic(IntPtr box)
-            => SafeExecution<bool>(() => Native.StboxIsgeodetic(box));
+        public static bool StboxIsgeodetic(IntPtr bbox)
+            => SafeExecution<bool>(() => Native.StboxIsgeodetic(bbox));
 
-        public static double StboxPerimeter(IntPtr box, bool spheroid)
-            => SafeExecution<double>(() => Native.StboxPerimeter(box, spheroid));
+        public static double StboxPerimeter(IntPtr bbox, bool spheroid)
+            => SafeExecution<double>(() => Native.StboxPerimeter(bbox, spheroid));
 
-        public static bool StboxTmax(IntPtr box, IntPtr result)
-            => SafeExecution<bool>(() => Native.StboxTmax(box, result));
+        public static bool StboxTmax(IntPtr bbox, IntPtr result)
+            => SafeExecution<bool>(() => Native.StboxTmax(bbox, result));
 
-        public static bool StboxTmaxInc(IntPtr box, IntPtr result)
-            => SafeExecution<bool>(() => Native.StboxTmaxInc(box, result));
+        public static bool StboxTmaxInc(IntPtr bbox, IntPtr result)
+            => SafeExecution<bool>(() => Native.StboxTmaxInc(bbox, result));
 
-        public static bool StboxTmin(IntPtr box, IntPtr result)
-            => SafeExecution<bool>(() => Native.StboxTmin(box, result));
+        public static bool StboxTmin(IntPtr bbox, IntPtr result)
+            => SafeExecution<bool>(() => Native.StboxTmin(bbox, result));
 
-        public static bool StboxTminInc(IntPtr box, IntPtr result)
-            => SafeExecution<bool>(() => Native.StboxTminInc(box, result));
+        public static bool StboxTminInc(IntPtr bbox, IntPtr result)
+            => SafeExecution<bool>(() => Native.StboxTminInc(bbox, result));
 
-        public static double StboxVolume(IntPtr box)
-            => SafeExecution<double>(() => Native.StboxVolume(box));
+        public static double StboxVolume(IntPtr bbox)
+            => SafeExecution<double>(() => Native.StboxVolume(bbox));
 
-        public static bool StboxXmax(IntPtr box, IntPtr result)
-            => SafeExecution<bool>(() => Native.StboxXmax(box, result));
+        public static bool StboxXmax(IntPtr bbox, IntPtr result)
+            => SafeExecution<bool>(() => Native.StboxXmax(bbox, result));
 
-        public static bool StboxXmin(IntPtr box, IntPtr result)
-            => SafeExecution<bool>(() => Native.StboxXmin(box, result));
+        public static bool StboxXmin(IntPtr bbox, IntPtr result)
+            => SafeExecution<bool>(() => Native.StboxXmin(bbox, result));
 
-        public static bool StboxYmax(IntPtr box, IntPtr result)
-            => SafeExecution<bool>(() => Native.StboxYmax(box, result));
+        public static bool StboxYmax(IntPtr bbox, IntPtr result)
+            => SafeExecution<bool>(() => Native.StboxYmax(bbox, result));
 
-        public static bool StboxYmin(IntPtr box, IntPtr result)
-            => SafeExecution<bool>(() => Native.StboxYmin(box, result));
+        public static bool StboxYmin(IntPtr bbox, IntPtr result)
+            => SafeExecution<bool>(() => Native.StboxYmin(bbox, result));
 
-        public static bool StboxZmax(IntPtr box, IntPtr result)
-            => SafeExecution<bool>(() => Native.StboxZmax(box, result));
+        public static bool StboxZmax(IntPtr bbox, IntPtr result)
+            => SafeExecution<bool>(() => Native.StboxZmax(bbox, result));
 
-        public static bool StboxZmin(IntPtr box, IntPtr result)
-            => SafeExecution<bool>(() => Native.StboxZmin(box, result));
+        public static bool StboxZmin(IntPtr bbox, IntPtr result)
+            => SafeExecution<bool>(() => Native.StboxZmin(bbox, result));
 
-        public static IntPtr StboxExpandSpace(IntPtr box, double d)
-            => SafeExecution<IntPtr>(() => Native.StboxExpandSpace(box, d));
+        public static IntPtr StboxExpandSpace(IntPtr bbox, double d)
+            => SafeExecution<IntPtr>(() => Native.StboxExpandSpace(bbox, d));
 
-        public static IntPtr StboxExpandTime(IntPtr box, IntPtr interv)
-            => SafeExecution<IntPtr>(() => Native.StboxExpandTime(box, interv));
+        public static IntPtr StboxExpandTime(IntPtr bbox, IntPtr interv)
+            => SafeExecution<IntPtr>(() => Native.StboxExpandTime(bbox, interv));
 
-        public static IntPtr StboxGetSpace(IntPtr box)
-            => SafeExecution<IntPtr>(() => Native.StboxGetSpace(box));
+        public static IntPtr StboxGetSpace(IntPtr bbox)
+            => SafeExecution<IntPtr>(() => Native.StboxGetSpace(bbox));
 
-        public static IntPtr[] StboxQuadSplit(IntPtr box)
+        public static IntPtr[] StboxQuadSplit(IntPtr bbox)
         {
             IntPtr _cnt = Marshal.AllocHGlobal(sizeof(int));
             try
             {
-                IntPtr _p = SafeExecution<IntPtr>(() => Native.StboxQuadSplit(box, _cnt));
+                IntPtr _p = SafeExecution<IntPtr>(() => Native.StboxQuadSplit(bbox, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
                 IntPtr[] _out = new IntPtr[_n];
                 for (int _i = 0; _i < _n; _i++)
@@ -967,17 +967,17 @@ namespace MEOS.NET.Functions
             finally { Marshal.FreeHGlobal(_cnt); }
         }
 
-        public static IntPtr StboxRound(IntPtr box, int maxdd)
-            => SafeExecution<IntPtr>(() => Native.StboxRound(box, maxdd));
+        public static IntPtr StboxRound(IntPtr bbox, int maxdd)
+            => SafeExecution<IntPtr>(() => Native.StboxRound(bbox, maxdd));
 
-        public static IntPtr StboxScaleTime(IntPtr box, IntPtr duration)
-            => SafeExecution<IntPtr>(() => Native.StboxScaleTime(box, duration));
+        public static IntPtr StboxScaleTime(IntPtr bbox, IntPtr duration)
+            => SafeExecution<IntPtr>(() => Native.StboxScaleTime(bbox, duration));
 
-        public static IntPtr StboxShiftScaleTime(IntPtr box, IntPtr shift, IntPtr duration)
-            => SafeExecution<IntPtr>(() => Native.StboxShiftScaleTime(box, shift, duration));
+        public static IntPtr StboxShiftScaleTime(IntPtr bbox, IntPtr shift, IntPtr duration)
+            => SafeExecution<IntPtr>(() => Native.StboxShiftScaleTime(bbox, shift, duration));
 
-        public static IntPtr StboxShiftTime(IntPtr box, IntPtr shift)
-            => SafeExecution<IntPtr>(() => Native.StboxShiftTime(box, shift));
+        public static IntPtr StboxShiftTime(IntPtr bbox, IntPtr shift)
+            => SafeExecution<IntPtr>(() => Native.StboxShiftTime(bbox, shift));
 
         public static IntPtr[] StboxarrRound(IntPtr boxarr, int count, int maxdd)
         {
@@ -989,17 +989,17 @@ namespace MEOS.NET.Functions
             return _out;
         }
 
-        public static IntPtr StboxSetSrid(IntPtr box, int srid)
-            => SafeExecution<IntPtr>(() => Native.StboxSetSrid(box, srid));
+        public static IntPtr StboxSetSrid(IntPtr bbox, int srid)
+            => SafeExecution<IntPtr>(() => Native.StboxSetSrid(bbox, srid));
 
-        public static int StboxSrid(IntPtr box)
-            => SafeExecution<int>(() => Native.StboxSrid(box));
+        public static int StboxSrid(IntPtr bbox)
+            => SafeExecution<int>(() => Native.StboxSrid(bbox));
 
-        public static IntPtr StboxTransform(IntPtr box, int srid)
-            => SafeExecution<IntPtr>(() => Native.StboxTransform(box, srid));
+        public static IntPtr StboxTransform(IntPtr bbox, int srid)
+            => SafeExecution<IntPtr>(() => Native.StboxTransform(bbox, srid));
 
-        public static IntPtr StboxTransformPipeline(IntPtr box, string pipelinestr, int srid, bool is_forward)
-            => SafeExecution<IntPtr>(() => Native.StboxTransformPipeline(box, pipelinestr, srid, is_forward));
+        public static IntPtr StboxTransformPipeline(IntPtr bbox, string pipelinestr, int srid, bool is_forward)
+            => SafeExecution<IntPtr>(() => Native.StboxTransformPipeline(bbox, pipelinestr, srid, is_forward));
 
         public static bool AdjacentStboxStbox(IntPtr box1, IntPtr box2)
             => SafeExecution<bool>(() => Native.AdjacentStboxStbox(box1, box2));
@@ -1091,8 +1091,8 @@ namespace MEOS.NET.Functions
         public static bool StboxNe(IntPtr box1, IntPtr box2)
             => SafeExecution<bool>(() => Native.StboxNe(box1, box2));
 
-        public static IntPtr StboxSortkey(IntPtr box, IntPtr size)
-            => SafeExecution<IntPtr>(() => Native.StboxSortkey(box, size));
+        public static IntPtr StboxSortkey(IntPtr bbox, IntPtr size)
+            => SafeExecution<IntPtr>(() => Native.StboxSortkey(bbox, size));
 
         public static IntPtr TgeogpointFromMfjson(string str)
             => SafeExecution<IntPtr>(() => Native.TgeogpointFromMfjson(str));
@@ -1229,11 +1229,11 @@ namespace MEOS.NET.Functions
         public static IntPtr TpointseqsetFromBaseTstzspanset(IntPtr gs, IntPtr ss, int interp)
             => SafeExecution<IntPtr>(() => Native.TpointseqsetFromBaseTstzspanset(gs, ss, interp));
 
-        public static IntPtr Box3dToStbox(IntPtr box)
-            => SafeExecution<IntPtr>(() => Native.Box3dToStbox(box));
+        public static IntPtr Box3dToStbox(IntPtr bbox)
+            => SafeExecution<IntPtr>(() => Native.Box3dToStbox(bbox));
 
-        public static IntPtr GboxToStbox(IntPtr box)
-            => SafeExecution<IntPtr>(() => Native.GboxToStbox(box));
+        public static IntPtr GboxToStbox(IntPtr bbox)
+            => SafeExecution<IntPtr>(() => Native.GboxToStbox(bbox));
 
         public static IntPtr GeomeasToTpoint(IntPtr gs)
             => SafeExecution<IntPtr>(() => Native.GeomeasToTpoint(gs));
@@ -1511,8 +1511,8 @@ namespace MEOS.NET.Functions
         public static IntPtr TgeoAtGeom(IntPtr temp, IntPtr gs)
             => SafeExecution<IntPtr>(() => Native.TgeoAtGeom(temp, gs));
 
-        public static IntPtr TgeoAtStbox(IntPtr temp, IntPtr box, bool border_inc)
-            => SafeExecution<IntPtr>(() => Native.TgeoAtStbox(temp, box, border_inc));
+        public static IntPtr TgeoAtStbox(IntPtr temp, IntPtr bbox, bool border_inc)
+            => SafeExecution<IntPtr>(() => Native.TgeoAtStbox(temp, bbox, border_inc));
 
         public static IntPtr TgeoAtValue(IntPtr temp, IntPtr gs)
             => SafeExecution<IntPtr>(() => Native.TgeoAtValue(temp, gs));
@@ -1520,8 +1520,8 @@ namespace MEOS.NET.Functions
         public static IntPtr TgeoMinusGeom(IntPtr temp, IntPtr gs)
             => SafeExecution<IntPtr>(() => Native.TgeoMinusGeom(temp, gs));
 
-        public static IntPtr TgeoMinusStbox(IntPtr temp, IntPtr box, bool border_inc)
-            => SafeExecution<IntPtr>(() => Native.TgeoMinusStbox(temp, box, border_inc));
+        public static IntPtr TgeoMinusStbox(IntPtr temp, IntPtr bbox, bool border_inc)
+            => SafeExecution<IntPtr>(() => Native.TgeoMinusStbox(temp, bbox, border_inc));
 
         public static IntPtr TgeoMinusValue(IntPtr temp, IntPtr gs)
             => SafeExecution<IntPtr>(() => Native.TgeoMinusValue(temp, gs));
@@ -1550,11 +1550,11 @@ namespace MEOS.NET.Functions
         public static int AlwaysNeTgeoTgeo(IntPtr temp1, IntPtr temp2)
             => SafeExecution<int>(() => Native.AlwaysNeTgeoTgeo(temp1, temp2));
 
-        public static int AlwaysOverlapsStboxTgeo(IntPtr box, IntPtr temp)
-            => SafeExecution<int>(() => Native.AlwaysOverlapsStboxTgeo(box, temp));
+        public static int AlwaysOverlapsStboxTgeo(IntPtr bbox, IntPtr temp)
+            => SafeExecution<int>(() => Native.AlwaysOverlapsStboxTgeo(bbox, temp));
 
-        public static int AlwaysOverlapsTgeoStbox(IntPtr temp, IntPtr box)
-            => SafeExecution<int>(() => Native.AlwaysOverlapsTgeoStbox(temp, box));
+        public static int AlwaysOverlapsTgeoStbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<int>(() => Native.AlwaysOverlapsTgeoStbox(temp, bbox));
 
         public static int AlwaysOverlapsTgeoTgeo(IntPtr temp1, IntPtr temp2)
             => SafeExecution<int>(() => Native.AlwaysOverlapsTgeoTgeo(temp1, temp2));
@@ -1577,11 +1577,11 @@ namespace MEOS.NET.Functions
         public static int EverNeTgeoTgeo(IntPtr temp1, IntPtr temp2)
             => SafeExecution<int>(() => Native.EverNeTgeoTgeo(temp1, temp2));
 
-        public static int EverOverlapsStboxTgeo(IntPtr box, IntPtr temp)
-            => SafeExecution<int>(() => Native.EverOverlapsStboxTgeo(box, temp));
+        public static int EverOverlapsStboxTgeo(IntPtr bbox, IntPtr temp)
+            => SafeExecution<int>(() => Native.EverOverlapsStboxTgeo(bbox, temp));
 
-        public static int EverOverlapsTgeoStbox(IntPtr temp, IntPtr box)
-            => SafeExecution<int>(() => Native.EverOverlapsTgeoStbox(temp, box));
+        public static int EverOverlapsTgeoStbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<int>(() => Native.EverOverlapsTgeoStbox(temp, bbox));
 
         public static int EverOverlapsTgeoTgeo(IntPtr temp1, IntPtr temp2)
             => SafeExecution<int>(() => Native.EverOverlapsTgeoTgeo(temp1, temp2));
@@ -1733,191 +1733,191 @@ namespace MEOS.NET.Functions
             finally { Marshal.FreeHGlobal(_cnt); }
         }
 
-        public static bool AdjacentStboxTspatial(IntPtr box, IntPtr temp)
-            => SafeExecution<bool>(() => Native.AdjacentStboxTspatial(box, temp));
+        public static bool AdjacentStboxTspatial(IntPtr bbox, IntPtr temp)
+            => SafeExecution<bool>(() => Native.AdjacentStboxTspatial(bbox, temp));
 
-        public static bool AdjacentTspatialStbox(IntPtr temp, IntPtr box)
-            => SafeExecution<bool>(() => Native.AdjacentTspatialStbox(temp, box));
+        public static bool AdjacentTspatialStbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.AdjacentTspatialStbox(temp, bbox));
 
         public static bool AdjacentTspatialTspatial(IntPtr temp1, IntPtr temp2)
             => SafeExecution<bool>(() => Native.AdjacentTspatialTspatial(temp1, temp2));
 
-        public static bool ContainedStboxTspatial(IntPtr box, IntPtr temp)
-            => SafeExecution<bool>(() => Native.ContainedStboxTspatial(box, temp));
+        public static bool ContainedStboxTspatial(IntPtr bbox, IntPtr temp)
+            => SafeExecution<bool>(() => Native.ContainedStboxTspatial(bbox, temp));
 
-        public static bool ContainedTspatialStbox(IntPtr temp, IntPtr box)
-            => SafeExecution<bool>(() => Native.ContainedTspatialStbox(temp, box));
+        public static bool ContainedTspatialStbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.ContainedTspatialStbox(temp, bbox));
 
         public static bool ContainedTspatialTspatial(IntPtr temp1, IntPtr temp2)
             => SafeExecution<bool>(() => Native.ContainedTspatialTspatial(temp1, temp2));
 
-        public static bool ContainsStboxTspatial(IntPtr box, IntPtr temp)
-            => SafeExecution<bool>(() => Native.ContainsStboxTspatial(box, temp));
+        public static bool ContainsStboxTspatial(IntPtr bbox, IntPtr temp)
+            => SafeExecution<bool>(() => Native.ContainsStboxTspatial(bbox, temp));
 
-        public static bool ContainsTspatialStbox(IntPtr temp, IntPtr box)
-            => SafeExecution<bool>(() => Native.ContainsTspatialStbox(temp, box));
+        public static bool ContainsTspatialStbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.ContainsTspatialStbox(temp, bbox));
 
         public static bool ContainsTspatialTspatial(IntPtr temp1, IntPtr temp2)
             => SafeExecution<bool>(() => Native.ContainsTspatialTspatial(temp1, temp2));
 
-        public static bool OverlapsStboxTspatial(IntPtr box, IntPtr temp)
-            => SafeExecution<bool>(() => Native.OverlapsStboxTspatial(box, temp));
+        public static bool OverlapsStboxTspatial(IntPtr bbox, IntPtr temp)
+            => SafeExecution<bool>(() => Native.OverlapsStboxTspatial(bbox, temp));
 
-        public static bool OverlapsTspatialStbox(IntPtr temp, IntPtr box)
-            => SafeExecution<bool>(() => Native.OverlapsTspatialStbox(temp, box));
+        public static bool OverlapsTspatialStbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.OverlapsTspatialStbox(temp, bbox));
 
         public static bool OverlapsTspatialTspatial(IntPtr temp1, IntPtr temp2)
             => SafeExecution<bool>(() => Native.OverlapsTspatialTspatial(temp1, temp2));
 
-        public static bool SameStboxTspatial(IntPtr box, IntPtr temp)
-            => SafeExecution<bool>(() => Native.SameStboxTspatial(box, temp));
+        public static bool SameStboxTspatial(IntPtr bbox, IntPtr temp)
+            => SafeExecution<bool>(() => Native.SameStboxTspatial(bbox, temp));
 
-        public static bool SameTspatialStbox(IntPtr temp, IntPtr box)
-            => SafeExecution<bool>(() => Native.SameTspatialStbox(temp, box));
+        public static bool SameTspatialStbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.SameTspatialStbox(temp, bbox));
 
         public static bool SameTspatialTspatial(IntPtr temp1, IntPtr temp2)
             => SafeExecution<bool>(() => Native.SameTspatialTspatial(temp1, temp2));
 
-        public static bool AboveStboxTspatial(IntPtr box, IntPtr temp)
-            => SafeExecution<bool>(() => Native.AboveStboxTspatial(box, temp));
+        public static bool AboveStboxTspatial(IntPtr bbox, IntPtr temp)
+            => SafeExecution<bool>(() => Native.AboveStboxTspatial(bbox, temp));
 
-        public static bool AboveTspatialStbox(IntPtr temp, IntPtr box)
-            => SafeExecution<bool>(() => Native.AboveTspatialStbox(temp, box));
+        public static bool AboveTspatialStbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.AboveTspatialStbox(temp, bbox));
 
         public static bool AboveTspatialTspatial(IntPtr temp1, IntPtr temp2)
             => SafeExecution<bool>(() => Native.AboveTspatialTspatial(temp1, temp2));
 
-        public static bool AfterStboxTspatial(IntPtr box, IntPtr temp)
-            => SafeExecution<bool>(() => Native.AfterStboxTspatial(box, temp));
+        public static bool AfterStboxTspatial(IntPtr bbox, IntPtr temp)
+            => SafeExecution<bool>(() => Native.AfterStboxTspatial(bbox, temp));
 
-        public static bool AfterTspatialStbox(IntPtr temp, IntPtr box)
-            => SafeExecution<bool>(() => Native.AfterTspatialStbox(temp, box));
+        public static bool AfterTspatialStbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.AfterTspatialStbox(temp, bbox));
 
         public static bool AfterTspatialTspatial(IntPtr temp1, IntPtr temp2)
             => SafeExecution<bool>(() => Native.AfterTspatialTspatial(temp1, temp2));
 
-        public static bool BackStboxTspatial(IntPtr box, IntPtr temp)
-            => SafeExecution<bool>(() => Native.BackStboxTspatial(box, temp));
+        public static bool BackStboxTspatial(IntPtr bbox, IntPtr temp)
+            => SafeExecution<bool>(() => Native.BackStboxTspatial(bbox, temp));
 
-        public static bool BackTspatialStbox(IntPtr temp, IntPtr box)
-            => SafeExecution<bool>(() => Native.BackTspatialStbox(temp, box));
+        public static bool BackTspatialStbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.BackTspatialStbox(temp, bbox));
 
         public static bool BackTspatialTspatial(IntPtr temp1, IntPtr temp2)
             => SafeExecution<bool>(() => Native.BackTspatialTspatial(temp1, temp2));
 
-        public static bool BeforeStboxTspatial(IntPtr box, IntPtr temp)
-            => SafeExecution<bool>(() => Native.BeforeStboxTspatial(box, temp));
+        public static bool BeforeStboxTspatial(IntPtr bbox, IntPtr temp)
+            => SafeExecution<bool>(() => Native.BeforeStboxTspatial(bbox, temp));
 
-        public static bool BeforeTspatialStbox(IntPtr temp, IntPtr box)
-            => SafeExecution<bool>(() => Native.BeforeTspatialStbox(temp, box));
+        public static bool BeforeTspatialStbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.BeforeTspatialStbox(temp, bbox));
 
         public static bool BeforeTspatialTspatial(IntPtr temp1, IntPtr temp2)
             => SafeExecution<bool>(() => Native.BeforeTspatialTspatial(temp1, temp2));
 
-        public static bool BelowStboxTspatial(IntPtr box, IntPtr temp)
-            => SafeExecution<bool>(() => Native.BelowStboxTspatial(box, temp));
+        public static bool BelowStboxTspatial(IntPtr bbox, IntPtr temp)
+            => SafeExecution<bool>(() => Native.BelowStboxTspatial(bbox, temp));
 
-        public static bool BelowTspatialStbox(IntPtr temp, IntPtr box)
-            => SafeExecution<bool>(() => Native.BelowTspatialStbox(temp, box));
+        public static bool BelowTspatialStbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.BelowTspatialStbox(temp, bbox));
 
         public static bool BelowTspatialTspatial(IntPtr temp1, IntPtr temp2)
             => SafeExecution<bool>(() => Native.BelowTspatialTspatial(temp1, temp2));
 
-        public static bool FrontStboxTspatial(IntPtr box, IntPtr temp)
-            => SafeExecution<bool>(() => Native.FrontStboxTspatial(box, temp));
+        public static bool FrontStboxTspatial(IntPtr bbox, IntPtr temp)
+            => SafeExecution<bool>(() => Native.FrontStboxTspatial(bbox, temp));
 
-        public static bool FrontTspatialStbox(IntPtr temp, IntPtr box)
-            => SafeExecution<bool>(() => Native.FrontTspatialStbox(temp, box));
+        public static bool FrontTspatialStbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.FrontTspatialStbox(temp, bbox));
 
         public static bool FrontTspatialTspatial(IntPtr temp1, IntPtr temp2)
             => SafeExecution<bool>(() => Native.FrontTspatialTspatial(temp1, temp2));
 
-        public static bool LeftStboxTspatial(IntPtr box, IntPtr temp)
-            => SafeExecution<bool>(() => Native.LeftStboxTspatial(box, temp));
+        public static bool LeftStboxTspatial(IntPtr bbox, IntPtr temp)
+            => SafeExecution<bool>(() => Native.LeftStboxTspatial(bbox, temp));
 
-        public static bool LeftTspatialStbox(IntPtr temp, IntPtr box)
-            => SafeExecution<bool>(() => Native.LeftTspatialStbox(temp, box));
+        public static bool LeftTspatialStbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.LeftTspatialStbox(temp, bbox));
 
         public static bool LeftTspatialTspatial(IntPtr temp1, IntPtr temp2)
             => SafeExecution<bool>(() => Native.LeftTspatialTspatial(temp1, temp2));
 
-        public static bool OveraboveStboxTspatial(IntPtr box, IntPtr temp)
-            => SafeExecution<bool>(() => Native.OveraboveStboxTspatial(box, temp));
+        public static bool OveraboveStboxTspatial(IntPtr bbox, IntPtr temp)
+            => SafeExecution<bool>(() => Native.OveraboveStboxTspatial(bbox, temp));
 
-        public static bool OveraboveTspatialStbox(IntPtr temp, IntPtr box)
-            => SafeExecution<bool>(() => Native.OveraboveTspatialStbox(temp, box));
+        public static bool OveraboveTspatialStbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.OveraboveTspatialStbox(temp, bbox));
 
         public static bool OveraboveTspatialTspatial(IntPtr temp1, IntPtr temp2)
             => SafeExecution<bool>(() => Native.OveraboveTspatialTspatial(temp1, temp2));
 
-        public static bool OverafterStboxTspatial(IntPtr box, IntPtr temp)
-            => SafeExecution<bool>(() => Native.OverafterStboxTspatial(box, temp));
+        public static bool OverafterStboxTspatial(IntPtr bbox, IntPtr temp)
+            => SafeExecution<bool>(() => Native.OverafterStboxTspatial(bbox, temp));
 
-        public static bool OverafterTspatialStbox(IntPtr temp, IntPtr box)
-            => SafeExecution<bool>(() => Native.OverafterTspatialStbox(temp, box));
+        public static bool OverafterTspatialStbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.OverafterTspatialStbox(temp, bbox));
 
         public static bool OverafterTspatialTspatial(IntPtr temp1, IntPtr temp2)
             => SafeExecution<bool>(() => Native.OverafterTspatialTspatial(temp1, temp2));
 
-        public static bool OverbackStboxTspatial(IntPtr box, IntPtr temp)
-            => SafeExecution<bool>(() => Native.OverbackStboxTspatial(box, temp));
+        public static bool OverbackStboxTspatial(IntPtr bbox, IntPtr temp)
+            => SafeExecution<bool>(() => Native.OverbackStboxTspatial(bbox, temp));
 
-        public static bool OverbackTspatialStbox(IntPtr temp, IntPtr box)
-            => SafeExecution<bool>(() => Native.OverbackTspatialStbox(temp, box));
+        public static bool OverbackTspatialStbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.OverbackTspatialStbox(temp, bbox));
 
         public static bool OverbackTspatialTspatial(IntPtr temp1, IntPtr temp2)
             => SafeExecution<bool>(() => Native.OverbackTspatialTspatial(temp1, temp2));
 
-        public static bool OverbeforeStboxTspatial(IntPtr box, IntPtr temp)
-            => SafeExecution<bool>(() => Native.OverbeforeStboxTspatial(box, temp));
+        public static bool OverbeforeStboxTspatial(IntPtr bbox, IntPtr temp)
+            => SafeExecution<bool>(() => Native.OverbeforeStboxTspatial(bbox, temp));
 
-        public static bool OverbeforeTspatialStbox(IntPtr temp, IntPtr box)
-            => SafeExecution<bool>(() => Native.OverbeforeTspatialStbox(temp, box));
+        public static bool OverbeforeTspatialStbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.OverbeforeTspatialStbox(temp, bbox));
 
         public static bool OverbeforeTspatialTspatial(IntPtr temp1, IntPtr temp2)
             => SafeExecution<bool>(() => Native.OverbeforeTspatialTspatial(temp1, temp2));
 
-        public static bool OverbelowStboxTspatial(IntPtr box, IntPtr temp)
-            => SafeExecution<bool>(() => Native.OverbelowStboxTspatial(box, temp));
+        public static bool OverbelowStboxTspatial(IntPtr bbox, IntPtr temp)
+            => SafeExecution<bool>(() => Native.OverbelowStboxTspatial(bbox, temp));
 
-        public static bool OverbelowTspatialStbox(IntPtr temp, IntPtr box)
-            => SafeExecution<bool>(() => Native.OverbelowTspatialStbox(temp, box));
+        public static bool OverbelowTspatialStbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.OverbelowTspatialStbox(temp, bbox));
 
         public static bool OverbelowTspatialTspatial(IntPtr temp1, IntPtr temp2)
             => SafeExecution<bool>(() => Native.OverbelowTspatialTspatial(temp1, temp2));
 
-        public static bool OverfrontStboxTspatial(IntPtr box, IntPtr temp)
-            => SafeExecution<bool>(() => Native.OverfrontStboxTspatial(box, temp));
+        public static bool OverfrontStboxTspatial(IntPtr bbox, IntPtr temp)
+            => SafeExecution<bool>(() => Native.OverfrontStboxTspatial(bbox, temp));
 
-        public static bool OverfrontTspatialStbox(IntPtr temp, IntPtr box)
-            => SafeExecution<bool>(() => Native.OverfrontTspatialStbox(temp, box));
+        public static bool OverfrontTspatialStbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.OverfrontTspatialStbox(temp, bbox));
 
         public static bool OverfrontTspatialTspatial(IntPtr temp1, IntPtr temp2)
             => SafeExecution<bool>(() => Native.OverfrontTspatialTspatial(temp1, temp2));
 
-        public static bool OverleftStboxTspatial(IntPtr box, IntPtr temp)
-            => SafeExecution<bool>(() => Native.OverleftStboxTspatial(box, temp));
+        public static bool OverleftStboxTspatial(IntPtr bbox, IntPtr temp)
+            => SafeExecution<bool>(() => Native.OverleftStboxTspatial(bbox, temp));
 
-        public static bool OverleftTspatialStbox(IntPtr temp, IntPtr box)
-            => SafeExecution<bool>(() => Native.OverleftTspatialStbox(temp, box));
+        public static bool OverleftTspatialStbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.OverleftTspatialStbox(temp, bbox));
 
         public static bool OverleftTspatialTspatial(IntPtr temp1, IntPtr temp2)
             => SafeExecution<bool>(() => Native.OverleftTspatialTspatial(temp1, temp2));
 
-        public static bool OverrightStboxTspatial(IntPtr box, IntPtr temp)
-            => SafeExecution<bool>(() => Native.OverrightStboxTspatial(box, temp));
+        public static bool OverrightStboxTspatial(IntPtr bbox, IntPtr temp)
+            => SafeExecution<bool>(() => Native.OverrightStboxTspatial(bbox, temp));
 
-        public static bool OverrightTspatialStbox(IntPtr temp, IntPtr box)
-            => SafeExecution<bool>(() => Native.OverrightTspatialStbox(temp, box));
+        public static bool OverrightTspatialStbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.OverrightTspatialStbox(temp, bbox));
 
         public static bool OverrightTspatialTspatial(IntPtr temp1, IntPtr temp2)
             => SafeExecution<bool>(() => Native.OverrightTspatialTspatial(temp1, temp2));
 
-        public static bool RightStboxTspatial(IntPtr box, IntPtr temp)
-            => SafeExecution<bool>(() => Native.RightStboxTspatial(box, temp));
+        public static bool RightStboxTspatial(IntPtr bbox, IntPtr temp)
+            => SafeExecution<bool>(() => Native.RightStboxTspatial(bbox, temp));
 
-        public static bool RightTspatialStbox(IntPtr temp, IntPtr box)
-            => SafeExecution<bool>(() => Native.RightTspatialStbox(temp, box));
+        public static bool RightTspatialStbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.RightTspatialStbox(temp, bbox));
 
         public static bool RightTspatialTspatial(IntPtr temp1, IntPtr temp2)
             => SafeExecution<bool>(() => Native.RightTspatialTspatial(temp1, temp2));
@@ -2408,8 +2408,8 @@ namespace MEOS.NET.Functions
         public static IntPtr TdistanceTgeoTgeo(IntPtr temp1, IntPtr temp2, bool spheroid)
             => SafeExecution<IntPtr>(() => Native.TdistanceTgeoTgeo(temp1, temp2, spheroid));
 
-        public static double NadStboxGeo(IntPtr box, IntPtr gs, bool spheroid)
-            => SafeExecution<double>(() => Native.NadStboxGeo(box, gs, spheroid));
+        public static double NadStboxGeo(IntPtr bbox, IntPtr gs, bool spheroid)
+            => SafeExecution<double>(() => Native.NadStboxGeo(bbox, gs, spheroid));
 
         public static double NadStboxStbox(IntPtr box1, IntPtr box2, bool spheroid)
             => SafeExecution<double>(() => Native.NadStboxStbox(box1, box2, spheroid));
@@ -2420,8 +2420,8 @@ namespace MEOS.NET.Functions
         public static double NadTgeoGeo(IntPtr temp, IntPtr gs, bool spheroid)
             => SafeExecution<double>(() => Native.NadTgeoGeo(temp, gs, spheroid));
 
-        public static double NadTgeoStbox(IntPtr temp, IntPtr box, bool spheroid)
-            => SafeExecution<double>(() => Native.NadTgeoStbox(temp, box, spheroid));
+        public static double NadTgeoStbox(IntPtr temp, IntPtr bbox, bool spheroid)
+            => SafeExecution<double>(() => Native.NadTgeoStbox(temp, bbox, spheroid));
 
         public static double NadTgeoTgeo(IntPtr temp1, IntPtr temp2, bool spheroid)
             => SafeExecution<double>(() => Native.NadTgeoTgeo(temp1, temp2, spheroid));
@@ -2450,8 +2450,8 @@ namespace MEOS.NET.Functions
         public static IntPtr TpointTcentroidTransfn(IntPtr state, IntPtr temp)
             => SafeExecution<IntPtr>(() => Native.TpointTcentroidTransfn(state, temp));
 
-        public static IntPtr StboxExtentTransfn(IntPtr state, IntPtr box)
-            => SafeExecution<IntPtr>(() => Native.StboxExtentTransfn(state, box));
+        public static IntPtr StboxExtentTransfn(IntPtr state, IntPtr bbox)
+            => SafeExecution<IntPtr>(() => Native.StboxExtentTransfn(state, bbox));
 
         public static IntPtr TspatialExtentTransfn(IntPtr state, IntPtr temp)
             => SafeExecution<IntPtr>(() => Native.TspatialExtentTransfn(state, temp));

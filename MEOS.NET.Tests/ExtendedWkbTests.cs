@@ -1,3 +1,4 @@
+using MEOS.NET.Functions;
 using MEOS.NET.Types;
 
 namespace MEOS.NET.Tests
@@ -17,8 +18,8 @@ namespace MEOS.NET.Tests
         {
             Geo line = Geo.FromText(Line, 4326)!;
 
-            byte[]? ewkb = line.AsEWKB("ndr");
-            string hex = line.AsHexEWKB("ndr");
+            byte[]? ewkb = line.AsEWKB(Meos.WkbVariantFromEndian("ndr"));
+            string hex = line.AsHexEWKB(Meos.WkbVariantFromEndian("ndr"));
 
             Assert.IsNotNull(ewkb);
             Assert.AreEqual(hex.Length, ewkb!.Length * 2);
@@ -30,7 +31,7 @@ namespace MEOS.NET.Tests
         {
             Geo line = Geo.FromText(Line, 4326)!;
 
-            Geo? read = Geo.FromEWKB(line.AsEWKB("ndr")!, 4326);
+            Geo? read = Geo.FromEWKB(line.AsEWKB(Meos.WkbVariantFromEndian("ndr"))!, 4326);
 
             Assert.IsNotNull(read);
             Assert.AreEqual(line.ToString(), read!.ToString());

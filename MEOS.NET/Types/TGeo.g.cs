@@ -47,8 +47,8 @@ namespace MEOS.NET.Types
         public int AlwaysNe(TGeo temp2)
             => Meos.AlwaysNeTgeoTgeo(this.Ptr, temp2.Ptr);
 
-        public int AlwaysOverlaps(STBox box)
-            => Meos.AlwaysOverlapsTgeoStbox(this.Ptr, box.Ptr);
+        public int AlwaysOverlaps(STBox bbox)
+            => Meos.AlwaysOverlapsTgeoStbox(this.Ptr, bbox.Ptr);
 
         public int AlwaysOverlaps(TGeo temp2)
             => Meos.AlwaysOverlapsTgeoTgeo(this.Ptr, temp2.Ptr);
@@ -56,8 +56,8 @@ namespace MEOS.NET.Types
         public Temporal? AtGeom(Geo gs)
             => MEOSFactory.WrapTemporal(Meos.TgeoAtGeom(this.Ptr, gs.Ptr));
 
-        public Temporal? AtStbox(STBox box, bool border_inc)
-            => MEOSFactory.WrapTemporal(Meos.TgeoAtStbox(this.Ptr, box.Ptr, border_inc));
+        public Temporal? AtStbox(STBox bbox, bool border_inc)
+            => MEOSFactory.WrapTemporal(Meos.TgeoAtStbox(this.Ptr, bbox.Ptr, border_inc));
 
         public Temporal? AtValue(Geo gs)
             => MEOSFactory.WrapTemporal(Meos.TgeoAtValue(this.Ptr, gs.Ptr));
@@ -101,8 +101,8 @@ namespace MEOS.NET.Types
         public int EverNe(TGeo temp2)
             => Meos.EverNeTgeoTgeo(this.Ptr, temp2.Ptr);
 
-        public int EverOverlaps(STBox box)
-            => Meos.EverOverlapsTgeoStbox(this.Ptr, box.Ptr);
+        public int EverOverlaps(STBox bbox)
+            => Meos.EverOverlapsTgeoStbox(this.Ptr, bbox.Ptr);
 
         public int EverOverlaps(TGeo temp2)
             => Meos.EverOverlapsTgeoTgeo(this.Ptr, temp2.Ptr);
@@ -125,8 +125,8 @@ namespace MEOS.NET.Types
         public Temporal? MinusGeom(Geo gs)
             => MEOSFactory.WrapTemporal(Meos.TgeoMinusGeom(this.Ptr, gs.Ptr));
 
-        public Temporal? MinusStbox(STBox box, bool border_inc)
-            => MEOSFactory.WrapTemporal(Meos.TgeoMinusStbox(this.Ptr, box.Ptr, border_inc));
+        public Temporal? MinusStbox(STBox bbox, bool border_inc)
+            => MEOSFactory.WrapTemporal(Meos.TgeoMinusStbox(this.Ptr, bbox.Ptr, border_inc));
 
         public Temporal? MinusValue(Geo gs)
             => MEOSFactory.WrapTemporal(Meos.TgeoMinusValue(this.Ptr, gs.Ptr));
@@ -134,8 +134,8 @@ namespace MEOS.NET.Types
         public double Nad(Geo gs, bool spheroid)
             => Meos.NadTgeoGeo(this.Ptr, gs.Ptr, spheroid);
 
-        public double Nad(STBox box, bool spheroid)
-            => Meos.NadTgeoStbox(this.Ptr, box.Ptr, spheroid);
+        public double Nad(STBox bbox, bool spheroid)
+            => Meos.NadTgeoStbox(this.Ptr, bbox.Ptr, spheroid);
 
         public double Nad(TGeo temp2, bool spheroid)
             => Meos.NadTgeoTgeo(this.Ptr, temp2.Ptr, spheroid);
@@ -338,6 +338,18 @@ namespace MEOS.NET.Types
 
         public static Temporal? FromBaseTemp(Geo gs, Temporal temp)
             => MEOSFactory.WrapTemporal(Meos.TgeoFromBaseTemp(gs.Ptr, temp.Ptr));
+
+        public static Temporal? FromBaseTstzset(Geo gs, Set s)
+            => MEOSFactory.WrapTemporal(Meos.TgeoseqFromBaseTstzset(gs.Ptr, s.Ptr));
+
+        public static Temporal? FromBaseTstzspan(Geo gs, Span s, string interp)
+            => MEOSFactory.WrapTemporal(Meos.TgeoseqFromBaseTstzspan(gs.Ptr, s.Ptr, Meos.InterptypeFromString(interp)));
+
+        public static Temporal? FromBaseTstzspanset(Geo gs, SpanSet ss, string interp)
+            => MEOSFactory.WrapTemporal(Meos.TgeoseqsetFromBaseTstzspanset(gs.Ptr, ss.Ptr, Meos.InterptypeFromString(interp)));
+
+        public static Temporal? Make(Geo gs, DateTime t)
+            => MEOSFactory.WrapTemporal(Meos.TgeoinstMake(gs.Ptr, MEOSConvert.ToTimestampTz(t)));
 
     }
 }

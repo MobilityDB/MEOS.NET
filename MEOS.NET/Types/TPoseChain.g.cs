@@ -39,14 +39,14 @@ namespace MEOS.NET.Types
         public int AlwaysNe(TPoseChain temp2)
             => Meos.AlwaysNeTposechainTposechain(this.Ptr, temp2.Ptr);
 
-        public int AlwaysOverlaps(STBox box)
-            => Meos.AlwaysOverlapsTposechainStbox(this.Ptr, box.Ptr);
+        public int AlwaysOverlaps(STBox bbox)
+            => Meos.AlwaysOverlapsTposechainStbox(this.Ptr, bbox.Ptr);
 
         public string AsGeoPose(int precision)
             => Meos.TposechainAsGeopose(this.Ptr, precision);
 
-        public Temporal? AtStbox(STBox box, bool border_inc)
-            => MEOSFactory.WrapTemporal(Meos.TposechainAtStbox(this.Ptr, box.Ptr, border_inc));
+        public Temporal? AtStbox(STBox bbox, bool border_inc)
+            => MEOSFactory.WrapTemporal(Meos.TposechainAtStbox(this.Ptr, bbox.Ptr, border_inc));
 
         public Temporal? AtValue(PoseChain pc)
             => MEOSFactory.WrapTemporal(Meos.TposechainAtValue(this.Ptr, pc.Ptr));
@@ -99,8 +99,8 @@ namespace MEOS.NET.Types
         public int EverNe(TPoseChain temp2)
             => Meos.EverNeTposechainTposechain(this.Ptr, temp2.Ptr);
 
-        public int EverOverlaps(STBox box)
-            => Meos.EverOverlapsTposechainStbox(this.Ptr, box.Ptr);
+        public int EverOverlaps(STBox bbox)
+            => Meos.EverOverlapsTposechainStbox(this.Ptr, bbox.Ptr);
 
         public bool Front(TPoseChain temp2)
             => Meos.FrontTspatialTspatial(this.Ptr, temp2.Ptr);
@@ -108,8 +108,8 @@ namespace MEOS.NET.Types
         public bool Left(TPoseChain temp2)
             => Meos.LeftTspatialTspatial(this.Ptr, temp2.Ptr);
 
-        public Temporal? MinusStbox(STBox box, bool border_inc)
-            => MEOSFactory.WrapTemporal(Meos.TposechainMinusStbox(this.Ptr, box.Ptr, border_inc));
+        public Temporal? MinusStbox(STBox bbox, bool border_inc)
+            => MEOSFactory.WrapTemporal(Meos.TposechainMinusStbox(this.Ptr, bbox.Ptr, border_inc));
 
         public Temporal? MinusValue(PoseChain pc)
             => MEOSFactory.WrapTemporal(Meos.TposechainMinusValue(this.Ptr, pc.Ptr));
@@ -120,8 +120,8 @@ namespace MEOS.NET.Types
         public double Nad(PoseChain pc)
             => Meos.NadTposechainPosechain(this.Ptr, pc.Ptr);
 
-        public double Nad(STBox box)
-            => Meos.NadTposechainStbox(this.Ptr, box.Ptr);
+        public double Nad(STBox bbox)
+            => Meos.NadTposechainStbox(this.Ptr, bbox.Ptr);
 
         public double Nad(TPoseChain temp2)
             => Meos.NadTposechainTposechain(this.Ptr, temp2.Ptr);
@@ -336,7 +336,7 @@ namespace MEOS.NET.Types
             => MEOSFactory.WrapTemporal(Meos.TposechainFromBaseTemp(pc.Ptr, temp.Ptr));
 
         public static Temporal? FromEWKB(byte[] wkb)
-            => Temporal.FromWKB(wkb);
+            => Temporal.FromBinary(wkb);
 
         public static Temporal? FromEWKT(string str)
             => TPoseChain.FromText(str);

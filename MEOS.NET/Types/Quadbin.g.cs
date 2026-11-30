@@ -28,13 +28,7 @@ namespace MEOS.NET.Types
         public override string ToString()
             => this.AsText();
 
-        public string AsHexWKB(byte variant)
-            => Meos.QuadbinAsHexwkb(this.value, variant);
-
-        public string AsText()
-            => Meos.QuadbinOut(this.value);
-
-        public byte[]? AsWKB(byte variant)
+        public byte[]? AsBinary(byte variant)
         {
             IntPtr _size_out = Marshal.AllocHGlobal(sizeof(long));
             try
@@ -54,6 +48,12 @@ namespace MEOS.NET.Types
                 Marshal.FreeHGlobal(_size_out);
             }
         }
+
+        public string AsHexWKB(byte variant)
+            => Meos.QuadbinAsHexwkb(this.value, variant);
+
+        public string AsText()
+            => Meos.QuadbinOut(this.value);
 
         public double CellArea()
             => Meos.QuadbinCellArea(this.value);
@@ -142,13 +142,7 @@ namespace MEOS.NET.Types
         public STBox? TstzspanToStbox(Span s)
             => MEOSFactory.WrapSTBox(Meos.QuadbinTstzspanToStbox(this.value, s.Ptr));
 
-        public static Quadbin FromHexWKB(string hexwkb)
-            => new Quadbin(Meos.QuadbinFromHexwkb(hexwkb));
-
-        public static Quadbin FromText(string str)
-            => new Quadbin(Meos.QuadbinIn(str));
-
-        public static Quadbin FromWKB(byte[] wkb)
+        public static Quadbin FromBinary(byte[] wkb)
         {
             GCHandle _wkb = GCHandle.Alloc(wkb, GCHandleType.Pinned);
             try
@@ -160,6 +154,12 @@ namespace MEOS.NET.Types
                 _wkb.Free();
             }
         }
+
+        public static Quadbin FromHexWKB(string hexwkb)
+            => new Quadbin(Meos.QuadbinFromHexwkb(hexwkb));
+
+        public static Quadbin FromText(string str)
+            => new Quadbin(Meos.QuadbinIn(str));
 
         public static Quadbin PointToCell(double longitude, double latitude, uint resolution)
             => new Quadbin(Meos.QuadbinPointToCell(longitude, latitude, resolution));

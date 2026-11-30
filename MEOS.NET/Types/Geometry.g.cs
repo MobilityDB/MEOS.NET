@@ -143,8 +143,8 @@ namespace MEOS.NET.Types
         public Geo? Boundary()
             => MEOSFactory.WrapGeo(Meos.GeomBoundary(this.Ptr));
 
-        public Geo? Buffer(double size, string @params)
-            => MEOSFactory.WrapGeo(Meos.GeomBuffer(this.Ptr, size, @params));
+        public Geo? Buffer(double size, string options)
+            => MEOSFactory.WrapGeo(Meos.GeomBuffer(this.Ptr, size, options));
 
         public bool Contained(GeomSet s)
             => Meos.ContainedGeoSet(this.Ptr, s.Ptr);
@@ -474,6 +474,9 @@ namespace MEOS.NET.Types
             }
         }
 
+        public static Geo? FromBinary(byte[] wkb, int srid)
+            => Geo.FromEWKB(wkb, srid);
+
         public static Geo? FromCbufferarr(CBuffer[] cbarr)
         {
             IntPtr[] _cbarrValues = new IntPtr[cbarr.Length];
@@ -504,9 +507,6 @@ namespace MEOS.NET.Types
 
         public static Geo? FromMFJSON(string geojson)
             => Geo.FromGeoJSON(geojson);
-
-        public static Geo? FromWKB(byte[] wkb, int srid)
-            => Geo.FromEWKB(wkb, srid);
 
     }
 }

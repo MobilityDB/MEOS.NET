@@ -61,25 +61,7 @@ namespace MEOS.NET.Types
         public Temporal? AppendTsequence(Temporal seq, bool expand)
             => MEOSFactory.WrapTemporal(Meos.TemporalAppendTsequence(this.Ptr, seq.Ptr, expand));
 
-        public string AsHexWKB(byte variant)
-            => Meos.TemporalAsHexwkb(this.Ptr, variant);
-
-        public string AsMFJSON(int option, int flags, int precision, string srs)
-            => Meos.TemporalAsMfjson(this.Ptr, option, flags, precision, srs);
-
-        public string AsText(int maxdd)
-            => Meos.TemporalOut(this.Ptr, maxdd);
-
-        public Temporal? AsTinstant()
-            => MEOSFactory.WrapTemporal(Meos.TemporalAsTinstant(this.Ptr));
-
-        public Temporal? AsTsequence(string interp)
-            => MEOSFactory.WrapTemporal(Meos.TemporalAsTsequence(this.Ptr, Meos.InterptypeFromString(interp)));
-
-        public Temporal? AsTsequenceset(string interp)
-            => MEOSFactory.WrapTemporal(Meos.TemporalAsTsequenceset(this.Ptr, Meos.InterptypeFromString(interp)));
-
-        public byte[]? AsWKB(byte variant)
+        public byte[]? AsBinary(byte variant)
         {
             IntPtr _size_out = Marshal.AllocHGlobal(sizeof(long));
             try
@@ -99,6 +81,24 @@ namespace MEOS.NET.Types
                 Marshal.FreeHGlobal(_size_out);
             }
         }
+
+        public string AsHexWKB(byte variant)
+            => Meos.TemporalAsHexwkb(this.Ptr, variant);
+
+        public string AsMFJSON(int option, int flags, int precision, string srs)
+            => Meos.TemporalAsMfjson(this.Ptr, option, flags, precision, srs);
+
+        public string AsText(int maxdd)
+            => Meos.TemporalOut(this.Ptr, maxdd);
+
+        public Temporal? AsTinstant()
+            => MEOSFactory.WrapTemporal(Meos.TemporalAsTinstant(this.Ptr));
+
+        public Temporal? AsTsequence(string interp)
+            => MEOSFactory.WrapTemporal(Meos.TemporalAsTsequence(this.Ptr, Meos.InterptypeFromString(interp)));
+
+        public Temporal? AsTsequenceset(string interp)
+            => MEOSFactory.WrapTemporal(Meos.TemporalAsTsequenceset(this.Ptr, Meos.InterptypeFromString(interp)));
 
         public Temporal? AtMax()
             => MEOSFactory.WrapTemporal(Meos.TemporalAtMax(this.Ptr));
@@ -304,15 +304,15 @@ namespace MEOS.NET.Types
         public int NumTimestamps()
             => Meos.TemporalNumTimestamps(this.Ptr);
 
-        public Temporal? Occurrence(DateTime @ref, DateTime origin)
-            => MEOSFactory.WrapTemporal(Meos.TemporalOccurrence(this.Ptr, MEOSConvert.ToTimestampTz(@ref), MEOSConvert.ToTimestampTz(origin)));
+        public Temporal? Occurrence(DateTime reference, DateTime origin)
+            => MEOSFactory.WrapTemporal(Meos.TemporalOccurrence(this.Ptr, MEOSConvert.ToTimestampTz(reference), MEOSConvert.ToTimestampTz(origin)));
 
-        public Set? OccurrenceOrigins(DateTime @ref, Set origins, Span s)
-            => MEOSFactory.WrapSet(Meos.TemporalOccurrenceOrigins(this.Ptr, MEOSConvert.ToTimestampTz(@ref), origins.Ptr, s.Ptr));
+        public Set? OccurrenceOrigins(DateTime reference, Set origins, Span s)
+            => MEOSFactory.WrapSet(Meos.TemporalOccurrenceOrigins(this.Ptr, MEOSConvert.ToTimestampTz(reference), origins.Ptr, s.Ptr));
 
-        public (Temporal?[], DateTime[]) Occurrences(DateTime @ref, Set origins, Span s)
+        public (Temporal?[], DateTime[]) Occurrences(DateTime reference, Set origins, Span s)
         {
-            var _answered = Meos.TemporalOccurrences(this.Ptr, MEOSConvert.ToTimestampTz(@ref), origins.Ptr, s.Ptr);
+            var _answered = Meos.TemporalOccurrences(this.Ptr, MEOSConvert.ToTimestampTz(reference), origins.Ptr, s.Ptr);
 
             return (MEOSFactory.WrapTemporalArray(_answered.Item1), MEOSConvert.ToDateTimeArray(_answered.Item2));
         }
@@ -406,11 +406,11 @@ namespace MEOS.NET.Types
             }
         }
 
-        public Temporal? SimplifyDp(double dist, bool synchronized)
-            => MEOSFactory.WrapTemporal(Meos.TemporalSimplifyDp(this.Ptr, dist, synchronized));
+        public Temporal? SimplifyDp(double dist, bool syncdist)
+            => MEOSFactory.WrapTemporal(Meos.TemporalSimplifyDp(this.Ptr, dist, syncdist));
 
-        public Temporal? SimplifyMaxDist(double dist, bool synchronized)
-            => MEOSFactory.WrapTemporal(Meos.TemporalSimplifyMaxDist(this.Ptr, dist, synchronized));
+        public Temporal? SimplifyMaxDist(double dist, bool syncdist)
+            => MEOSFactory.WrapTemporal(Meos.TemporalSimplifyMaxDist(this.Ptr, dist, syncdist));
 
         public Temporal? SimplifyMinDist(double dist)
             => MEOSFactory.WrapTemporal(Meos.TemporalSimplifyMinDist(this.Ptr, dist));
@@ -600,10 +600,7 @@ namespace MEOS.NET.Types
         public Set? Valueset()
             => MEOSFactory.WrapSet(Meos.TemporalValueset(this.Ptr));
 
-        public static Temporal? FromHexWKB(string hexwkb)
-            => MEOSFactory.WrapTemporal(Meos.TemporalFromHexwkb(hexwkb));
-
-        public static Temporal? FromWKB(byte[] wkb)
+        public static Temporal? FromBinary(byte[] wkb)
         {
             GCHandle _wkb = GCHandle.Alloc(wkb, GCHandleType.Pinned);
             try
@@ -615,6 +612,9 @@ namespace MEOS.NET.Types
                 _wkb.Free();
             }
         }
+
+        public static Temporal? FromHexWKB(string hexwkb)
+            => MEOSFactory.WrapTemporal(Meos.TemporalFromHexwkb(hexwkb));
 
         public static Temporal? MergeArray(Temporal[] temparr)
         {

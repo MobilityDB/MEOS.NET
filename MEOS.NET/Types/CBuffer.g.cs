@@ -42,6 +42,27 @@ namespace MEOS.NET.Types
         public int AlwaysNe(TCBuffer temp)
             => Meos.AlwaysNeCbufferTcbuffer(this.Ptr, temp.Ptr);
 
+        public byte[]? AsBinary(byte variant)
+        {
+            IntPtr _size_out = Marshal.AllocHGlobal(sizeof(long));
+            try
+            {
+                IntPtr _bytes = Meos.CbufferAsWkb(this.Ptr, variant, _size_out);
+                if (_bytes == IntPtr.Zero)
+                {
+                    return null;
+                }
+
+                byte[] _wkb = new byte[Marshal.ReadInt64(_size_out)];
+                Marshal.Copy(_bytes, _wkb, 0, _wkb.Length);
+                return _wkb;
+            }
+            finally
+            {
+                Marshal.FreeHGlobal(_size_out);
+            }
+        }
+
         public byte[]? AsEWKB(byte variant)
         {
             IntPtr _size_out = Marshal.AllocHGlobal(sizeof(long));
@@ -75,27 +96,6 @@ namespace MEOS.NET.Types
         public string AsText(int maxdd)
             => Meos.CbufferAsText(this.Ptr, maxdd);
 
-        public byte[]? AsWKB(byte variant)
-        {
-            IntPtr _size_out = Marshal.AllocHGlobal(sizeof(long));
-            try
-            {
-                IntPtr _bytes = Meos.CbufferAsWkb(this.Ptr, variant, _size_out);
-                if (_bytes == IntPtr.Zero)
-                {
-                    return null;
-                }
-
-                byte[] _wkb = new byte[Marshal.ReadInt64(_size_out)];
-                Marshal.Copy(_bytes, _wkb, 0, _wkb.Length);
-                return _wkb;
-            }
-            finally
-            {
-                Marshal.FreeHGlobal(_size_out);
-            }
-        }
-
         public int Cmp(CBuffer cb2)
             => Meos.CbufferCmp(this.Ptr, cb2.Ptr);
 
@@ -120,8 +120,8 @@ namespace MEOS.NET.Types
         public double Distance(Geometry gs)
             => Meos.DistanceCbufferGeo(this.Ptr, gs.Ptr);
 
-        public double Distance(STBox box)
-            => Meos.DistanceCbufferStbox(this.Ptr, box.Ptr);
+        public double Distance(STBox bbox)
+            => Meos.DistanceCbufferStbox(this.Ptr, bbox.Ptr);
 
         public int Dwithin(CBuffer cb2, double dist)
             => Meos.DwithinCbufferCbuffer(this.Ptr, cb2.Ptr, dist);
@@ -183,8 +183,8 @@ namespace MEOS.NET.Types
         public Set? Minus(CBufferSet s)
             => MEOSFactory.WrapSet(Meos.MinusCbufferSet(this.Ptr, s.Ptr));
 
-        public double Nad(STBox box)
-            => Meos.NadCbufferStbox(this.Ptr, box.Ptr);
+        public double Nad(STBox bbox)
+            => Meos.NadCbufferStbox(this.Ptr, bbox.Ptr);
 
         public bool Ne(CBuffer cb2)
             => Meos.CbufferNe(this.Ptr, cb2.Ptr);
@@ -258,8 +258,21 @@ namespace MEOS.NET.Types
         public Set? Union(CBufferSet s)
             => MEOSFactory.WrapSet(Meos.UnionCbufferSet(this.Ptr, s.Ptr));
 
+        public static CBuffer? FromBinary(byte[] wkb)
+        {
+            GCHandle _wkb = GCHandle.Alloc(wkb, GCHandleType.Pinned);
+            try
+            {
+                return MEOSFactory.WrapCBuffer(Meos.CbufferFromWkb(_wkb.AddrOfPinnedObject(), (ulong) wkb.Length));
+            }
+            finally
+            {
+                _wkb.Free();
+            }
+        }
+
         public static CBuffer? FromEWKB(byte[] wkb)
-            => CBuffer.FromWKB(wkb);
+            => CBuffer.FromBinary(wkb);
 
         public static CBuffer? FromEWKT(string str)
             => CBuffer.FromText(str);
@@ -272,19 +285,6 @@ namespace MEOS.NET.Types
 
         public static CBuffer? FromText(string str)
             => MEOSFactory.WrapCBuffer(Meos.CbufferIn(str));
-
-        public static CBuffer? FromWKB(byte[] wkb)
-        {
-            GCHandle _wkb = GCHandle.Alloc(wkb, GCHandleType.Pinned);
-            try
-            {
-                return MEOSFactory.WrapCBuffer(Meos.CbufferFromWkb(_wkb.AddrOfPinnedObject(), (ulong) wkb.Length));
-            }
-            finally
-            {
-                _wkb.Free();
-            }
-        }
 
         public static CBuffer? Make(Geo point, double radius)
             => MEOSFactory.WrapCBuffer(Meos.CbufferMake(point.Ptr, radius));

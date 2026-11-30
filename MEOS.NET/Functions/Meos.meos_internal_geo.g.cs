@@ -72,8 +72,8 @@ namespace MEOS.NET.Functions
         public static void StboxSet(bool hasx, bool hasz, bool geodetic, int srid, double xmin, double xmax, double ymin, double ymax, double zmin, double zmax, IntPtr s, IntPtr result)
             => SafeExecution(() => Native.StboxSet(hasx, hasz, geodetic, srid, xmin, xmax, ymin, ymax, zmin, zmax, s, result));
 
-        public static void GboxSetStbox(IntPtr box, int srid, IntPtr result)
-            => SafeExecution(() => Native.GboxSetStbox(box, srid, result));
+        public static void GboxSetStbox(IntPtr bbox, int srid, IntPtr result)
+            => SafeExecution(() => Native.GboxSetStbox(bbox, srid, result));
 
         public static bool GeoSetStbox(IntPtr gs, IntPtr result)
             => SafeExecution<bool>(() => Native.GeoSetStbox(gs, result));
@@ -93,11 +93,11 @@ namespace MEOS.NET.Functions
         public static ulong DistanceSpatialsetSpatialset(IntPtr s1, IntPtr s2, bool spheroid)
             => SafeExecution<ulong>(() => Native.DistanceSpatialsetSpatialset(s1, s2, spheroid));
 
-        public static void StboxSetBox3d(IntPtr box, IntPtr result)
-            => SafeExecution(() => Native.StboxSetBox3d(box, result));
+        public static void StboxSetBox3d(IntPtr bbox, IntPtr result)
+            => SafeExecution(() => Native.StboxSetBox3d(bbox, result));
 
-        public static void StboxSetGbox(IntPtr box, IntPtr result)
-            => SafeExecution(() => Native.StboxSetGbox(box, result));
+        public static void StboxSetGbox(IntPtr bbox, IntPtr result)
+            => SafeExecution(() => Native.StboxSetGbox(bbox, result));
 
         public static void TstzsetSetStbox(IntPtr s, IntPtr result)
             => SafeExecution(() => Native.TstzsetSetStbox(s, result));
@@ -114,11 +114,11 @@ namespace MEOS.NET.Functions
         public static void StboxExpand(IntPtr box1, IntPtr box2)
             => SafeExecution(() => Native.StboxExpand(box1, box2));
 
-        public static bool StboxExpandSpaceSet(IntPtr box, double d, IntPtr result)
-            => SafeExecution<bool>(() => Native.StboxExpandSpaceSet(box, d, result));
+        public static bool StboxExpandSpaceSet(IntPtr bbox, double d, IntPtr result)
+            => SafeExecution<bool>(() => Native.StboxExpandSpaceSet(bbox, d, result));
 
-        public static IntPtr StboxShiftScaleTimeIntl(IntPtr box, IntPtr shift, IntPtr duration)
-            => SafeExecution<IntPtr>(() => Native.StboxShiftScaleTimeIntl(box, shift, duration));
+        public static IntPtr StboxShiftScaleTimeIntl(IntPtr bbox, IntPtr shift, IntPtr duration)
+            => SafeExecution<IntPtr>(() => Native.StboxShiftScaleTimeIntl(bbox, shift, duration));
 
         public static bool StboxContains(IntPtr box1, IntPtr box2)
             => SafeExecution<bool>(() => Native.StboxContains(box1, box2));
@@ -186,11 +186,11 @@ namespace MEOS.NET.Functions
         public static bool InterStboxStbox(IntPtr box1, IntPtr box2, IntPtr result)
             => SafeExecution<bool>(() => Native.InterStboxStbox(box1, box2, result));
 
-        public static IntPtr StboxGeo(IntPtr box)
-            => SafeExecution<IntPtr>(() => Native.StboxGeo(box));
+        public static IntPtr StboxGeo(IntPtr bbox)
+            => SafeExecution<IntPtr>(() => Native.StboxGeo(bbox));
 
-        public static IntPtr StboxSortkeyIntl(IntPtr box, IntPtr size)
-            => SafeExecution<IntPtr>(() => Native.StboxSortkeyIntl(box, size));
+        public static IntPtr StboxSortkeyIntl(IntPtr bbox, IntPtr size)
+            => SafeExecution<IntPtr>(() => Native.StboxSortkeyIntl(bbox, size));
 
         public static IntPtr TgeogpointinstFromMfjson(IntPtr mfjson, int srid)
             => SafeExecution<IntPtr>(() => Native.TgeogpointinstFromMfjson(mfjson, srid));
@@ -273,14 +273,14 @@ namespace MEOS.NET.Functions
         public static void TspatialSetStbox(IntPtr temp, IntPtr result)
             => SafeExecution(() => Native.TspatialSetStbox(temp, result));
 
-        public static void TgeoinstSetStbox(IntPtr inst, IntPtr box)
-            => SafeExecution(() => Native.TgeoinstSetStbox(inst, box));
+        public static void TgeoinstSetStbox(IntPtr inst, IntPtr bbox)
+            => SafeExecution(() => Native.TgeoinstSetStbox(inst, bbox));
 
-        public static void TspatialseqSetStbox(IntPtr seq, IntPtr box)
-            => SafeExecution(() => Native.TspatialseqSetStbox(seq, box));
+        public static void TspatialseqSetStbox(IntPtr seq, IntPtr bbox)
+            => SafeExecution(() => Native.TspatialseqSetStbox(seq, bbox));
 
-        public static void TspatialseqsetSetStbox(IntPtr ss, IntPtr box)
-            => SafeExecution(() => Native.TspatialseqsetSetStbox(ss, box));
+        public static void TspatialseqsetSetStbox(IntPtr ss, IntPtr bbox)
+            => SafeExecution(() => Native.TspatialseqsetSetStbox(ss, bbox));
 
         public static IntPtr TgeoRestrictElevation(IntPtr temp, IntPtr s, bool atfunc)
             => SafeExecution<IntPtr>(() => Native.TgeoRestrictElevation(temp, s, atfunc));
@@ -291,26 +291,26 @@ namespace MEOS.NET.Functions
         public static IntPtr TgeoRestrictGeom(IntPtr temp, IntPtr gs, bool atfunc)
             => SafeExecution<IntPtr>(() => Native.TgeoRestrictGeom(temp, gs, atfunc));
 
-        public static IntPtr TgeoRestrictStbox(IntPtr temp, IntPtr box, bool border_inc, bool atfunc)
-            => SafeExecution<IntPtr>(() => Native.TgeoRestrictStbox(temp, box, border_inc, atfunc));
+        public static IntPtr TgeoRestrictStbox(IntPtr temp, IntPtr bbox, bool border_inc, bool atfunc)
+            => SafeExecution<IntPtr>(() => Native.TgeoRestrictStbox(temp, bbox, border_inc, atfunc));
 
         public static IntPtr TgeoinstRestrictGeom(IntPtr inst, IntPtr gs, bool atfunc)
             => SafeExecution<IntPtr>(() => Native.TgeoinstRestrictGeom(inst, gs, atfunc));
 
-        public static IntPtr TgeoinstRestrictStbox(IntPtr inst, IntPtr box, bool border_inc, bool atfunc)
-            => SafeExecution<IntPtr>(() => Native.TgeoinstRestrictStbox(inst, box, border_inc, atfunc));
+        public static IntPtr TgeoinstRestrictStbox(IntPtr inst, IntPtr bbox, bool border_inc, bool atfunc)
+            => SafeExecution<IntPtr>(() => Native.TgeoinstRestrictStbox(inst, bbox, border_inc, atfunc));
 
         public static IntPtr TgeoseqRestrictGeom(IntPtr seq, IntPtr gs, bool atfunc)
             => SafeExecution<IntPtr>(() => Native.TgeoseqRestrictGeom(seq, gs, atfunc));
 
-        public static IntPtr TgeoseqRestrictStbox(IntPtr seq, IntPtr box, bool border_inc, bool atfunc)
-            => SafeExecution<IntPtr>(() => Native.TgeoseqRestrictStbox(seq, box, border_inc, atfunc));
+        public static IntPtr TgeoseqRestrictStbox(IntPtr seq, IntPtr bbox, bool border_inc, bool atfunc)
+            => SafeExecution<IntPtr>(() => Native.TgeoseqRestrictStbox(seq, bbox, border_inc, atfunc));
 
         public static IntPtr TgeoseqsetRestrictGeom(IntPtr ss, IntPtr gs, bool atfunc)
             => SafeExecution<IntPtr>(() => Native.TgeoseqsetRestrictGeom(ss, gs, atfunc));
 
-        public static IntPtr TgeoseqsetRestrictStbox(IntPtr ss, IntPtr box, bool border_inc, bool atfunc)
-            => SafeExecution<IntPtr>(() => Native.TgeoseqsetRestrictStbox(ss, box, border_inc, atfunc));
+        public static IntPtr TgeoseqsetRestrictStbox(IntPtr ss, IntPtr bbox, bool border_inc, bool atfunc)
+            => SafeExecution<IntPtr>(() => Native.TgeoseqsetRestrictStbox(ss, bbox, border_inc, atfunc));
 
         public static IntPtr GeoEdgeCtxMake(IntPtr gs)
             => SafeExecution<IntPtr>(() => Native.GeoEdgeCtxMake(gs));

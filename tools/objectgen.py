@@ -1810,10 +1810,10 @@ class Generator:
         return [f"            return {method.body};"]
 
     # The portable spelling of each encoding the catalog's typeEncodings names,
-    # the SQL dialect's (`asText`, `asEWKT`, `asWKB`, `asHexWKB`, `asEWKB`,
+    # the SQL dialect's (`asText`, `asEWKT`, `asBinary`, `asHexWKB`, `asEWKB`,
     # `asHexEWKB`, `asMFJSON` and their `From` readers), as MEOS-API's
     # parser/object_model.py spells a method's acronyms.
-    FORMAT_SPELLING = {"text": "Text", "ewkt": "EWKT", "wkb": "WKB",
+    FORMAT_SPELLING = {"text": "Text", "ewkt": "EWKT", "wkb": "Binary",
                        "hexwkb": "HexWKB", "ewkb": "EWKB", "hexewkb": "HexEWKB",
                        "mfjson": "MFJSON"}
 

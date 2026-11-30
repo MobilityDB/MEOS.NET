@@ -369,11 +369,11 @@ namespace MEOS.NET.Functions
         public static IntPtr TrgeometryMinusGeom(IntPtr temp, IntPtr gs)
             => SafeExecution<IntPtr>(() => Native.TrgeometryMinusGeom(temp, gs));
 
-        public static IntPtr TrgeometryAtStbox(IntPtr temp, IntPtr box, bool border_inc)
-            => SafeExecution<IntPtr>(() => Native.TrgeometryAtStbox(temp, box, border_inc));
+        public static IntPtr TrgeometryAtStbox(IntPtr temp, IntPtr bbox, bool border_inc)
+            => SafeExecution<IntPtr>(() => Native.TrgeometryAtStbox(temp, bbox, border_inc));
 
-        public static IntPtr TrgeometryMinusStbox(IntPtr temp, IntPtr box, bool border_inc)
-            => SafeExecution<IntPtr>(() => Native.TrgeometryMinusStbox(temp, box, border_inc));
+        public static IntPtr TrgeometryMinusStbox(IntPtr temp, IntPtr bbox, bool border_inc)
+            => SafeExecution<IntPtr>(() => Native.TrgeometryMinusStbox(temp, bbox, border_inc));
 
         public static IntPtr TrgeometryAtValue(IntPtr temp, IntPtr pose)
             => SafeExecution<IntPtr>(() => Native.TrgeometryAtValue(temp, pose));
@@ -390,14 +390,14 @@ namespace MEOS.NET.Functions
         public static IntPtr TdistanceTrgeometryTrgeometry(IntPtr temp1, IntPtr temp2)
             => SafeExecution<IntPtr>(() => Native.TdistanceTrgeometryTrgeometry(temp1, temp2));
 
-        public static double NadStboxTrgeometry(IntPtr box, IntPtr temp)
-            => SafeExecution<double>(() => Native.NadStboxTrgeometry(box, temp));
+        public static double NadStboxTrgeometry(IntPtr bbox, IntPtr temp)
+            => SafeExecution<double>(() => Native.NadStboxTrgeometry(bbox, temp));
 
         public static double NadTrgeometryGeo(IntPtr temp, IntPtr gs)
             => SafeExecution<double>(() => Native.NadTrgeometryGeo(temp, gs));
 
-        public static double NadTrgeometryStbox(IntPtr temp, IntPtr box)
-            => SafeExecution<double>(() => Native.NadTrgeometryStbox(temp, box));
+        public static double NadTrgeometryStbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<double>(() => Native.NadTrgeometryStbox(temp, bbox));
 
         public static double NadTrgeometryTpoint(IntPtr temp1, IntPtr temp2)
             => SafeExecution<double>(() => Native.NadTrgeometryTpoint(temp1, temp2));
@@ -468,11 +468,11 @@ namespace MEOS.NET.Functions
         public static int AlwaysNeTrgeometryTrgeometry(IntPtr temp1, IntPtr temp2)
             => SafeExecution<int>(() => Native.AlwaysNeTrgeometryTrgeometry(temp1, temp2));
 
-        public static int AlwaysOverlapsStboxTrgeometry(IntPtr box, IntPtr temp)
-            => SafeExecution<int>(() => Native.AlwaysOverlapsStboxTrgeometry(box, temp));
+        public static int AlwaysOverlapsStboxTrgeometry(IntPtr bbox, IntPtr temp)
+            => SafeExecution<int>(() => Native.AlwaysOverlapsStboxTrgeometry(bbox, temp));
 
-        public static int AlwaysOverlapsTrgeometryStbox(IntPtr temp, IntPtr box)
-            => SafeExecution<int>(() => Native.AlwaysOverlapsTrgeometryStbox(temp, box));
+        public static int AlwaysOverlapsTrgeometryStbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<int>(() => Native.AlwaysOverlapsTrgeometryStbox(temp, bbox));
 
         public static int EverEqGeoTrgeometry(IntPtr gs, IntPtr temp)
             => SafeExecution<int>(() => Native.EverEqGeoTrgeometry(gs, temp));
@@ -492,11 +492,11 @@ namespace MEOS.NET.Functions
         public static int EverNeTrgeometryTrgeometry(IntPtr temp1, IntPtr temp2)
             => SafeExecution<int>(() => Native.EverNeTrgeometryTrgeometry(temp1, temp2));
 
-        public static int EverOverlapsStboxTrgeometry(IntPtr box, IntPtr temp)
-            => SafeExecution<int>(() => Native.EverOverlapsStboxTrgeometry(box, temp));
+        public static int EverOverlapsStboxTrgeometry(IntPtr bbox, IntPtr temp)
+            => SafeExecution<int>(() => Native.EverOverlapsStboxTrgeometry(bbox, temp));
 
-        public static int EverOverlapsTrgeometryStbox(IntPtr temp, IntPtr box)
-            => SafeExecution<int>(() => Native.EverOverlapsTrgeometryStbox(temp, box));
+        public static int EverOverlapsTrgeometryStbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<int>(() => Native.EverOverlapsTrgeometryStbox(temp, bbox));
 
         public static IntPtr TeqGeoTrgeometry(IntPtr gs, IntPtr temp)
             => SafeExecution<IntPtr>(() => Native.TeqGeoTrgeometry(gs, temp));

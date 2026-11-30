@@ -116,12 +116,6 @@ namespace MEOS.NET.Types
         public SpanSet? Radians()
             => MEOSFactory.WrapSpanSet(Meos.FloatspansetRadians(this.Ptr));
 
-        public bool Radjacent(double d)
-            => Meos.AdjacentFloatSpanset(d, this.Ptr);
-
-        public bool Rcontained(double d)
-            => Meos.ContainedFloatSpanset(d, this.Ptr);
-
         public bool Right(double d)
             => Meos.RightSpansetFloat(this.Ptr, d);
 
@@ -131,29 +125,8 @@ namespace MEOS.NET.Types
         public bool Right(FloatSpanSet ss2)
             => Meos.RightSpansetSpanset(this.Ptr, ss2.Ptr);
 
-        public SpanSet? Rintersection(double d)
-            => MEOSFactory.WrapSpanSet(Meos.IntersectionFloatSpanset(d, this.Ptr));
-
-        public bool Rleft(double d)
-            => Meos.LeftFloatSpanset(d, this.Ptr);
-
-        public SpanSet? Rminus(double d)
-            => MEOSFactory.WrapSpanSet(Meos.MinusFloatSpanset(d, this.Ptr));
-
         public SpanSet? Round(int maxdd)
             => MEOSFactory.WrapSpanSet(Meos.FloatspansetRound(this.Ptr, maxdd));
-
-        public bool Roverleft(double d)
-            => Meos.OverleftFloatSpanset(d, this.Ptr);
-
-        public bool Roverright(double d)
-            => Meos.OverrightFloatSpanset(d, this.Ptr);
-
-        public bool Rright(double d)
-            => Meos.RightFloatSpanset(d, this.Ptr);
-
-        public SpanSet? Runion(double d)
-            => MEOSFactory.WrapSpanSet(Meos.UnionFloatSpanset(d, this.Ptr));
 
         public SpanSet? Scale(double width)
             => MEOSFactory.WrapSpanSet(Meos.FloatspansetScale(this.Ptr, width));

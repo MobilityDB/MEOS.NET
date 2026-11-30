@@ -228,11 +228,11 @@ namespace MEOS.NET.Functions
         public static double DistanceCbufferGeo(IntPtr cb, IntPtr gs)
             => SafeExecution<double>(() => Native.DistanceCbufferGeo(cb, gs));
 
-        public static double DistanceCbufferStbox(IntPtr cb, IntPtr box)
-            => SafeExecution<double>(() => Native.DistanceCbufferStbox(cb, box));
+        public static double DistanceCbufferStbox(IntPtr cb, IntPtr bbox)
+            => SafeExecution<double>(() => Native.DistanceCbufferStbox(cb, bbox));
 
-        public static double NadCbufferStbox(IntPtr cb, IntPtr box)
-            => SafeExecution<double>(() => Native.NadCbufferStbox(cb, box));
+        public static double NadCbufferStbox(IntPtr cb, IntPtr bbox)
+            => SafeExecution<double>(() => Native.NadCbufferStbox(cb, bbox));
 
         public static int CbufferCmp(IntPtr cb1, IntPtr cb2)
             => SafeExecution<int>(() => Native.CbufferCmp(cb1, cb2));
@@ -441,8 +441,8 @@ namespace MEOS.NET.Functions
         public static IntPtr TcbufferAtGeom(IntPtr temp, IntPtr gs)
             => SafeExecution<IntPtr>(() => Native.TcbufferAtGeom(temp, gs));
 
-        public static IntPtr TcbufferAtStbox(IntPtr temp, IntPtr box, bool border_inc)
-            => SafeExecution<IntPtr>(() => Native.TcbufferAtStbox(temp, box, border_inc));
+        public static IntPtr TcbufferAtStbox(IntPtr temp, IntPtr bbox, bool border_inc)
+            => SafeExecution<IntPtr>(() => Native.TcbufferAtStbox(temp, bbox, border_inc));
 
         public static IntPtr TcbufferMinusCbuffer(IntPtr temp, IntPtr cb)
             => SafeExecution<IntPtr>(() => Native.TcbufferMinusCbuffer(temp, cb));
@@ -450,8 +450,8 @@ namespace MEOS.NET.Functions
         public static IntPtr TcbufferMinusGeom(IntPtr temp, IntPtr gs)
             => SafeExecution<IntPtr>(() => Native.TcbufferMinusGeom(temp, gs));
 
-        public static IntPtr TcbufferMinusStbox(IntPtr temp, IntPtr box, bool border_inc)
-            => SafeExecution<IntPtr>(() => Native.TcbufferMinusStbox(temp, box, border_inc));
+        public static IntPtr TcbufferMinusStbox(IntPtr temp, IntPtr bbox, bool border_inc)
+            => SafeExecution<IntPtr>(() => Native.TcbufferMinusStbox(temp, bbox, border_inc));
 
         public static IntPtr TdistanceTcbufferCbuffer(IntPtr temp, IntPtr cb)
             => SafeExecution<IntPtr>(() => Native.TdistanceTcbufferCbuffer(temp, cb));
@@ -468,8 +468,8 @@ namespace MEOS.NET.Functions
         public static double NadTcbufferGeo(IntPtr temp, IntPtr gs)
             => SafeExecution<double>(() => Native.NadTcbufferGeo(temp, gs));
 
-        public static double NadTcbufferStbox(IntPtr temp, IntPtr box)
-            => SafeExecution<double>(() => Native.NadTcbufferStbox(temp, box));
+        public static double NadTcbufferStbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<double>(() => Native.NadTcbufferStbox(temp, bbox));
 
         public static double NadTcbufferTcbuffer(IntPtr temp1, IntPtr temp2)
             => SafeExecution<double>(() => Native.NadTcbufferTcbuffer(temp1, temp2));
@@ -516,11 +516,11 @@ namespace MEOS.NET.Functions
         public static int AlwaysNeTcbufferTcbuffer(IntPtr temp1, IntPtr temp2)
             => SafeExecution<int>(() => Native.AlwaysNeTcbufferTcbuffer(temp1, temp2));
 
-        public static int AlwaysOverlapsStboxTcbuffer(IntPtr box, IntPtr temp)
-            => SafeExecution<int>(() => Native.AlwaysOverlapsStboxTcbuffer(box, temp));
+        public static int AlwaysOverlapsStboxTcbuffer(IntPtr bbox, IntPtr temp)
+            => SafeExecution<int>(() => Native.AlwaysOverlapsStboxTcbuffer(bbox, temp));
 
-        public static int AlwaysOverlapsTcbufferStbox(IntPtr temp, IntPtr box)
-            => SafeExecution<int>(() => Native.AlwaysOverlapsTcbufferStbox(temp, box));
+        public static int AlwaysOverlapsTcbufferStbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<int>(() => Native.AlwaysOverlapsTcbufferStbox(temp, bbox));
 
         public static int AlwaysOverlapsTcbufferTcbuffer(IntPtr temp1, IntPtr temp2)
             => SafeExecution<int>(() => Native.AlwaysOverlapsTcbufferTcbuffer(temp1, temp2));
@@ -543,11 +543,11 @@ namespace MEOS.NET.Functions
         public static int EverNeTcbufferTcbuffer(IntPtr temp1, IntPtr temp2)
             => SafeExecution<int>(() => Native.EverNeTcbufferTcbuffer(temp1, temp2));
 
-        public static int EverOverlapsStboxTcbuffer(IntPtr box, IntPtr temp)
-            => SafeExecution<int>(() => Native.EverOverlapsStboxTcbuffer(box, temp));
+        public static int EverOverlapsStboxTcbuffer(IntPtr bbox, IntPtr temp)
+            => SafeExecution<int>(() => Native.EverOverlapsStboxTcbuffer(bbox, temp));
 
-        public static int EverOverlapsTcbufferStbox(IntPtr temp, IntPtr box)
-            => SafeExecution<int>(() => Native.EverOverlapsTcbufferStbox(temp, box));
+        public static int EverOverlapsTcbufferStbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<int>(() => Native.EverOverlapsTcbufferStbox(temp, bbox));
 
         public static int EverOverlapsTcbufferTcbuffer(IntPtr temp1, IntPtr temp2)
             => SafeExecution<int>(() => Native.EverOverlapsTcbufferTcbuffer(temp1, temp2));

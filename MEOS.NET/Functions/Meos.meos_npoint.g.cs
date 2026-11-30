@@ -577,8 +577,8 @@ namespace MEOS.NET.Functions
         public static IntPtr TnpointAtNpointset(IntPtr temp, IntPtr s)
             => SafeExecution<IntPtr>(() => Native.TnpointAtNpointset(temp, s));
 
-        public static IntPtr TnpointAtStbox(IntPtr temp, IntPtr box, bool border_inc)
-            => SafeExecution<IntPtr>(() => Native.TnpointAtStbox(temp, box, border_inc));
+        public static IntPtr TnpointAtStbox(IntPtr temp, IntPtr bbox, bool border_inc)
+            => SafeExecution<IntPtr>(() => Native.TnpointAtStbox(temp, bbox, border_inc));
 
         public static IntPtr TnpointMinusGeom(IntPtr temp, IntPtr gs)
             => SafeExecution<IntPtr>(() => Native.TnpointMinusGeom(temp, gs));
@@ -589,8 +589,8 @@ namespace MEOS.NET.Functions
         public static IntPtr TnpointMinusNpointset(IntPtr temp, IntPtr s)
             => SafeExecution<IntPtr>(() => Native.TnpointMinusNpointset(temp, s));
 
-        public static IntPtr TnpointMinusStbox(IntPtr temp, IntPtr box, bool border_inc)
-            => SafeExecution<IntPtr>(() => Native.TnpointMinusStbox(temp, box, border_inc));
+        public static IntPtr TnpointMinusStbox(IntPtr temp, IntPtr bbox, bool border_inc)
+            => SafeExecution<IntPtr>(() => Native.TnpointMinusStbox(temp, bbox, border_inc));
 
         public static IntPtr TdistanceTnpointNpoint(IntPtr temp, IntPtr np)
             => SafeExecution<IntPtr>(() => Native.TdistanceTnpointNpoint(temp, np));
@@ -607,8 +607,8 @@ namespace MEOS.NET.Functions
         public static double NadTnpointNpoint(IntPtr temp, IntPtr np)
             => SafeExecution<double>(() => Native.NadTnpointNpoint(temp, np));
 
-        public static double NadTnpointStbox(IntPtr temp, IntPtr box)
-            => SafeExecution<double>(() => Native.NadTnpointStbox(temp, box));
+        public static double NadTnpointStbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<double>(() => Native.NadTnpointStbox(temp, bbox));
 
         public static double NadTnpointTnpoint(IntPtr temp1, IntPtr temp2)
             => SafeExecution<double>(() => Native.NadTnpointTnpoint(temp1, temp2));
@@ -652,11 +652,11 @@ namespace MEOS.NET.Functions
         public static int AlwaysNeTnpointTnpoint(IntPtr temp1, IntPtr temp2)
             => SafeExecution<int>(() => Native.AlwaysNeTnpointTnpoint(temp1, temp2));
 
-        public static int AlwaysOverlapsStboxTnpoint(IntPtr box, IntPtr temp)
-            => SafeExecution<int>(() => Native.AlwaysOverlapsStboxTnpoint(box, temp));
+        public static int AlwaysOverlapsStboxTnpoint(IntPtr bbox, IntPtr temp)
+            => SafeExecution<int>(() => Native.AlwaysOverlapsStboxTnpoint(bbox, temp));
 
-        public static int AlwaysOverlapsTnpointStbox(IntPtr temp, IntPtr box)
-            => SafeExecution<int>(() => Native.AlwaysOverlapsTnpointStbox(temp, box));
+        public static int AlwaysOverlapsTnpointStbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<int>(() => Native.AlwaysOverlapsTnpointStbox(temp, bbox));
 
         public static int AlwaysOverlapsTnpointTnpoint(IntPtr temp1, IntPtr temp2)
             => SafeExecution<int>(() => Native.AlwaysOverlapsTnpointTnpoint(temp1, temp2));
@@ -679,11 +679,11 @@ namespace MEOS.NET.Functions
         public static int EverNeTnpointTnpoint(IntPtr temp1, IntPtr temp2)
             => SafeExecution<int>(() => Native.EverNeTnpointTnpoint(temp1, temp2));
 
-        public static int EverOverlapsStboxTnpoint(IntPtr box, IntPtr temp)
-            => SafeExecution<int>(() => Native.EverOverlapsStboxTnpoint(box, temp));
+        public static int EverOverlapsStboxTnpoint(IntPtr bbox, IntPtr temp)
+            => SafeExecution<int>(() => Native.EverOverlapsStboxTnpoint(bbox, temp));
 
-        public static int EverOverlapsTnpointStbox(IntPtr temp, IntPtr box)
-            => SafeExecution<int>(() => Native.EverOverlapsTnpointStbox(temp, box));
+        public static int EverOverlapsTnpointStbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<int>(() => Native.EverOverlapsTnpointStbox(temp, bbox));
 
         public static int EverOverlapsTnpointTnpoint(IntPtr temp1, IntPtr temp2)
             => SafeExecution<int>(() => Native.EverOverlapsTnpointTnpoint(temp1, temp2));

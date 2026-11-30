@@ -104,12 +104,6 @@ namespace MEOS.NET.Types
         public bool Overright(BigIntSpanSet ss2)
             => Meos.OverrightSpansetSpanset(this.Ptr, ss2.Ptr);
 
-        public bool Radjacent(long i)
-            => Meos.AdjacentBigintSpanset(i, this.Ptr);
-
-        public bool Rcontained(long i)
-            => Meos.ContainedBigintSpanset(i, this.Ptr);
-
         public bool Right(long i)
             => Meos.RightSpansetBigint(this.Ptr, i);
 
@@ -118,27 +112,6 @@ namespace MEOS.NET.Types
 
         public bool Right(BigIntSpanSet ss2)
             => Meos.RightSpansetSpanset(this.Ptr, ss2.Ptr);
-
-        public SpanSet? Rintersection(long i)
-            => MEOSFactory.WrapSpanSet(Meos.IntersectionBigintSpanset(i, this.Ptr));
-
-        public bool Rleft(long i)
-            => Meos.LeftBigintSpanset(i, this.Ptr);
-
-        public SpanSet? Rminus(long i)
-            => MEOSFactory.WrapSpanSet(Meos.MinusBigintSpanset(i, this.Ptr));
-
-        public bool Roverleft(long i)
-            => Meos.OverleftBigintSpanset(i, this.Ptr);
-
-        public bool Roverright(long i)
-            => Meos.OverrightBigintSpanset(i, this.Ptr);
-
-        public bool Rright(long i)
-            => Meos.RightBigintSpanset(i, this.Ptr);
-
-        public SpanSet? Runion(long i)
-            => MEOSFactory.WrapSpanSet(Meos.UnionBigintSpanset(i, this.Ptr));
 
         public SpanSet? Scale(long width)
             => MEOSFactory.WrapSpanSet(Meos.BigintspansetScale(this.Ptr, width));

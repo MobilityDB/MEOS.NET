@@ -60,6 +60,27 @@ namespace MEOS.NET.Types
         public int AlwaysOverlaps(TPCPatch temp)
             => Meos.AlwaysOverlapsTpcboxTpcpatch(this.Ptr, temp.Ptr);
 
+        public byte[]? AsBinary(byte variant)
+        {
+            IntPtr _size_out = Marshal.AllocHGlobal(sizeof(long));
+            try
+            {
+                IntPtr _bytes = Meos.TpcboxAsWkb(this.Ptr, variant, _size_out);
+                if (_bytes == IntPtr.Zero)
+                {
+                    return null;
+                }
+
+                byte[] _wkb = new byte[Marshal.ReadInt64(_size_out)];
+                Marshal.Copy(_bytes, _wkb, 0, _wkb.Length);
+                return _wkb;
+            }
+            finally
+            {
+                Marshal.FreeHGlobal(_size_out);
+            }
+        }
+
         public byte[]? AsEWKB(byte variant)
         {
             IntPtr _size_out = Marshal.AllocHGlobal(sizeof(long));
@@ -92,27 +113,6 @@ namespace MEOS.NET.Types
 
         public string AsText(int maxdd)
             => Meos.TpcboxAsText(this.Ptr, maxdd);
-
-        public byte[]? AsWKB(byte variant)
-        {
-            IntPtr _size_out = Marshal.AllocHGlobal(sizeof(long));
-            try
-            {
-                IntPtr _bytes = Meos.TpcboxAsWkb(this.Ptr, variant, _size_out);
-                if (_bytes == IntPtr.Zero)
-                {
-                    return null;
-                }
-
-                byte[] _wkb = new byte[Marshal.ReadInt64(_size_out)];
-                Marshal.Copy(_bytes, _wkb, 0, _wkb.Length);
-                return _wkb;
-            }
-            finally
-            {
-                Marshal.FreeHGlobal(_size_out);
-            }
-        }
 
         public bool Back(TPCBox box2)
             => Meos.BackTpcboxTpcbox(this.Ptr, box2.Ptr);
@@ -597,8 +597,21 @@ namespace MEOS.NET.Types
             }
         }
 
+        public static TPCBox? FromBinary(byte[] wkb)
+        {
+            GCHandle _wkb = GCHandle.Alloc(wkb, GCHandleType.Pinned);
+            try
+            {
+                return MEOSFactory.WrapTPCBox(Meos.TpcboxFromWkb(_wkb.AddrOfPinnedObject(), (ulong) wkb.Length));
+            }
+            finally
+            {
+                _wkb.Free();
+            }
+        }
+
         public static TPCBox? FromEWKB(byte[] wkb)
-            => TPCBox.FromWKB(wkb);
+            => TPCBox.FromBinary(wkb);
 
         public static TPCBox? FromEWKT(string str)
             => TPCBox.FromText(str);
@@ -614,19 +627,6 @@ namespace MEOS.NET.Types
 
         public static TPCBox? FromTpointcloud(Temporal temp)
             => MEOSFactory.WrapTPCBox(Meos.TpointcloudToTpcbox(temp.Ptr));
-
-        public static TPCBox? FromWKB(byte[] wkb)
-        {
-            GCHandle _wkb = GCHandle.Alloc(wkb, GCHandleType.Pinned);
-            try
-            {
-                return MEOSFactory.WrapTPCBox(Meos.TpcboxFromWkb(_wkb.AddrOfPinnedObject(), (ulong) wkb.Length));
-            }
-            finally
-            {
-                _wkb.Free();
-            }
-        }
 
         public static TPCBox? Make(bool hasx, bool hasz, bool geodetic, uint pcid, double xmin, double xmax, double ymin, double ymax, double zmin, double zmax, Span? period)
             => MEOSFactory.WrapTPCBox(Meos.TpcboxMake(hasx, hasz, geodetic, pcid, xmin, xmax, ymin, ymax, zmin, zmax, period?.Ptr ?? IntPtr.Zero));

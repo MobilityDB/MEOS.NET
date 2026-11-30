@@ -33,6 +33,9 @@ namespace MEOS.NET.Types
         public int AlwaysEq(TH3Index temp2)
             => Meos.AlwaysEqTh3indexTh3index(this.Ptr, temp2.Ptr);
 
+        public int AlwaysEq(H3IndexSet cells)
+            => Meos.AlwaysEqTh3indexH3indexset(this.Ptr, cells.Ptr);
+
         public int AlwaysNe(H3Index cell)
             => Meos.AlwaysNeTh3indexH3index(this.Ptr, cell.value);
 
@@ -171,26 +174,8 @@ namespace MEOS.NET.Types
         public bool Overright(TH3Index temp2)
             => Meos.OverrightTspatialTspatial(this.Ptr, temp2.Ptr);
 
-        public int RalwaysEq(H3Index cell)
-            => Meos.AlwaysEqH3indexTh3index(cell.value, this.Ptr);
-
-        public int RalwaysNe(H3Index cell)
-            => Meos.AlwaysNeH3indexTh3index(cell.value, this.Ptr);
-
-        public int ReverEq(H3Index cell)
-            => Meos.EverEqH3indexTh3index(cell.value, this.Ptr);
-
-        public int ReverNe(H3Index cell)
-            => Meos.EverNeH3indexTh3index(cell.value, this.Ptr);
-
         public bool Right(TH3Index temp2)
             => Meos.RightTspatialTspatial(this.Ptr, temp2.Ptr);
-
-        public Temporal? Rteq(H3Index cell)
-            => MEOSFactory.WrapTemporal(Meos.TeqH3indexTh3index(cell.value, this.Ptr));
-
-        public Temporal? Rtne(H3Index cell)
-            => MEOSFactory.WrapTemporal(Meos.TneH3indexTh3index(cell.value, this.Ptr));
 
         public bool Same(TH3Index temp2)
             => Meos.SameTspatialTspatial(this.Ptr, temp2.Ptr);
@@ -271,12 +256,6 @@ namespace MEOS.NET.Types
         public Temporal? VertexToLatlng()
             => MEOSFactory.WrapTemporal(Meos.Th3indexVertexToLatlng(this.Ptr));
 
-        public static int AlwaysEq(H3Index cell, Temporal temp)
-            => Meos.AlwaysEqH3indexTh3index(cell.value, temp.Ptr);
-
-        public static int AlwaysNe(H3Index cell, Temporal temp)
-            => Meos.AlwaysNeH3indexTh3index(cell.value, temp.Ptr);
-
         public static Temporal? AppendInstantAgg(TH3Index[] values, string interp, double maxdist, Interval maxt)
         {
             IntPtr _maxt = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
@@ -308,17 +287,11 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TemporalAppendFinalfn(_state));
         }
 
-        public static int EverEq(H3Index cell, Temporal temp)
-            => Meos.EverEqH3indexTh3index(cell.value, temp.Ptr);
-
-        public static int EverNe(H3Index cell, Temporal temp)
-            => Meos.EverNeH3indexTh3index(cell.value, temp.Ptr);
-
         public static Temporal? FromBaseTemp(H3Index value, Temporal temp)
             => MEOSFactory.WrapTemporal(Meos.Th3indexFromBaseTemp(value.value, temp.Ptr));
 
         public static Temporal? FromEWKB(byte[] wkb)
-            => Temporal.FromWKB(wkb);
+            => Temporal.FromBinary(wkb);
 
         public static Temporal? FromEWKT(string str)
             => TH3Index.FromText(str);

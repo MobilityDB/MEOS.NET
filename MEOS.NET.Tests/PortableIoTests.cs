@@ -74,7 +74,7 @@ namespace MEOS.NET.Tests
             Assert.AreEqual("48427fffffffffff", cell.ToString());
             Assert.AreEqual("01470000FFFFFFFFFF7F4248", cell.AsHexWKB(0));
             Assert.AreEqual(cell, Quadbin.FromHexWKB("01470000FFFFFFFFFF7F4248"));
-            Assert.AreEqual(cell, Quadbin.FromWKB(cell.AsWKB(0)!));
+            Assert.AreEqual(cell, Quadbin.FromBinary(cell.AsBinary(0)!));
         }
 
         [TestMethod]
@@ -86,7 +86,7 @@ namespace MEOS.NET.Tests
             Assert.AreEqual("47c3c444c", cell.ToString());
             Assert.AreEqual("01550000000000C044C4C347", cell.AsHexWKB(0));
             Assert.AreEqual(cell, S2Cell.FromHexWKB("01550000000000C044C4C347"));
-            Assert.AreEqual(cell, S2Cell.FromWKB(cell.AsWKB(0)!));
+            Assert.AreEqual(cell, S2Cell.FromBinary(cell.AsBinary(0)!));
         }
 
         [TestMethod]
@@ -97,7 +97,7 @@ namespace MEOS.NET.Tests
             Assert.AreEqual("8a2a1072b59ffff", cell.AsText());
             Assert.AreEqual("8a2a1072b59ffff", cell.ToString());
             Assert.AreEqual(cell, H3Index.FromHexWKB(cell.AsHexWKB(0)));
-            Assert.AreEqual(cell, H3Index.FromWKB(cell.AsWKB(0)!));
+            Assert.AreEqual(cell, H3Index.FromBinary(cell.AsBinary(0)!));
         }
 
         [TestMethod]

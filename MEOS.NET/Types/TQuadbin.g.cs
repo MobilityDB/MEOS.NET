@@ -27,6 +27,9 @@ namespace MEOS.NET.Types
         public bool After(TQuadbin temp2)
             => Meos.AfterTspatialTspatial(this.Ptr, temp2.Ptr);
 
+        public int AlwaysEq(QuadbinSet cells)
+            => Meos.AlwaysEqTquadbinQuadbinset(this.Ptr, cells.Ptr);
+
         public int AlwaysEq(Quadbin cell)
             => Meos.AlwaysEqTquadbinQuadbin(this.Ptr, cell.value);
 
@@ -39,8 +42,8 @@ namespace MEOS.NET.Types
         public int AlwaysNe(TQuadbin temp2)
             => Meos.AlwaysNeTquadbinTquadbin(this.Ptr, temp2.Ptr);
 
-        public int AlwaysOverlaps(STBox box)
-            => Meos.AlwaysOverlapsTcellindexStbox(this.Ptr, box.Ptr);
+        public int AlwaysOverlaps(STBox bbox)
+            => Meos.AlwaysOverlapsTcellindexStbox(this.Ptr, bbox.Ptr);
 
         public Temporal? AtValue(Quadbin cell)
             => MEOSFactory.WrapTemporal(Meos.TquadbinAtValue(this.Ptr, cell.value));
@@ -90,8 +93,8 @@ namespace MEOS.NET.Types
         public int EverNe(TQuadbin temp2)
             => Meos.EverNeTquadbinTquadbin(this.Ptr, temp2.Ptr);
 
-        public int EverOverlaps(STBox box)
-            => Meos.EverOverlapsTcellindexStbox(this.Ptr, box.Ptr);
+        public int EverOverlaps(STBox bbox)
+            => Meos.EverOverlapsTcellindexStbox(this.Ptr, bbox.Ptr);
 
         public Temporal? GridDistance(Temporal dest)
             => MEOSFactory.WrapTemporal(Meos.TquadbinGridDistance(this.Ptr, dest.Ptr));
@@ -123,26 +126,8 @@ namespace MEOS.NET.Types
         public bool Overright(TQuadbin temp2)
             => Meos.OverrightTspatialTspatial(this.Ptr, temp2.Ptr);
 
-        public int RalwaysEq(Quadbin cell)
-            => Meos.AlwaysEqQuadbinTquadbin(cell.value, this.Ptr);
-
-        public int RalwaysNe(Quadbin cell)
-            => Meos.AlwaysNeQuadbinTquadbin(cell.value, this.Ptr);
-
-        public int ReverEq(Quadbin cell)
-            => Meos.EverEqQuadbinTquadbin(cell.value, this.Ptr);
-
-        public int ReverNe(Quadbin cell)
-            => Meos.EverNeQuadbinTquadbin(cell.value, this.Ptr);
-
         public bool Right(TQuadbin temp2)
             => Meos.RightTspatialTspatial(this.Ptr, temp2.Ptr);
-
-        public Temporal? Rteq(Quadbin cell)
-            => MEOSFactory.WrapTemporal(Meos.TeqQuadbinTquadbin(cell.value, this.Ptr));
-
-        public Temporal? Rtne(Quadbin cell)
-            => MEOSFactory.WrapTemporal(Meos.TneQuadbinTquadbin(cell.value, this.Ptr));
 
         public bool Same(TQuadbin temp2)
             => Meos.SameTspatialTspatial(this.Ptr, temp2.Ptr);
@@ -217,12 +202,6 @@ namespace MEOS.NET.Types
         public Quadbin[] Values()
             => Array.ConvertAll(Meos.TquadbinValues(this.Ptr), v => new Quadbin(v));
 
-        public static int AlwaysEq(Quadbin cell, Temporal temp)
-            => Meos.AlwaysEqQuadbinTquadbin(cell.value, temp.Ptr);
-
-        public static int AlwaysNe(Quadbin cell, Temporal temp)
-            => Meos.AlwaysNeQuadbinTquadbin(cell.value, temp.Ptr);
-
         public static Temporal? AppendInstantAgg(TQuadbin[] values, string interp, double maxdist, Interval maxt)
         {
             IntPtr _maxt = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
@@ -254,17 +233,11 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TemporalAppendFinalfn(_state));
         }
 
-        public static int EverEq(Quadbin cell, Temporal temp)
-            => Meos.EverEqQuadbinTquadbin(cell.value, temp.Ptr);
-
-        public static int EverNe(Quadbin cell, Temporal temp)
-            => Meos.EverNeQuadbinTquadbin(cell.value, temp.Ptr);
-
         public static Temporal? FromBaseTemp(Quadbin value, Temporal temp)
             => MEOSFactory.WrapTemporal(Meos.TquadbinFromBaseTemp(value.value, temp.Ptr));
 
         public static Temporal? FromEWKB(byte[] wkb)
-            => Temporal.FromWKB(wkb);
+            => Temporal.FromBinary(wkb);
 
         public static Temporal? FromEWKT(string str)
             => TQuadbin.FromText(str);

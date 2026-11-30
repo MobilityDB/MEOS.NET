@@ -174,6 +174,27 @@ namespace MEOS.NET.Types
         public double Area(bool spheroid)
             => Meos.StboxArea(this.Ptr, spheroid);
 
+        public byte[]? AsBinary(byte variant)
+        {
+            IntPtr _size_out = Marshal.AllocHGlobal(sizeof(long));
+            try
+            {
+                IntPtr _bytes = Meos.StboxAsWkb(this.Ptr, variant, _size_out);
+                if (_bytes == IntPtr.Zero)
+                {
+                    return null;
+                }
+
+                byte[] _wkb = new byte[Marshal.ReadInt64(_size_out)];
+                Marshal.Copy(_bytes, _wkb, 0, _wkb.Length);
+                return _wkb;
+            }
+            finally
+            {
+                Marshal.FreeHGlobal(_size_out);
+            }
+        }
+
         public byte[]? AsEWKB(byte variant)
         {
             IntPtr _size_out = Marshal.AllocHGlobal(sizeof(long));
@@ -206,27 +227,6 @@ namespace MEOS.NET.Types
 
         public string AsText(int maxdd)
             => Meos.StboxAsText(this.Ptr, maxdd);
-
-        public byte[]? AsWKB(byte variant)
-        {
-            IntPtr _size_out = Marshal.AllocHGlobal(sizeof(long));
-            try
-            {
-                IntPtr _bytes = Meos.StboxAsWkb(this.Ptr, variant, _size_out);
-                if (_bytes == IntPtr.Zero)
-                {
-                    return null;
-                }
-
-                byte[] _wkb = new byte[Marshal.ReadInt64(_size_out)];
-                Marshal.Copy(_bytes, _wkb, 0, _wkb.Length);
-                return _wkb;
-            }
-            finally
-            {
-                Marshal.FreeHGlobal(_size_out);
-            }
-        }
 
         public bool Back(STBox box2)
             => Meos.BackStboxStbox(this.Ptr, box2.Ptr);
@@ -1296,37 +1296,50 @@ namespace MEOS.NET.Types
             }
         }
 
-        public static STBox? FromBox3d(BOX3D box)
+        public static STBox? FromBinary(byte[] wkb)
         {
-            IntPtr _box = Marshal.AllocHGlobal(Marshal.SizeOf<BOX3D>());
+            GCHandle _wkb = GCHandle.Alloc(wkb, GCHandleType.Pinned);
             try
             {
-                Marshal.StructureToPtr(box, _box, false);
-                return MEOSFactory.WrapSTBox(Meos.Box3dToStbox(_box));
+                return MEOSFactory.WrapSTBox(Meos.StboxFromWkb(_wkb.AddrOfPinnedObject(), (ulong) wkb.Length));
             }
             finally
             {
-                Marshal.FreeHGlobal(_box);
+                _wkb.Free();
+            }
+        }
+
+        public static STBox? FromBox3d(BOX3D bbox)
+        {
+            IntPtr _bbox = Marshal.AllocHGlobal(Marshal.SizeOf<BOX3D>());
+            try
+            {
+                Marshal.StructureToPtr(bbox, _bbox, false);
+                return MEOSFactory.WrapSTBox(Meos.Box3dToStbox(_bbox));
+            }
+            finally
+            {
+                Marshal.FreeHGlobal(_bbox);
             }
         }
 
         public static STBox? FromEWKB(byte[] wkb)
-            => STBox.FromWKB(wkb);
+            => STBox.FromBinary(wkb);
 
         public static STBox? FromEWKT(string str)
             => STBox.FromText(str);
 
-        public static STBox? FromGbox(GBOX box)
+        public static STBox? FromGbox(GBOX bbox)
         {
-            IntPtr _box = Marshal.AllocHGlobal(Marshal.SizeOf<GBOX>());
+            IntPtr _bbox = Marshal.AllocHGlobal(Marshal.SizeOf<GBOX>());
             try
             {
-                Marshal.StructureToPtr(box, _box, false);
-                return MEOSFactory.WrapSTBox(Meos.GboxToStbox(_box));
+                Marshal.StructureToPtr(bbox, _bbox, false);
+                return MEOSFactory.WrapSTBox(Meos.GboxToStbox(_bbox));
             }
             finally
             {
-                Marshal.FreeHGlobal(_box);
+                Marshal.FreeHGlobal(_bbox);
             }
         }
 
@@ -1341,19 +1354,6 @@ namespace MEOS.NET.Types
 
         public static STBox? FromTimestamptz(DateTime t)
             => MEOSFactory.WrapSTBox(Meos.TimestamptzToStbox(MEOSConvert.ToTimestampTz(t)));
-
-        public static STBox? FromWKB(byte[] wkb)
-        {
-            GCHandle _wkb = GCHandle.Alloc(wkb, GCHandleType.Pinned);
-            try
-            {
-                return MEOSFactory.WrapSTBox(Meos.StboxFromWkb(_wkb.AddrOfPinnedObject(), (ulong) wkb.Length));
-            }
-            finally
-            {
-                _wkb.Free();
-            }
-        }
 
         public static STBox? GetSpaceTile(Geo point, double xsize, double ysize, double zsize, Geo sorigin)
             => MEOSFactory.WrapSTBox(Meos.StboxGetSpaceTile(point.Ptr, xsize, ysize, zsize, sorigin.Ptr));

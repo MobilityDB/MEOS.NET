@@ -18,6 +18,9 @@ namespace MEOS.NET.Types
         public override string ToString()
             => this.AsText(15);
 
+        public int AlwaysEq(TS2Cell temp)
+            => Meos.AlwaysEqS2cellsetTs2cell(this.Ptr, temp.Ptr);
+
         public Set? CompactCells()
             => MEOSFactory.WrapSet(Meos.S2cellsetCompactCells(this.Ptr));
 
@@ -54,18 +57,6 @@ namespace MEOS.NET.Types
         public bool Overlaps(S2CellSet s2)
             => Meos.OverlapsSetSet(this.Ptr, s2.Ptr);
 
-        public bool Rcontained(S2Cell cell)
-            => Meos.ContainedS2cellSet(cell.value, this.Ptr);
-
-        public Set? Rintersection(S2Cell cell)
-            => MEOSFactory.WrapSet(Meos.IntersectionS2cellSet(cell.value, this.Ptr));
-
-        public Set? Rminus(S2Cell cell)
-            => MEOSFactory.WrapSet(Meos.MinusS2cellSet(cell.value, this.Ptr));
-
-        public Set? Runion(S2Cell cell)
-            => MEOSFactory.WrapSet(Meos.UnionS2cellSet(cell.value, this.Ptr));
-
         public S2Cell StartValue()
             => new S2Cell(Meos.S2cellsetStartValue(this.Ptr));
 
@@ -100,7 +91,7 @@ namespace MEOS.NET.Types
             => Array.ConvertAll(Meos.S2cellsetValues(this.Ptr), v => new S2Cell(v));
 
         public static Set? FromEWKB(byte[] wkb)
-            => Set.FromWKB(wkb);
+            => Set.FromBinary(wkb);
 
         public static Set? FromEWKT(string str)
             => S2CellSet.FromText(str);

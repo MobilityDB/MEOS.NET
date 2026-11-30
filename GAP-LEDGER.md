@@ -10,26 +10,26 @@ A kind with no rows is a site the generators watch and that nothing reached in
 this run.  It prints so that an empty class reads as a measurement rather than
 as a class nobody looked at.
 
-Generated from `meos-idl.json` at MobilityDB `6e2321b59bb32603d0d0407763f15b3b6db7e1f0` by `tools/codegen.py`
+Generated from `meos-idl.json` at MobilityDB `43b3beb1271e8b0e9f8f62303805d83ceb8e473e` by `tools/codegen.py`
 and `tools/objectgen.py`.  Do not edit.
 
 <!-- gap-ledger:begin flat surface -->
 
 ## The flat surface — `tools/codegen.py`
 
-### parameter nullability — 4530
+### parameter nullability — 4536
 
 `shape.nullable` names the parameters a function accepts NULL for, and the catalog carries no field saying a parameter is required. A pointer parameter named in neither reaches the surface with its contract unstated: the wrapper takes it, and nothing says whether zero is an argument or a fault.
 
 | function | parameters whose nullability is unstated |
 | --- | --- |
 | above_stbox_stbox | box1, box2 |
-| above_stbox_tspatial | box, temp |
+| above_stbox_tspatial | bbox, temp |
 | above_tpcbox_tpcbox | box1, box2 |
-| above_tpcbox_tpointcloud | box, temp |
-| above_tpointcloud_tpcbox | temp, box |
+| above_tpcbox_tpointcloud | bbox, temp |
+| above_tpointcloud_tpcbox | temp, bbox |
 | above_tpointcloud_tpointcloud | temp1, temp2 |
-| above_tspatial_stbox | temp, box |
+| above_tspatial_stbox | temp, bbox |
 | above_tspatial_tspatial | temp1, temp2 |
 | acontains_cbuffer_tcbuffer | cb, temp |
 | acontains_geo_tcbuffer | gs, temp |
@@ -86,7 +86,7 @@ and `tools/objectgen.py`.  Do not edit.
 | adjacent_float_spanset | ss |
 | adjacent_int_span | s |
 | adjacent_int_spanset | ss |
-| adjacent_numspan_tbox | s, box |
+| adjacent_numspan_tbox | s, bbox |
 | adjacent_numspan_tnumber | s, temp |
 | adjacent_span_bigint | s |
 | adjacent_span_date | s |
@@ -105,25 +105,25 @@ and `tools/objectgen.py`.  Do not edit.
 | adjacent_spanset_timestamptz | ss |
 | adjacent_spanset_value | ss |
 | adjacent_stbox_stbox | box1, box2 |
-| adjacent_stbox_tspatial | box, temp |
-| adjacent_tbox_numspan | box, s |
+| adjacent_stbox_tspatial | bbox, temp |
+| adjacent_tbox_numspan | bbox, s |
 | adjacent_tbox_tbox | box1, box2 |
-| adjacent_tbox_tnumber | box, temp |
-| adjacent_tbox_tstzspan | box, s |
+| adjacent_tbox_tnumber | bbox, temp |
+| adjacent_tbox_tstzspan | bbox, s |
 | adjacent_temporal_temporal | temp1, temp2 |
 | adjacent_temporal_tstzspan | temp, s |
 | adjacent_timestamptz_span | s |
 | adjacent_timestamptz_spanset | ss |
 | adjacent_tnumber_numspan | temp, s |
-| adjacent_tnumber_tbox | temp, box |
+| adjacent_tnumber_tbox | temp, bbox |
 | adjacent_tnumber_tnumber | temp1, temp2 |
 | adjacent_tpcbox_tpcbox | box1, box2 |
-| adjacent_tpcbox_tpointcloud | box, temp |
-| adjacent_tpointcloud_tpcbox | temp, box |
+| adjacent_tpcbox_tpointcloud | bbox, temp |
+| adjacent_tpointcloud_tpcbox | temp, bbox |
 | adjacent_tpointcloud_tpointcloud | temp1, temp2 |
-| adjacent_tspatial_stbox | temp, box |
+| adjacent_tspatial_stbox | temp, bbox |
 | adjacent_tspatial_tspatial | temp1, temp2 |
-| adjacent_tstzspan_tbox | s, box |
+| adjacent_tstzspan_tbox | s, bbox |
 | adjacent_tstzspan_temporal | s, temp |
 | adjacent_value_spanset | ss |
 | adwithin_cbuffer_tcbuffer | cb, temp |
@@ -147,24 +147,24 @@ and `tools/objectgen.py`.  Do not edit.
 | after_spanset_date | ss |
 | after_spanset_timestamptz | ss |
 | after_stbox_stbox | box1, box2 |
-| after_stbox_tspatial | box, temp |
+| after_stbox_tspatial | bbox, temp |
 | after_tbox_tbox | box1, box2 |
-| after_tbox_tnumber | box, temp |
-| after_tbox_tstzspan | box, s |
+| after_tbox_tnumber | bbox, temp |
+| after_tbox_tstzspan | bbox, s |
 | after_temporal_temporal | temp1, temp2 |
 | after_temporal_tstzspan | temp, s |
 | after_timestamptz_set | s |
 | after_timestamptz_span | s |
 | after_timestamptz_spanset | ss |
-| after_tnumber_tbox | temp, box |
+| after_tnumber_tbox | temp, bbox |
 | after_tnumber_tnumber | temp1, temp2 |
 | after_tpcbox_tpcbox | box1, box2 |
-| after_tpcbox_tpointcloud | box, temp |
-| after_tpointcloud_tpcbox | temp, box |
+| after_tpcbox_tpointcloud | bbox, temp |
+| after_tpointcloud_tpcbox | temp, bbox |
 | after_tpointcloud_tpointcloud | temp1, temp2 |
-| after_tspatial_stbox | temp, box |
+| after_tspatial_stbox | temp, bbox |
 | after_tspatial_tspatial | temp1, temp2 |
-| after_tstzspan_tbox | s, box |
+| after_tstzspan_tbox | s, bbox |
 | after_tstzspan_temporal | s, temp |
 | aintersects_cbuffer_tcbuffer | cb, temp |
 | aintersects_geo_tcbuffer | gs, temp |
@@ -185,6 +185,7 @@ and `tools/objectgen.py`.  Do not edit.
 | always_eq_geo_tgeo | gs, temp |
 | always_eq_geo_trgeometry | gs, temp |
 | always_eq_h3index_th3index | temp |
+| always_eq_h3indexset_th3index | cells, th3idx |
 | always_eq_int_tint | temp |
 | always_eq_jsonb_tjsonb | jb, temp |
 | always_eq_npoint_tnpoint | np, temp |
@@ -193,7 +194,9 @@ and `tools/objectgen.py`.  Do not edit.
 | always_eq_pose_tpose | pose, temp |
 | always_eq_posechain_tposechain | posechain, temp |
 | always_eq_quadbin_tquadbin | temp |
+| always_eq_quadbinset_tquadbin | cells, tqb |
 | always_eq_s2cell_ts2cell | temp |
+| always_eq_s2cellset_ts2cell | cells, temp |
 | always_eq_tbigint_bigint | temp |
 | always_eq_tbool_bool | temp |
 | always_eq_tcbuffer_cbuffer | temp, cb |
@@ -205,6 +208,7 @@ and `tools/objectgen.py`.  Do not edit.
 | always_eq_tgeo_geo | temp, gs |
 | always_eq_tgeo_tgeo | temp1, temp2 |
 | always_eq_th3index_h3index | temp |
+| always_eq_th3index_h3indexset | th3idx, cells |
 | always_eq_th3index_th3index | temp1, temp2 |
 | always_eq_tint_int | temp |
 | always_eq_tjsonb_jsonb | temp, jb |
@@ -220,10 +224,12 @@ and `tools/objectgen.py`.  Do not edit.
 | always_eq_tposechain_posechain | temp, posechain |
 | always_eq_tposechain_tposechain | temp1, temp2 |
 | always_eq_tquadbin_quadbin | temp |
+| always_eq_tquadbin_quadbinset | tqb, cells |
 | always_eq_tquadbin_tquadbin | temp1, temp2 |
 | always_eq_trgeometry_geo | temp, gs |
 | always_eq_trgeometry_trgeometry | temp1, temp2 |
 | always_eq_ts2cell_s2cell | temp |
+| always_eq_ts2cell_s2cellset | temp, cells |
 | always_eq_ts2cell_ts2cell | temp1, temp2 |
 | always_eq_ttext_text | temp, txt |
 | always_ge_base_temporal | temp |
@@ -319,32 +325,32 @@ and `tools/objectgen.py`.  Do not edit.
 | always_ne_ts2cell_s2cell | temp |
 | always_ne_ts2cell_ts2cell | temp1, temp2 |
 | always_ne_ttext_text | temp, txt |
-| always_overlaps_stbox_tcbuffer | box, temp |
-| always_overlaps_stbox_tcellindex | box, temp |
-| always_overlaps_stbox_tgeo | box, temp |
-| always_overlaps_stbox_tnpoint | box, temp |
-| always_overlaps_stbox_tpose | box, temp |
-| always_overlaps_stbox_tposechain | box, temp |
-| always_overlaps_stbox_trgeometry | box, temp |
-| always_overlaps_tbox_tnumber | box, temp |
-| always_overlaps_tcbuffer_stbox | temp, box |
+| always_overlaps_stbox_tcbuffer | bbox, temp |
+| always_overlaps_stbox_tcellindex | bbox, temp |
+| always_overlaps_stbox_tgeo | bbox, temp |
+| always_overlaps_stbox_tnpoint | bbox, temp |
+| always_overlaps_stbox_tpose | bbox, temp |
+| always_overlaps_stbox_tposechain | bbox, temp |
+| always_overlaps_stbox_trgeometry | bbox, temp |
+| always_overlaps_tbox_tnumber | bbox, temp |
+| always_overlaps_tcbuffer_stbox | temp, bbox |
 | always_overlaps_tcbuffer_tcbuffer | temp1, temp2 |
-| always_overlaps_tcellindex_stbox | temp, box |
+| always_overlaps_tcellindex_stbox | temp, bbox |
 | always_overlaps_temporal_temporal | temp1, temp2 |
 | always_overlaps_temporal_tstzspan | temp, s |
-| always_overlaps_tgeo_stbox | temp, box |
+| always_overlaps_tgeo_stbox | temp, bbox |
 | always_overlaps_tgeo_tgeo | temp1, temp2 |
-| always_overlaps_tnpoint_stbox | temp, box |
+| always_overlaps_tnpoint_stbox | temp, bbox |
 | always_overlaps_tnpoint_tnpoint | temp1, temp2 |
-| always_overlaps_tnumber_tbox | temp, box |
-| always_overlaps_tpcbox_tpcpatch | box, temp |
-| always_overlaps_tpcbox_tpcpoint | box, temp |
-| always_overlaps_tpcpatch_tpcbox | temp, box |
-| always_overlaps_tpcpoint_tpcbox | temp, box |
-| always_overlaps_tpose_stbox | temp, box |
+| always_overlaps_tnumber_tbox | temp, bbox |
+| always_overlaps_tpcbox_tpcpatch | bbox, temp |
+| always_overlaps_tpcbox_tpcpoint | bbox, temp |
+| always_overlaps_tpcpatch_tpcbox | temp, bbox |
+| always_overlaps_tpcpoint_tpcbox | temp, bbox |
+| always_overlaps_tpose_stbox | temp, bbox |
 | always_overlaps_tpose_tpose | temp1, temp2 |
-| always_overlaps_tposechain_stbox | temp, box |
-| always_overlaps_trgeometry_stbox | temp, box |
+| always_overlaps_tposechain_stbox | temp, bbox |
+| always_overlaps_trgeometry_stbox | temp, bbox |
 | always_overlaps_tstzspan_temporal | s, temp |
 | araster_tile_value | traj, rq, vspan |
 | araster_tile_value_array | traj, rqarr, vspan |
@@ -365,12 +371,12 @@ and `tools/objectgen.py`.  Do not edit.
 | atouches_tpoint_geo | temp, gs |
 | atouches_trgeometry_geo | temp, gs |
 | back_stbox_stbox | box1, box2 |
-| back_stbox_tspatial | box, temp |
+| back_stbox_tspatial | bbox, temp |
 | back_tpcbox_tpcbox | box1, box2 |
-| back_tpcbox_tpointcloud | box, temp |
-| back_tpointcloud_tpcbox | temp, box |
+| back_tpcbox_tpointcloud | bbox, temp |
+| back_tpointcloud_tpcbox | temp, bbox |
 | back_tpointcloud_tpointcloud | temp1, temp2 |
-| back_tspatial_stbox | temp, box |
+| back_tspatial_stbox | temp, bbox |
 | back_tspatial_tspatial | temp1, temp2 |
 | bandstats_copy | stats |
 | bandstats_count | stats |
@@ -399,32 +405,32 @@ and `tools/objectgen.py`.  Do not edit.
 | before_spanset_date | ss |
 | before_spanset_timestamptz | ss |
 | before_stbox_stbox | box1, box2 |
-| before_stbox_tspatial | box, temp |
+| before_stbox_tspatial | bbox, temp |
 | before_tbox_tbox | box1, box2 |
-| before_tbox_tnumber | box, temp |
-| before_tbox_tstzspan | box, s |
+| before_tbox_tnumber | bbox, temp |
+| before_tbox_tstzspan | bbox, s |
 | before_temporal_temporal | temp1, temp2 |
 | before_temporal_tstzspan | temp, s |
 | before_timestamptz_set | s |
 | before_timestamptz_span | s |
 | before_timestamptz_spanset | ss |
-| before_tnumber_tbox | temp, box |
+| before_tnumber_tbox | temp, bbox |
 | before_tnumber_tnumber | temp1, temp2 |
 | before_tpcbox_tpcbox | box1, box2 |
-| before_tpcbox_tpointcloud | box, temp |
-| before_tpointcloud_tpcbox | temp, box |
+| before_tpcbox_tpointcloud | bbox, temp |
+| before_tpointcloud_tpcbox | temp, bbox |
 | before_tpointcloud_tpointcloud | temp1, temp2 |
-| before_tspatial_stbox | temp, box |
+| before_tspatial_stbox | temp, bbox |
 | before_tspatial_tspatial | temp1, temp2 |
-| before_tstzspan_tbox | s, box |
+| before_tstzspan_tbox | s, bbox |
 | before_tstzspan_temporal | s, temp |
 | below_stbox_stbox | box1, box2 |
-| below_stbox_tspatial | box, temp |
+| below_stbox_tspatial | bbox, temp |
 | below_tpcbox_tpcbox | box1, box2 |
-| below_tpcbox_tpointcloud | box, temp |
-| below_tpointcloud_tpcbox | temp, box |
+| below_tpcbox_tpointcloud | bbox, temp |
+| below_tpointcloud_tpcbox | temp, bbox |
 | below_tpointcloud_tpointcloud | temp1, temp2 |
-| below_tspatial_stbox | temp, box |
+| below_tspatial_stbox | temp, bbox |
 | below_tspatial_tspatial | temp1, temp2 |
 | bigint_tstzspan_to_tbox | s |
 | bigintset_end_value | s |
@@ -460,8 +466,8 @@ and `tools/objectgen.py`.  Do not edit.
 | bool_in | str |
 | bool_out | size_out |
 | box3d_in | str |
-| box3d_out | box, size_out |
-| box3d_to_stbox | box |
+| box3d_out | bbox, size_out |
+| box3d_to_stbox | bbox |
 | cbuffer_as_ewkb | cb, size_out |
 | cbuffer_as_ewkt | cb, size_out |
 | cbuffer_as_hexewkb | cb, size_out |
@@ -531,7 +537,7 @@ and `tools/objectgen.py`.  Do not edit.
 | contained_jsonb_set | jb, s |
 | contained_jsonb_tjsonb | jb, temp |
 | contained_npoint_set | np, s |
-| contained_numspan_tbox | s, box |
+| contained_numspan_tbox | s, bbox |
 | contained_numspan_tnumber | s, temp |
 | contained_pcpatch_set | pa, s |
 | contained_pcpoint_set | pt, s |
@@ -550,11 +556,11 @@ and `tools/objectgen.py`.  Do not edit.
 | contained_spanset_span | ss, s |
 | contained_spanset_spanset | ss1, ss2 |
 | contained_stbox_stbox | box1, box2 |
-| contained_stbox_tspatial | box, temp |
-| contained_tbox_numspan | box, s |
+| contained_stbox_tspatial | bbox, temp |
+| contained_tbox_numspan | bbox, s |
 | contained_tbox_tbox | box1, box2 |
-| contained_tbox_tnumber | box, temp |
-| contained_tbox_tstzspan | box, s |
+| contained_tbox_tnumber | bbox, temp |
+| contained_tbox_tstzspan | bbox, s |
 | contained_temporal_temporal | temp1, temp2 |
 | contained_temporal_tstzspan | temp, s |
 | contained_text_set | txt, s |
@@ -564,22 +570,22 @@ and `tools/objectgen.py`.  Do not edit.
 | contained_tjsonb_jsonb | temp, jb |
 | contained_tjsonb_tjsonb | temp1, temp2 |
 | contained_tnumber_numspan | temp, s |
-| contained_tnumber_tbox | temp, box |
+| contained_tnumber_tbox | temp, bbox |
 | contained_tnumber_tnumber | temp1, temp2 |
 | contained_tpcbox_tpcbox | box1, box2 |
-| contained_tpcbox_tpointcloud | box, temp |
-| contained_tpointcloud_tpcbox | temp, box |
+| contained_tpcbox_tpointcloud | bbox, temp |
+| contained_tpointcloud_tpcbox | temp, bbox |
 | contained_tpointcloud_tpointcloud | temp1, temp2 |
-| contained_tspatial_stbox | temp, box |
+| contained_tspatial_stbox | temp, bbox |
 | contained_tspatial_tspatial | temp1, temp2 |
-| contained_tstzspan_tbox | s, box |
+| contained_tstzspan_tbox | s, bbox |
 | contained_tstzspan_temporal | s, temp |
 | contained_value_set | s |
 | contained_value_span | s |
 | contained_value_spanset | ss |
 | contains_cbuffer_cbuffer | cb1, cb2 |
 | contains_jsonb_tjsonb | jb, temp |
-| contains_numspan_tbox | s, box |
+| contains_numspan_tbox | s, bbox |
 | contains_numspan_tnumber | s, temp |
 | contains_rid_bigintset_tnpoint | s, temp |
 | contains_rid_tnpoint_bigint | temp |
@@ -622,25 +628,25 @@ and `tools/objectgen.py`.  Do not edit.
 | contains_spanset_timestamptz | ss |
 | contains_spanset_value | ss |
 | contains_stbox_stbox | box1, box2 |
-| contains_stbox_tspatial | box, temp |
-| contains_tbox_numspan | box, s |
+| contains_stbox_tspatial | bbox, temp |
+| contains_tbox_numspan | bbox, s |
 | contains_tbox_tbox | box1, box2 |
-| contains_tbox_tnumber | box, temp |
-| contains_tbox_tstzspan | box, s |
+| contains_tbox_tnumber | bbox, temp |
+| contains_tbox_tstzspan | bbox, s |
 | contains_temporal_temporal | temp1, temp2 |
 | contains_temporal_tstzspan | temp, s |
 | contains_tjsonb_jsonb | temp, jb |
 | contains_tjsonb_tjsonb | temp1, temp2 |
 | contains_tnumber_numspan | temp, s |
-| contains_tnumber_tbox | temp, box |
+| contains_tnumber_tbox | temp, bbox |
 | contains_tnumber_tnumber | temp1, temp2 |
 | contains_tpcbox_tpcbox | box1, box2 |
-| contains_tpcbox_tpointcloud | box, temp |
-| contains_tpointcloud_tpcbox | temp, box |
+| contains_tpcbox_tpointcloud | bbox, temp |
+| contains_tpointcloud_tpcbox | temp, bbox |
 | contains_tpointcloud_tpointcloud | temp1, temp2 |
-| contains_tspatial_stbox | temp, box |
+| contains_tspatial_stbox | temp, bbox |
 | contains_tspatial_tspatial | temp1, temp2 |
-| contains_tstzspan_tbox | s, box |
+| contains_tstzspan_tbox | s, bbox |
 | contains_tstzspan_temporal | s, temp |
 | covers_cbuffer_cbuffer | cb1, cb2 |
 | cstring_to_text | str |
@@ -692,7 +698,7 @@ and `tools/objectgen.py`.  Do not edit.
 | distance_bigintspanset_bigintspanset | ss1, ss2 |
 | distance_cbuffer_cbuffer | cb1, cb2 |
 | distance_cbuffer_geo | cb, gs |
-| distance_cbuffer_stbox | cb, box |
+| distance_cbuffer_stbox | cb, bbox |
 | distance_cbufferset_cbufferset | s1, s2 |
 | distance_dateset_dateset | s1, s2 |
 | distance_datespan_datespan | s1, s2 |
@@ -710,10 +716,10 @@ and `tools/objectgen.py`.  Do not edit.
 | distance_npointset_npointset | s1, s2 |
 | distance_pose_geo | pose, gs |
 | distance_pose_pose | pose1, pose2 |
-| distance_pose_stbox | pose, box |
+| distance_pose_stbox | pose, bbox |
 | distance_posechain_geo | pc, gs |
 | distance_posechain_posechain | pc1, pc2 |
-| distance_posechain_stbox | pc, box |
+| distance_posechain_stbox | pc, bbox |
 | distance_posechainset_posechainset | s1, s2 |
 | distance_poseset_poseset | s1, s2 |
 | distance_set_bigint | s |
@@ -980,37 +986,37 @@ and `tools/objectgen.py`.  Do not edit.
 | ever_ne_ts2cell_s2cell | temp |
 | ever_ne_ts2cell_ts2cell | temp1, temp2 |
 | ever_ne_ttext_text | temp, txt |
-| ever_overlaps_stbox_tcbuffer | box, temp |
-| ever_overlaps_stbox_tcellindex | box, temp |
-| ever_overlaps_stbox_tgeo | box, temp |
-| ever_overlaps_stbox_tnpoint | box, temp |
-| ever_overlaps_stbox_tpose | box, temp |
-| ever_overlaps_stbox_tposechain | box, temp |
-| ever_overlaps_stbox_trgeometry | box, temp |
-| ever_overlaps_tbox_tnumber | box, temp |
-| ever_overlaps_tcbuffer_stbox | temp, box |
+| ever_overlaps_stbox_tcbuffer | bbox, temp |
+| ever_overlaps_stbox_tcellindex | bbox, temp |
+| ever_overlaps_stbox_tgeo | bbox, temp |
+| ever_overlaps_stbox_tnpoint | bbox, temp |
+| ever_overlaps_stbox_tpose | bbox, temp |
+| ever_overlaps_stbox_tposechain | bbox, temp |
+| ever_overlaps_stbox_trgeometry | bbox, temp |
+| ever_overlaps_tbox_tnumber | bbox, temp |
+| ever_overlaps_tcbuffer_stbox | temp, bbox |
 | ever_overlaps_tcbuffer_tcbuffer | temp1, temp2 |
-| ever_overlaps_tcellindex_stbox | temp, box |
+| ever_overlaps_tcellindex_stbox | temp, bbox |
 | ever_overlaps_temporal_temporal | temp1, temp2 |
 | ever_overlaps_temporal_tstzspan | temp, s |
-| ever_overlaps_tgeo_stbox | temp, box |
+| ever_overlaps_tgeo_stbox | temp, bbox |
 | ever_overlaps_tgeo_tgeo | temp1, temp2 |
-| ever_overlaps_tnpoint_stbox | temp, box |
+| ever_overlaps_tnpoint_stbox | temp, bbox |
 | ever_overlaps_tnpoint_tnpoint | temp1, temp2 |
-| ever_overlaps_tnumber_tbox | temp, box |
-| ever_overlaps_tpcbox_tpcpatch | box, temp |
-| ever_overlaps_tpcbox_tpcpoint | box, temp |
-| ever_overlaps_tpcpatch_tpcbox | temp, box |
-| ever_overlaps_tpcpoint_tpcbox | temp, box |
-| ever_overlaps_tpose_stbox | temp, box |
+| ever_overlaps_tnumber_tbox | temp, bbox |
+| ever_overlaps_tpcbox_tpcpatch | bbox, temp |
+| ever_overlaps_tpcbox_tpcpoint | bbox, temp |
+| ever_overlaps_tpcpatch_tpcbox | temp, bbox |
+| ever_overlaps_tpcpoint_tpcbox | temp, bbox |
+| ever_overlaps_tpose_stbox | temp, bbox |
 | ever_overlaps_tpose_tpose | temp1, temp2 |
-| ever_overlaps_tposechain_stbox | temp, box |
-| ever_overlaps_trgeometry_stbox | temp, box |
+| ever_overlaps_tposechain_stbox | temp, bbox |
+| ever_overlaps_trgeometry_stbox | temp, bbox |
 | ever_overlaps_tstzspan_temporal | s, temp |
 | float4_in | num |
 | float8_in | str |
 | float8_out | size_out |
-| float_set_tbox | box |
+| float_set_tbox | bbox |
 | float_tstzspan_to_tbox | s |
 | floatset_ceil | s |
 | floatset_degrees | s |
@@ -1060,17 +1066,17 @@ and `tools/objectgen.py`.  Do not edit.
 | floatspanset_upper | ss |
 | floatspanset_width | ss |
 | front_stbox_stbox | box1, box2 |
-| front_stbox_tspatial | box, temp |
+| front_stbox_tspatial | bbox, temp |
 | front_tpcbox_tpcbox | box1, box2 |
-| front_tpcbox_tpointcloud | box, temp |
-| front_tpointcloud_tpcbox | temp, box |
+| front_tpcbox_tpointcloud | bbox, temp |
+| front_tpointcloud_tpcbox | temp, bbox |
 | front_tpointcloud_tpointcloud | temp1, temp2 |
-| front_tspatial_stbox | temp, box |
+| front_tspatial_stbox | temp, bbox |
 | front_tspatial_tspatial | temp1, temp2 |
 | gbox_in | str |
-| gbox_out | box, size_out |
-| gbox_set_stbox | box, result |
-| gbox_to_stbox | box |
+| gbox_out | bbox, size_out |
+| gbox_set_stbox | bbox, result |
+| gbox_to_stbox | bbox |
 | geo_affine | gs |
 | geo_area | gs |
 | geo_as_ewkb | gs, size |
@@ -1180,7 +1186,7 @@ and `tools/objectgen.py`.  Do not edit.
 | geom_array_union | gsarr |
 | geom_azimuth | gs1, gs2, result |
 | geom_boundary | gs |
-| geom_buffer | gs, params |
+| geom_buffer | gs, options |
 | geom_centroid | gs |
 | geom_contains | gs1, gs2 |
 | geom_convex_hull | gs |
@@ -1253,11 +1259,11 @@ and `tools/objectgen.py`.  Do not edit.
 | h3indexset_start_value | s |
 | h3indexset_value_n | s, result |
 | h3indexset_values | s, count |
-| index_distance_apply | box, query |
-| index_distance_is_valid | box, query |
-| index_op_apply | box, query |
-| index_op_is_valid | box, query |
-| index_query_project | query, box, result |
+| index_distance_apply | bbox, query |
+| index_distance_is_valid | bbox, query |
+| index_op_apply | bbox, query |
+| index_op_is_valid | bbox, query |
+| index_query_project | query, bbox, result |
 | index_result_id | result, id |
 | indexsearchop_from_string | str |
 | int16_in | str |
@@ -1265,7 +1271,7 @@ and `tools/objectgen.py`.  Do not edit.
 | int32_out | size_out |
 | int64_in | str |
 | int64_out | size_out |
-| int_set_tbox | box |
+| int_set_tbox | bbox |
 | int_tstzspan_to_tbox | s |
 | inter_span_span | s1, s2, result |
 | inter_stbox_stbox | box1, box2, result |
@@ -1527,7 +1533,7 @@ and `tools/objectgen.py`.  Do not edit.
 | left_int_set | s |
 | left_int_span | s |
 | left_int_spanset | ss |
-| left_numspan_tbox | s, box |
+| left_numspan_tbox | s, bbox |
 | left_numspan_tnumber | s, temp |
 | left_set_bigint | s |
 | left_set_float | s |
@@ -1548,19 +1554,19 @@ and `tools/objectgen.py`.  Do not edit.
 | left_spanset_spanset | ss1, ss2 |
 | left_spanset_value | ss |
 | left_stbox_stbox | box1, box2 |
-| left_stbox_tspatial | box, temp |
-| left_tbox_numspan | box, s |
+| left_stbox_tspatial | bbox, temp |
+| left_tbox_numspan | bbox, s |
 | left_tbox_tbox | box1, box2 |
-| left_tbox_tnumber | box, temp |
+| left_tbox_tnumber | bbox, temp |
 | left_text_set | txt, s |
 | left_tnumber_numspan | temp, s |
-| left_tnumber_tbox | temp, box |
+| left_tnumber_tbox | temp, bbox |
 | left_tnumber_tnumber | temp1, temp2 |
 | left_tpcbox_tpcbox | box1, box2 |
-| left_tpcbox_tpointcloud | box, temp |
-| left_tpointcloud_tpcbox | temp, box |
+| left_tpcbox_tpointcloud | bbox, temp |
+| left_tpointcloud_tpcbox | temp, bbox |
 | left_tpointcloud_tpointcloud | temp1, temp2 |
-| left_tspatial_stbox | temp, box |
+| left_tspatial_stbox | temp, bbox |
 | left_tspatial_tspatial | temp1, temp2 |
 | left_value_set | s |
 | left_value_span | s |
@@ -1694,57 +1700,57 @@ and `tools/objectgen.py`.  Do not edit.
 | mul_tfloat_float | tnumber |
 | mul_tint_int | tnumber |
 | mul_tnumber_tnumber | tnumber1, tnumber2 |
-| nad_bigintspan_tbox | s, box |
-| nad_cbuffer_stbox | cb, box |
-| nad_floatspan_tbox | s, box |
-| nad_intspan_tbox | s, box |
-| nad_numspan_tbox | s, box |
-| nad_stbox_geo | box, gs |
+| nad_bigintspan_tbox | s, bbox |
+| nad_cbuffer_stbox | cb, bbox |
+| nad_floatspan_tbox | s, bbox |
+| nad_intspan_tbox | s, bbox |
+| nad_numspan_tbox | s, bbox |
+| nad_stbox_geo | bbox, gs |
 | nad_stbox_stbox | box1, box2 |
-| nad_stbox_trgeometry | box, temp |
+| nad_stbox_trgeometry | bbox, temp |
 | nad_tbigint_bigint | temp |
 | nad_tbigint_bigintspan | temp, s |
 | nad_tbigint_tbigint | temp1, temp2 |
-| nad_tbigint_tbox | temp, box |
+| nad_tbigint_tbox | temp, bbox |
 | nad_tbox_tbox | box1, box2 |
 | nad_tbox_tbox_intl | box1, box2 |
 | nad_tcbuffer_cbuffer | temp, cb |
 | nad_tcbuffer_geo | temp, gs |
-| nad_tcbuffer_stbox | temp, box |
+| nad_tcbuffer_stbox | temp, bbox |
 | nad_tcbuffer_tcbuffer | temp1, temp2 |
 | nad_tfloat_float | temp |
 | nad_tfloat_floatspan | temp, s |
-| nad_tfloat_tbox | temp, box |
+| nad_tfloat_tbox | temp, bbox |
 | nad_tfloat_tfloat | temp1, temp2 |
 | nad_tgeo_geo | temp, gs |
-| nad_tgeo_stbox | temp, box |
+| nad_tgeo_stbox | temp, bbox |
 | nad_tgeo_tgeo | temp1, temp2 |
 | nad_tint_int | temp |
 | nad_tint_intspan | temp, s |
-| nad_tint_tbox | temp, box |
+| nad_tint_tbox | temp, bbox |
 | nad_tint_tint | temp1, temp2 |
 | nad_tnpoint_geo | temp, gs |
 | nad_tnpoint_npoint | temp, np |
-| nad_tnpoint_stbox | temp, box |
+| nad_tnpoint_stbox | temp, bbox |
 | nad_tnpoint_tnpoint | temp1, temp2 |
 | nad_tnumber_number | temp |
 | nad_tnumber_numspan | temp, s |
-| nad_tnumber_tbox | temp, box |
+| nad_tnumber_tbox | temp, bbox |
 | nad_tnumber_tnumber | temp1, temp2 |
 | nad_tpcbox_tpcbox | box1, box2 |
 | nad_tpcpoint_geo | temp, gs |
-| nad_tpointcloud_tpcbox | temp, box |
+| nad_tpointcloud_tpcbox | temp, bbox |
 | nad_tpointcloud_tpointcloud | temp1, temp2 |
 | nad_tpose_geo | temp, gs |
 | nad_tpose_pose | temp, pose |
-| nad_tpose_stbox | temp, box |
+| nad_tpose_stbox | temp, bbox |
 | nad_tpose_tpose | temp1, temp2 |
 | nad_tposechain_geo | temp, gs |
 | nad_tposechain_posechain | temp, pc |
-| nad_tposechain_stbox | temp, box |
+| nad_tposechain_stbox | temp, bbox |
 | nad_tposechain_tposechain | temp1, temp2 |
 | nad_trgeometry_geo | temp, gs |
-| nad_trgeometry_stbox | temp, box |
+| nad_trgeometry_stbox | temp, bbox |
 | nad_trgeometry_tpoint | temp1, temp2 |
 | nad_trgeometry_trgeometry | temp1, temp2 |
 | nai_tcbuffer_cbuffer | temp, cb |
@@ -1833,12 +1839,12 @@ and `tools/objectgen.py`.  Do not edit.
 | nsegment_to_geom | ns |
 | nsegment_to_stbox | ns |
 | nullhandletype_from_string | str |
-| number_set_tbox | box |
+| number_set_tbox | bbox |
 | number_tstzspan_to_tbox | s |
-| numset_set_tbox | s, box |
+| numset_set_tbox | s, bbox |
 | numset_shift_scale | s |
 | numspan_expand | s |
-| numspan_set_tbox | span, box |
+| numspan_set_tbox | span, bbox |
 | numspan_shift_scale | s |
 | numspan_timestamptz_to_tbox | span |
 | numspan_tstzspan_to_tbox | s, p |
@@ -1847,12 +1853,12 @@ and `tools/objectgen.py`.  Do not edit.
 | numspanset_width | ss |
 | ovadj_span_span | s1, s2 |
 | overabove_stbox_stbox | box1, box2 |
-| overabove_stbox_tspatial | box, temp |
+| overabove_stbox_tspatial | bbox, temp |
 | overabove_tpcbox_tpcbox | box1, box2 |
-| overabove_tpcbox_tpointcloud | box, temp |
-| overabove_tpointcloud_tpcbox | temp, box |
+| overabove_tpcbox_tpointcloud | bbox, temp |
+| overabove_tpointcloud_tpcbox | temp, bbox |
 | overabove_tpointcloud_tpointcloud | temp1, temp2 |
-| overabove_tspatial_stbox | temp, box |
+| overabove_tspatial_stbox | temp, bbox |
 | overabove_tspatial_tspatial | temp1, temp2 |
 | overafter_date_set | s |
 | overafter_date_span | s |
@@ -1864,32 +1870,32 @@ and `tools/objectgen.py`.  Do not edit.
 | overafter_spanset_date | ss |
 | overafter_spanset_timestamptz | ss |
 | overafter_stbox_stbox | box1, box2 |
-| overafter_stbox_tspatial | box, temp |
+| overafter_stbox_tspatial | bbox, temp |
 | overafter_tbox_tbox | box1, box2 |
-| overafter_tbox_tnumber | box, temp |
-| overafter_tbox_tstzspan | box, s |
+| overafter_tbox_tnumber | bbox, temp |
+| overafter_tbox_tstzspan | bbox, s |
 | overafter_temporal_temporal | temp1, temp2 |
 | overafter_temporal_tstzspan | temp, s |
 | overafter_timestamptz_set | s |
 | overafter_timestamptz_span | s |
 | overafter_timestamptz_spanset | ss |
-| overafter_tnumber_tbox | temp, box |
+| overafter_tnumber_tbox | temp, bbox |
 | overafter_tnumber_tnumber | temp1, temp2 |
 | overafter_tpcbox_tpcbox | box1, box2 |
-| overafter_tpcbox_tpointcloud | box, temp |
-| overafter_tpointcloud_tpcbox | temp, box |
+| overafter_tpcbox_tpointcloud | bbox, temp |
+| overafter_tpointcloud_tpcbox | temp, bbox |
 | overafter_tpointcloud_tpointcloud | temp1, temp2 |
-| overafter_tspatial_stbox | temp, box |
+| overafter_tspatial_stbox | temp, bbox |
 | overafter_tspatial_tspatial | temp1, temp2 |
-| overafter_tstzspan_tbox | s, box |
+| overafter_tstzspan_tbox | s, bbox |
 | overafter_tstzspan_temporal | s, temp |
 | overback_stbox_stbox | box1, box2 |
-| overback_stbox_tspatial | box, temp |
+| overback_stbox_tspatial | bbox, temp |
 | overback_tpcbox_tpcbox | box1, box2 |
-| overback_tpcbox_tpointcloud | box, temp |
-| overback_tpointcloud_tpcbox | temp, box |
+| overback_tpcbox_tpointcloud | bbox, temp |
+| overback_tpointcloud_tpcbox | temp, bbox |
 | overback_tpointcloud_tpointcloud | temp1, temp2 |
-| overback_tspatial_stbox | temp, box |
+| overback_tspatial_stbox | temp, bbox |
 | overback_tspatial_tspatial | temp1, temp2 |
 | overbefore_date_set | s |
 | overbefore_date_span | s |
@@ -1901,42 +1907,42 @@ and `tools/objectgen.py`.  Do not edit.
 | overbefore_spanset_date | ss |
 | overbefore_spanset_timestamptz | ss |
 | overbefore_stbox_stbox | box1, box2 |
-| overbefore_stbox_tspatial | box, temp |
+| overbefore_stbox_tspatial | bbox, temp |
 | overbefore_tbox_tbox | box1, box2 |
-| overbefore_tbox_tnumber | box, temp |
-| overbefore_tbox_tstzspan | box, s |
+| overbefore_tbox_tnumber | bbox, temp |
+| overbefore_tbox_tstzspan | bbox, s |
 | overbefore_temporal_temporal | temp1, temp2 |
 | overbefore_temporal_tstzspan | temp, s |
 | overbefore_timestamptz_set | s |
 | overbefore_timestamptz_span | s |
 | overbefore_timestamptz_spanset | ss |
-| overbefore_tnumber_tbox | temp, box |
+| overbefore_tnumber_tbox | temp, bbox |
 | overbefore_tnumber_tnumber | temp1, temp2 |
 | overbefore_tpcbox_tpcbox | box1, box2 |
-| overbefore_tpcbox_tpointcloud | box, temp |
-| overbefore_tpointcloud_tpcbox | temp, box |
+| overbefore_tpcbox_tpointcloud | bbox, temp |
+| overbefore_tpointcloud_tpcbox | temp, bbox |
 | overbefore_tpointcloud_tpointcloud | temp1, temp2 |
-| overbefore_tspatial_stbox | temp, box |
+| overbefore_tspatial_stbox | temp, bbox |
 | overbefore_tspatial_tspatial | temp1, temp2 |
-| overbefore_tstzspan_tbox | s, box |
+| overbefore_tstzspan_tbox | s, bbox |
 | overbefore_tstzspan_temporal | s, temp |
 | overbelow_stbox_stbox | box1, box2 |
-| overbelow_stbox_tspatial | box, temp |
+| overbelow_stbox_tspatial | bbox, temp |
 | overbelow_tpcbox_tpcbox | box1, box2 |
-| overbelow_tpcbox_tpointcloud | box, temp |
-| overbelow_tpointcloud_tpcbox | temp, box |
+| overbelow_tpcbox_tpointcloud | bbox, temp |
+| overbelow_tpointcloud_tpcbox | temp, bbox |
 | overbelow_tpointcloud_tpointcloud | temp1, temp2 |
-| overbelow_tspatial_stbox | temp, box |
+| overbelow_tspatial_stbox | temp, bbox |
 | overbelow_tspatial_tspatial | temp1, temp2 |
 | overfront_stbox_stbox | box1, box2 |
-| overfront_stbox_tspatial | box, temp |
+| overfront_stbox_tspatial | bbox, temp |
 | overfront_tpcbox_tpcbox | box1, box2 |
-| overfront_tpcbox_tpointcloud | box, temp |
-| overfront_tpointcloud_tpcbox | temp, box |
+| overfront_tpcbox_tpointcloud | bbox, temp |
+| overfront_tpointcloud_tpcbox | temp, bbox |
 | overfront_tpointcloud_tpointcloud | temp1, temp2 |
-| overfront_tspatial_stbox | temp, box |
+| overfront_tspatial_stbox | temp, bbox |
 | overfront_tspatial_tspatial | temp1, temp2 |
-| overlaps_numspan_tbox | s, box |
+| overlaps_numspan_tbox | s, bbox |
 | overlaps_numspan_tnumber | s, temp |
 | overlaps_rid_bigintset_tnpoint | s, temp |
 | overlaps_rid_tnpoint_bigintset | temp, s |
@@ -1947,23 +1953,23 @@ and `tools/objectgen.py`.  Do not edit.
 | overlaps_spanset_span | ss, s |
 | overlaps_spanset_spanset | ss1, ss2 |
 | overlaps_stbox_stbox | box1, box2 |
-| overlaps_stbox_tspatial | box, temp |
-| overlaps_tbox_numspan | box, s |
+| overlaps_stbox_tspatial | bbox, temp |
+| overlaps_tbox_numspan | bbox, s |
 | overlaps_tbox_tbox | box1, box2 |
-| overlaps_tbox_tnumber | box, temp |
-| overlaps_tbox_tstzspan | box, s |
+| overlaps_tbox_tnumber | bbox, temp |
+| overlaps_tbox_tstzspan | bbox, s |
 | overlaps_temporal_temporal | temp1, temp2 |
 | overlaps_temporal_tstzspan | temp, s |
 | overlaps_tnumber_numspan | temp, s |
-| overlaps_tnumber_tbox | temp, box |
+| overlaps_tnumber_tbox | temp, bbox |
 | overlaps_tnumber_tnumber | temp1, temp2 |
 | overlaps_tpcbox_tpcbox | box1, box2 |
-| overlaps_tpcbox_tpointcloud | box, temp |
-| overlaps_tpointcloud_tpcbox | temp, box |
+| overlaps_tpcbox_tpointcloud | bbox, temp |
+| overlaps_tpointcloud_tpcbox | temp, bbox |
 | overlaps_tpointcloud_tpointcloud | temp1, temp2 |
-| overlaps_tspatial_stbox | temp, box |
+| overlaps_tspatial_stbox | temp, bbox |
 | overlaps_tspatial_tspatial | temp1, temp2 |
-| overlaps_tstzspan_tbox | s, box |
+| overlaps_tstzspan_tbox | s, bbox |
 | overlaps_tstzspan_temporal | s, temp |
 | overleft_bigint_set | s |
 | overleft_bigint_span | s |
@@ -1974,7 +1980,7 @@ and `tools/objectgen.py`.  Do not edit.
 | overleft_int_set | s |
 | overleft_int_span | s |
 | overleft_int_spanset | ss |
-| overleft_numspan_tbox | s, box |
+| overleft_numspan_tbox | s, bbox |
 | overleft_numspan_tnumber | s, temp |
 | overleft_set_bigint | s |
 | overleft_set_float | s |
@@ -1995,19 +2001,19 @@ and `tools/objectgen.py`.  Do not edit.
 | overleft_spanset_spanset | ss1, ss2 |
 | overleft_spanset_value | ss |
 | overleft_stbox_stbox | box1, box2 |
-| overleft_stbox_tspatial | box, temp |
-| overleft_tbox_numspan | box, s |
+| overleft_stbox_tspatial | bbox, temp |
+| overleft_tbox_numspan | bbox, s |
 | overleft_tbox_tbox | box1, box2 |
-| overleft_tbox_tnumber | box, temp |
+| overleft_tbox_tnumber | bbox, temp |
 | overleft_text_set | txt, s |
 | overleft_tnumber_numspan | temp, s |
-| overleft_tnumber_tbox | temp, box |
+| overleft_tnumber_tbox | temp, bbox |
 | overleft_tnumber_tnumber | temp1, temp2 |
 | overleft_tpcbox_tpcbox | box1, box2 |
-| overleft_tpcbox_tpointcloud | box, temp |
-| overleft_tpointcloud_tpcbox | temp, box |
+| overleft_tpcbox_tpointcloud | bbox, temp |
+| overleft_tpointcloud_tpcbox | temp, bbox |
 | overleft_tpointcloud_tpointcloud | temp1, temp2 |
-| overleft_tspatial_stbox | temp, box |
+| overleft_tspatial_stbox | temp, bbox |
 | overleft_tspatial_tspatial | temp1, temp2 |
 | overleft_value_set | s |
 | overleft_value_span | s |
@@ -2021,7 +2027,7 @@ and `tools/objectgen.py`.  Do not edit.
 | overright_int_set | s |
 | overright_int_span | s |
 | overright_int_spanset | ss |
-| overright_numspan_tbox | s, box |
+| overright_numspan_tbox | s, bbox |
 | overright_numspan_tnumber | s, temp |
 | overright_set_bigint | s |
 | overright_set_float | s |
@@ -2042,19 +2048,19 @@ and `tools/objectgen.py`.  Do not edit.
 | overright_spanset_spanset | ss1, ss2 |
 | overright_spanset_value | ss |
 | overright_stbox_stbox | box1, box2 |
-| overright_stbox_tspatial | box, temp |
-| overright_tbox_numspan | box, s |
+| overright_stbox_tspatial | bbox, temp |
+| overright_tbox_numspan | bbox, s |
 | overright_tbox_tbox | box1, box2 |
-| overright_tbox_tnumber | box, temp |
+| overright_tbox_tnumber | bbox, temp |
 | overright_text_set | txt, s |
 | overright_tnumber_numspan | temp, s |
-| overright_tnumber_tbox | temp, box |
+| overright_tnumber_tbox | temp, bbox |
 | overright_tnumber_tnumber | temp1, temp2 |
 | overright_tpcbox_tpcbox | box1, box2 |
-| overright_tpcbox_tpointcloud | box, temp |
-| overright_tpointcloud_tpcbox | temp, box |
+| overright_tpcbox_tpointcloud | bbox, temp |
+| overright_tpointcloud_tpcbox | temp, bbox |
 | overright_tpointcloud_tpointcloud | temp1, temp2 |
-| overright_tspatial_stbox | temp, box |
+| overright_tspatial_stbox | temp, bbox |
 | overright_tspatial_tspatial | temp1, temp2 |
 | overright_value_set | s |
 | overright_value_span | s |
@@ -2102,11 +2108,11 @@ and `tools/objectgen.py`.  Do not edit.
 | pcpoint_from_hexwkb | hexwkb |
 | pcpoint_from_wkb | wkb |
 | pcpoint_ge | pt1, pt2 |
-| pcpoint_get_dim | pt, name, out |
+| pcpoint_get_dim | pt, name, output |
 | pcpoint_get_pcid | pt |
-| pcpoint_get_x | pt, out |
-| pcpoint_get_y | pt, out |
-| pcpoint_get_z | pt, out |
+| pcpoint_get_x | pt, output |
+| pcpoint_get_y | pt, output |
+| pcpoint_get_z | pt, output |
 | pcpoint_gt | pt1, pt2 |
 | pcpoint_hash | pt |
 | pcpoint_hash_extended | pt |
@@ -2389,7 +2395,7 @@ and `tools/objectgen.py`.  Do not edit.
 | right_int_set | s |
 | right_int_span | s |
 | right_int_spanset | ss |
-| right_numspan_tbox | s, box |
+| right_numspan_tbox | s, bbox |
 | right_numspan_tnumber | s, temp |
 | right_set_bigint | s |
 | right_set_float | s |
@@ -2410,26 +2416,26 @@ and `tools/objectgen.py`.  Do not edit.
 | right_spanset_spanset | ss1, ss2 |
 | right_spanset_value | ss |
 | right_stbox_stbox | box1, box2 |
-| right_stbox_tspatial | box, temp |
-| right_tbox_numspan | box, s |
+| right_stbox_tspatial | bbox, temp |
+| right_tbox_numspan | bbox, s |
 | right_tbox_tbox | box1, box2 |
-| right_tbox_tnumber | box, temp |
+| right_tbox_tnumber | bbox, temp |
 | right_text_set | txt, s |
 | right_tnumber_numspan | temp, s |
-| right_tnumber_tbox | temp, box |
+| right_tnumber_tbox | temp, bbox |
 | right_tnumber_tnumber | temp1, temp2 |
 | right_tpcbox_tpcbox | box1, box2 |
-| right_tpcbox_tpointcloud | box, temp |
-| right_tpointcloud_tpcbox | temp, box |
+| right_tpcbox_tpointcloud | bbox, temp |
+| right_tpointcloud_tpcbox | temp, bbox |
 | right_tpointcloud_tpointcloud | temp1, temp2 |
-| right_tspatial_stbox | temp, box |
+| right_tspatial_stbox | temp, bbox |
 | right_tspatial_tspatial | temp1, temp2 |
 | right_value_set | s |
 | right_value_span | s |
 | right_value_spanset | ss |
 | rtree_free | rtree |
 | rtree_height | rtree |
-| rtree_insert | rtree, box |
+| rtree_insert | rtree, bbox |
 | rtree_insert_temporal | rtree, temp |
 | rtree_insert_temporal_split | rtree, temp |
 | rtree_join | rtree1, rtree2, result |
@@ -2462,7 +2468,7 @@ and `tools/objectgen.py`.  Do not edit.
 | s2cellset_uncompact_cells | cells |
 | s2cellset_value_n | s, result |
 | s2cellset_values | s, count |
-| same_numspan_tbox | s, box |
+| same_numspan_tbox | s, bbox |
 | same_numspan_tnumber | s, temp |
 | same_rid_bigint_tnpoint | temp |
 | same_rid_bigintset_tnpoint | s, temp |
@@ -2473,23 +2479,23 @@ and `tools/objectgen.py`.  Do not edit.
 | same_rid_tnpoint_tnpoint | temp1, temp2 |
 | same_span_span | s1, s2 |
 | same_stbox_stbox | box1, box2 |
-| same_stbox_tspatial | box, temp |
-| same_tbox_numspan | box, s |
+| same_stbox_tspatial | bbox, temp |
+| same_tbox_numspan | bbox, s |
 | same_tbox_tbox | box1, box2 |
-| same_tbox_tnumber | box, temp |
-| same_tbox_tstzspan | box, s |
+| same_tbox_tnumber | bbox, temp |
+| same_tbox_tstzspan | bbox, s |
 | same_temporal_temporal | temp1, temp2 |
 | same_temporal_tstzspan | temp, s |
 | same_tnumber_numspan | temp, s |
-| same_tnumber_tbox | temp, box |
+| same_tnumber_tbox | temp, bbox |
 | same_tnumber_tnumber | temp1, temp2 |
 | same_tpcbox_tpcbox | box1, box2 |
-| same_tpcbox_tpointcloud | box, temp |
-| same_tpointcloud_tpcbox | temp, box |
+| same_tpcbox_tpointcloud | bbox, temp |
+| same_tpointcloud_tpcbox | temp, bbox |
 | same_tpointcloud_tpointcloud | temp1, temp2 |
-| same_tspatial_stbox | temp, box |
+| same_tspatial_stbox | temp, bbox |
 | same_tspatial_tspatial | temp1, temp2 |
-| same_tstzspan_tbox | s, box |
+| same_tstzspan_tbox | s, bbox |
 | same_tstzspan_temporal | s, temp |
 | set_as_hexwkb | s, size_out |
 | set_as_wkb | s, size_out |
@@ -2650,7 +2656,7 @@ and `tools/objectgen.py`.  Do not edit.
 | spatialset_transform_pipeline | s, pipelinestr |
 | sptree_free | sptree |
 | sptree_height | sptree |
-| sptree_insert | sptree, box |
+| sptree_insert | sptree, bbox |
 | sptree_insert_temporal | sptree, temp |
 | sptree_insert_temporal_split | sptree, temp |
 | sptree_join | sptree1, sptree2, result |
@@ -2667,47 +2673,47 @@ and `tools/objectgen.py`.  Do not edit.
 | stbox_above | box1, box2 |
 | stbox_adjacent | box1, box2 |
 | stbox_after | box1, box2 |
-| stbox_area | box |
-| stbox_as_ewkb | box, size_out |
-| stbox_as_hexewkb | box, size_out |
-| stbox_as_hexwkb | box, size_out |
-| stbox_as_text | box, size_out |
-| stbox_as_wkb | box, size_out |
+| stbox_area | bbox |
+| stbox_as_ewkb | bbox, size_out |
+| stbox_as_hexewkb | bbox, size_out |
+| stbox_as_hexwkb | bbox, size_out |
+| stbox_as_text | bbox, size_out |
+| stbox_as_wkb | bbox, size_out |
 | stbox_back | box1, box2 |
 | stbox_before | box1, box2 |
 | stbox_below | box1, box2 |
 | stbox_cmp | box1, box2 |
 | stbox_contained | box1, box2 |
 | stbox_contains | box1, box2 |
-| stbox_copy | box |
+| stbox_copy | bbox |
 | stbox_eq | box1, box2 |
 | stbox_expand | box1, box2 |
-| stbox_expand_space | box |
-| stbox_expand_space_set | box, result |
-| stbox_expand_time | box, interv |
+| stbox_expand_space | bbox |
+| stbox_expand_space_set | bbox, result |
+| stbox_expand_time | bbox, interv |
 | stbox_from_hexwkb | hexwkb |
 | stbox_from_wkb | wkb |
 | stbox_front | box1, box2 |
 | stbox_ge | box1, box2 |
-| stbox_geo | box |
-| stbox_get_space | box |
+| stbox_geo | bbox |
+| stbox_get_space | bbox |
 | stbox_get_space_tile | point, sorigin |
 | stbox_get_space_time_tile | point, duration, sorigin |
 | stbox_get_time_tile | duration |
 | stbox_gt | box1, box2 |
-| stbox_hash | box |
-| stbox_hash_extended | box |
-| stbox_hast | box |
-| stbox_hasx | box |
-| stbox_hasz | box |
+| stbox_hash | bbox |
+| stbox_hash_extended | bbox |
+| stbox_hast | bbox |
+| stbox_hasx | bbox |
+| stbox_hasz | bbox |
 | stbox_in | str |
-| stbox_isgeodetic | box |
+| stbox_isgeodetic | bbox |
 | stbox_le | box1, box2 |
 | stbox_left | box1, box2 |
 | stbox_lt | box1, box2 |
 | stbox_nad | box1, box2 |
 | stbox_ne | box1, box2 |
-| stbox_out | box, size_out |
+| stbox_out | bbox, size_out |
 | stbox_overabove | box1, box2 |
 | stbox_overafter | box1, box2 |
 | stbox_overback | box1, box2 |
@@ -2717,45 +2723,45 @@ and `tools/objectgen.py`.  Do not edit.
 | stbox_overlaps | box1, box2 |
 | stbox_overleft | box1, box2 |
 | stbox_overright | box1, box2 |
-| stbox_perimeter | box |
-| stbox_quad_split | box, count |
+| stbox_perimeter | bbox |
+| stbox_quad_split | bbox, count |
 | stbox_right | box1, box2 |
-| stbox_round | box |
+| stbox_round | bbox |
 | stbox_same | box1, box2 |
-| stbox_scale_time | box, duration |
+| stbox_scale_time | bbox, duration |
 | stbox_set | s, result |
-| stbox_set_box3d | box, result |
-| stbox_set_gbox | box, result |
-| stbox_set_srid | box |
-| stbox_shift_scale_time | box, shift, duration |
-| stbox_shift_scale_time_intl | box, shift, duration |
-| stbox_shift_time | box, shift |
-| stbox_sortkey | box, size |
-| stbox_sortkey_intl | box, size |
+| stbox_set_box3d | bbox, result |
+| stbox_set_gbox | bbox, result |
+| stbox_set_srid | bbox |
+| stbox_shift_scale_time | bbox, shift, duration |
+| stbox_shift_scale_time_intl | bbox, shift, duration |
+| stbox_shift_time | bbox, shift |
+| stbox_sortkey | bbox, size |
+| stbox_sortkey_intl | bbox, size |
 | stbox_space_tiles | bounds, sorigin, count |
 | stbox_space_time_tiles | bounds, duration, sorigin, count |
 | stbox_spatial_distance | box1, box2 |
-| stbox_srid | box |
+| stbox_srid | bbox |
 | stbox_time_tiles | bounds, duration, count |
-| stbox_tmax | box, result |
-| stbox_tmax_inc | box, result |
-| stbox_tmin | box, result |
-| stbox_tmin_inc | box, result |
-| stbox_to_box3d | box |
-| stbox_to_gbox | box |
-| stbox_to_geo | box |
-| stbox_to_geog | box |
-| stbox_to_geom | box |
-| stbox_to_tstzspan | box |
-| stbox_transform | box |
-| stbox_transform_pipeline | box, pipelinestr |
-| stbox_volume | box |
-| stbox_xmax | box, result |
-| stbox_xmin | box, result |
-| stbox_ymax | box, result |
-| stbox_ymin | box, result |
-| stbox_zmax | box, result |
-| stbox_zmin | box, result |
+| stbox_tmax | bbox, result |
+| stbox_tmax_inc | bbox, result |
+| stbox_tmin | bbox, result |
+| stbox_tmin_inc | bbox, result |
+| stbox_to_box3d | bbox |
+| stbox_to_gbox | bbox |
+| stbox_to_geo | bbox |
+| stbox_to_geog | bbox |
+| stbox_to_geom | bbox |
+| stbox_to_tstzspan | bbox |
+| stbox_transform | bbox |
+| stbox_transform_pipeline | bbox, pipelinestr |
+| stbox_volume | bbox |
+| stbox_xmax | bbox, result |
+| stbox_xmin | bbox, result |
+| stbox_ymax | bbox, result |
+| stbox_ymin | bbox, result |
+| stbox_zmax | bbox, result |
+| stbox_zmin | bbox, result |
 | stboxarr_round | boxarr |
 | sub_bigint_tbigint | tnumber |
 | sub_float_raster | rast |
@@ -2804,13 +2810,13 @@ and `tools/objectgen.py`.  Do not edit.
 | tbigint_wmax_transfn | interv |
 | tbigint_wmin_transfn | interv |
 | tbigint_wsum_transfn | interv |
-| tbigintbox_expand | box |
-| tbigintbox_scale_value | box |
-| tbigintbox_shift_scale_value | box |
-| tbigintbox_shift_value | box |
-| tbigintbox_time_tiles | box, duration, count |
-| tbigintbox_value_tiles | box, count |
-| tbigintbox_value_time_tiles | box, duration, count |
+| tbigintbox_expand | bbox |
+| tbigintbox_scale_value | bbox |
+| tbigintbox_shift_scale_value | bbox |
+| tbigintbox_shift_value | bbox |
+| tbigintbox_time_tiles | bbox, duration, count |
+| tbigintbox_value_tiles | bbox, count |
+| tbigintbox_value_time_tiles | bbox, duration, count |
 | tbigintinst_from_mfjson | mfjson |
 | tbigintinst_in | str |
 | tbigintseq_from_base_tstzset | s |
@@ -2847,73 +2853,73 @@ and `tools/objectgen.py`.  Do not edit.
 | tboolseqset_in | str |
 | tbox_adjacent | box1, box2 |
 | tbox_after | box1, box2 |
-| tbox_as_hexwkb | box, size_out |
-| tbox_as_wkb | box, size_out |
+| tbox_as_hexwkb | bbox, size_out |
+| tbox_as_wkb | bbox, size_out |
 | tbox_before | box1, box2 |
 | tbox_cmp | box1, box2 |
 | tbox_contained | box1, box2 |
 | tbox_contains | box1, box2 |
-| tbox_copy | box |
+| tbox_copy | bbox |
 | tbox_eq | box1, box2 |
 | tbox_expand | box1, box2 |
-| tbox_expand_time | box, interv |
-| tbox_expand_value | box |
+| tbox_expand_time | bbox, interv |
+| tbox_expand_value | bbox |
 | tbox_from_hexwkb | hexwkb |
 | tbox_from_wkb | wkb |
 | tbox_ge | box1, box2 |
 | tbox_get_time_tile | duration |
 | tbox_get_value_time_tile | duration |
 | tbox_gt | box1, box2 |
-| tbox_hash | box |
-| tbox_hash_extended | box |
-| tbox_hast | box |
-| tbox_hasx | box |
+| tbox_hash | bbox |
+| tbox_hash_extended | bbox |
+| tbox_hast | bbox |
+| tbox_hasx | bbox |
 | tbox_in | str |
 | tbox_le | box1, box2 |
 | tbox_left | box1, box2 |
 | tbox_lt | box1, box2 |
 | tbox_ne | box1, box2 |
-| tbox_out | box, size_out |
+| tbox_out | bbox, size_out |
 | tbox_overafter | box1, box2 |
 | tbox_overbefore | box1, box2 |
 | tbox_overlaps | box1, box2 |
 | tbox_overleft | box1, box2 |
 | tbox_overright | box1, box2 |
 | tbox_right | box1, box2 |
-| tbox_round | box |
+| tbox_round | bbox |
 | tbox_same | box1, box2 |
-| tbox_scale_time | box, duration |
-| tbox_set | s, p, box |
-| tbox_shift_scale_time | box, shift, duration |
-| tbox_shift_scale_time_intl | box, shift, duration |
-| tbox_shift_scale_value | box |
-| tbox_shift_time | box, shift |
-| tbox_sortkey | box, size |
-| tbox_sortkey_intl | box, size |
-| tbox_time_tiles | box, duration, count |
-| tbox_tmax | box, result |
-| tbox_tmax_inc | box, result |
-| tbox_tmin | box, result |
-| tbox_tmin_inc | box, result |
-| tbox_to_bigintspan | box |
-| tbox_to_floatspan | box |
-| tbox_to_intspan | box |
-| tbox_to_tstzspan | box |
+| tbox_scale_time | bbox, duration |
+| tbox_set | s, p, bbox |
+| tbox_shift_scale_time | bbox, shift, duration |
+| tbox_shift_scale_time_intl | bbox, shift, duration |
+| tbox_shift_scale_value | bbox |
+| tbox_shift_time | bbox, shift |
+| tbox_sortkey | bbox, size |
+| tbox_sortkey_intl | bbox, size |
+| tbox_time_tiles | bbox, duration, count |
+| tbox_tmax | bbox, result |
+| tbox_tmax_inc | bbox, result |
+| tbox_tmin | bbox, result |
+| tbox_tmin_inc | bbox, result |
+| tbox_to_bigintspan | bbox |
+| tbox_to_floatspan | bbox |
+| tbox_to_intspan | bbox |
+| tbox_to_tstzspan | bbox |
 | tbox_value_time_tile | duration |
-| tbox_value_time_tiles | box, count |
-| tbox_xmax | box, result |
-| tbox_xmax_inc | box, result |
-| tbox_xmin | box, result |
-| tbox_xmin_inc | box, result |
-| tboxbigint_xmax | box, result |
-| tboxbigint_xmin | box, result |
-| tboxfloat_xmax | box, result |
-| tboxfloat_xmin | box, result |
-| tboxint_xmax | box, result |
-| tboxint_xmin | box, result |
+| tbox_value_time_tiles | bbox, count |
+| tbox_xmax | bbox, result |
+| tbox_xmax_inc | bbox, result |
+| tbox_xmin | bbox, result |
+| tbox_xmin_inc | bbox, result |
+| tboxbigint_xmax | bbox, result |
+| tboxbigint_xmin | bbox, result |
+| tboxfloat_xmax | bbox, result |
+| tboxfloat_xmin | bbox, result |
+| tboxint_xmax | bbox, result |
+| tboxint_xmin | bbox, result |
 | tcbuffer_at_cbuffer | temp, cb |
 | tcbuffer_at_geom | temp, gs |
-| tcbuffer_at_stbox | temp, box |
+| tcbuffer_at_stbox | temp, bbox |
 | tcbuffer_convex_hull | temp |
 | tcbuffer_end_value | temp |
 | tcbuffer_expand | temp |
@@ -2923,7 +2929,7 @@ and `tools/objectgen.py`.  Do not edit.
 | tcbuffer_make | tpoint, tfloat |
 | tcbuffer_minus_cbuffer | temp, cb |
 | tcbuffer_minus_geom | temp, gs |
-| tcbuffer_minus_stbox | temp, box |
+| tcbuffer_minus_stbox | temp, bbox |
 | tcbuffer_points | temp |
 | tcbuffer_radius | temp |
 | tcbuffer_rotate | temp |
@@ -2944,14 +2950,14 @@ and `tools/objectgen.py`.  Do not edit.
 | tcbufferseq_from_base_tstzset | cb, s |
 | tcbufferseq_from_base_tstzspan | cb, s |
 | tcbufferseqset_from_base_tstzspanset | cb, ss |
-| tcellindex_at_stbox | temp, box |
+| tcellindex_at_stbox | temp, bbox |
 | tcellindex_cell_area | temp |
 | tcellindex_cell_to_boundary | temp |
 | tcellindex_cell_to_parent | temp |
 | tcellindex_cell_to_point | temp |
 | tcellindex_get_resolution | temp |
 | tcellindex_is_valid_cell | temp |
-| tcellindex_minus_stbox | temp, box |
+| tcellindex_minus_stbox | temp, bbox |
 | tcontains_cbuffer_tcbuffer | cb, temp |
 | tcontains_geo_tcbuffer | gs, temp |
 | tcontains_geo_tgeo | gs, temp |
@@ -3135,7 +3141,7 @@ and `tools/objectgen.py`.  Do not edit.
 | temporal_sequence_n | temp |
 | temporal_sequences | temp, count |
 | temporal_sequences_p | temp, count |
-| temporal_set_bbox | temp, box |
+| temporal_set_bbox | temp, bbox |
 | temporal_set_interp | temp |
 | temporal_set_tstzspan | temp, s |
 | temporal_shift_scale_time | temp, shift, duration |
@@ -3322,13 +3328,13 @@ and `tools/objectgen.py`.  Do not edit.
 | tfloat_wmax_transfn | interv |
 | tfloat_wmin_transfn | interv |
 | tfloat_wsum_transfn | interv |
-| tfloatbox_expand | box |
-| tfloatbox_scale_value | box |
-| tfloatbox_shift_scale_value | box |
-| tfloatbox_shift_value | box |
-| tfloatbox_time_tiles | box, duration, count |
-| tfloatbox_value_tiles | box, count |
-| tfloatbox_value_time_tiles | box, duration, count |
+| tfloatbox_expand | bbox |
+| tfloatbox_scale_value | bbox |
+| tfloatbox_shift_scale_value | bbox |
+| tfloatbox_shift_value | bbox |
+| tfloatbox_time_tiles | bbox, duration, count |
+| tfloatbox_value_tiles | bbox, count |
+| tfloatbox_value_time_tiles | bbox, duration, count |
 | tfloatinst_from_mfjson | mfjson |
 | tfloatinst_in | str |
 | tfloatseq_from_base_tstzset | s |
@@ -3351,7 +3357,7 @@ and `tools/objectgen.py`.  Do not edit.
 | tge_ttext_text | temp, txt |
 | tgeo_affine | temp |
 | tgeo_at_geom | temp, gs |
-| tgeo_at_stbox | temp, box |
+| tgeo_at_stbox | temp, bbox |
 | tgeo_at_value | temp, gs |
 | tgeo_centroid | temp |
 | tgeo_convex_hull | temp |
@@ -3366,12 +3372,12 @@ and `tools/objectgen.py`.  Do not edit.
 | tgeo_merge_query_stboxes | temp, query, count |
 | tgeo_merge_query_stboxes_intl | temp, query, count |
 | tgeo_minus_geom | temp, gs |
-| tgeo_minus_stbox | temp, box |
+| tgeo_minus_stbox | temp, bbox |
 | tgeo_minus_value | temp, gs |
 | tgeo_restrict_elevation | temp, s |
 | tgeo_restrict_elevation_intl | temp, s |
 | tgeo_restrict_geom | temp, gs |
-| tgeo_restrict_stbox | temp, box |
+| tgeo_restrict_stbox | temp, bbox |
 | tgeo_rotate | temp |
 | tgeo_rotate_geo | temp, origin |
 | tgeo_rotate_x | temp |
@@ -3432,8 +3438,8 @@ and `tools/objectgen.py`.  Do not edit.
 | tgeographyseqset_in | str |
 | tgeoinst_make | gs |
 | tgeoinst_restrict_geom | inst, gs |
-| tgeoinst_restrict_stbox | inst, box |
-| tgeoinst_set_stbox | inst, box |
+| tgeoinst_restrict_stbox | inst, bbox |
+| tgeoinst_set_stbox | inst, bbox |
 | tgeoinst_stboxes | inst |
 | tgeom_tgeog | temp |
 | tgeometry_from_mfjson | str |
@@ -3470,13 +3476,13 @@ and `tools/objectgen.py`.  Do not edit.
 | tgeoseq_from_base_tstzset | gs, s |
 | tgeoseq_from_base_tstzspan | gs, s |
 | tgeoseq_restrict_geom | seq, gs |
-| tgeoseq_restrict_stbox | seq, box |
+| tgeoseq_restrict_stbox | seq, bbox |
 | tgeoseq_split_each_n_stboxes | seq, count |
 | tgeoseq_split_n_stboxes | seq, count |
 | tgeoseq_stboxes | seq, count |
 | tgeoseqset_from_base_tstzspanset | gs, ss |
 | tgeoseqset_restrict_geom | ss, gs |
-| tgeoseqset_restrict_stbox | ss, box |
+| tgeoseqset_restrict_stbox | ss, bbox |
 | tgeoseqset_split_each_n_stboxes | ss, count |
 | tgeoseqset_split_n_stboxes | ss, count |
 | tgeoseqset_stboxes | ss, count |
@@ -3557,7 +3563,7 @@ and `tools/objectgen.py`.  Do not edit.
 | timestamptz_out | size_out |
 | timestamptz_part | units |
 | timestamptz_set_stbox | result |
-| timestamptz_set_tbox | box |
+| timestamptz_set_tbox | bbox |
 | timestamptz_shift | interv |
 | timestamptz_tprecision | duration |
 | timestamptz_trunc | units |
@@ -3607,7 +3613,7 @@ and `tools/objectgen.py`.  Do not edit.
 | tinstant_restrict_tstzspanset | inst, ss |
 | tinstant_restrict_value | inst |
 | tinstant_restrict_values | inst, set |
-| tinstant_set_bbox | inst, box |
+| tinstant_set_bbox | inst, bbox |
 | tinstant_set_tstzspan | inst, s |
 | tinstant_shift_time | inst, interv |
 | tinstant_spans | inst |
@@ -3647,13 +3653,13 @@ and `tools/objectgen.py`.  Do not edit.
 | tint_wmax_transfn | interv |
 | tint_wmin_transfn | interv |
 | tint_wsum_transfn | interv |
-| tintbox_expand | box |
-| tintbox_scale_value | box |
-| tintbox_shift_scale_value | box |
-| tintbox_shift_value | box |
-| tintbox_time_tiles | box, duration, count |
-| tintbox_value_tiles | box, count |
-| tintbox_value_time_tiles | box, duration, count |
+| tintbox_expand | bbox |
+| tintbox_scale_value | bbox |
+| tintbox_shift_scale_value | bbox |
+| tintbox_shift_value | bbox |
+| tintbox_time_tiles | bbox, duration, count |
+| tintbox_value_tiles | bbox, count |
+| tintbox_value_time_tiles | bbox, duration, count |
 | tintersects_cbuffer_tcbuffer | cb, temp |
 | tintersects_geo_tcbuffer | gs, temp |
 | tintersects_geo_tgeo | gs, temp |
@@ -3808,7 +3814,7 @@ and `tools/objectgen.py`.  Do not edit.
 | tnpoint_at_geom | temp, gs |
 | tnpoint_at_npoint | temp, np |
 | tnpoint_at_npointset | temp, s |
-| tnpoint_at_stbox | temp, box |
+| tnpoint_at_stbox | temp, bbox |
 | tnpoint_cumulative_length | temp |
 | tnpoint_end_value | temp |
 | tnpoint_from_base_temp | np, temp |
@@ -3818,7 +3824,7 @@ and `tools/objectgen.py`.  Do not edit.
 | tnpoint_minus_geom | temp, gs |
 | tnpoint_minus_npoint | temp, np |
 | tnpoint_minus_npointset | temp, s |
-| tnpoint_minus_stbox | temp, box |
+| tnpoint_minus_stbox | temp, bbox |
 | tnpoint_positions | temp, count |
 | tnpoint_route | temp |
 | tnpoint_routes | temp |
@@ -3841,7 +3847,7 @@ and `tools/objectgen.py`.  Do not edit.
 | tnumber_angular_difference | temp |
 | tnumber_at_span | temp, span |
 | tnumber_at_spanset | temp, ss |
-| tnumber_at_tbox | temp, box |
+| tnumber_at_tbox | temp, bbox |
 | tnumber_avg_value | temp |
 | tnumber_delta_value | temp |
 | tnumber_integral | temp |
@@ -3853,11 +3859,11 @@ and `tools/objectgen.py`.  Do not edit.
 | tnumber_merge_query_tboxes_intl | temp, query, count |
 | tnumber_minus_span | temp, span |
 | tnumber_minus_spanset | temp, ss |
-| tnumber_minus_tbox | temp, box |
+| tnumber_minus_tbox | temp, bbox |
 | tnumber_restrict_span | temp, span |
 | tnumber_restrict_spanset | temp, ss |
 | tnumber_set_span | temp, s |
-| tnumber_set_tbox | temp, box |
+| tnumber_set_tbox | temp, bbox |
 | tnumber_shift_scale_value | temp |
 | tnumber_split_each_n_tboxes | temp, count |
 | tnumber_split_each_n_tboxes_intl | temp, count |
@@ -3881,7 +3887,7 @@ and `tools/objectgen.py`.  Do not edit.
 | tnumberinst_distance | inst1, inst2 |
 | tnumberinst_restrict_span | inst, span |
 | tnumberinst_restrict_spanset | inst, ss |
-| tnumberinst_set_tbox | inst, box |
+| tnumberinst_set_tbox | inst, bbox |
 | tnumberinst_shift_value | inst |
 | tnumberinst_tboxes | inst |
 | tnumberinst_valuespans | inst |
@@ -3890,7 +3896,7 @@ and `tools/objectgen.py`.  Do not edit.
 | tnumberseq_avg_val | seq |
 | tnumberseq_delta_value | seq |
 | tnumberseq_integral | seq |
-| tnumberseq_set_tbox | seq, box |
+| tnumberseq_set_tbox | seq, bbox |
 | tnumberseq_shift_scale_value | seq |
 | tnumberseq_split_each_n_tboxes | seq, count |
 | tnumberseq_split_n_tboxes | seq, count |
@@ -3904,7 +3910,7 @@ and `tools/objectgen.py`.  Do not edit.
 | tnumberseqset_integral | ss |
 | tnumberseqset_restrict_span | ss, span |
 | tnumberseqset_restrict_spanset | ss, spanset |
-| tnumberseqset_set_tbox | ss, box |
+| tnumberseqset_set_tbox | ss, bbox |
 | tnumberseqset_shift_scale_value | ss |
 | tnumberseqset_split_each_n_tboxes | ss, count |
 | tnumberseqset_split_n_tboxes | ss, count |
@@ -3915,53 +3921,53 @@ and `tools/objectgen.py`.  Do not edit.
 | tor_tbool_bool | temp |
 | tor_tbool_tbool | temp1, temp2 |
 | touches_cbuffer_cbuffer | cb1, cb2 |
-| tpcbox_as_ewkb | box, size_out |
-| tpcbox_as_hexewkb | box, size_out |
-| tpcbox_as_hexwkb | box, size_out |
-| tpcbox_as_text | box, size_out |
-| tpcbox_as_wkb | box, size_out |
+| tpcbox_as_ewkb | bbox, size_out |
+| tpcbox_as_hexewkb | bbox, size_out |
+| tpcbox_as_hexwkb | bbox, size_out |
+| tpcbox_as_text | bbox, size_out |
+| tpcbox_as_wkb | bbox, size_out |
 | tpcbox_cmp | box1, box2 |
-| tpcbox_copy | box |
+| tpcbox_copy | bbox |
 | tpcbox_eq | box1, box2 |
 | tpcbox_from_hexwkb | hexwkb |
 | tpcbox_from_wkb | wkb |
 | tpcbox_ge | box1, box2 |
-| tpcbox_geodetic | box |
+| tpcbox_geodetic | bbox |
 | tpcbox_gt | box1, box2 |
-| tpcbox_hast | box |
-| tpcbox_hasx | box |
-| tpcbox_hasz | box |
+| tpcbox_hast | bbox |
+| tpcbox_hasx | bbox |
+| tpcbox_hasz | bbox |
 | tpcbox_in | str |
 | tpcbox_le | box1, box2 |
 | tpcbox_lt | box1, box2 |
 | tpcbox_ne | box1, box2 |
-| tpcbox_out | box, size_out |
-| tpcbox_pcid | box |
-| tpcbox_round | box |
-| tpcbox_sortkey | box, size |
-| tpcbox_srid | box |
-| tpcbox_tmax | box, result |
-| tpcbox_tmax_inc | box, result |
-| tpcbox_tmin | box, result |
-| tpcbox_tmin_inc | box, result |
-| tpcbox_to_stbox | box |
-| tpcbox_transform | box |
-| tpcbox_xmax | box, result |
-| tpcbox_xmin | box, result |
-| tpcbox_ymax | box, result |
-| tpcbox_ymin | box, result |
-| tpcbox_zmax | box, result |
-| tpcbox_zmin | box, result |
-| tpcpatch_at_tpcbox | temp, box |
-| tpcpatch_at_tpcbox_fine | temp, box |
+| tpcbox_out | bbox, size_out |
+| tpcbox_pcid | bbox |
+| tpcbox_round | bbox |
+| tpcbox_sortkey | bbox, size |
+| tpcbox_srid | bbox |
+| tpcbox_tmax | bbox, result |
+| tpcbox_tmax_inc | bbox, result |
+| tpcbox_tmin | bbox, result |
+| tpcbox_tmin_inc | bbox, result |
+| tpcbox_to_stbox | bbox |
+| tpcbox_transform | bbox |
+| tpcbox_xmax | bbox, result |
+| tpcbox_xmin | bbox, result |
+| tpcbox_ymax | bbox, result |
+| tpcbox_ymin | bbox, result |
+| tpcbox_zmax | bbox, result |
+| tpcbox_zmin | bbox, result |
+| tpcpatch_at_tpcbox | temp, bbox |
+| tpcpatch_at_tpcbox_fine | temp, bbox |
 | tpcpatch_at_value | temp, pa |
 | tpcpatch_end_npoints | temp |
 | tpcpatch_end_value | temp |
 | tpcpatch_from_base_temp | pa, temp |
 | tpcpatch_from_mfjson | mfjson |
 | tpcpatch_in | str |
-| tpcpatch_minus_tpcbox | temp, box |
-| tpcpatch_minus_tpcbox_fine | temp, box |
+| tpcpatch_minus_tpcbox | temp, bbox |
+| tpcpatch_minus_tpcbox_fine | temp, bbox |
 | tpcpatch_minus_value | temp, pa |
 | tpcpatch_npoints | temp |
 | tpcpatch_pcid | temp |
@@ -3982,7 +3988,7 @@ and `tools/objectgen.py`.  Do not edit.
 | tpcpatchseq_in | str |
 | tpcpatchseqset_from_base_tstzspanset | pa, ss |
 | tpcpatchseqset_in | str |
-| tpcpoint_at_tpcbox | temp, box |
+| tpcpoint_at_tpcbox | temp, bbox |
 | tpcpoint_at_value | temp, pt |
 | tpcpoint_end_value | temp |
 | tpcpoint_from_base_temp | pt, temp |
@@ -3992,7 +3998,7 @@ and `tools/objectgen.py`.  Do not edit.
 | tpcpoint_get_y | temp |
 | tpcpoint_get_z | temp |
 | tpcpoint_in | str |
-| tpcpoint_minus_tpcbox | temp, box |
+| tpcpoint_minus_tpcbox | temp, bbox |
 | tpcpoint_minus_value | temp, pt |
 | tpcpoint_pcid | temp |
 | tpcpoint_start_value | temp |
@@ -4073,7 +4079,7 @@ and `tools/objectgen.py`.  Do not edit.
 | tpose_at_elevation | temp, s |
 | tpose_at_geom | temp, gs |
 | tpose_at_pose | temp, pose |
-| tpose_at_stbox | temp, box |
+| tpose_at_stbox | temp, bbox |
 | tpose_compose_pose | body, frame |
 | tpose_compose_tpose | body, frame |
 | tpose_end_value | temp |
@@ -4087,7 +4093,7 @@ and `tools/objectgen.py`.  Do not edit.
 | tpose_minus_elevation | temp, s |
 | tpose_minus_geom | temp, gs |
 | tpose_minus_pose | temp, pose |
-| tpose_minus_stbox | temp, box |
+| tpose_minus_stbox | temp, bbox |
 | tpose_pitch | temp |
 | tpose_points | temp |
 | tpose_roll | temp |
@@ -4109,14 +4115,14 @@ and `tools/objectgen.py`.  Do not edit.
 | tpose_values | temp, count |
 | tpose_yaw | temp |
 | tposechain_as_geopose | temp, size_out |
-| tposechain_at_stbox | temp, box |
+| tposechain_at_stbox | temp, bbox |
 | tposechain_at_value | temp, pc |
 | tposechain_end_value | temp |
 | tposechain_from_base_temp | pc, temp |
 | tposechain_from_geopose | json |
 | tposechain_from_mfjson | mfjson |
 | tposechain_in | str |
-| tposechain_minus_stbox | temp, box |
+| tposechain_minus_stbox | temp, bbox |
 | tposechain_minus_value | temp, pc |
 | tposechain_num_poses | temp |
 | tposechain_rotate | temp |
@@ -4173,7 +4179,7 @@ and `tools/objectgen.py`.  Do not edit.
 | trgeometry_as_tsequence | temp |
 | trgeometry_as_tsequenceset | temp |
 | trgeometry_at_geom | temp, gs |
-| trgeometry_at_stbox | temp, box |
+| trgeometry_at_stbox | temp, bbox |
 | trgeometry_at_value | temp, pose |
 | trgeometry_body_point_trajectory | temp, gs |
 | trgeometry_centroid | temp |
@@ -4189,7 +4195,7 @@ and `tools/objectgen.py`.  Do not edit.
 | trgeometry_merge_n_stboxes | temp, count |
 | trgeometry_merge_query_stboxes | temp, query, count |
 | trgeometry_minus_geom | temp, gs |
-| trgeometry_minus_stbox | temp, box |
+| trgeometry_minus_stbox | temp, bbox |
 | trgeometry_minus_value | temp, pose |
 | trgeometry_out | temp, size_out |
 | trgeometry_pitch | temp |
@@ -4292,7 +4298,7 @@ and `tools/objectgen.py`.  Do not edit.
 | tsequence_restrict_tstzspanset | seq, ss |
 | tsequence_segments | seq, count |
 | tsequence_seqs | seq, count |
-| tsequence_set_bbox | seq, box |
+| tsequence_set_bbox | seq, bbox |
 | tsequence_set_interp | seq |
 | tsequence_set_tstzspan | seq, s |
 | tsequence_shift_scale_time | seq, shift, duration |
@@ -4357,7 +4363,7 @@ and `tools/objectgen.py`.  Do not edit.
 | tsequenceset_restrict_values | ss, s |
 | tsequenceset_segments | ss, count |
 | tsequenceset_sequences_p | ss |
-| tsequenceset_set_bbox | ss, box |
+| tsequenceset_set_bbox | ss, bbox |
 | tsequenceset_set_interp | ss |
 | tsequenceset_set_tstzspan | ss, s |
 | tsequenceset_shift_scale_time | ss, start, duration |
@@ -4390,15 +4396,15 @@ and `tools/objectgen.py`.  Do not edit.
 | tspatialinst_set_srid | inst |
 | tspatialinst_srid | inst |
 | tspatialseq_set_srid | seq |
-| tspatialseq_set_stbox | seq, box |
+| tspatialseq_set_stbox | seq, bbox |
 | tspatialseqset_set_srid | ss |
-| tspatialseqset_set_stbox | ss, box |
+| tspatialseqset_set_stbox | ss, bbox |
 | tstzset_end_value | s |
 | tstzset_in | str |
 | tstzset_make | values |
 | tstzset_scale | s, duration |
 | tstzset_set_stbox | s, result |
-| tstzset_set_tbox | s, box |
+| tstzset_set_tbox | s, bbox |
 | tstzset_shift | s, shift |
 | tstzset_shift_scale | s, shift, duration |
 | tstzset_shift_scale_intl | s, shift, duration |
@@ -4417,7 +4423,7 @@ and `tools/objectgen.py`.  Do not edit.
 | tstzspan_scale | s, duration |
 | tstzspan_set_datespan | s1, s2 |
 | tstzspan_set_stbox | s, result |
-| tstzspan_set_tbox | s, box |
+| tstzspan_set_tbox | s, bbox |
 | tstzspan_shift | s, shift |
 | tstzspan_shift_scale | s, shift, duration |
 | tstzspan_shift_scale_intl | s, shift, duration |

@@ -80,8 +80,8 @@ namespace MEOS.NET.Types
         public SpanSet? Minus(IntSpanSet ss)
             => MEOSFactory.WrapSpanSet(Meos.MinusSpanSpanset(this.Ptr, ss.Ptr));
 
-        public int Nad(TBox box)
-            => Meos.NadIntspanTbox(this.Ptr, box.Ptr);
+        public int Nad(TBox bbox)
+            => Meos.NadIntspanTbox(this.Ptr, bbox.Ptr);
 
         public bool Overlaps(IntSpan s2)
             => Meos.OverlapsSpanSpan(this.Ptr, s2.Ptr);
@@ -107,12 +107,6 @@ namespace MEOS.NET.Types
         public bool Overright(IntSpanSet ss)
             => Meos.OverrightSpanSpanset(this.Ptr, ss.Ptr);
 
-        public bool Radjacent(int i)
-            => Meos.AdjacentIntSpan(i, this.Ptr);
-
-        public bool Rcontained(int i)
-            => Meos.ContainedIntSpan(i, this.Ptr);
-
         public bool Right(int i)
             => Meos.RightSpanInt(this.Ptr, i);
 
@@ -121,27 +115,6 @@ namespace MEOS.NET.Types
 
         public bool Right(IntSpanSet ss)
             => Meos.RightSpanSpanset(this.Ptr, ss.Ptr);
-
-        public Span? Rintersection(int i)
-            => MEOSFactory.WrapSpan(Meos.IntersectionIntSpan(i, this.Ptr));
-
-        public bool Rleft(int i)
-            => Meos.LeftIntSpan(i, this.Ptr);
-
-        public SpanSet? Rminus(int i)
-            => MEOSFactory.WrapSpanSet(Meos.MinusIntSpan(i, this.Ptr));
-
-        public bool Roverleft(int i)
-            => Meos.OverleftIntSpan(i, this.Ptr);
-
-        public bool Roverright(int i)
-            => Meos.OverrightIntSpan(i, this.Ptr);
-
-        public bool Rright(int i)
-            => Meos.RightIntSpan(i, this.Ptr);
-
-        public SpanSet? Runion(int i)
-            => MEOSFactory.WrapSpanSet(Meos.UnionIntSpan(i, this.Ptr));
 
         public Span? Scale(int width)
             => MEOSFactory.WrapSpan(Meos.IntspanScale(this.Ptr, width));
@@ -184,6 +157,9 @@ namespace MEOS.NET.Types
 
         public static Span? Make(int lower, int upper, bool lower_inc, bool upper_inc)
             => MEOSFactory.WrapSpan(Meos.IntspanMake(lower, upper, lower_inc, upper_inc));
+
+        public static SpanSet? Minus(int i, Span s)
+            => MEOSFactory.WrapSpanSet(Meos.MinusIntSpan(i, s.Ptr));
 
         public static bool Overleft(int i, Span s)
             => Meos.OverleftIntSpan(i, s.Ptr);

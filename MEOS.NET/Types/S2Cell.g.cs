@@ -28,13 +28,7 @@ namespace MEOS.NET.Types
         public override string ToString()
             => this.AsText();
 
-        public string AsHexWKB(byte variant)
-            => Meos.S2cellAsHexwkb(this.value, variant);
-
-        public string AsText()
-            => Meos.S2cellOut(this.value);
-
-        public byte[]? AsWKB(byte variant)
+        public byte[]? AsBinary(byte variant)
         {
             IntPtr _size_out = Marshal.AllocHGlobal(sizeof(long));
             try
@@ -54,6 +48,12 @@ namespace MEOS.NET.Types
                 Marshal.FreeHGlobal(_size_out);
             }
         }
+
+        public string AsHexWKB(byte variant)
+            => Meos.S2cellAsHexwkb(this.value, variant);
+
+        public string AsText()
+            => Meos.S2cellOut(this.value);
 
         public double CellArea()
             => Meos.S2cellCellArea(this.value);
@@ -151,13 +151,7 @@ namespace MEOS.NET.Types
         public STBox? TstzspanToStbox(Span s)
             => MEOSFactory.WrapSTBox(Meos.S2cellTstzspanToStbox(this.value, s.Ptr));
 
-        public static S2Cell FromHexWKB(string hexwkb)
-            => new S2Cell(Meos.S2cellFromHexwkb(hexwkb));
-
-        public static S2Cell FromText(string str)
-            => new S2Cell(Meos.S2cellIn(str));
-
-        public static S2Cell FromWKB(byte[] wkb)
+        public static S2Cell FromBinary(byte[] wkb)
         {
             GCHandle _wkb = GCHandle.Alloc(wkb, GCHandleType.Pinned);
             try
@@ -169,6 +163,12 @@ namespace MEOS.NET.Types
                 _wkb.Free();
             }
         }
+
+        public static S2Cell FromHexWKB(string hexwkb)
+            => new S2Cell(Meos.S2cellFromHexwkb(hexwkb));
+
+        public static S2Cell FromText(string str)
+            => new S2Cell(Meos.S2cellIn(str));
 
         public static S2Cell PointToCell(double longitude, double latitude, uint level)
             => new S2Cell(Meos.S2cellPointToCell(longitude, latitude, level));

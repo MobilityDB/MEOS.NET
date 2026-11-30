@@ -33,8 +33,8 @@ namespace MEOS.NET.Functions
         public static uint MeosRandomBinomial20Half(IntPtr rng)
             => SafeExecution<uint>(() => Native.MeosRandomBinomial20Half(rng));
 
-        public static bool BasetypeIn(string str, int type, bool end, IntPtr result)
-            => SafeExecution<bool>(() => Native.BasetypeIn(str, type, end, result));
+        public static bool BasetypeIn(string str, int basetype, bool end, IntPtr result)
+            => SafeExecution<bool>(() => Native.BasetypeIn(str, basetype, end, result));
 
         public static ulong DatumCeil(ulong d)
             => SafeExecution<ulong>(() => Native.DatumCeil(d));
@@ -231,8 +231,8 @@ namespace MEOS.NET.Functions
         public static IntPtr SpansetCompact(IntPtr ss)
             => SafeExecution<IntPtr>(() => Native.SpansetCompact(ss));
 
-        public static IntPtr TboxExpandValue(IntPtr box, ulong value, int basetyp)
-            => SafeExecution<IntPtr>(() => Native.TboxExpandValue(box, value, basetyp));
+        public static IntPtr TboxExpandValue(IntPtr bbox, ulong value, int basetyp)
+            => SafeExecution<IntPtr>(() => Native.TboxExpandValue(bbox, value, basetyp));
 
         public static IntPtr TextcatTextsetTextCommon(IntPtr s, IntPtr txt, bool invert)
             => SafeExecution<IntPtr>(() => Native.TextcatTextsetTextCommon(s, txt, invert));
@@ -375,20 +375,20 @@ namespace MEOS.NET.Functions
         public static bool EnsureIndexOp(int bboxtype, int op)
             => SafeExecution<bool>(() => Native.EnsureIndexOp(bboxtype, op));
 
-        public static bool IndexOpIsValid(int bboxtype, int op, IntPtr box, IntPtr query)
-            => SafeExecution<bool>(() => Native.IndexOpIsValid(bboxtype, op, box, query));
+        public static bool IndexOpIsValid(int bboxtype, int op, IntPtr bbox, IntPtr query)
+            => SafeExecution<bool>(() => Native.IndexOpIsValid(bboxtype, op, bbox, query));
 
-        public static bool IndexOpApply(int bboxtype, int op, IntPtr box, IntPtr query)
-            => SafeExecution<bool>(() => Native.IndexOpApply(bboxtype, op, box, query));
+        public static bool IndexOpApply(int bboxtype, int op, IntPtr bbox, IntPtr query)
+            => SafeExecution<bool>(() => Native.IndexOpApply(bboxtype, op, bbox, query));
 
-        public static void IndexQueryProject(int bboxtype, IntPtr query, IntPtr box, IntPtr result)
-            => SafeExecution(() => Native.IndexQueryProject(bboxtype, query, box, result));
+        public static void IndexQueryProject(int bboxtype, IntPtr query, IntPtr bbox, IntPtr result)
+            => SafeExecution(() => Native.IndexQueryProject(bboxtype, query, bbox, result));
 
-        public static bool IndexDistanceIsValid(int bboxtype, IntPtr box, IntPtr query)
-            => SafeExecution<bool>(() => Native.IndexDistanceIsValid(bboxtype, box, query));
+        public static bool IndexDistanceIsValid(int bboxtype, IntPtr bbox, IntPtr query)
+            => SafeExecution<bool>(() => Native.IndexDistanceIsValid(bboxtype, bbox, query));
 
-        public static double IndexDistanceApply(int bboxtype, IntPtr box, IntPtr query)
-            => SafeExecution<double>(() => Native.IndexDistanceApply(bboxtype, box, query));
+        public static double IndexDistanceApply(int bboxtype, IntPtr bbox, IntPtr query)
+            => SafeExecution<double>(() => Native.IndexDistanceApply(bboxtype, bbox, query));
 
         public static bool EnsureIndexResult(IntPtr result)
             => SafeExecution<bool>(() => Native.EnsureIndexResult(result));
@@ -535,41 +535,41 @@ namespace MEOS.NET.Functions
         public static IntPtr NumberTimestamptzToTbox(ulong d, int basetype, long t)
             => SafeExecution<IntPtr>(() => Native.NumberTimestamptzToTbox(d, basetype, t));
 
-        public static void TboxSet(IntPtr s, IntPtr p, IntPtr box)
-            => SafeExecution(() => Native.TboxSet(s, p, box));
+        public static void TboxSet(IntPtr s, IntPtr p, IntPtr bbox)
+            => SafeExecution(() => Native.TboxSet(s, p, bbox));
 
-        public static void FloatSetTbox(double d, IntPtr box)
-            => SafeExecution(() => Native.FloatSetTbox(d, box));
+        public static void FloatSetTbox(double d, IntPtr bbox)
+            => SafeExecution(() => Native.FloatSetTbox(d, bbox));
 
-        public static void IntSetTbox(int i, IntPtr box)
-            => SafeExecution(() => Native.IntSetTbox(i, box));
+        public static void IntSetTbox(int i, IntPtr bbox)
+            => SafeExecution(() => Native.IntSetTbox(i, bbox));
 
-        public static void NumberSetTbox(ulong d, int basetype, IntPtr box)
-            => SafeExecution(() => Native.NumberSetTbox(d, basetype, box));
+        public static void NumberSetTbox(ulong d, int basetype, IntPtr bbox)
+            => SafeExecution(() => Native.NumberSetTbox(d, basetype, bbox));
 
         public static IntPtr NumberTbox(ulong value, int basetype)
             => SafeExecution<IntPtr>(() => Native.NumberTbox(value, basetype));
 
-        public static void NumsetSetTbox(IntPtr s, IntPtr box)
-            => SafeExecution(() => Native.NumsetSetTbox(s, box));
+        public static void NumsetSetTbox(IntPtr s, IntPtr bbox)
+            => SafeExecution(() => Native.NumsetSetTbox(s, bbox));
 
-        public static void NumspanSetTbox(IntPtr span, IntPtr box)
-            => SafeExecution(() => Native.NumspanSetTbox(span, box));
+        public static void NumspanSetTbox(IntPtr span, IntPtr bbox)
+            => SafeExecution(() => Native.NumspanSetTbox(span, bbox));
 
-        public static void TimestamptzSetTbox(long t, IntPtr box)
-            => SafeExecution(() => Native.TimestamptzSetTbox(t, box));
+        public static void TimestamptzSetTbox(long t, IntPtr bbox)
+            => SafeExecution(() => Native.TimestamptzSetTbox(t, bbox));
 
-        public static void TstzsetSetTbox(IntPtr s, IntPtr box)
-            => SafeExecution(() => Native.TstzsetSetTbox(s, box));
+        public static void TstzsetSetTbox(IntPtr s, IntPtr bbox)
+            => SafeExecution(() => Native.TstzsetSetTbox(s, bbox));
 
-        public static void TstzspanSetTbox(IntPtr s, IntPtr box)
-            => SafeExecution(() => Native.TstzspanSetTbox(s, box));
+        public static void TstzspanSetTbox(IntPtr s, IntPtr bbox)
+            => SafeExecution(() => Native.TstzspanSetTbox(s, bbox));
 
-        public static IntPtr TboxShiftScaleTimeIntl(IntPtr box, IntPtr shift, IntPtr duration)
-            => SafeExecution<IntPtr>(() => Native.TboxShiftScaleTimeIntl(box, shift, duration));
+        public static IntPtr TboxShiftScaleTimeIntl(IntPtr bbox, IntPtr shift, IntPtr duration)
+            => SafeExecution<IntPtr>(() => Native.TboxShiftScaleTimeIntl(bbox, shift, duration));
 
-        public static IntPtr TboxShiftScaleValue(IntPtr box, ulong shift, ulong width, bool hasshift, bool haswidth)
-            => SafeExecution<IntPtr>(() => Native.TboxShiftScaleValue(box, shift, width, hasshift, haswidth));
+        public static IntPtr TboxShiftScaleValue(IntPtr bbox, ulong shift, ulong width, bool hasshift, bool haswidth)
+            => SafeExecution<IntPtr>(() => Native.TboxShiftScaleValue(bbox, shift, width, hasshift, haswidth));
 
         public static void TboxExpand(IntPtr box1, IntPtr box2)
             => SafeExecution(() => Native.TboxExpand(box1, box2));
@@ -616,8 +616,8 @@ namespace MEOS.NET.Functions
         public static bool InterTboxTbox(IntPtr box1, IntPtr box2, IntPtr result)
             => SafeExecution<bool>(() => Native.InterTboxTbox(box1, box2, result));
 
-        public static IntPtr TboxSortkeyIntl(IntPtr box, IntPtr size)
-            => SafeExecution<IntPtr>(() => Native.TboxSortkeyIntl(box, size));
+        public static IntPtr TboxSortkeyIntl(IntPtr bbox, IntPtr size)
+            => SafeExecution<IntPtr>(() => Native.TboxSortkeyIntl(bbox, size));
 
         public static IntPtr TboolinstFromMfjson(IntPtr mfjson)
             => SafeExecution<IntPtr>(() => Native.TboolinstFromMfjson(mfjson));
@@ -862,17 +862,17 @@ namespace MEOS.NET.Functions
         public static void TinstantSetTstzspan(IntPtr inst, IntPtr s)
             => SafeExecution(() => Native.TinstantSetTstzspan(inst, s));
 
-        public static void TnumberSetTbox(IntPtr temp, IntPtr box)
-            => SafeExecution(() => Native.TnumberSetTbox(temp, box));
+        public static void TnumberSetTbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution(() => Native.TnumberSetTbox(temp, bbox));
 
-        public static void TnumberinstSetTbox(IntPtr inst, IntPtr box)
-            => SafeExecution(() => Native.TnumberinstSetTbox(inst, box));
+        public static void TnumberinstSetTbox(IntPtr inst, IntPtr bbox)
+            => SafeExecution(() => Native.TnumberinstSetTbox(inst, bbox));
 
-        public static void TnumberseqSetTbox(IntPtr seq, IntPtr box)
-            => SafeExecution(() => Native.TnumberseqSetTbox(seq, box));
+        public static void TnumberseqSetTbox(IntPtr seq, IntPtr bbox)
+            => SafeExecution(() => Native.TnumberseqSetTbox(seq, bbox));
 
-        public static void TnumberseqsetSetTbox(IntPtr ss, IntPtr box)
-            => SafeExecution(() => Native.TnumberseqsetSetTbox(ss, box));
+        public static void TnumberseqsetSetTbox(IntPtr ss, IntPtr bbox)
+            => SafeExecution(() => Native.TnumberseqsetSetTbox(ss, bbox));
 
         public static void TsequenceSetTstzspan(IntPtr seq, IntPtr s)
             => SafeExecution(() => Native.TsequenceSetTstzspan(seq, s));
@@ -1297,8 +1297,8 @@ namespace MEOS.NET.Functions
             finally { Marshal.FreeHGlobal(_cnt); }
         }
 
-        public static void TemporalSetBbox(IntPtr temp, IntPtr box)
-            => SafeExecution(() => Native.TemporalSetBbox(temp, box));
+        public static void TemporalSetBbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution(() => Native.TemporalSetBbox(temp, bbox));
 
         public static IntPtr TemporalStartInst(IntPtr temp)
             => SafeExecution<IntPtr>(() => Native.TemporalStartInst(temp));
@@ -1360,8 +1360,8 @@ namespace MEOS.NET.Functions
             finally { Marshal.FreeHGlobal(_cnt); }
         }
 
-        public static void TinstantSetBbox(IntPtr inst, IntPtr box)
-            => SafeExecution(() => Native.TinstantSetBbox(inst, box));
+        public static void TinstantSetBbox(IntPtr inst, IntPtr bbox)
+            => SafeExecution(() => Native.TinstantSetBbox(inst, bbox));
 
         public static IntPtr TinstantTime(IntPtr inst)
             => SafeExecution<IntPtr>(() => Native.TinstantTime(inst));
@@ -1711,8 +1711,8 @@ namespace MEOS.NET.Functions
         public static IntPtr TsequenceShiftScaleTime(IntPtr seq, IntPtr shift, IntPtr duration)
             => SafeExecution<IntPtr>(() => Native.TsequenceShiftScaleTime(seq, shift, duration));
 
-        public static IntPtr TsequenceSubseq(IntPtr seq, int from, int to, bool lower_inc, bool upper_inc)
-            => SafeExecution<IntPtr>(() => Native.TsequenceSubseq(seq, from, to, lower_inc, upper_inc));
+        public static IntPtr TsequenceSubseq(IntPtr seq, int origin, int to, bool lower_inc, bool upper_inc)
+            => SafeExecution<IntPtr>(() => Native.TsequenceSubseq(seq, origin, to, lower_inc, upper_inc));
 
         public static IntPtr TsequenceAsTinstant(IntPtr seq)
             => SafeExecution<IntPtr>(() => Native.TsequenceAsTinstant(seq));
@@ -1813,14 +1813,14 @@ namespace MEOS.NET.Functions
         public static void TsequenceExpandBbox(IntPtr seq, IntPtr inst)
             => SafeExecution(() => Native.TsequenceExpandBbox(seq, inst));
 
-        public static void TsequenceSetBbox(IntPtr seq, IntPtr box)
-            => SafeExecution(() => Native.TsequenceSetBbox(seq, box));
+        public static void TsequenceSetBbox(IntPtr seq, IntPtr bbox)
+            => SafeExecution(() => Native.TsequenceSetBbox(seq, bbox));
 
         public static void TsequencesetExpandBbox(IntPtr ss, IntPtr seq)
             => SafeExecution(() => Native.TsequencesetExpandBbox(ss, seq));
 
-        public static void TsequencesetSetBbox(IntPtr ss, IntPtr box)
-            => SafeExecution(() => Native.TsequencesetSetBbox(ss, box));
+        public static void TsequencesetSetBbox(IntPtr ss, IntPtr bbox)
+            => SafeExecution(() => Native.TsequencesetSetBbox(ss, bbox));
 
         public static IntPtr TcontseqAfterTimestamptz(IntPtr seq, long t, bool strict)
             => SafeExecution<IntPtr>(() => Native.TcontseqAfterTimestamptz(seq, t, strict));
@@ -2107,11 +2107,11 @@ namespace MEOS.NET.Functions
         public static ulong NadTnumberNumber(IntPtr temp, ulong value)
             => SafeExecution<ulong>(() => Native.NadTnumberNumber(temp, value));
 
-        public static ulong NadTnumberTbox(IntPtr temp, IntPtr box)
-            => SafeExecution<ulong>(() => Native.NadTnumberTbox(temp, box));
+        public static ulong NadTnumberTbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<ulong>(() => Native.NadTnumberTbox(temp, bbox));
 
-        public static ulong NadNumspanTbox(IntPtr s, IntPtr box)
-            => SafeExecution<ulong>(() => Native.NadNumspanTbox(s, box));
+        public static ulong NadNumspanTbox(IntPtr s, IntPtr bbox)
+            => SafeExecution<ulong>(() => Native.NadNumspanTbox(s, bbox));
 
         public static ulong NadTnumberNumspan(IntPtr temp, IntPtr s)
             => SafeExecution<ulong>(() => Native.NadTnumberNumspan(temp, s));
@@ -2152,11 +2152,11 @@ namespace MEOS.NET.Functions
         public static void SkiplistFree(IntPtr list)
             => SafeExecution(() => Native.SkiplistFree(list));
 
-        public static void SkiplistSplice(IntPtr list, IntPtr keys, IntPtr values, int count, IntPtr func, bool crossings, int sktype)
-            => SafeExecution(() => Native.SkiplistSplice(list, keys, values, count, func, crossings, sktype));
+        public static void SkiplistSplice(IntPtr list, IntPtr keys, IntPtr values, int count, IntPtr aggfunc, bool crossings, int sktype)
+            => SafeExecution(() => Native.SkiplistSplice(list, keys, values, count, aggfunc, crossings, sktype));
 
-        public static void TemporalSkiplistSplice(IntPtr list, IntPtr values, int count, IntPtr func, bool crossings)
-            => SafeExecution(() => Native.TemporalSkiplistSplice(list, values, count, func, crossings));
+        public static void TemporalSkiplistSplice(IntPtr list, IntPtr values, int count, IntPtr aggfunc, bool crossings)
+            => SafeExecution(() => Native.TemporalSkiplistSplice(list, values, count, aggfunc, crossings));
 
         public static IntPtr SkiplistValues(IntPtr list)
             => SafeExecution<IntPtr>(() => Native.SkiplistValues(list));
@@ -2266,12 +2266,12 @@ namespace MEOS.NET.Functions
         public static IntPtr TboxValueTimeTile(ulong value, long t, ulong vsize, IntPtr duration, ulong vorigin, long torigin, int basetype, int spantype)
             => SafeExecution<IntPtr>(() => Native.TboxValueTimeTile(value, t, vsize, duration, vorigin, torigin, basetype, spantype));
 
-        public static IntPtr[] TboxValueTimeTiles(IntPtr box, ulong vsize, IntPtr duration, ulong vorigin, long torigin, bool border_inc)
+        public static IntPtr[] TboxValueTimeTiles(IntPtr bbox, ulong vsize, IntPtr duration, ulong vorigin, long torigin, bool border_inc)
         {
             IntPtr _cnt = Marshal.AllocHGlobal(sizeof(int));
             try
             {
-                IntPtr _p = SafeExecution<IntPtr>(() => Native.TboxValueTimeTiles(box, vsize, duration, vorigin, torigin, border_inc, _cnt));
+                IntPtr _p = SafeExecution<IntPtr>(() => Native.TboxValueTimeTiles(bbox, vsize, duration, vorigin, torigin, border_inc, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
                 IntPtr[] _out = new IntPtr[_n];
                 for (int _i = 0; _i < _n; _i++)
