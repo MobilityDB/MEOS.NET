@@ -3272,11 +3272,13 @@ namespace {EXCEPTION_NAMESPACE}
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("idl", metavar="meos-idl.json", help="path to the MEOS-API catalog")
+    ap.add_argument("idl", metavar="meos-idl.json", nargs="?", default=str(codegen.CATALOG),
+                    help="path to the MEOS-API catalog (default: tools/meos-idl.json, #CATALOG of codegen.py)")
     ap.add_argument("--report", action="store_true",
                     help="print what each class deferred and why")
     args = ap.parse_args()
 
+    codegen.require_catalog(args.idl)
     idl = json.loads(Path(args.idl).read_bytes().decode())
     codegen.configure(idl)
     # Populate codegen.SIGNATURES: the object layer calls the wrappers codegen.py

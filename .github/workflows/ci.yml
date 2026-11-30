@@ -41,11 +41,15 @@ jobs:
         env:
           LD_LIBRARY_PATH: ${{ steps.provision.outputs.libmeos-prefix }}/lib
 
+      - name: Stage the catalog
+        # Where tools/refresh.conf's CATALOG_DEST stages it, which both generators read
+        run: cp "${{ steps.provision.outputs.catalog-path }}" tools/meos-idl.json
+
       - name: Regenerate bindings
-        run: python3 tools/codegen.py "${{ steps.provision.outputs.catalog-path }}"
+        run: python3 tools/codegen.py
 
       - name: Regenerate the object layer
-        run: python3 tools/objectgen.py "${{ steps.provision.outputs.catalog-path }}" --report
+        run: python3 tools/objectgen.py --report
 
       - name: Report binding drift
         run: git --no-pager diff --stat -- MEOS.NET/Functions MEOS.NET/Types || true
