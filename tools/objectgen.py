@@ -1006,19 +1006,18 @@ class Generator:
         value through the owner (#MEOSObject.Dispose)."""
         return entry["function"] == self.class_release(cls)
 
-    def borrows(self, ret_type: str) -> bool:
-        """Whether a value of the class answered reads the values it was made
-        from until it is released: a cursor, which the catalog states is
-        released by closing it (`release` rtree_nn_cursor_close), keeps the tree
-        it walks (`rtree_nn_cursor_open` stores its `rtree`), so its owner holds
-        the tree's until it closes. The catalog states no parameter a result
-        keeps, so this is read from the releaser the catalog names."""
-        cls = ret_type.rstrip("?")
-        for owner in [cls] + self.m.ancestors(cls):
-            release = self.m.release_of(owner)
-            if release not in (None, "free"):
-                return release.endswith("_close")
-        return False
+    def borrowed_args(self, f: dict, static: bool, at: int) -> list[str]:
+        """The arguments the answer reads until it is released, as the catalog
+        states them (`params[].ownership` "borrowed", the `@borrowed` tag of a
+        @param entry): `rtree_nn_cursor_open` stores its `rtree` in the cursor,
+        so the cursor's owner holds the tree's until it closes
+        (#MEOSObject.Keeping). `this` for the receiver, else the parameter."""
+        out = []
+        for i, p in enumerate(f.get("params") or []):
+            if p.get("ownership") == "borrowed":
+                out.append("this" if not static and i == at
+                           else ident(codegen.csharp_param_name(p["name"])))
+        return out
 
     # The parameter roles the catalog states (`params[].ownership`, MEOS-API's
     # parser/ownership.py): an argument the call frees (`freed`), or one the
@@ -1346,11 +1345,11 @@ class Generator:
         outs = [(name, size, reader.format(scratch(name)))
                 for name, (_t, size, reader) in result_outs]
         body = ret_expr.replace("$", call)
-        if self.borrows(ret_type) and held and not result_outs:
-            # A value its class closes rather than frees (a cursor, #borrows)
-            # reads the values it was opened on until it is closed, so its
-            # owner holds theirs until then.
-            body = f"MEOSObject.Keeping({body}, [{', '.join(held)}])"
+        kept = self.borrowed_args(f, static, at)
+        if kept and not result_outs:
+            # The answer reads these arguments until it is released
+            # (#borrowed_args), so its owner holds theirs until then.
+            body = f"MEOSObject.Keeping({body}, [{', '.join(kept)}])"
         if result_outs and not answers_existence:
             # The call is made once and its own answer read beside the values it
             # wrote, so the template carries the two halves apart.
