@@ -12,65 +12,135 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class S2CellSet : SpatialSet
     {
-        internal S2CellSet(IntPtr ptr) : base(ptr) { }
+        internal S2CellSet(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
 
         /// <summary>The text MEOS writes this value as.</summary>
         public override string ToString()
             => this.AsText(15);
 
         public int AlwaysEq(TS2Cell temp)
-            => Meos.AlwaysEqS2cellsetTs2cell(this.Ptr, temp.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AlwaysEqS2cellsetTs2cell(this.Ptr, temp.Ptr);
+        }
 
         public Set? CompactCells()
-            => MEOSFactory.WrapSet(Meos.S2cellsetCompactCells(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSet(Meos.S2cellsetCompactCells(this.Ptr));
+        }
 
         public bool Contained(S2CellSet s2)
-            => Meos.ContainedSetSet(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.ContainedSetSet(this.Ptr, s2.Ptr);
+        }
 
         public bool Contains(S2Cell cell)
-            => Meos.ContainsSetS2cell(this.Ptr, cell.value);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.ContainsSetS2cell(this.Ptr, cell.value);
+        }
 
         public bool Contains(S2CellSet s2)
-            => Meos.ContainsSetSet(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.ContainsSetSet(this.Ptr, s2.Ptr);
+        }
 
         public Set? CoverCells(int resolution)
-            => MEOSFactory.WrapSet(Meos.S2cellsetCoverCells(this.Ptr, resolution));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSet(Meos.S2cellsetCoverCells(this.Ptr, resolution));
+        }
 
         public S2Cell EndValue()
-            => new S2Cell(Meos.S2cellsetEndValue(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return new S2Cell(Meos.S2cellsetEndValue(this.Ptr));
+        }
 
         public int EverEq(TS2Cell temp)
-            => Meos.EverEqS2cellsetTs2cell(this.Ptr, temp.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.EverEqS2cellsetTs2cell(this.Ptr, temp.Ptr);
+        }
 
         public Set? Intersection(S2Cell cell)
-            => MEOSFactory.WrapSet(Meos.IntersectionSetS2cell(this.Ptr, cell.value));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSet(Meos.IntersectionSetS2cell(this.Ptr, cell.value));
+        }
 
         public Set? Intersection(S2CellSet s2)
-            => MEOSFactory.WrapSet(Meos.IntersectionSetSet(this.Ptr, s2.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return MEOSFactory.WrapSet(Meos.IntersectionSetSet(this.Ptr, s2.Ptr));
+        }
 
         public Set? Minus(S2Cell cell)
-            => MEOSFactory.WrapSet(Meos.MinusSetS2cell(this.Ptr, cell.value));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSet(Meos.MinusSetS2cell(this.Ptr, cell.value));
+        }
 
         public Set? Minus(S2CellSet s2)
-            => MEOSFactory.WrapSet(Meos.MinusSetSet(this.Ptr, s2.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return MEOSFactory.WrapSet(Meos.MinusSetSet(this.Ptr, s2.Ptr));
+        }
 
         public bool Overlaps(S2CellSet s2)
-            => Meos.OverlapsSetSet(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.OverlapsSetSet(this.Ptr, s2.Ptr);
+        }
 
         public S2Cell StartValue()
-            => new S2Cell(Meos.S2cellsetStartValue(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return new S2Cell(Meos.S2cellsetStartValue(this.Ptr));
+        }
 
         public Set? UncompactCells(int resolution)
-            => MEOSFactory.WrapSet(Meos.S2cellsetUncompactCells(this.Ptr, resolution));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSet(Meos.S2cellsetUncompactCells(this.Ptr, resolution));
+        }
 
         public Set? Union(S2Cell cell)
-            => MEOSFactory.WrapSet(Meos.UnionSetS2cell(this.Ptr, cell.value));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSet(Meos.UnionSetS2cell(this.Ptr, cell.value));
+        }
 
         public Set? Union(S2CellSet s2)
-            => MEOSFactory.WrapSet(Meos.UnionSetSet(this.Ptr, s2.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return MEOSFactory.WrapSet(Meos.UnionSetSet(this.Ptr, s2.Ptr));
+        }
 
         public S2Cell? ValueN(int n)
         {
+            using var _held = MEOSHold.Of(this);
+
             IntPtr _result = Marshal.AllocHGlobal(8);
             try
             {
@@ -88,7 +158,11 @@ namespace MEOS.NET.Types
         }
 
         public S2Cell[] Values()
-            => Array.ConvertAll(Meos.S2cellsetValues(this.Ptr), v => new S2Cell(v));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Array.ConvertAll(Meos.S2cellsetValues(this.Ptr), v => new S2Cell(v));
+        }
 
         public static Set? FromEWKB(byte[] wkb)
             => Set.FromBinary(wkb);
@@ -116,7 +190,11 @@ namespace MEOS.NET.Types
         }
 
         public static Set? Minus(S2Cell cell, Set s)
-            => MEOSFactory.WrapSet(Meos.MinusS2cellSet(cell.value, s.Ptr));
+        {
+            using var _held = MEOSHold.Of(s);
+
+            return MEOSFactory.WrapSet(Meos.MinusS2cellSet(cell.value, s.Ptr));
+        }
 
     }
 }

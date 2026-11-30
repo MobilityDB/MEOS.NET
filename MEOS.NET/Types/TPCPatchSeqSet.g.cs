@@ -12,10 +12,14 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class TPCPatchSeqSet : TPCPatch, ITSequenceSet
     {
-        internal TPCPatchSeqSet(IntPtr ptr) : base(ptr) { }
+        internal TPCPatchSeqSet(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
 
         public static Temporal? FromBaseTstzspanset(PCPatch pa, SpanSet ss)
-            => MEOSFactory.WrapTemporal(Meos.TpcpatchseqsetFromBaseTstzspanset(pa.Ptr, ss.Ptr));
+        {
+            using var _held = MEOSHold.Of(pa, ss);
+
+            return MEOSFactory.WrapTemporal(Meos.TpcpatchseqsetFromBaseTstzspanset(pa.Ptr, ss.Ptr));
+        }
 
     }
 }

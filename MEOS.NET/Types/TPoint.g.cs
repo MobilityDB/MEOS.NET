@@ -12,39 +12,65 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class TPoint : TGeo
     {
-        internal TPoint(IntPtr ptr) : base(ptr) { }
+        internal TPoint(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
 
         public Temporal? AngularDifference()
-            => MEOSFactory.WrapTemporal(Meos.TpointAngularDifference(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.TpointAngularDifference(this.Ptr));
+        }
 
         public (Geo?, long[])? AsMVTGeom(STBox bounds, int extent, int buffer, bool clip_geom)
         {
+            using var _held = MEOSHold.Of(this, bounds);
+
             var _answered = Meos.TpointAsMvtgeom(this.Ptr, bounds.Ptr, extent, buffer, clip_geom);
 
             return _answered is null ? null : (MEOSFactory.WrapGeo(_answered.Value.Item1), _answered.Value.Item2);
         }
 
         public Temporal? AtElevation(Span s)
-            => MEOSFactory.WrapTemporal(Meos.TpointAtElevation(this.Ptr, s.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, s);
+
+            return MEOSFactory.WrapTemporal(Meos.TpointAtElevation(this.Ptr, s.Ptr));
+        }
 
         public Temporal? Azimuth()
-            => MEOSFactory.WrapTemporal(Meos.TpointAzimuth(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.TpointAzimuth(this.Ptr));
+        }
 
         public Temporal? Bearing(Geo gs)
-            => MEOSFactory.WrapTemporal(Meos.BearingTpointPoint(this.Ptr, gs.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return MEOSFactory.WrapTemporal(Meos.BearingTpointPoint(this.Ptr, gs.Ptr));
+        }
 
         public (double[], double[], double[], DateTime[]) Coords()
         {
+            using var _held = MEOSHold.Of(this);
+
             var _answered = Meos.TpointCoords(this.Ptr);
 
             return (_answered.Item1, _answered.Item2, _answered.Item3, MEOSConvert.ToDateTimeArray(_answered.Item4));
         }
 
         public Temporal? CumulativeLength(bool spheroid)
-            => MEOSFactory.WrapTemporal(Meos.TpointCumulativeLength(this.Ptr, spheroid));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.TpointCumulativeLength(this.Ptr, spheroid));
+        }
 
         public double? Direction()
         {
+            using var _held = MEOSHold.Of(this);
+
             IntPtr _result = Marshal.AllocHGlobal(8);
             try
             {
@@ -62,31 +88,65 @@ namespace MEOS.NET.Types
         }
 
         public Temporal? GetX()
-            => MEOSFactory.WrapTemporal(Meos.TpointGetX(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.TpointGetX(this.Ptr));
+        }
 
         public Temporal? GetY()
-            => MEOSFactory.WrapTemporal(Meos.TpointGetY(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.TpointGetY(this.Ptr));
+        }
 
         public Temporal? GetZ()
-            => MEOSFactory.WrapTemporal(Meos.TpointGetZ(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.TpointGetZ(this.Ptr));
+        }
 
         public bool IsSimple()
-            => Meos.TpointIsSimple(this.Ptr);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.TpointIsSimple(this.Ptr);
+        }
 
         public double Length(bool spheroid)
-            => Meos.TpointLength(this.Ptr, spheroid);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.TpointLength(this.Ptr, spheroid);
+        }
 
         public Temporal?[] MakeSimple()
-            => MEOSFactory.WrapTemporalArray(Meos.TpointMakeSimple(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporalArray(Meos.TpointMakeSimple(this.Ptr));
+        }
 
         public Temporal? MinusElevation(Span s)
-            => MEOSFactory.WrapTemporal(Meos.TpointMinusElevation(this.Ptr, s.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, s);
+
+            return MEOSFactory.WrapTemporal(Meos.TpointMinusElevation(this.Ptr, s.Ptr));
+        }
 
         public Temporal? Speed(bool spheroid)
-            => MEOSFactory.WrapTemporal(Meos.TpointSpeed(this.Ptr, spheroid));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.TpointSpeed(this.Ptr, spheroid));
+        }
 
         public Geo? TfloatToGeomeas(Temporal measure, bool segmentize)
         {
+            using var _held = MEOSHold.Of(this, measure);
+
             IntPtr _result = Marshal.AllocHGlobal(8);
             try
             {
@@ -104,31 +164,67 @@ namespace MEOS.NET.Types
         }
 
         public Geo? ToGeomeas(bool segmentize)
-            => MEOSFactory.WrapGeo(Meos.TpointToGeomeas(this.Ptr, segmentize));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapGeo(Meos.TpointToGeomeas(this.Ptr, segmentize));
+        }
 
         public Geo? Trajectory(bool unary_union)
-            => MEOSFactory.WrapGeo(Meos.TpointTrajectory(this.Ptr, unary_union));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapGeo(Meos.TpointTrajectory(this.Ptr, unary_union));
+        }
 
         public Geo? TwCentroid()
-            => MEOSFactory.WrapGeo(Meos.TpointTwcentroid(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapGeo(Meos.TpointTwcentroid(this.Ptr));
+        }
 
         public new static Temporal? FromBaseTemp(Geo gs, Temporal temp)
-            => MEOSFactory.WrapTemporal(Meos.TpointFromBaseTemp(gs.Ptr, temp.Ptr));
+        {
+            using var _held = MEOSHold.Of(gs, temp);
+
+            return MEOSFactory.WrapTemporal(Meos.TpointFromBaseTemp(gs.Ptr, temp.Ptr));
+        }
 
         public new static Temporal? FromBaseTstzset(Geo gs, Set s)
-            => MEOSFactory.WrapTemporal(Meos.TpointseqFromBaseTstzset(gs.Ptr, s.Ptr));
+        {
+            using var _held = MEOSHold.Of(gs, s);
+
+            return MEOSFactory.WrapTemporal(Meos.TpointseqFromBaseTstzset(gs.Ptr, s.Ptr));
+        }
 
         public new static Temporal? FromBaseTstzspan(Geo gs, Span s, string interp)
-            => MEOSFactory.WrapTemporal(Meos.TpointseqFromBaseTstzspan(gs.Ptr, s.Ptr, Meos.InterptypeFromString(interp)));
+        {
+            using var _held = MEOSHold.Of(gs, s);
+
+            return MEOSFactory.WrapTemporal(Meos.TpointseqFromBaseTstzspan(gs.Ptr, s.Ptr, Meos.InterptypeFromString(interp)));
+        }
 
         public new static Temporal? FromBaseTstzspanset(Geo gs, SpanSet ss, string interp)
-            => MEOSFactory.WrapTemporal(Meos.TpointseqsetFromBaseTstzspanset(gs.Ptr, ss.Ptr, Meos.InterptypeFromString(interp)));
+        {
+            using var _held = MEOSHold.Of(gs, ss);
+
+            return MEOSFactory.WrapTemporal(Meos.TpointseqsetFromBaseTstzspanset(gs.Ptr, ss.Ptr, Meos.InterptypeFromString(interp)));
+        }
 
         public static Temporal? FromGeomeas(Geo gs)
-            => MEOSFactory.WrapTemporal(Meos.GeomeasToTpoint(gs.Ptr));
+        {
+            using var _held = MEOSHold.Of(gs);
+
+            return MEOSFactory.WrapTemporal(Meos.GeomeasToTpoint(gs.Ptr));
+        }
 
         public new static Temporal? Make(Geo gs, DateTime t)
-            => MEOSFactory.WrapTemporal(Meos.TpointinstMake(gs.Ptr, MEOSConvert.ToTimestampTz(t)));
+        {
+            using var _held = MEOSHold.Of(gs);
+
+            return MEOSFactory.WrapTemporal(Meos.TpointinstMake(gs.Ptr, MEOSConvert.ToTimestampTz(t)));
+        }
 
         public static Temporal? MakeCoords(double[] xcoords, double[] ycoords, double[] zcoords, long[] times, int srid, bool geodetic, bool lower_inc, bool upper_inc, string interp, bool normalize)
         {

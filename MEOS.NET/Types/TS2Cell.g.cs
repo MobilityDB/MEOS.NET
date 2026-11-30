@@ -12,153 +12,333 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class TS2Cell : TCellIndex
     {
-        internal TS2Cell(IntPtr ptr) : base(ptr) { }
+        internal TS2Cell(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
 
         /// <summary>The text MEOS writes this value as.</summary>
         public override string ToString()
             => this.AsText(15);
 
         public bool Above(TS2Cell temp2)
-            => Meos.AboveTspatialTspatial(this.Ptr, temp2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.AboveTspatialTspatial(this.Ptr, temp2.Ptr);
+        }
 
         public bool Adjacent(TS2Cell temp2)
-            => Meos.AdjacentTspatialTspatial(this.Ptr, temp2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.AdjacentTspatialTspatial(this.Ptr, temp2.Ptr);
+        }
 
         public bool After(TS2Cell temp2)
-            => Meos.AfterTspatialTspatial(this.Ptr, temp2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.AfterTspatialTspatial(this.Ptr, temp2.Ptr);
+        }
 
         public int AlwaysEq(S2CellSet cells)
-            => Meos.AlwaysEqTs2cellS2cellset(this.Ptr, cells.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, cells);
+
+            return Meos.AlwaysEqTs2cellS2cellset(this.Ptr, cells.Ptr);
+        }
 
         public int AlwaysEq(S2Cell cell)
-            => Meos.AlwaysEqTs2cellS2cell(this.Ptr, cell.value);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.AlwaysEqTs2cellS2cell(this.Ptr, cell.value);
+        }
 
         public int AlwaysEq(TS2Cell temp2)
-            => Meos.AlwaysEqTs2cellTs2cell(this.Ptr, temp2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.AlwaysEqTs2cellTs2cell(this.Ptr, temp2.Ptr);
+        }
 
         public int AlwaysNe(S2Cell cell)
-            => Meos.AlwaysNeTs2cellS2cell(this.Ptr, cell.value);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.AlwaysNeTs2cellS2cell(this.Ptr, cell.value);
+        }
 
         public int AlwaysNe(TS2Cell temp2)
-            => Meos.AlwaysNeTs2cellTs2cell(this.Ptr, temp2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.AlwaysNeTs2cellTs2cell(this.Ptr, temp2.Ptr);
+        }
 
         public Temporal? AtValue(S2Cell cell)
-            => MEOSFactory.WrapTemporal(Meos.Ts2cellAtValue(this.Ptr, cell.value));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.Ts2cellAtValue(this.Ptr, cell.value));
+        }
 
         public bool Before(TS2Cell temp2)
-            => Meos.BeforeTspatialTspatial(this.Ptr, temp2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.BeforeTspatialTspatial(this.Ptr, temp2.Ptr);
+        }
 
         public bool Below(TS2Cell temp2)
-            => Meos.BelowTspatialTspatial(this.Ptr, temp2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.BelowTspatialTspatial(this.Ptr, temp2.Ptr);
+        }
 
         public Temporal? CellToToken()
-            => MEOSFactory.WrapTemporal(Meos.Ts2cellCellToToken(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.Ts2cellCellToToken(this.Ptr));
+        }
 
         public bool Contained(TS2Cell temp2)
-            => Meos.ContainedTspatialTspatial(this.Ptr, temp2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.ContainedTspatialTspatial(this.Ptr, temp2.Ptr);
+        }
 
         public bool Contains(TS2Cell temp2)
-            => Meos.ContainsTspatialTspatial(this.Ptr, temp2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.ContainsTspatialTspatial(this.Ptr, temp2.Ptr);
+        }
 
         public int EDwithin(Geography gs, double dist, bool spheroid)
-            => Meos.EdwithinTgeoGeo(this.Ptr, gs.Ptr, dist, spheroid);
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return Meos.EdwithinTgeoGeo(this.Ptr, gs.Ptr, dist, spheroid);
+        }
 
         public int EDwithin(TS2Cell temp2, double dist, bool spheroid)
-            => Meos.EdwithinTgeoTgeo(this.Ptr, temp2.Ptr, dist, spheroid);
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.EdwithinTgeoTgeo(this.Ptr, temp2.Ptr, dist, spheroid);
+        }
 
         public int EIntersects(Geography gs)
-            => Meos.EintersectsTgeoGeo(this.Ptr, gs.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return Meos.EintersectsTgeoGeo(this.Ptr, gs.Ptr);
+        }
 
         public int EIntersects(TS2Cell temp2)
-            => Meos.EintersectsTgeoTgeo(this.Ptr, temp2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.EintersectsTgeoTgeo(this.Ptr, temp2.Ptr);
+        }
 
         public S2Cell EndValue()
-            => new S2Cell(Meos.Ts2cellEndValue(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return new S2Cell(Meos.Ts2cellEndValue(this.Ptr));
+        }
 
         public int EverEq(S2CellSet cells)
-            => Meos.EverEqTs2cellS2cellset(this.Ptr, cells.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, cells);
+
+            return Meos.EverEqTs2cellS2cellset(this.Ptr, cells.Ptr);
+        }
 
         public int EverEq(S2Cell cell)
-            => Meos.EverEqTs2cellS2cell(this.Ptr, cell.value);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.EverEqTs2cellS2cell(this.Ptr, cell.value);
+        }
 
         public int EverEq(TS2Cell temp2)
-            => Meos.EverEqTs2cellTs2cell(this.Ptr, temp2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.EverEqTs2cellTs2cell(this.Ptr, temp2.Ptr);
+        }
 
         public int EverNe(S2Cell cell)
-            => Meos.EverNeTs2cellS2cell(this.Ptr, cell.value);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.EverNeTs2cellS2cell(this.Ptr, cell.value);
+        }
 
         public int EverNe(TS2Cell temp2)
-            => Meos.EverNeTs2cellTs2cell(this.Ptr, temp2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.EverNeTs2cellTs2cell(this.Ptr, temp2.Ptr);
+        }
 
         public Temporal? GridDistance(Temporal dest)
-            => MEOSFactory.WrapTemporal(Meos.Ts2cellGridDistance(this.Ptr, dest.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, dest);
+
+            return MEOSFactory.WrapTemporal(Meos.Ts2cellGridDistance(this.Ptr, dest.Ptr));
+        }
 
         public bool Left(TS2Cell temp2)
-            => Meos.LeftTspatialTspatial(this.Ptr, temp2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.LeftTspatialTspatial(this.Ptr, temp2.Ptr);
+        }
 
         public Temporal? MinusValue(S2Cell cell)
-            => MEOSFactory.WrapTemporal(Meos.Ts2cellMinusValue(this.Ptr, cell.value));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.Ts2cellMinusValue(this.Ptr, cell.value));
+        }
 
         public bool Overabove(TS2Cell temp2)
-            => Meos.OveraboveTspatialTspatial(this.Ptr, temp2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.OveraboveTspatialTspatial(this.Ptr, temp2.Ptr);
+        }
 
         public bool Overafter(TS2Cell temp2)
-            => Meos.OverafterTspatialTspatial(this.Ptr, temp2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.OverafterTspatialTspatial(this.Ptr, temp2.Ptr);
+        }
 
         public bool Overbefore(TS2Cell temp2)
-            => Meos.OverbeforeTspatialTspatial(this.Ptr, temp2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.OverbeforeTspatialTspatial(this.Ptr, temp2.Ptr);
+        }
 
         public bool Overbelow(TS2Cell temp2)
-            => Meos.OverbelowTspatialTspatial(this.Ptr, temp2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.OverbelowTspatialTspatial(this.Ptr, temp2.Ptr);
+        }
 
         public bool Overlaps(TS2Cell temp2)
-            => Meos.OverlapsTspatialTspatial(this.Ptr, temp2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.OverlapsTspatialTspatial(this.Ptr, temp2.Ptr);
+        }
 
         public bool Overleft(TS2Cell temp2)
-            => Meos.OverleftTspatialTspatial(this.Ptr, temp2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.OverleftTspatialTspatial(this.Ptr, temp2.Ptr);
+        }
 
         public bool Overright(TS2Cell temp2)
-            => Meos.OverrightTspatialTspatial(this.Ptr, temp2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.OverrightTspatialTspatial(this.Ptr, temp2.Ptr);
+        }
 
         public bool Right(TS2Cell temp2)
-            => Meos.RightTspatialTspatial(this.Ptr, temp2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.RightTspatialTspatial(this.Ptr, temp2.Ptr);
+        }
 
         public bool Same(TS2Cell temp2)
-            => Meos.SameTspatialTspatial(this.Ptr, temp2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.SameTspatialTspatial(this.Ptr, temp2.Ptr);
+        }
 
         public S2Cell StartValue()
-            => new S2Cell(Meos.Ts2cellStartValue(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return new S2Cell(Meos.Ts2cellStartValue(this.Ptr));
+        }
 
         public Temporal? Teq(S2Cell cell)
-            => MEOSFactory.WrapTemporal(Meos.TeqTs2cellS2cell(this.Ptr, cell.value));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.TeqTs2cellS2cell(this.Ptr, cell.value));
+        }
 
         public Temporal? Teq(TS2Cell temp2)
-            => MEOSFactory.WrapTemporal(Meos.TeqTs2cellTs2cell(this.Ptr, temp2.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return MEOSFactory.WrapTemporal(Meos.TeqTs2cellTs2cell(this.Ptr, temp2.Ptr));
+        }
 
         public Temporal? Tne(S2Cell cell)
-            => MEOSFactory.WrapTemporal(Meos.TneTs2cellS2cell(this.Ptr, cell.value));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.TneTs2cellS2cell(this.Ptr, cell.value));
+        }
 
         public Temporal? Tne(TS2Cell temp2)
-            => MEOSFactory.WrapTemporal(Meos.TneTs2cellTs2cell(this.Ptr, temp2.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return MEOSFactory.WrapTemporal(Meos.TneTs2cellTs2cell(this.Ptr, temp2.Ptr));
+        }
 
         public Temporal? ToTbigint()
-            => MEOSFactory.WrapTemporal(Meos.Ts2cellToTbigint(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.Ts2cellToTbigint(this.Ptr));
+        }
 
         public Temporal? ToTgeompoint()
-            => MEOSFactory.WrapTemporal(Meos.Ts2cellToTgeompoint(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.Ts2cellToTgeompoint(this.Ptr));
+        }
 
         public (SpanSet?[], S2Cell[]) Unnest()
         {
+            using var _held = MEOSHold.Of(this);
+
             var _answered = Meos.Ts2cellUnnest(this.Ptr);
 
             return (MEOSFactory.WrapSpanSetArray(_answered.Item1), Array.ConvertAll(_answered.Item2, v => new S2Cell(v)));
         }
 
         public S2Cell Value()
-            => new S2Cell(Meos.Ts2cellValue(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return new S2Cell(Meos.Ts2cellValue(this.Ptr));
+        }
 
         public S2Cell? ValueAtTimestamptz(DateTime t, bool strict)
         {
+            using var _held = MEOSHold.Of(this);
+
             IntPtr _result = Marshal.AllocHGlobal(8);
             try
             {
@@ -177,6 +357,8 @@ namespace MEOS.NET.Types
 
         public S2Cell? ValueN(int n)
         {
+            using var _held = MEOSHold.Of(this);
+
             IntPtr _result = Marshal.AllocHGlobal(8);
             try
             {
@@ -194,10 +376,16 @@ namespace MEOS.NET.Types
         }
 
         public S2Cell[] Values()
-            => Array.ConvertAll(Meos.Ts2cellValues(this.Ptr), v => new S2Cell(v));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Array.ConvertAll(Meos.Ts2cellValues(this.Ptr), v => new S2Cell(v));
+        }
 
         public static Temporal? AppendInstantAgg(TS2Cell[] values, string interp, double maxdist, Interval maxt)
         {
+            using var _held = MEOSHold.Of([.. values]);
+
             IntPtr _maxt = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
             try
             {
@@ -218,6 +406,8 @@ namespace MEOS.NET.Types
 
         public static Temporal? AppendSequenceAgg(TS2Cell[] values)
         {
+            using var _held = MEOSHold.Of([.. values]);
+
             IntPtr _state = IntPtr.Zero;
             foreach (var _v in values)
             {
@@ -228,7 +418,11 @@ namespace MEOS.NET.Types
         }
 
         public static Temporal? FromBaseTemp(S2Cell value, Temporal temp)
-            => MEOSFactory.WrapTemporal(Meos.Ts2cellFromBaseTemp(value.value, temp.Ptr));
+        {
+            using var _held = MEOSHold.Of(temp);
+
+            return MEOSFactory.WrapTemporal(Meos.Ts2cellFromBaseTemp(value.value, temp.Ptr));
+        }
 
         public static Temporal? FromEWKB(byte[] wkb)
             => Temporal.FromBinary(wkb);
@@ -247,6 +441,8 @@ namespace MEOS.NET.Types
 
         public static Temporal? MergeAgg(TS2Cell[] values)
         {
+            using var _held = MEOSHold.Of([.. values]);
+
             IntPtr _state = IntPtr.Zero;
             foreach (var _v in values)
             {
@@ -258,6 +454,8 @@ namespace MEOS.NET.Types
 
         public static Temporal? TCount(TS2Cell[] values)
         {
+            using var _held = MEOSHold.Of([.. values]);
+
             IntPtr _state = IntPtr.Zero;
             foreach (var _v in values)
             {
@@ -269,6 +467,8 @@ namespace MEOS.NET.Types
 
         public static Temporal? WCount(TS2Cell[] values, Interval interv)
         {
+            using var _held = MEOSHold.Of([.. values]);
+
             IntPtr _interv = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
             try
             {

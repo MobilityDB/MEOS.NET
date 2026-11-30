@@ -12,53 +12,107 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class PoseSet : SpatialSet
     {
-        internal PoseSet(IntPtr ptr) : base(ptr) { }
+        internal PoseSet(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
 
         /// <summary>The text MEOS writes this value as.</summary>
         public override string ToString()
             => this.AsText(15);
 
         public bool Contained(PoseSet s2)
-            => Meos.ContainedSetSet(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.ContainedSetSet(this.Ptr, s2.Ptr);
+        }
 
         public bool Contains(Pose pose)
-            => Meos.ContainsSetPose(this.Ptr, pose.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, pose);
+
+            return Meos.ContainsSetPose(this.Ptr, pose.Ptr);
+        }
 
         public bool Contains(PoseSet s2)
-            => Meos.ContainsSetSet(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.ContainsSetSet(this.Ptr, s2.Ptr);
+        }
 
         public double Distance(PoseSet s2)
-            => Meos.DistancePosesetPoseset(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.DistancePosesetPoseset(this.Ptr, s2.Ptr);
+        }
 
         public Pose? EndValue()
-            => MEOSFactory.WrapPose(Meos.PosesetEndValue(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapPose(Meos.PosesetEndValue(this.Ptr));
+        }
 
         public Set? Intersection(Pose pose)
-            => MEOSFactory.WrapSet(Meos.IntersectionSetPose(this.Ptr, pose.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, pose);
+
+            return MEOSFactory.WrapSet(Meos.IntersectionSetPose(this.Ptr, pose.Ptr));
+        }
 
         public Set? Intersection(PoseSet s2)
-            => MEOSFactory.WrapSet(Meos.IntersectionSetSet(this.Ptr, s2.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return MEOSFactory.WrapSet(Meos.IntersectionSetSet(this.Ptr, s2.Ptr));
+        }
 
         public Set? Minus(Pose pose)
-            => MEOSFactory.WrapSet(Meos.MinusSetPose(this.Ptr, pose.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, pose);
+
+            return MEOSFactory.WrapSet(Meos.MinusSetPose(this.Ptr, pose.Ptr));
+        }
 
         public Set? Minus(PoseSet s2)
-            => MEOSFactory.WrapSet(Meos.MinusSetSet(this.Ptr, s2.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return MEOSFactory.WrapSet(Meos.MinusSetSet(this.Ptr, s2.Ptr));
+        }
 
         public bool Overlaps(PoseSet s2)
-            => Meos.OverlapsSetSet(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.OverlapsSetSet(this.Ptr, s2.Ptr);
+        }
 
         public Pose? StartValue()
-            => MEOSFactory.WrapPose(Meos.PosesetStartValue(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapPose(Meos.PosesetStartValue(this.Ptr));
+        }
 
         public Set? Union(Pose pose)
-            => MEOSFactory.WrapSet(Meos.UnionSetPose(this.Ptr, pose.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, pose);
+
+            return MEOSFactory.WrapSet(Meos.UnionSetPose(this.Ptr, pose.Ptr));
+        }
 
         public Set? Union(PoseSet s2)
-            => MEOSFactory.WrapSet(Meos.UnionSetSet(this.Ptr, s2.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return MEOSFactory.WrapSet(Meos.UnionSetSet(this.Ptr, s2.Ptr));
+        }
 
         public Pose? ValueN(int n)
         {
+            using var _held = MEOSHold.Of(this);
+
             IntPtr _result = Marshal.AllocHGlobal(8);
             try
             {
@@ -76,7 +130,11 @@ namespace MEOS.NET.Types
         }
 
         public Pose?[] Values()
-            => MEOSFactory.WrapPoseArray(Meos.PosesetValues(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapPoseArray(Meos.PosesetValues(this.Ptr));
+        }
 
         public static Set? FromEWKB(byte[] wkb)
             => Set.FromBinary(wkb);
@@ -92,6 +150,8 @@ namespace MEOS.NET.Types
 
         public static Set? Make(Pose[] values)
         {
+            using var _held = MEOSHold.Of([.. values]);
+
             IntPtr[] _valuesValues = new IntPtr[values.Length];
             for (int i = 0; i < values.Length; i++)
             {

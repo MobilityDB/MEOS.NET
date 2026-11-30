@@ -12,53 +12,107 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class PoseChainSet : SpatialSet
     {
-        internal PoseChainSet(IntPtr ptr) : base(ptr) { }
+        internal PoseChainSet(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
 
         /// <summary>The text MEOS writes this value as.</summary>
         public override string ToString()
             => this.AsText(15);
 
         public bool Contained(PoseChainSet s2)
-            => Meos.ContainedSetSet(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.ContainedSetSet(this.Ptr, s2.Ptr);
+        }
 
         public bool Contains(PoseChain pc)
-            => Meos.ContainsSetPosechain(this.Ptr, pc.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, pc);
+
+            return Meos.ContainsSetPosechain(this.Ptr, pc.Ptr);
+        }
 
         public bool Contains(PoseChainSet s2)
-            => Meos.ContainsSetSet(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.ContainsSetSet(this.Ptr, s2.Ptr);
+        }
 
         public double Distance(PoseChainSet s2)
-            => Meos.DistancePosechainsetPosechainset(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.DistancePosechainsetPosechainset(this.Ptr, s2.Ptr);
+        }
 
         public PoseChain? EndValue()
-            => MEOSFactory.WrapPoseChain(Meos.PosechainsetEndValue(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapPoseChain(Meos.PosechainsetEndValue(this.Ptr));
+        }
 
         public Set? Intersection(PoseChain pc)
-            => MEOSFactory.WrapSet(Meos.IntersectionSetPosechain(this.Ptr, pc.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, pc);
+
+            return MEOSFactory.WrapSet(Meos.IntersectionSetPosechain(this.Ptr, pc.Ptr));
+        }
 
         public Set? Intersection(PoseChainSet s2)
-            => MEOSFactory.WrapSet(Meos.IntersectionSetSet(this.Ptr, s2.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return MEOSFactory.WrapSet(Meos.IntersectionSetSet(this.Ptr, s2.Ptr));
+        }
 
         public Set? Minus(PoseChain pc)
-            => MEOSFactory.WrapSet(Meos.MinusSetPosechain(this.Ptr, pc.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, pc);
+
+            return MEOSFactory.WrapSet(Meos.MinusSetPosechain(this.Ptr, pc.Ptr));
+        }
 
         public Set? Minus(PoseChainSet s2)
-            => MEOSFactory.WrapSet(Meos.MinusSetSet(this.Ptr, s2.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return MEOSFactory.WrapSet(Meos.MinusSetSet(this.Ptr, s2.Ptr));
+        }
 
         public bool Overlaps(PoseChainSet s2)
-            => Meos.OverlapsSetSet(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.OverlapsSetSet(this.Ptr, s2.Ptr);
+        }
 
         public PoseChain? StartValue()
-            => MEOSFactory.WrapPoseChain(Meos.PosechainsetStartValue(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapPoseChain(Meos.PosechainsetStartValue(this.Ptr));
+        }
 
         public Set? Union(PoseChain pc)
-            => MEOSFactory.WrapSet(Meos.UnionSetPosechain(this.Ptr, pc.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, pc);
+
+            return MEOSFactory.WrapSet(Meos.UnionSetPosechain(this.Ptr, pc.Ptr));
+        }
 
         public Set? Union(PoseChainSet s2)
-            => MEOSFactory.WrapSet(Meos.UnionSetSet(this.Ptr, s2.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return MEOSFactory.WrapSet(Meos.UnionSetSet(this.Ptr, s2.Ptr));
+        }
 
         public PoseChain? ValueN(int n)
         {
+            using var _held = MEOSHold.Of(this);
+
             IntPtr _result = Marshal.AllocHGlobal(8);
             try
             {
@@ -76,7 +130,11 @@ namespace MEOS.NET.Types
         }
 
         public PoseChain?[] Values()
-            => MEOSFactory.WrapPoseChainArray(Meos.PosechainsetValues(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapPoseChainArray(Meos.PosechainsetValues(this.Ptr));
+        }
 
         public static Set? FromEWKB(byte[] wkb)
             => Set.FromBinary(wkb);
@@ -92,6 +150,8 @@ namespace MEOS.NET.Types
 
         public static Set? Make(PoseChain[] values)
         {
+            using var _held = MEOSHold.Of([.. values]);
+
             IntPtr[] _valuesValues = new IntPtr[values.Length];
             for (int i = 0; i < values.Length; i++)
             {

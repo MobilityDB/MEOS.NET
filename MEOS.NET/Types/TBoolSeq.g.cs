@@ -12,13 +12,21 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class TBoolSeq : TBool, ITSequence
     {
-        internal TBoolSeq(IntPtr ptr) : base(ptr) { }
+        internal TBoolSeq(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
 
         public static Temporal? FromBaseTstzset(bool b, Set s)
-            => MEOSFactory.WrapTemporal(Meos.TboolseqFromBaseTstzset(b, s.Ptr));
+        {
+            using var _held = MEOSHold.Of(s);
+
+            return MEOSFactory.WrapTemporal(Meos.TboolseqFromBaseTstzset(b, s.Ptr));
+        }
 
         public static Temporal? FromBaseTstzspan(bool b, Span s)
-            => MEOSFactory.WrapTemporal(Meos.TboolseqFromBaseTstzspan(b, s.Ptr));
+        {
+            using var _held = MEOSHold.Of(s);
+
+            return MEOSFactory.WrapTemporal(Meos.TboolseqFromBaseTstzspan(b, s.Ptr));
+        }
 
     }
 }

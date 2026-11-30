@@ -72,6 +72,20 @@ DEFERRAL_KINDS: dict[str, str] = {
     "aggregate argument or result needs marshalling":
         "An argument of the transition or the result of the final function has "
         "no rule of this generator.",
+    "takes the values of an array it is handed":
+        "The catalog states the function frees or replaces an array argument "
+        "(`params[].ownership`), whose values are objects of this layer the "
+        "caller still holds, each released by its owner (#MEOSHandle). The "
+        "flat surface keeps the function.",
+    "takes an argument, its answer read beside others":
+        "The catalog states the function frees or replaces an argument "
+        "(`params[].ownership`), and its answer is read beside values it "
+        "writes, which the body giving the argument up (#MEOSObject.Relinquish) "
+        "does not read. The flat surface keeps the function.",
+    "answers a value MEOS keeps":
+        "The catalog states MEOS keeps the answer (`ownership` borrowed), and "
+        "a value of this layer is one its owner releases. The flat surface "
+        "keeps the function.",
 }
 
 GENERATOR_VERSION = "0.1.0"
@@ -150,6 +164,16 @@ def clean(c_type: str) -> str:
     """The C type without ``const`` or a ``struct`` tag, single-spaced: a slot's
     `canonical` names `struct Pose *` where the model names the struct `Pose`."""
     return codegen._bare(c_type)
+
+
+def struct_name(c_type: str) -> str | None:
+    """The struct a single pointer points to, as #clean spells it (`Span` for
+    `const Span *`), or None for anything else: a value, a `**`, a `void *`."""
+    c = clean(c_type)
+    if not c.endswith(" *") or c.count("*") != 1:
+        return None
+    base = c[:-2].strip()
+    return None if base == "void" else base
 
 
 def scratch(name: str) -> str:
@@ -313,6 +337,38 @@ class Model:
             if best is None or self._depth(name) < self._depth(best):
                 self.wrap_root[ct] = name
 
+        # What releases a value of a C type is the catalog's to say
+        # (`release`, MEOS-API's parser/ownership.py): each function answering
+        # one value of it the caller owns (`ownership` `caller`, no
+        # `shape.arrayReturn`, whose values are views into one block) states
+        # `free`, the name of the releaser taking the pointer alone
+        # (`rtree_free`, `skiplist_free`), or nothing where no rule frees the
+        # value whole (a struct without a body, a `void *`). The temporal
+        # structs share the Temporal header, as #class_for_ctype reads them.
+        self.release_by_ctype: dict[str, set[str | None]] = {}
+        for f in self.idl["functions"]:
+            if f.get("ownership") != "caller" or (f.get("shape") or {}).get("arrayReturn"):
+                continue
+            base = struct_name(f["returnType"]["canonical"])
+            if base is None:
+                continue
+            if base in TEMPORAL_STRUCTS:
+                base = "Temporal"
+            self.release_by_ctype.setdefault(base, set()).add(f.get("release"))
+
+    def release_of(self, cls: str) -> str | None:
+        """The release the catalog states for a value of the class: the one
+        `release` every function answering one value of its C type states
+        (#release_by_ctype), `free` or a releaser's name, or None where it
+        states none or no single one."""
+        ct = self.ctype.get(cls)
+        if ct is None:
+            return None
+        if ct in TEMPORAL_STRUCTS:
+            ct = "Temporal"
+        stated = self.release_by_ctype.get(ct) or set()
+        return next(iter(stated)) if len(stated) == 1 else None
+
     def ancestors(self, cls: str) -> list[str]:
         """The classes above this one, nearest first."""
         out, parent = [], self.parent.get(cls)
@@ -423,9 +479,16 @@ class Method:
         # (parameter name, struct) for each array of structs of scalars and
         # strings the method lays out for MEOS (#written_struct).
         self.written: list[tuple[str, str]] = []
+        # The arguments the call takes (#TAKEN), whose owners give them up
+        # after it: `this` for the receiver, else the parameter's name.
+        self.taken: list[str] = []
         # The whole body, braces included, of a method no call template
         # spells, as an aggregate threads its transition over the values.
         self.lines: list[str] | None = None
+        # The values whose MEOS pointers the call hands MEOS, held for the
+        # call (#hold_line): `this`, a parameter, or an array of values
+        # spread as `.. values`.
+        self.held: list[str] = []
 
     def needs_a_body(self) -> bool:
         """Whether the call needs anything allocated, pinned or read around it."""
@@ -550,9 +613,14 @@ class Generator:
             # whether MEOS returns pointers (`T **`) or the values themselves
             # (`T *`, walked at the struct's own stride), so both wrap element by
             # element into the class each value's header names.
+            # Values MEOS answers one after another in one block (`T *`) are
+            # released with the block, once, so they share one owner of it
+            # (#is_block); values answered through pointers (`T **`) are each
+            # a value of their own.
             elem = self.m.class_for_ctype(c[:-1] if c.endswith(" **") else c)
             if elem:
-                return (f"{elem}?[]", f"MEOSFactory.Wrap{elem}Array($)")
+                wrap = "Block" if self.is_block(f["returnType"]["canonical"]) else "Array"
+                return (f"{elem}?[]", f"MEOSFactory.Wrap{elem}{wrap}($)")
         # An array of scalars is handed on as it stands, whichever scalar it is
         # — the wrapper has already read it at the element's own width.
         if wrapper_ret.endswith("[]") and is_scalar(wrapper_ret[:-2]):
@@ -563,11 +631,26 @@ class Generator:
         if struct and wrapper_ret == "IntPtr":
             return (f"{struct}?", f"MEOSConvert.ToStruct<{struct}>($)")
         if struct and wrapper_ret == "IntPtr[]":
-            return (f"{struct}[]", f"MEOSConvert.ToStructArray<{struct}>($)")
+            block = "true" if self.is_block(f["returnType"]["canonical"]) else "false"
+            return (f"{struct}[]", f"MEOSConvert.ToStructArray<{struct}>($, {block})")
         held = self.held_struct_array(f, wrapper_ret)
         if held is not None:
             return held
         return None
+
+    @staticmethod
+    def is_block(canonical: str) -> bool:
+        """Whether an array MEOS answers as this C type holds its values one
+        after another in one block, as codegen.py walks it at the struct's own
+        stride (#_csharp_array_element), rather than one pointer per value: a
+        `Span *` of `spanset_spans` is one block, a `Span **` of
+        `spanset_spanarr` is a pointer per span. The elements of a block are
+        addresses inside it, so freeing one of them frees the block."""
+        try:
+            return codegen._csharp_array_element(canonical, "array")[1].startswith(
+                "StructArray:")
+        except codegen.UnmappedType:
+            return False
 
     def held_struct_array(self, f: dict, wrapper_ret: str) -> tuple[str, str] | None:
         """The C# array and the reader of an array return whose element is a
@@ -754,6 +837,11 @@ class Generator:
         c_types = [first] + [
             clean(params.get(a["param"], "")).rstrip("* ").strip()
             for a in shape.get("outputArrays") or []]
+        # Whether each item is one block of values (#is_block), read off the
+        # C type codegen.py walks it as: the return, then each out-array.
+        blocks = [bool(array_ret) and self.is_block(f["returnType"]["canonical"])] + [
+            self.is_block(slots.get(a["param"], {}).get("canonical", ""))
+            for a in shape.get("outputArrays") or []]
         # The class each item's values are held in by value, if any.
         values = [self.m.class_for_value(f["returnType"])] + [
             self.m.class_for_value(slots.get(a["param"]))
@@ -769,7 +857,7 @@ class Generator:
                                              values[i])
             else:
                 mapped = self.map_array_item(piece, clean(c_type), item.format(i + 1),
-                                             values[i])
+                                             values[i], blocks[i])
             if mapped is None:
                 return None
             types.append(mapped[0])
@@ -797,14 +885,17 @@ class Generator:
         return None
 
     def map_array_item(self, piece: str, c_type: str, item: str,
-                       value: str | None = None) -> tuple[str, str] | None:
-        """One item of an answered tuple: its C# type and how it is read."""
+                       value: str | None = None,
+                       block: bool = False) -> tuple[str, str] | None:
+        """One item of an answered tuple: its C# type and how it is read, the
+        values of one block sharing its owner as #map_return wraps them."""
         if value and piece.endswith("[]") and is_scalar(piece[:-2]):
             return (f"{value}[]", f"Array.ConvertAll({item}, v => new {value}(v))")
         if piece == "IntPtr[]":
             cls = (self.m.class_for_ctype(c_type)
                    or self.m.class_for_ctype(f"{c_type} *"))
-            return (f"{cls}?[]", f"MEOSFactory.Wrap{cls}Array({item})") if cls else None
+            wrap = "Block" if block else "Array"
+            return (f"{cls}?[]", f"MEOSFactory.Wrap{cls}{wrap}({item})") if cls else None
         if c_type == "TimestampTz" and piece == "long[]":
             return ("DateTime[]", f"MEOSConvert.ToDateTimeArray({item})")
         if c_type == "Timestamp" and piece == "long[]":
@@ -883,6 +974,84 @@ class Generator:
             return (struct, scratch(name))
         return None
 
+    # -- ownership --------------------------------------------------------
+
+    # -- what releases a value: the catalog's `release` -----------------
+
+    def class_release(self, cls: str) -> str | None:
+        """The function releasing a value of the class, where the catalog states
+        one other than the C allocator's free (#Model.release_of): rtree_free,
+        sptree_free, skiplist_free, a cursor's close; the generated wrapper takes
+        the value alone and answers nothing. None for a value released with free
+        (#MEOSHandle.FreeWithC, which the base constructor installs) and for one
+        the catalog states no release of (#unreleased)."""
+        release = self.m.release_of(cls)
+        if release in (None, "free"):
+            return None
+        signature = codegen.SIGNATURES.get(release)
+        if signature and signature[0] == "void" and [t for t, _ in signature[1]] == ["IntPtr"]:
+            return release
+        return None
+
+    def unreleased(self, cls: str) -> bool:
+        """Whether the catalog states no release of a value of the class whole
+        (#Model.release_of answers None for its C type): such a value is left
+        unreleased, as MEOS-API's parser/ownership.py states for a struct without
+        a body or a value no single function frees."""
+        return cls in self.m.ctype and self.m.release_of(cls) is None
+
+    def is_release(self, cls: str, entry: dict) -> bool:
+        """Whether the member is the function the catalog states releases a
+        value of the class (#class_release): called by the user, it releases the
+        value through the owner (#MEOSObject.Dispose)."""
+        return entry["function"] == self.class_release(cls)
+
+    def borrows(self, ret_type: str) -> bool:
+        """Whether a value of the class answered reads the values it was made
+        from until it is released: a cursor, which the catalog states is
+        released by closing it (`release` rtree_nn_cursor_close), keeps the tree
+        it walks (`rtree_nn_cursor_open` stores its `rtree`), so its owner holds
+        the tree's until it closes. The catalog states no parameter a result
+        keeps, so this is read from the releaser the catalog names."""
+        cls = ret_type.rstrip("?")
+        for owner in [cls] + self.m.ancestors(cls):
+            release = self.m.release_of(owner)
+            if release not in (None, "free"):
+                return release.endswith("_close")
+        return False
+
+    # The parameter roles the catalog states (`params[].ownership`, MEOS-API's
+    # parser/ownership.py): an argument the call frees (`freed`), or one the
+    # result replaces (`replaced`), is the call's after it, so its owner gives
+    # it up (#MEOSObject.Relinquish); one modified in place (`mutated`) stays
+    # its owner's.
+    TAKEN = ("freed", "replaced")
+
+    def taken_params(self, f: dict) -> list[str]:
+        """The C names of the parameters the call takes (#TAKEN)."""
+        return [p["name"] for p in f.get("params") or [] if p.get("ownership") in self.TAKEN]
+
+    def takes_an_array(self, f: dict) -> bool:
+        """Whether the call takes the values of an array it is handed
+        (`tinstant_make_free` frees its instants): the object layer leaves it in
+        the flat layer, an array argument being values the caller still holds."""
+        arrays = {a["param"] for a in (f.get("shape") or {}).get("inputArrays") or []}
+        return any(n in arrays for n in self.taken_params(f))
+
+    @staticmethod
+    def hold_line(method: Method) -> str | None:
+        """The statement holding, for the call, the owner of every value whose
+        pointer the method hands MEOS (#MEOSHold): a value whose last use is
+        reading its pointer may otherwise be collected, and its owner release
+        it, while MEOS still reads it."""
+        if not method.held:
+            return None
+        if len(method.held) <= 3 and not any(h.startswith("..") for h in method.held):
+            held = ", ".join(method.held)
+        else:
+            held = f"[{', '.join(method.held)}]"
+        return f"            using var _held = MEOSHold.Of({held});"
+
     # -- emission ---------------------------------------------------------
 
     def method_for(self, cls: str, entry: dict) -> Method | None:
@@ -893,6 +1062,21 @@ class Generator:
             self.defer(cls, oo, "function absent from the catalog",
                        f"no catalog function {fname}")
             return None
+        if self.takes_an_array(f):
+            self.defer(cls, oo, "takes the values of an array it is handed",
+                       f"{fname} frees or replaces the values of an array argument")
+            return None
+        if self.is_release(cls, entry):
+            # The release the owner calls (#class_release): called by the user,
+            # it releases the value through the owner, which then does not
+            # free it a second time.
+            method = Method(pascal(oo), "void", [], "this.Dispose()", False)
+            method.lines = [
+                "        {",
+                "            this.Dispose();",
+                "        }",
+            ]
+            return method
         signature = codegen.SIGNATURES.get(fname)
         if signature is None:
             self.defer(cls, oo, "no emitted wrapper",
@@ -1027,6 +1211,13 @@ class Generator:
                        f"return {clean(f['returnType']['canonical'])} needs wrapping")
             return None
         ret_type, ret_expr = ret
+        if f.get("ownership") == "borrowed" and "MEOSFactory.Wrap" in ret_expr:
+            # The catalog states MEOS keeps the answer (`ownership` borrowed):
+            # a value of this layer is one its owner releases, so it stays in
+            # the flat layer.
+            self.defer(cls, oo, "answers a value MEOS keeps",
+                       f"{fname} answers a value MEOS keeps")
+            return None
 
         # The length is the array's own, so it leaves the C# signature.  Arrays
         # the catalog gives ONE length are read in parallel and counted once, so
@@ -1057,6 +1248,7 @@ class Generator:
         contiguous: list[tuple[str, int]] = []
         written: list[tuple[str, str]] = []
         structs: list[tuple[str, str]] = []
+        held: list[str] = [] if static or by_value else ["this"]
         for cs_type, pname in params:
             if any(pname == n for n, _r in result_outs):
                 args.append(scratch(pname))
@@ -1075,6 +1267,7 @@ class Generator:
                     sig.append((f"{element}[]", pname))
                     arrays.append((pname, element))
                     args.append(f"{scratch(pname)}.AddrOfPinnedObject()")
+                    held.append(f".. {ident(pname)}")
                     continue
                 # An element that is a struct VALUE rather than a pointer to one
                 # — `spanset_make(Span *spans, int count)` — is an array MEOS
@@ -1088,6 +1281,7 @@ class Generator:
                     sig.append((f"{value}[]", pname))
                     contiguous.append((pname, stride))
                     args.append(scratch(pname))
+                    held.append(f".. {ident(pname)}")
                     continue
                 # A struct no class stands for, of scalars and strings —
                 # `PCDimensionSpec { const char *name; ...; int32_t position;
@@ -1139,6 +1333,8 @@ class Generator:
                     arg = f"{pname}?.Ptr ?? IntPtr.Zero"
             sig.append((typed, pname))
             args.append(arg)
+            if arg in (f"{pname}.Ptr", f"{pname}?.Ptr ?? IntPtr.Zero"):
+                held.append(ident(pname))
             if is_struct:
                 structs.append((pname, typed))
 
@@ -1150,6 +1346,11 @@ class Generator:
         outs = [(name, size, reader.format(scratch(name)))
                 for name, (_t, size, reader) in result_outs]
         body = ret_expr.replace("$", call)
+        if self.borrows(ret_type) and held and not result_outs:
+            # A value its class closes rather than frees (a cursor, #borrows)
+            # reads the values it was opened on until it is closed, so its
+            # owner holds theirs until then.
+            body = f"MEOSObject.Keeping({body}, [{', '.join(held)}])"
         if result_outs and not answers_existence:
             # The call is made once and its own answer read beside the values it
             # wrote, so the template carries the two halves apart.
@@ -1162,6 +1363,16 @@ class Generator:
                         [names for names in count_of.values() if len(names) > 1],
                         contiguous)
         method.written = written
+        method.held = held
+        names = [p["name"] for p in f.get("params") or []]
+        for n in self.taken_params(f):
+            i = names.index(n)
+            method.taken.append("this" if not static and i == at
+                                else ident(codegen.csharp_param_name(n)))
+        if method.taken and (method.out_params or method.length_out or "|>" in method.body):
+            self.defer(cls, oo, "takes an argument, its answer read beside others",
+                       f"{fname} takes an argument and its body reads more than its answer")
+            return None
         return method
 
     def written_struct(self, struct: str) -> tuple[int, list[tuple[str, str, int, str]]] | None:
@@ -1477,6 +1688,8 @@ class Generator:
             call = f"Meos.{codegen.public_name(transition)}({args})"
             answer = ret[1].replace("$", f"Meos.{codegen.public_name(final)}(_state)")
             method = Method(pascal(name), ret[0], params, answer, True)
+            method.held = [".. values"] + [
+                ident(pname) for (_t, a), pname in mapped[1:] if a == f"{ident(pname)}.Ptr"]
             loop = [
                 "            IntPtr _state = IntPtr.Zero;",
                 "            foreach (var _v in values)",
@@ -1583,21 +1796,59 @@ class Generator:
             lines += [
                 f"    public class {cls} : {parent}{implements}",
                 "    {",
-                f"        internal {cls}(IntPtr ptr) : base(ptr) {{ }}",
-                "",
             ]
+            release = self.class_release(cls)
+            if release is not None:
+                # The catalog states a releaser of the class's values
+                # (#release_of): a value with no owner yet gets one releasing it
+                # with that function.
+                free = f"Meos.{codegen.public_name(release)}"
+                lines += [
+                    f"        /// <summary>The value at <paramref name=\"ptr\"/>, owned by",
+                    "        /// <paramref name=\"owner\"/>, or by a new owner releasing it with",
+                    f"        /// <c>{release}</c> where none is given.</summary>",
+                    f"        internal {cls}(IntPtr ptr, MEOSHandle? owner = null)",
+                    f"            : base(ptr, owner ?? new MEOSHandle(ptr, static p => {free}(p))) {{ }}",
+                    "",
+                ]
+            elif self.unreleased(cls):
+                # The catalog states no rule releasing a value of the class whole
+                # (a struct without a body, a value holding pointers MEOS releases
+                # by no single function), so its values are left unreleased.
+                lines += [
+                    f"        /// <summary>The value at <paramref name=\"ptr\"/>, owned by",
+                    "        /// <paramref name=\"owner\"/>, or by an owner that releases nothing",
+                    "        /// where none is given: the catalog states no release of it.</summary>",
+                    f"        internal {cls}(IntPtr ptr, MEOSHandle? owner = null)",
+                    "            : base(ptr, owner ?? MEOSHandle.Unreleased(ptr)) { }",
+                    "",
+                ]
+            else:
+                lines += [
+                    f"        internal {cls}(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) {{ }}",
+                    "",
+                ]
         lines += self.to_string(cls, functions)
         for m in methods:
             args = ", ".join(f"{t} {ident(n)}" for t, n in m.params)
             new = "new " if (m.name, tuple(t for t, _ in m.params)) in inherited else ""
             kind = "static " if m.static else ""
             lines.append(f"        public {new}{kind}{m.ret} {m.name}({args})")
+            hold = self.hold_line(m)
             if m.lines is not None:
-                lines.extend(m.lines)
+                body = list(m.lines)
             elif m.needs_a_body():
-                lines.extend(self.call_body(m))
+                body = self.call_body(m)
+            elif hold:
+                answer = f"{m.body};" if m.ret == "void" else f"return {m.body};"
+                body = ["        {", f"            {answer}", "        }"]
             else:
-                lines.append(f"            => {m.body};")
+                body = [f"            => {m.body};"]
+            if m.taken and not m.needs_a_body():
+                body = ["        {", *self.relinquishing(m), "        }"]
+            if hold:
+                body[1:1] = [hold, ""]
+            lines.extend(body)
             lines.append("")
         lines += ["    }", "}", ""]
         return "\n".join(lines)
@@ -1790,6 +2041,8 @@ class Generator:
             # A byte array does not carry its own length, so what MEOS wrote
             # into the length buffer says how much of it to copy.
             length = scratch(method.length_out)
+            # The buffer is MEOS's answer, allocated for the caller, so it is
+            # released once copied (#MEOSHandle.FreeWithC).
             return [
                 f"            IntPtr _bytes = {method.body};",
                 "            if (_bytes == IntPtr.Zero)",
@@ -1797,9 +2050,16 @@ class Generator:
                 "                return null;",
                 "            }",
                 "",
-                f"            byte[] _wkb = new byte[Marshal.ReadInt64({length})];",
-                "            Marshal.Copy(_bytes, _wkb, 0, _wkb.Length);",
-                "            return _wkb;",
+                "            try",
+                "            {",
+                f"                byte[] _wkb = new byte[Marshal.ReadInt64({length})];",
+                "                Marshal.Copy(_bytes, _wkb, 0, _wkb.Length);",
+                "                return _wkb;",
+                "            }",
+                "            finally",
+                "            {",
+                "                MEOSHandle.FreeWithC(_bytes);",
+                "            }",
             ]
         if "|>" in method.body:
             # Several values answered together: the call is made once and each
@@ -1807,7 +2067,19 @@ class Generator:
             answered, reads = method.body.split("|>", 1)
             return [f"            var _answered = {answered};", "",
                     f"            return {reads};"]
+        if method.taken:
+            return self.relinquishing(method)
         return [f"            return {method.body};"]
+
+    @staticmethod
+    def relinquishing(method: Method) -> list[str]:
+        """The call of a method taking arguments (#TAKEN): its answer is read
+        first, then their owners give them up (#MEOSObject.Relinquish)."""
+        give_up = f"            MEOSObject.Relinquish({', '.join(method.taken)});"
+        if method.ret == "void":
+            return [f"            {method.body};", give_up]
+        return [f"            var _answer = {method.body};", give_up,
+                "            return _answer;"]
 
     # The portable spelling of each encoding the catalog's typeEncodings names,
     # the SQL dialect's (`asText`, `asEWKT`, `asBinary`, `asHexWKB`, `asEWKB`,
@@ -2025,22 +2297,314 @@ class Generator:
     # -- files ------------------------------------------------------------
 
     def base_file(self) -> str:
+        """MEOSObject, the class every class of a value MEOS answers through a
+        pointer derives from: the pointer and the owner releasing it
+        (#handle_file)."""
         return f'''#nullable enable
 
 namespace {NAMESPACE}
 {{
     /// <summary>
-    /// A handle on a value MEOS owns.  The pointer is what every generated method
-    /// forwards to the C API; the memory behind it belongs to MEOS.
+    /// A MEOS value: the pointer every generated method forwards to the C API,
+    /// and the owner releasing the memory behind it (<see cref="MEOSHandle"/>).
     /// </summary>
+    /// <remarks>
+    /// MEOS allocates every value it answers with the C allocator, which the .NET
+    /// collector cannot see. The owner releases the value when <see cref="Dispose"/>
+    /// is called or, failing that, once no object holds the owner any more. A value
+    /// read as another class is the same object, by a C# cast, and values MEOS
+    /// answers in one block share the owner of the block, so a value is released
+    /// once however many objects stand for it.
+    /// </remarks>
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "{GENERATOR_VERSION}")]
-    public abstract class MEOSObject
+    public abstract class MEOSObject : IDisposable
     {{
         /// <summary>The MEOS value this object holds, for the functions on
-        /// <see cref="MEOS.NET.Functions.Meos"/> that take it.</summary>
+        /// <see cref="MEOS.NET.Functions.Meos"/> that take it. It is valid while
+        /// this object is reachable and not disposed; a caller handing it to MEOS
+        /// keeps the object alive across the call (<see cref="GC.KeepAlive"/>).</summary>
         public IntPtr Ptr {{ get; }}
 
-        internal MEOSObject(IntPtr ptr) => this.Ptr = ptr;
+        /// <summary>The owner of the value, which every object standing for it
+        /// shares.</summary>
+        internal MEOSHandle Handle {{ get; }}
+
+        /// <summary>The value at <paramref name="ptr"/>, owned by
+        /// <paramref name="owner"/>, or by a new owner releasing it with the C
+        /// allocator's free (<see cref="MEOSHandle.FreeWithC"/>) where none is
+        /// given: a class stating its own release passes the owner it makes.</summary>
+        internal MEOSObject(IntPtr ptr, MEOSHandle? owner)
+        {{
+            this.Ptr = ptr;
+            this.Handle = owner ?? new MEOSHandle(ptr, MEOSHandle.FreeWithC);
+        }}
+
+        /// <summary>Releases the MEOS value now rather than once no object holds
+        /// it; every object sharing its owner is unusable afterwards. A call
+        /// MEOS is still making on the value keeps it until the call returns,
+        /// and a second Dispose does nothing.</summary>
+        public void Dispose() => this.Handle.Dispose();
+
+        /// <summary><paramref name="value"/>, its owner holding the owners of
+        /// <paramref name="kept"/> until it is released: a cursor reads the tree
+        /// it was opened on until it is closed.</summary>
+        internal static T? Keeping<T>(T? value, MEOSObject?[] kept) where T : MEOSObject
+        {{
+            if (value is not null)
+            {{
+                foreach (MEOSObject? other in kept)
+                {{
+                    if (other is not null)
+                    {{
+                        value.Handle.Keep(other.Handle);
+                    }}
+                }}
+            }}
+
+            return value;
+        }}
+
+        /// <summary>Gives up the values a MEOS call took: the call freed them
+        /// (a parameter the catalog states <c>freed</c>) or its answer replaces
+        /// them (<c>replaced</c>), so their owners no longer release them, and
+        /// every object sharing such an owner is unusable afterwards.</summary>
+        internal static void Relinquish(params MEOSObject?[] taken)
+        {{
+            foreach (MEOSObject? value in taken)
+            {{
+                value?.Handle.Relinquish();
+            }}
+        }}
+    }}
+}}
+'''
+
+    def handle_file(self) -> str:
+        """MEOSHandle, the one owner of a MEOS value, and MEOSHold, which holds
+        the owners of the values a call hands MEOS for that call."""
+        return f'''#nullable enable
+
+using System.Runtime.InteropServices;
+
+namespace {NAMESPACE}
+{{
+    /// <summary>
+    /// The owner of one MEOS value, shared by every object standing for it
+    /// (<see cref="MEOSObject"/>), which releases the value once: when one of
+    /// them is disposed, or when the collector finalizes the owner. It releases
+    /// it with the function the catalog states as its <c>release</c>
+    /// (<c>rtree_free</c>, <c>skiplist_free</c>, <c>rtree_nn_cursor_close</c>),
+    /// else with the C allocator's free (<see cref="FreeWithC"/>) where the
+    /// catalog states <c>free</c>; an owner of a value the catalog states no
+    /// release of releases nothing (<see cref="Unreleased"/>).
+    /// </summary>
+    /// <remarks>
+    /// A <see cref="SafeHandle"/> counts the calls holding it
+    /// (<see cref="MEOSHold"/>) and releases the value once the last of them
+    /// returns, so a value disposed or collected during a call MEOS is making
+    /// on it outlives that call.
+    /// </remarks>
+    [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "{GENERATOR_VERSION}")]
+    internal sealed class MEOSHandle : SafeHandle
+    {{
+        private static long released;
+
+        private readonly Action<IntPtr> release;
+
+        // Whether releasing the value counts in #Released: an owner that
+        // releases nothing (#Unreleased) does not.
+        private readonly bool counted;
+
+        // The owners of the values this value reads until it is released
+        // (#MEOSObject.Keeping).
+        private List<MEOSHandle>? kept;
+
+        /// <summary>The owner of the value at <paramref name="ptr"/>, releasing it
+        /// with <paramref name="release"/>.</summary>
+        internal MEOSHandle(IntPtr ptr, Action<IntPtr> release, bool counted = true)
+            : base(IntPtr.Zero, ownsHandle: true)
+        {{
+            this.release = release;
+            this.counted = counted;
+            this.SetHandle(ptr);
+        }}
+
+        /// <summary>The number of values released, which the tests read.</summary>
+        internal static long Released => Interlocked.Read(ref released);
+
+        /// <inheritdoc/>
+        public override bool IsInvalid => this.handle == IntPtr.Zero;
+
+        /// <summary>Frees memory MEOS allocated with the C allocator, as the
+        /// string marshaller frees a string MEOS answers.</summary>
+        internal static void FreeWithC(IntPtr ptr) => Marshal.FreeCoTaskMem(ptr);
+
+        /// <summary>An owner of the value at <paramref name="ptr"/> that
+        /// releases nothing: the catalog states no release of the value, or
+        /// MEOS keeps it (a result the catalog states <c>borrowed</c>).</summary>
+        internal static MEOSHandle Unreleased(IntPtr ptr) => new MEOSHandle(ptr, static _ => {{ }}, counted: false);
+
+        /// <summary>Gives the value up without releasing it: a MEOS call took
+        /// it (#MEOSObject.Relinquish). The owners it holds are let go.</summary>
+        internal void Relinquish()
+        {{
+            if (this.IsClosed)
+            {{
+                return;
+            }}
+
+            this.ReleaseKept();
+            this.SetHandleAsInvalid();
+        }}
+
+        /// <summary>Holds <paramref name="other"/> until this value is
+        /// released.</summary>
+        internal void Keep(MEOSHandle other)
+        {{
+            bool added = false;
+            other.DangerousAddRef(ref added);
+            (this.kept ??= new List<MEOSHandle>()).Add(other);
+        }}
+
+        /// <inheritdoc/>
+        protected override bool ReleaseHandle()
+        {{
+            this.release(this.handle);
+            if (this.counted)
+            {{
+                Interlocked.Increment(ref released);
+            }}
+
+            this.ReleaseKept();
+            return true;
+        }}
+
+        private void ReleaseKept()
+        {{
+            if (this.kept is not null)
+            {{
+                foreach (MEOSHandle other in this.kept)
+                {{
+                    other.DangerousRelease();
+                }}
+
+                this.kept = null;
+            }}
+        }}
+    }}
+
+    /// <summary>
+    /// The owners of the values a call hands MEOS, held until the call returns
+    /// (<see cref="SafeHandle.DangerousAddRef"/>): a value whose last use is
+    /// reading its pointer may otherwise be collected, and its owner release
+    /// it, while MEOS still reads it. Holding a disposed value raises
+    /// <see cref="ObjectDisposedException"/> rather than handing MEOS freed
+    /// memory.
+    /// </summary>
+    [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "{GENERATOR_VERSION}")]
+    internal readonly struct MEOSHold : IDisposable
+    {{
+        private readonly MEOSHandle? first;
+        private readonly MEOSHandle? second;
+        private readonly MEOSHandle? third;
+        private readonly MEOSHandle?[]? rest;
+
+        private MEOSHold(MEOSHandle? first, MEOSHandle? second, MEOSHandle? third,
+                         MEOSHandle?[]? rest)
+        {{
+            this.first = first;
+            this.second = second;
+            this.third = third;
+            this.rest = rest;
+        }}
+
+        /// <summary>Holds the owner of one value.</summary>
+        internal static MEOSHold Of(MEOSObject? a)
+            => new MEOSHold(Add(a), null, null, null);
+
+        /// <summary>Holds the owners of two values.</summary>
+        internal static MEOSHold Of(MEOSObject? a, MEOSObject? b)
+        {{
+            MEOSHandle? first = Add(a);
+            try
+            {{
+                return new MEOSHold(first, Add(b), null, null);
+            }}
+            catch
+            {{
+                first?.DangerousRelease();
+                throw;
+            }}
+        }}
+
+        /// <summary>Holds the owners of three values.</summary>
+        internal static MEOSHold Of(MEOSObject? a, MEOSObject? b, MEOSObject? c)
+        {{
+            MEOSHandle? first = Add(a);
+            MEOSHandle? second = null;
+            try
+            {{
+                second = Add(b);
+                return new MEOSHold(first, second, Add(c), null);
+            }}
+            catch
+            {{
+                second?.DangerousRelease();
+                first?.DangerousRelease();
+                throw;
+            }}
+        }}
+
+        /// <summary>Holds the owners of every value given.</summary>
+        internal static MEOSHold Of(MEOSObject?[] values)
+        {{
+            var held = new MEOSHandle?[values.Length];
+            int i = 0;
+            try
+            {{
+                for (; i < values.Length; i++)
+                {{
+                    held[i] = Add(values[i]);
+                }}
+            }}
+            catch
+            {{
+                for (int j = 0; j < i; j++)
+                {{
+                    held[j]?.DangerousRelease();
+                }}
+                throw;
+            }}
+
+            return new MEOSHold(null, null, null, held);
+        }}
+
+        /// <summary>Lets go of every owner held.</summary>
+        public void Dispose()
+        {{
+            this.first?.DangerousRelease();
+            this.second?.DangerousRelease();
+            this.third?.DangerousRelease();
+            if (this.rest is not null)
+            {{
+                foreach (MEOSHandle? handle in this.rest)
+                {{
+                    handle?.DangerousRelease();
+                }}
+            }}
+        }}
+
+        private static MEOSHandle? Add(MEOSObject? value)
+        {{
+            if (value is null)
+            {{
+                return null;
+            }}
+
+            bool added = false;
+            value.Handle.DangerousAddRef(ref added);
+            return value.Handle;
+        }}
     }}
 }}
 '''
@@ -2284,19 +2848,51 @@ namespace {NAMESPACE}
             return values;
         }}
 
-        /// <summary>The struct MEOS answers through a pointer, as a value. The
-        /// memory behind the pointer stays MEOS's, as it does for every other
-        /// value the layer reads back.</summary>
+        /// <summary>The struct MEOS answers through a pointer, as a value. MEOS
+        /// allocates it for the caller, so it is released once read
+        /// (<see cref="MEOSHandle.FreeWithC"/>).</summary>
         internal static T? ToStruct<T>(IntPtr ptr) where T : struct
-            => ptr == IntPtr.Zero ? null : Marshal.PtrToStructure<T>(ptr);
+        {{
+            if (ptr == IntPtr.Zero)
+            {{
+                return null;
+            }}
 
-        /// <summary>Each struct of an array MEOS answers, as a value.</summary>
-        internal static T[] ToStructArray<T>(IntPtr[] ptrs) where T : struct
+            try
+            {{
+                return Marshal.PtrToStructure<T>(ptr);
+            }}
+            finally
+            {{
+                MEOSHandle.FreeWithC(ptr);
+            }}
+        }}
+
+        /// <summary>Each struct of an array MEOS answers, as a value, the array
+        /// then released: one block holding them all where
+        /// <paramref name="block"/> says so, else each struct on its
+        /// own.</summary>
+        internal static T[] ToStructArray<T>(IntPtr[] ptrs, bool block) where T : struct
         {{
             T[] values = new T[ptrs.Length];
             for (int i = 0; i < ptrs.Length; i++)
             {{
                 values[i] = Marshal.PtrToStructure<T>(ptrs[i]);
+            }}
+
+            if (block)
+            {{
+                if (ptrs.Length > 0)
+                {{
+                    MEOSHandle.FreeWithC(ptrs[0]);
+                }}
+            }}
+            else
+            {{
+                foreach (IntPtr ptr in ptrs)
+                {{
+                    MEOSHandle.FreeWithC(ptr);
+                }}
             }}
 
             return values;
@@ -2517,8 +3113,18 @@ namespace {EXCEPTION_NAMESPACE}
         """``Wrap<Root>`` and ``Wrap<Root>Array`` for one root class."""
         lines = [
             f"        /// <summary>The value at <paramref name=\"ptr\"/> as the {root}",
-            f"        /// class the model gives its runtime type.</summary>",
+            f"        /// class the model gives its runtime type, owning it: the pointer is",
+            "        /// a value a MEOS function answered and nothing else releases. A value",
+            "        /// this layer already holds is read as another class by a C# cast,",
+            "        /// never wrapped again: two owners of one value release it twice.</summary>",
             f"        public static {root}? Wrap{root}(IntPtr ptr)",
+            f"            => Wrap{root}(ptr, null);",
+            "",
+            f"        /// <summary>The value at <paramref name=\"ptr\"/> as the {root}",
+            "        /// class the model gives its runtime type, owned by",
+            "        /// <paramref name=\"owner\"/>, or by a new owner where none is",
+            "        /// given.</summary>",
+            f"        internal static {root}? Wrap{root}(IntPtr ptr, MEOSHandle? owner)",
             "        {",
             "            if (ptr == IntPtr.Zero)",
             "            {",
@@ -2527,7 +3133,7 @@ namespace {EXCEPTION_NAMESPACE}
             "",
         ]
         if discriminator is None:
-            lines.append(f"            return new {root}(ptr);")
+            lines.append(f"            return new {root}(ptr, owner);")
         else:
             field, offset = discriminator
             # The classes this root discriminates into: those whose instances are
@@ -2554,10 +3160,11 @@ namespace {EXCEPTION_NAMESPACE}
                 "            {",
             ]
             for value, cls, temptype, target in sorted(cases):
-                call = f"Wrap{cls}Subtype(ptr)" if target is None else f"new {target}(ptr)"
+                call = (f"Wrap{cls}Subtype(ptr, owner)" if target is None
+                        else f"new {target}(ptr, owner)")
                 lines.append(f"                {value} => {call},  // {temptype}")
             lines += [
-                f"                _ => new {root}(ptr),",
+                f"                _ => new {root}(ptr, owner),",
                 "            };",
             ]
         lines += [
@@ -2575,13 +3182,31 @@ namespace {EXCEPTION_NAMESPACE}
             "            return wrapped;",
             "        }",
             "",
+            f"        /// <summary>Every element of a C array of {root} values MEOS answers",
+            "        /// one after another in one block, wrapped: each element is an address",
+            "        /// inside the block, which is released once, with the C allocator's",
+            "        /// free, when no element holds it any more, so the elements share",
+            "        /// one owner of it.</summary>",
+            f"        internal static {root}?[] Wrap{root}Block(IntPtr[] ptrs)",
+            "        {",
+            "            MEOSHandle? owner = ptrs.Length > 0 && ptrs[0] != IntPtr.Zero",
+            "                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithC) : null;",
+            f"            {root}?[] wrapped = new {root}?[ptrs.Length];",
+            "            for (int i = 0; i < ptrs.Length; i++)",
+            "            {",
+            f"                wrapped[i] = Wrap{root}(ptrs[i], owner);",
+            "            }",
+            "",
+            "            return wrapped;",
+            "        }",
+            "",
         ]
         if root == "Temporal":
             for leaf in sorted({self.m.parent[c] for c in self.m.subtype_of}):
                 lines += [
                     f"        /// <summary>The concrete {leaf} class for the template subtype",
                     f"        /// at byte {subtype_offset}.</summary>",
-                    f"        private static {leaf} Wrap{leaf}Subtype(IntPtr ptr)",
+                    f"        private static {leaf} Wrap{leaf}Subtype(IntPtr ptr, MEOSHandle? owner)",
                     f"            => Marshal.ReadByte(ptr, {subtype_offset}) switch",
                     "            {",
                 ]
@@ -2589,9 +3214,9 @@ namespace {EXCEPTION_NAMESPACE}
                     concrete = leaf + suffix
                     if concrete in self.m.parent:
                         lines.append(
-                            f"                {subtype_values[subtype]} => new {concrete}(ptr),")
+                            f"                {subtype_values[subtype]} => new {concrete}(ptr, owner),")
                 lines += [
-                    f"                _ => new {leaf}(ptr),",
+                    f"                _ => new {leaf}(ptr, owner),",
                     "            };",
                     "",
                 ]
@@ -2602,6 +3227,7 @@ namespace {EXCEPTION_NAMESPACE}
             shutil.rmtree(out_dir)
         out_dir.mkdir(parents=True)
         (out_dir / "MEOSObject.g.cs").write_text(self.base_file())
+        (out_dir / "MEOSHandle.g.cs").write_text(self.handle_file())
         (out_dir / "MEOSConvert.g.cs").write_text(self.convert_file())
         for cls in self.m.classes():
             (out_dir / f"{cls}.g.cs").write_text(self.emit_class(cls))

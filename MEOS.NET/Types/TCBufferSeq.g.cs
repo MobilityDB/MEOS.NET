@@ -12,13 +12,21 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class TCBufferSeq : TCBuffer, ITSequence
     {
-        internal TCBufferSeq(IntPtr ptr) : base(ptr) { }
+        internal TCBufferSeq(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
 
         public static Temporal? FromBaseTstzset(CBuffer cb, Set s)
-            => MEOSFactory.WrapTemporal(Meos.TcbufferseqFromBaseTstzset(cb.Ptr, s.Ptr));
+        {
+            using var _held = MEOSHold.Of(cb, s);
+
+            return MEOSFactory.WrapTemporal(Meos.TcbufferseqFromBaseTstzset(cb.Ptr, s.Ptr));
+        }
 
         public static Temporal? FromBaseTstzspan(CBuffer cb, Span s, string interp)
-            => MEOSFactory.WrapTemporal(Meos.TcbufferseqFromBaseTstzspan(cb.Ptr, s.Ptr, Meos.InterptypeFromString(interp)));
+        {
+            using var _held = MEOSHold.Of(cb, s);
+
+            return MEOSFactory.WrapTemporal(Meos.TcbufferseqFromBaseTstzspan(cb.Ptr, s.Ptr, Meos.InterptypeFromString(interp)));
+        }
 
     }
 }

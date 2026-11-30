@@ -5582,6 +5582,9 @@ namespace MEOS.NET.Functions
         public static int NadTintTint(IntPtr temp1, IntPtr temp2)
             => SafeExecution<int>(() => Native.NadTintTint(temp1, temp2));
 
+        public static void SkiplistFree(IntPtr list)
+            => SafeExecution(() => Native.SkiplistFree(list));
+
         public static IntPtr TaggstateDeserialize(IntPtr bytes, ulong size)
             => SafeExecution<IntPtr>(() => Native.TaggstateDeserialize(bytes, size));
 

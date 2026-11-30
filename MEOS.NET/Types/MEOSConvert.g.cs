@@ -232,19 +232,51 @@ namespace MEOS.NET.Types
             return values;
         }
 
-        /// <summary>The struct MEOS answers through a pointer, as a value. The
-        /// memory behind the pointer stays MEOS's, as it does for every other
-        /// value the layer reads back.</summary>
+        /// <summary>The struct MEOS answers through a pointer, as a value. MEOS
+        /// allocates it for the caller, so it is released once read
+        /// (<see cref="MEOSHandle.FreeWithC"/>).</summary>
         internal static T? ToStruct<T>(IntPtr ptr) where T : struct
-            => ptr == IntPtr.Zero ? null : Marshal.PtrToStructure<T>(ptr);
+        {
+            if (ptr == IntPtr.Zero)
+            {
+                return null;
+            }
 
-        /// <summary>Each struct of an array MEOS answers, as a value.</summary>
-        internal static T[] ToStructArray<T>(IntPtr[] ptrs) where T : struct
+            try
+            {
+                return Marshal.PtrToStructure<T>(ptr);
+            }
+            finally
+            {
+                MEOSHandle.FreeWithC(ptr);
+            }
+        }
+
+        /// <summary>Each struct of an array MEOS answers, as a value, the array
+        /// then released: one block holding them all where
+        /// <paramref name="block"/> says so, else each struct on its
+        /// own.</summary>
+        internal static T[] ToStructArray<T>(IntPtr[] ptrs, bool block) where T : struct
         {
             T[] values = new T[ptrs.Length];
             for (int i = 0; i < ptrs.Length; i++)
             {
                 values[i] = Marshal.PtrToStructure<T>(ptrs[i]);
+            }
+
+            if (block)
+            {
+                if (ptrs.Length > 0)
+                {
+                    MEOSHandle.FreeWithC(ptrs[0]);
+                }
+            }
+            else
+            {
+                foreach (IntPtr ptr in ptrs)
+                {
+                    MEOSHandle.FreeWithC(ptr);
+                }
             }
 
             return values;

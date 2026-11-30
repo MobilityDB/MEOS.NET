@@ -88,6 +88,10 @@ namespace MEOS.NET.Tests
 
             STBox query = STBox.FromText("STBOX X((0,0),(0,0))")!;
             RTreeNNCursor walk = RTreeNNCursor.Open(tree, query.Ptr)!;
+            // The boxes are handed over as untyped pointers, which MEOS copies.
+            GC.KeepAlive(near);
+            GC.KeepAlive(far);
+            GC.KeepAlive(query);
             try
             {
                 (long Id, double Distance)? nearest = walk.Next();

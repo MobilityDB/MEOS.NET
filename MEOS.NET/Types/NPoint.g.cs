@@ -12,20 +12,30 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class NPoint : Value
     {
-        internal NPoint(IntPtr ptr) : base(ptr) { }
+        internal NPoint(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
 
         /// <summary>The text MEOS writes this value as.</summary>
         public override string ToString()
             => this.AsText(15);
 
         public int AlwaysEq(TNPoint temp)
-            => Meos.AlwaysEqNpointTnpoint(this.Ptr, temp.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AlwaysEqNpointTnpoint(this.Ptr, temp.Ptr);
+        }
 
         public int AlwaysNe(TNPoint temp)
-            => Meos.AlwaysNeNpointTnpoint(this.Ptr, temp.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AlwaysNeNpointTnpoint(this.Ptr, temp.Ptr);
+        }
 
         public byte[]? AsBinary(byte variant)
         {
+            using var _held = MEOSHold.Of(this);
+
             IntPtr _size_out = Marshal.AllocHGlobal(sizeof(long));
             try
             {
@@ -35,9 +45,16 @@ namespace MEOS.NET.Types
                     return null;
                 }
 
-                byte[] _wkb = new byte[Marshal.ReadInt64(_size_out)];
-                Marshal.Copy(_bytes, _wkb, 0, _wkb.Length);
-                return _wkb;
+                try
+                {
+                    byte[] _wkb = new byte[Marshal.ReadInt64(_size_out)];
+                    Marshal.Copy(_bytes, _wkb, 0, _wkb.Length);
+                    return _wkb;
+                }
+                finally
+                {
+                    MEOSHandle.FreeWithC(_bytes);
+                }
             }
             finally
             {
@@ -47,6 +64,8 @@ namespace MEOS.NET.Types
 
         public byte[]? AsEWKB(byte variant)
         {
+            using var _held = MEOSHold.Of(this);
+
             IntPtr _size_out = Marshal.AllocHGlobal(sizeof(long));
             try
             {
@@ -56,9 +75,16 @@ namespace MEOS.NET.Types
                     return null;
                 }
 
-                byte[] _wkb = new byte[Marshal.ReadInt64(_size_out)];
-                Marshal.Copy(_bytes, _wkb, 0, _wkb.Length);
-                return _wkb;
+                try
+                {
+                    byte[] _wkb = new byte[Marshal.ReadInt64(_size_out)];
+                    Marshal.Copy(_bytes, _wkb, 0, _wkb.Length);
+                    return _wkb;
+                }
+                finally
+                {
+                    MEOSHandle.FreeWithC(_bytes);
+                }
             }
             finally
             {
@@ -67,103 +93,235 @@ namespace MEOS.NET.Types
         }
 
         public string AsEWKT(int maxdd)
-            => Meos.NpointAsEwkt(this.Ptr, maxdd);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.NpointAsEwkt(this.Ptr, maxdd);
+        }
 
         public string AsHexEWKB(byte variant)
-            => Meos.NpointAsHexewkb(this.Ptr, variant);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.NpointAsHexewkb(this.Ptr, variant);
+        }
 
         public string AsHexWKB(byte variant)
-            => Meos.NpointAsHexwkb(this.Ptr, variant);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.NpointAsHexwkb(this.Ptr, variant);
+        }
 
         public string AsText(int maxdd)
-            => Meos.NpointAsText(this.Ptr, maxdd);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.NpointAsText(this.Ptr, maxdd);
+        }
 
         public int Cmp(NPoint np2)
-            => Meos.NpointCmp(this.Ptr, np2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, np2);
+
+            return Meos.NpointCmp(this.Ptr, np2.Ptr);
+        }
 
         public bool Contained(NPointSet s)
-            => Meos.ContainedNpointSet(this.Ptr, s.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s);
+
+            return Meos.ContainedNpointSet(this.Ptr, s.Ptr);
+        }
 
         public bool ContainedRid(TNPoint temp)
-            => Meos.ContainedRidNpointTnpoint(this.Ptr, temp.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.ContainedRidNpointTnpoint(this.Ptr, temp.Ptr);
+        }
 
         public NPoint? Copy()
-            => MEOSFactory.WrapNPoint(Meos.NpointCopy(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapNPoint(Meos.NpointCopy(this.Ptr));
+        }
 
         public bool Eq(NPoint np2)
-            => Meos.NpointEq(this.Ptr, np2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, np2);
+
+            return Meos.NpointEq(this.Ptr, np2.Ptr);
+        }
 
         public int EverEq(TNPoint temp)
-            => Meos.EverEqNpointTnpoint(this.Ptr, temp.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.EverEqNpointTnpoint(this.Ptr, temp.Ptr);
+        }
 
         public int EverNe(TNPoint temp)
-            => Meos.EverNeNpointTnpoint(this.Ptr, temp.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.EverNeNpointTnpoint(this.Ptr, temp.Ptr);
+        }
 
         public bool Ge(NPoint np2)
-            => Meos.NpointGe(this.Ptr, np2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, np2);
+
+            return Meos.NpointGe(this.Ptr, np2.Ptr);
+        }
 
         public bool Gt(NPoint np2)
-            => Meos.NpointGt(this.Ptr, np2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, np2);
+
+            return Meos.NpointGt(this.Ptr, np2.Ptr);
+        }
 
         public uint Hash()
-            => Meos.NpointHash(this.Ptr);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.NpointHash(this.Ptr);
+        }
 
         public ulong HashExtended(ulong seed)
-            => Meos.NpointHashExtended(this.Ptr, seed);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.NpointHashExtended(this.Ptr, seed);
+        }
 
         public Set? Intersection(NPointSet s)
-            => MEOSFactory.WrapSet(Meos.IntersectionNpointSet(this.Ptr, s.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, s);
+
+            return MEOSFactory.WrapSet(Meos.IntersectionNpointSet(this.Ptr, s.Ptr));
+        }
 
         public bool Le(NPoint np2)
-            => Meos.NpointLe(this.Ptr, np2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, np2);
+
+            return Meos.NpointLe(this.Ptr, np2.Ptr);
+        }
 
         public bool Lt(NPoint np2)
-            => Meos.NpointLt(this.Ptr, np2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, np2);
+
+            return Meos.NpointLt(this.Ptr, np2.Ptr);
+        }
 
         public Set? Minus(NPointSet s)
-            => MEOSFactory.WrapSet(Meos.MinusNpointSet(this.Ptr, s.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, s);
+
+            return MEOSFactory.WrapSet(Meos.MinusNpointSet(this.Ptr, s.Ptr));
+        }
 
         public bool Ne(NPoint np2)
-            => Meos.NpointNe(this.Ptr, np2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, np2);
+
+            return Meos.NpointNe(this.Ptr, np2.Ptr);
+        }
 
         public double Position()
-            => Meos.NpointPosition(this.Ptr);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.NpointPosition(this.Ptr);
+        }
 
         public NPoint? Round(int maxdd)
-            => MEOSFactory.WrapNPoint(Meos.NpointRound(this.Ptr, maxdd));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapNPoint(Meos.NpointRound(this.Ptr, maxdd));
+        }
 
         public long Route()
-            => Meos.NpointRoute(this.Ptr);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.NpointRoute(this.Ptr);
+        }
 
         public int SRID()
-            => Meos.NpointSrid(this.Ptr);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.NpointSrid(this.Ptr);
+        }
 
         public bool SameRid(TNPoint temp)
-            => Meos.SameRidNpointTnpoint(this.Ptr, temp.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.SameRidNpointTnpoint(this.Ptr, temp.Ptr);
+        }
 
         public STBox? TimestamptzToStbox(DateTime t)
-            => MEOSFactory.WrapSTBox(Meos.NpointTimestamptzToStbox(this.Ptr, MEOSConvert.ToTimestampTz(t)));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSTBox(Meos.NpointTimestamptzToStbox(this.Ptr, MEOSConvert.ToTimestampTz(t)));
+        }
 
         public Geo? ToGeog()
-            => MEOSFactory.WrapGeo(Meos.NpointToGeog(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapGeo(Meos.NpointToGeog(this.Ptr));
+        }
 
         public Geo? ToGeompoint()
-            => MEOSFactory.WrapGeo(Meos.NpointToGeompoint(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapGeo(Meos.NpointToGeompoint(this.Ptr));
+        }
 
         public NSegment? ToNsegment()
-            => MEOSFactory.WrapNSegment(Meos.NpointToNsegment(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapNSegment(Meos.NpointToNsegment(this.Ptr));
+        }
 
         public Set? ToSet()
-            => MEOSFactory.WrapSet(Meos.NpointToSet(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSet(Meos.NpointToSet(this.Ptr));
+        }
 
         public STBox? ToStbox()
-            => MEOSFactory.WrapSTBox(Meos.NpointToStbox(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSTBox(Meos.NpointToStbox(this.Ptr));
+        }
 
         public STBox? TstzspanToStbox(Span s)
-            => MEOSFactory.WrapSTBox(Meos.NpointTstzspanToStbox(this.Ptr, s.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, s);
+
+            return MEOSFactory.WrapSTBox(Meos.NpointTstzspanToStbox(this.Ptr, s.Ptr));
+        }
 
         public Set? Union(NPointSet s)
-            => MEOSFactory.WrapSet(Meos.UnionNpointSet(this.Ptr, s.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, s);
+
+            return MEOSFactory.WrapSet(Meos.UnionNpointSet(this.Ptr, s.Ptr));
+        }
 
         public static NPoint? FromBinary(byte[] wkb)
         {
@@ -185,7 +343,11 @@ namespace MEOS.NET.Types
             => NPoint.FromText(str);
 
         public static NPoint? FromGeompoint(Geo gs, double tolerance)
-            => MEOSFactory.WrapNPoint(Meos.GeompointToNpoint(gs.Ptr, tolerance));
+        {
+            using var _held = MEOSHold.Of(gs);
+
+            return MEOSFactory.WrapNPoint(Meos.GeompointToNpoint(gs.Ptr, tolerance));
+        }
 
         public static NPoint? FromHexEWKB(string hexwkb)
             => NPoint.FromHexWKB(hexwkb);
@@ -201,6 +363,8 @@ namespace MEOS.NET.Types
 
         public static Set? SetUnionAgg(NPoint[] values)
         {
+            using var _held = MEOSHold.Of([.. values]);
+
             IntPtr _state = IntPtr.Zero;
             foreach (var _v in values)
             {

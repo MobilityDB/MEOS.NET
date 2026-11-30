@@ -26,6 +26,7 @@ namespace MEOS.NET.Tests
             // The geometry is a GSERIALIZED the geometry functions read.
             Assert.IsNotNull(answer!.Value.geom);
             StringAssert.StartsWith(Meos.GeoAsText(answer.Value.geom!.Ptr, 6), "LINESTRING");
+            GC.KeepAlive(answer.Value.geom);
 
             // The times are the array MEOS counted, in order.
             long[] times = answer.Value.times;

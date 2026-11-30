@@ -12,13 +12,21 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class TJsonbSeq : TJsonb, ITSequence
     {
-        internal TJsonbSeq(IntPtr ptr) : base(ptr) { }
+        internal TJsonbSeq(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
 
         public static Temporal? FromBaseTstzset(Jsonb jsonb, Set s)
-            => MEOSFactory.WrapTemporal(Meos.TjsonbseqFromBaseTstzset(jsonb.Ptr, s.Ptr));
+        {
+            using var _held = MEOSHold.Of(jsonb, s);
+
+            return MEOSFactory.WrapTemporal(Meos.TjsonbseqFromBaseTstzset(jsonb.Ptr, s.Ptr));
+        }
 
         public static Temporal? FromBaseTstzspan(Jsonb jsonb, Span sp)
-            => MEOSFactory.WrapTemporal(Meos.TjsonbseqFromBaseTstzspan(jsonb.Ptr, sp.Ptr));
+        {
+            using var _held = MEOSHold.Of(jsonb, sp);
+
+            return MEOSFactory.WrapTemporal(Meos.TjsonbseqFromBaseTstzspan(jsonb.Ptr, sp.Ptr));
+        }
 
     }
 }

@@ -12,13 +12,21 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class TPoseInst : TPose, ITInstant
     {
-        internal TPoseInst(IntPtr ptr) : base(ptr) { }
+        internal TPoseInst(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
 
         public DateTime Timestamptz()
-            => MEOSConvert.ToDateTime(Meos.TinstantTimestamptz(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSConvert.ToDateTime(Meos.TinstantTimestamptz(this.Ptr));
+        }
 
         public static Temporal? Make(Pose pose, DateTime t)
-            => MEOSFactory.WrapTemporal(Meos.TposeinstMake(pose.Ptr, MEOSConvert.ToTimestampTz(t)));
+        {
+            using var _held = MEOSHold.Of(pose);
+
+            return MEOSFactory.WrapTemporal(Meos.TposeinstMake(pose.Ptr, MEOSConvert.ToTimestampTz(t)));
+        }
 
     }
 }

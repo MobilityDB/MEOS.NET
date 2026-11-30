@@ -12,30 +12,52 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class DateSpan : Span
     {
-        internal DateSpan(IntPtr ptr) : base(ptr) { }
+        internal DateSpan(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
 
         public bool Adjacent(DateOnly d)
-            => Meos.AdjacentSpanDate(this.Ptr, MEOSConvert.ToDateADT(d));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.AdjacentSpanDate(this.Ptr, MEOSConvert.ToDateADT(d));
+        }
 
         public bool Adjacent(DateSpan s2)
-            => Meos.AdjacentSpanSpan(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.AdjacentSpanSpan(this.Ptr, s2.Ptr);
+        }
 
         public bool Adjacent(DateSpanSet ss)
-            => Meos.AdjacentSpanSpanset(this.Ptr, ss.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.AdjacentSpanSpanset(this.Ptr, ss.Ptr);
+        }
 
         public bool After(DateOnly d)
-            => Meos.AfterSpanDate(this.Ptr, MEOSConvert.ToDateADT(d));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.AfterSpanDate(this.Ptr, MEOSConvert.ToDateADT(d));
+        }
 
         public bool Before(DateOnly d)
-            => Meos.BeforeSpanDate(this.Ptr, MEOSConvert.ToDateADT(d));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.BeforeSpanDate(this.Ptr, MEOSConvert.ToDateADT(d));
+        }
 
         public Span?[] Bins(Interval duration, DateOnly torigin, bool border_inc)
         {
+            using var _held = MEOSHold.Of(this);
+
             IntPtr _duration = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
             try
             {
                 Marshal.StructureToPtr(duration, _duration, false);
-                return MEOSFactory.WrapSpanArray(Meos.DatespanBins(this.Ptr, _duration, MEOSConvert.ToDateADT(torigin), border_inc));
+                return MEOSFactory.WrapSpanBlock(Meos.DatespanBins(this.Ptr, _duration, MEOSConvert.ToDateADT(torigin), border_inc));
             }
             finally
             {
@@ -44,109 +66,249 @@ namespace MEOS.NET.Types
         }
 
         public bool Contained(DateSpan s2)
-            => Meos.ContainedSpanSpan(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.ContainedSpanSpan(this.Ptr, s2.Ptr);
+        }
 
         public bool Contained(DateSpanSet ss)
-            => Meos.ContainedSpanSpanset(this.Ptr, ss.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.ContainedSpanSpanset(this.Ptr, ss.Ptr);
+        }
 
         public bool Contains(DateOnly d)
-            => Meos.ContainsSpanDate(this.Ptr, MEOSConvert.ToDateADT(d));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.ContainsSpanDate(this.Ptr, MEOSConvert.ToDateADT(d));
+        }
 
         public bool Contains(DateSpan s2)
-            => Meos.ContainsSpanSpan(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.ContainsSpanSpan(this.Ptr, s2.Ptr);
+        }
 
         public bool Contains(DateSpanSet ss)
-            => Meos.ContainsSpanSpanset(this.Ptr, ss.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.ContainsSpanSpanset(this.Ptr, ss.Ptr);
+        }
 
         public int Distance(DateSpan s2)
-            => Meos.DistanceDatespanDatespan(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.DistanceDatespanDatespan(this.Ptr, s2.Ptr);
+        }
 
         public int Distance(DateOnly d)
-            => Meos.DistanceSpanDate(this.Ptr, MEOSConvert.ToDateADT(d));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.DistanceSpanDate(this.Ptr, MEOSConvert.ToDateADT(d));
+        }
 
         public Interval? Duration()
-            => MEOSConvert.ToStruct<Interval>(Meos.DatespanDuration(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSConvert.ToStruct<Interval>(Meos.DatespanDuration(this.Ptr));
+        }
 
         public Span? Intersection(DateOnly d)
-            => MEOSFactory.WrapSpan(Meos.IntersectionSpanDate(this.Ptr, MEOSConvert.ToDateADT(d)));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSpan(Meos.IntersectionSpanDate(this.Ptr, MEOSConvert.ToDateADT(d)));
+        }
 
         public Span? Intersection(DateSpan s2)
-            => MEOSFactory.WrapSpan(Meos.IntersectionSpanSpan(this.Ptr, s2.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return MEOSFactory.WrapSpan(Meos.IntersectionSpanSpan(this.Ptr, s2.Ptr));
+        }
 
         public SpanSet? Intersection(DateSpanSet ss)
-            => MEOSFactory.WrapSpanSet(Meos.IntersectionSpanSpanset(this.Ptr, ss.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return MEOSFactory.WrapSpanSet(Meos.IntersectionSpanSpanset(this.Ptr, ss.Ptr));
+        }
 
         public bool Left(DateSpan s2)
-            => Meos.LeftSpanSpan(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.LeftSpanSpan(this.Ptr, s2.Ptr);
+        }
 
         public bool Left(DateSpanSet ss)
-            => Meos.LeftSpanSpanset(this.Ptr, ss.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.LeftSpanSpanset(this.Ptr, ss.Ptr);
+        }
 
         public DateOnly Lower()
-            => MEOSConvert.ToDateOnly(Meos.DatespanLower(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSConvert.ToDateOnly(Meos.DatespanLower(this.Ptr));
+        }
 
         public SpanSet? Minus(DateOnly d)
-            => MEOSFactory.WrapSpanSet(Meos.MinusSpanDate(this.Ptr, MEOSConvert.ToDateADT(d)));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSpanSet(Meos.MinusSpanDate(this.Ptr, MEOSConvert.ToDateADT(d)));
+        }
 
         public SpanSet? Minus(DateSpan s2)
-            => MEOSFactory.WrapSpanSet(Meos.MinusSpanSpan(this.Ptr, s2.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return MEOSFactory.WrapSpanSet(Meos.MinusSpanSpan(this.Ptr, s2.Ptr));
+        }
 
         public SpanSet? Minus(DateSpanSet ss)
-            => MEOSFactory.WrapSpanSet(Meos.MinusSpanSpanset(this.Ptr, ss.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return MEOSFactory.WrapSpanSet(Meos.MinusSpanSpanset(this.Ptr, ss.Ptr));
+        }
 
         public bool Overafter(DateOnly d)
-            => Meos.OverafterSpanDate(this.Ptr, MEOSConvert.ToDateADT(d));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.OverafterSpanDate(this.Ptr, MEOSConvert.ToDateADT(d));
+        }
 
         public bool Overbefore(DateOnly d)
-            => Meos.OverbeforeSpanDate(this.Ptr, MEOSConvert.ToDateADT(d));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.OverbeforeSpanDate(this.Ptr, MEOSConvert.ToDateADT(d));
+        }
 
         public bool Overlaps(DateSpan s2)
-            => Meos.OverlapsSpanSpan(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.OverlapsSpanSpan(this.Ptr, s2.Ptr);
+        }
 
         public bool Overlaps(DateSpanSet ss)
-            => Meos.OverlapsSpanSpanset(this.Ptr, ss.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.OverlapsSpanSpanset(this.Ptr, ss.Ptr);
+        }
 
         public bool Overleft(DateSpan s2)
-            => Meos.OverleftSpanSpan(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.OverleftSpanSpan(this.Ptr, s2.Ptr);
+        }
 
         public bool Overleft(DateSpanSet ss)
-            => Meos.OverleftSpanSpanset(this.Ptr, ss.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.OverleftSpanSpanset(this.Ptr, ss.Ptr);
+        }
 
         public bool Overright(DateSpan s2)
-            => Meos.OverrightSpanSpan(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.OverrightSpanSpan(this.Ptr, s2.Ptr);
+        }
 
         public bool Overright(DateSpanSet ss)
-            => Meos.OverrightSpanSpanset(this.Ptr, ss.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.OverrightSpanSpanset(this.Ptr, ss.Ptr);
+        }
 
         public bool Right(DateSpan s2)
-            => Meos.RightSpanSpan(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.RightSpanSpan(this.Ptr, s2.Ptr);
+        }
 
         public bool Right(DateSpanSet ss)
-            => Meos.RightSpanSpanset(this.Ptr, ss.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.RightSpanSpanset(this.Ptr, ss.Ptr);
+        }
 
         public Span? Scale(int width)
-            => MEOSFactory.WrapSpan(Meos.DatespanScale(this.Ptr, width));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSpan(Meos.DatespanScale(this.Ptr, width));
+        }
 
         public Span? Shift(int shift)
-            => MEOSFactory.WrapSpan(Meos.DatespanShift(this.Ptr, shift));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSpan(Meos.DatespanShift(this.Ptr, shift));
+        }
 
         public Span? ShiftScale(int shift, int width)
-            => MEOSFactory.WrapSpan(Meos.DatespanShiftScale(this.Ptr, shift, width));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSpan(Meos.DatespanShiftScale(this.Ptr, shift, width));
+        }
 
         public Span? ToTstzspan()
-            => MEOSFactory.WrapSpan(Meos.DatespanToTstzspan(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSpan(Meos.DatespanToTstzspan(this.Ptr));
+        }
 
         public SpanSet? Union(DateOnly d)
-            => MEOSFactory.WrapSpanSet(Meos.UnionSpanDate(this.Ptr, MEOSConvert.ToDateADT(d)));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSpanSet(Meos.UnionSpanDate(this.Ptr, MEOSConvert.ToDateADT(d)));
+        }
 
         public SpanSet? Union(DateSpan s2)
-            => MEOSFactory.WrapSpanSet(Meos.UnionSpanSpan(this.Ptr, s2.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return MEOSFactory.WrapSpanSet(Meos.UnionSpanSpan(this.Ptr, s2.Ptr));
+        }
 
         public SpanSet? Union(DateSpanSet ss)
-            => MEOSFactory.WrapSpanSet(Meos.UnionSpanSpanset(this.Ptr, ss.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return MEOSFactory.WrapSpanSet(Meos.UnionSpanSpanset(this.Ptr, ss.Ptr));
+        }
 
         public DateOnly Upper()
-            => MEOSConvert.ToDateOnly(Meos.DatespanUpper(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSConvert.ToDateOnly(Meos.DatespanUpper(this.Ptr));
+        }
 
         public static Span? FromDate(DateOnly d)
             => MEOSFactory.WrapSpan(Meos.DateToSpan(MEOSConvert.ToDateADT(d)));
@@ -172,13 +334,25 @@ namespace MEOS.NET.Types
             => MEOSFactory.WrapSpan(Meos.DatespanMake(MEOSConvert.ToDateADT(lower), MEOSConvert.ToDateADT(upper), lower_inc, upper_inc));
 
         public static SpanSet? Minus(DateOnly d, Span s)
-            => MEOSFactory.WrapSpanSet(Meos.MinusDateSpan(MEOSConvert.ToDateADT(d), s.Ptr));
+        {
+            using var _held = MEOSHold.Of(s);
+
+            return MEOSFactory.WrapSpanSet(Meos.MinusDateSpan(MEOSConvert.ToDateADT(d), s.Ptr));
+        }
 
         public static bool Overafter(DateOnly d, Span s)
-            => Meos.OverafterDateSpan(MEOSConvert.ToDateADT(d), s.Ptr);
+        {
+            using var _held = MEOSHold.Of(s);
+
+            return Meos.OverafterDateSpan(MEOSConvert.ToDateADT(d), s.Ptr);
+        }
 
         public static bool Overbefore(DateOnly d, Span s)
-            => Meos.OverbeforeDateSpan(MEOSConvert.ToDateADT(d), s.Ptr);
+        {
+            using var _held = MEOSHold.Of(s);
+
+            return Meos.OverbeforeDateSpan(MEOSConvert.ToDateADT(d), s.Ptr);
+        }
 
     }
 }

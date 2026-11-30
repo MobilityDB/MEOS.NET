@@ -12,23 +12,37 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class BandStats : Value
     {
-        internal BandStats(IntPtr ptr) : base(ptr) { }
+        internal BandStats(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
 
         /// <summary>The text MEOS writes this value as.</summary>
         public override string ToString()
             => this.AsText();
 
         public string AsText()
-            => Meos.BandstatsOut(this.Ptr);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.BandstatsOut(this.Ptr);
+        }
 
         public BandStats? Copy()
-            => MEOSFactory.WrapBandStats(Meos.BandstatsCopy(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapBandStats(Meos.BandstatsCopy(this.Ptr));
+        }
 
         public long Count()
-            => Meos.BandstatsCount(this.Ptr);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.BandstatsCount(this.Ptr);
+        }
 
         public double? Max()
         {
+            using var _held = MEOSHold.Of(this);
+
             IntPtr _result = Marshal.AllocHGlobal(8);
             try
             {
@@ -47,6 +61,8 @@ namespace MEOS.NET.Types
 
         public double? Mean()
         {
+            using var _held = MEOSHold.Of(this);
+
             IntPtr _result = Marshal.AllocHGlobal(8);
             try
             {
@@ -65,6 +81,8 @@ namespace MEOS.NET.Types
 
         public double? Min()
         {
+            using var _held = MEOSHold.Of(this);
+
             IntPtr _result = Marshal.AllocHGlobal(8);
             try
             {
@@ -83,6 +101,8 @@ namespace MEOS.NET.Types
 
         public double? Stddev()
         {
+            using var _held = MEOSHold.Of(this);
+
             IntPtr _result = Marshal.AllocHGlobal(8);
             try
             {
@@ -101,6 +121,8 @@ namespace MEOS.NET.Types
 
         public double? Sum()
         {
+            using var _held = MEOSHold.Of(this);
+
             IntPtr _result = Marshal.AllocHGlobal(8);
             try
             {

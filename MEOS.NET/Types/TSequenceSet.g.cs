@@ -12,10 +12,12 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class TSequenceSet : Temporal
     {
-        internal TSequenceSet(IntPtr ptr) : base(ptr) { }
+        internal TSequenceSet(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
 
         public static Temporal? Make(Temporal[] sequences, bool normalize)
         {
+            using var _held = MEOSHold.Of([.. sequences]);
+
             IntPtr[] _sequencesValues = new IntPtr[sequences.Length];
             for (int i = 0; i < sequences.Length; i++)
             {
@@ -35,6 +37,8 @@ namespace MEOS.NET.Types
 
         public static Temporal? MakeGaps(Temporal[] instants, string interp, Interval? maxt, double maxdist)
         {
+            using var _held = MEOSHold.Of([.. instants]);
+
             IntPtr _maxt = maxt is null ? IntPtr.Zero : Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
             IntPtr[] _instantsValues = new IntPtr[instants.Length];
             for (int i = 0; i < instants.Length; i++)

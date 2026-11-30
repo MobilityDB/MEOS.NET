@@ -12,13 +12,21 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class TH3IndexSeq : TH3Index, ITSequence
     {
-        internal TH3IndexSeq(IntPtr ptr) : base(ptr) { }
+        internal TH3IndexSeq(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
 
         public static Temporal? FromBaseTstzset(H3Index value, Set s)
-            => MEOSFactory.WrapTemporal(Meos.Th3indexseqFromBaseTstzset(value.value, s.Ptr));
+        {
+            using var _held = MEOSHold.Of(s);
+
+            return MEOSFactory.WrapTemporal(Meos.Th3indexseqFromBaseTstzset(value.value, s.Ptr));
+        }
 
         public static Temporal? FromBaseTstzspan(H3Index value, Span s)
-            => MEOSFactory.WrapTemporal(Meos.Th3indexseqFromBaseTstzspan(value.value, s.Ptr));
+        {
+            using var _held = MEOSHold.Of(s);
+
+            return MEOSFactory.WrapTemporal(Meos.Th3indexseqFromBaseTstzspan(value.value, s.Ptr));
+        }
 
         public static Temporal? Make(H3Index[] values, long[] times, bool lower_inc, bool upper_inc)
         {

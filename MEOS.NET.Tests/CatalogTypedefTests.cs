@@ -19,6 +19,7 @@ namespace MEOS.NET.Tests
             Set set = BigIntSet.FromText("{-1, 7}")!;
 
             ulong[] values = Meos.SetValues(set.Ptr);
+            GC.KeepAlive(set);
 
             CollectionAssert.AreEqual(new[] { ulong.MaxValue, 7UL }, values);
         }
@@ -31,6 +32,7 @@ namespace MEOS.NET.Tests
 
             // 100 is DEFAULT_COLLATION_OID.
             Assert.IsTrue(Meos.TextCmp(a.Ptr, b.Ptr, 100u) < 0);
+            GC.KeepAlive(b);
             Assert.AreEqual(a.Hash(100u), Text.FromCstring("abc")!.Hash(100u));
         }
 

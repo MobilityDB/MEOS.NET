@@ -12,71 +12,149 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class TsTzSet : Set
     {
-        internal TsTzSet(IntPtr ptr) : base(ptr) { }
+        internal TsTzSet(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
 
         /// <summary>The text MEOS writes this value as.</summary>
         public override string ToString()
             => this.AsText(15);
 
         public bool After(DateTime t)
-            => Meos.AfterSetTimestamptz(this.Ptr, MEOSConvert.ToTimestampTz(t));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.AfterSetTimestamptz(this.Ptr, MEOSConvert.ToTimestampTz(t));
+        }
 
         public bool Before(DateTime t)
-            => Meos.BeforeSetTimestamptz(this.Ptr, MEOSConvert.ToTimestampTz(t));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.BeforeSetTimestamptz(this.Ptr, MEOSConvert.ToTimestampTz(t));
+        }
 
         public bool Contained(TsTzSet s2)
-            => Meos.ContainedSetSet(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.ContainedSetSet(this.Ptr, s2.Ptr);
+        }
 
         public bool Contains(DateTime t)
-            => Meos.ContainsSetTimestamptz(this.Ptr, MEOSConvert.ToTimestampTz(t));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.ContainsSetTimestamptz(this.Ptr, MEOSConvert.ToTimestampTz(t));
+        }
 
         public bool Contains(TsTzSet s2)
-            => Meos.ContainsSetSet(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.ContainsSetSet(this.Ptr, s2.Ptr);
+        }
 
         public Interval? Distance(DateTime t)
-            => MEOSConvert.ToStruct<Interval>(Meos.DistanceSetTimestamptz(this.Ptr, MEOSConvert.ToTimestampTz(t)));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSConvert.ToStruct<Interval>(Meos.DistanceSetTimestamptz(this.Ptr, MEOSConvert.ToTimestampTz(t)));
+        }
 
         public Interval? Distance(TsTzSet s2)
-            => MEOSConvert.ToStruct<Interval>(Meos.DistanceTstzsetTstzset(this.Ptr, s2.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return MEOSConvert.ToStruct<Interval>(Meos.DistanceTstzsetTstzset(this.Ptr, s2.Ptr));
+        }
 
         public DateTime EndValue()
-            => MEOSConvert.ToDateTime(Meos.TstzsetEndValue(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSConvert.ToDateTime(Meos.TstzsetEndValue(this.Ptr));
+        }
 
         public Set? Intersection(DateTime t)
-            => MEOSFactory.WrapSet(Meos.IntersectionSetTimestamptz(this.Ptr, MEOSConvert.ToTimestampTz(t)));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSet(Meos.IntersectionSetTimestamptz(this.Ptr, MEOSConvert.ToTimestampTz(t)));
+        }
 
         public Set? Intersection(TsTzSet s2)
-            => MEOSFactory.WrapSet(Meos.IntersectionSetSet(this.Ptr, s2.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return MEOSFactory.WrapSet(Meos.IntersectionSetSet(this.Ptr, s2.Ptr));
+        }
 
         public bool Left(TsTzSet s2)
-            => Meos.LeftSetSet(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.LeftSetSet(this.Ptr, s2.Ptr);
+        }
 
         public Set? Minus(DateTime t)
-            => MEOSFactory.WrapSet(Meos.MinusSetTimestamptz(this.Ptr, MEOSConvert.ToTimestampTz(t)));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSet(Meos.MinusSetTimestamptz(this.Ptr, MEOSConvert.ToTimestampTz(t)));
+        }
 
         public Set? Minus(TsTzSet s2)
-            => MEOSFactory.WrapSet(Meos.MinusSetSet(this.Ptr, s2.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return MEOSFactory.WrapSet(Meos.MinusSetSet(this.Ptr, s2.Ptr));
+        }
 
         public bool Overafter(DateTime t)
-            => Meos.OverafterSetTimestamptz(this.Ptr, MEOSConvert.ToTimestampTz(t));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.OverafterSetTimestamptz(this.Ptr, MEOSConvert.ToTimestampTz(t));
+        }
 
         public bool Overbefore(DateTime t)
-            => Meos.OverbeforeSetTimestamptz(this.Ptr, MEOSConvert.ToTimestampTz(t));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.OverbeforeSetTimestamptz(this.Ptr, MEOSConvert.ToTimestampTz(t));
+        }
 
         public bool Overlaps(TsTzSet s2)
-            => Meos.OverlapsSetSet(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.OverlapsSetSet(this.Ptr, s2.Ptr);
+        }
 
         public bool Overleft(TsTzSet s2)
-            => Meos.OverleftSetSet(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.OverleftSetSet(this.Ptr, s2.Ptr);
+        }
 
         public bool Overright(TsTzSet s2)
-            => Meos.OverrightSetSet(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.OverrightSetSet(this.Ptr, s2.Ptr);
+        }
 
         public bool Right(TsTzSet s2)
-            => Meos.RightSetSet(this.Ptr, s2.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.RightSetSet(this.Ptr, s2.Ptr);
+        }
 
         public Set? Scale(Interval duration)
         {
+            using var _held = MEOSHold.Of(this);
+
             IntPtr _duration = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
             try
             {
@@ -91,6 +169,8 @@ namespace MEOS.NET.Types
 
         public Set? Shift(Interval shift)
         {
+            using var _held = MEOSHold.Of(this);
+
             IntPtr _shift = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
             try
             {
@@ -105,6 +185,8 @@ namespace MEOS.NET.Types
 
         public Set? ShiftScale(Interval shift, Interval duration)
         {
+            using var _held = MEOSHold.Of(this);
+
             IntPtr _shift = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
             IntPtr _duration = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
             try
@@ -121,16 +203,30 @@ namespace MEOS.NET.Types
         }
 
         public DateTime StartValue()
-            => MEOSConvert.ToDateTime(Meos.TstzsetStartValue(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSConvert.ToDateTime(Meos.TstzsetStartValue(this.Ptr));
+        }
 
         public Set? ToDateset()
-            => MEOSFactory.WrapSet(Meos.TstzsetToDateset(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSet(Meos.TstzsetToDateset(this.Ptr));
+        }
 
         public STBox? ToStbox()
-            => MEOSFactory.WrapSTBox(Meos.TstzsetToStbox(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSTBox(Meos.TstzsetToStbox(this.Ptr));
+        }
 
         public Set? Tprecision(Interval duration, DateTime torigin)
         {
+            using var _held = MEOSHold.Of(this);
+
             IntPtr _duration = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
             try
             {
@@ -144,13 +240,23 @@ namespace MEOS.NET.Types
         }
 
         public Set? Union(DateTime t)
-            => MEOSFactory.WrapSet(Meos.UnionSetTimestamptz(this.Ptr, MEOSConvert.ToTimestampTz(t)));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSet(Meos.UnionSetTimestamptz(this.Ptr, MEOSConvert.ToTimestampTz(t)));
+        }
 
         public Set? Union(TsTzSet s2)
-            => MEOSFactory.WrapSet(Meos.UnionSetSet(this.Ptr, s2.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return MEOSFactory.WrapSet(Meos.UnionSetSet(this.Ptr, s2.Ptr));
+        }
 
         public DateTime? ValueN(int n)
         {
+            using var _held = MEOSHold.Of(this);
+
             IntPtr _result = Marshal.AllocHGlobal(8);
             try
             {
@@ -168,7 +274,11 @@ namespace MEOS.NET.Types
         }
 
         public long[] Values()
-            => Meos.TstzsetValues(this.Ptr);
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.TstzsetValues(this.Ptr);
+        }
 
         public static Set? FromText(string str)
             => MEOSFactory.WrapSet(Meos.TstzsetIn(str));
@@ -190,13 +300,25 @@ namespace MEOS.NET.Types
         }
 
         public static Set? Minus(DateTime t, Set s)
-            => MEOSFactory.WrapSet(Meos.MinusTimestamptzSet(MEOSConvert.ToTimestampTz(t), s.Ptr));
+        {
+            using var _held = MEOSHold.Of(s);
+
+            return MEOSFactory.WrapSet(Meos.MinusTimestamptzSet(MEOSConvert.ToTimestampTz(t), s.Ptr));
+        }
 
         public static bool Overafter(DateTime t, Set s)
-            => Meos.OverafterTimestamptzSet(MEOSConvert.ToTimestampTz(t), s.Ptr);
+        {
+            using var _held = MEOSHold.Of(s);
+
+            return Meos.OverafterTimestamptzSet(MEOSConvert.ToTimestampTz(t), s.Ptr);
+        }
 
         public static bool Overbefore(DateTime t, Set s)
-            => Meos.OverbeforeTimestamptzSet(MEOSConvert.ToTimestampTz(t), s.Ptr);
+        {
+            using var _held = MEOSHold.Of(s);
+
+            return Meos.OverbeforeTimestamptzSet(MEOSConvert.ToTimestampTz(t), s.Ptr);
+        }
 
     }
 }

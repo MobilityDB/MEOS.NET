@@ -12,13 +12,21 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class SPNNCursor : Value
     {
-        internal SPNNCursor(IntPtr ptr) : base(ptr) { }
+        /// <summary>The value at <paramref name="ptr"/>, owned by
+        /// <paramref name="owner"/>, or by a new owner releasing it with
+        /// <c>sptree_nn_cursor_close</c> where none is given.</summary>
+        internal SPNNCursor(IntPtr ptr, MEOSHandle? owner = null)
+            : base(ptr, owner ?? new MEOSHandle(ptr, static p => Meos.SptreeNnCursorClose(p))) { }
 
         public void Close()
-            => Meos.SptreeNnCursorClose(this.Ptr);
+        {
+            this.Dispose();
+        }
 
         public (long, double)? Next()
         {
+            using var _held = MEOSHold.Of(this);
+
             IntPtr _id_out = Marshal.AllocHGlobal(8);
             IntPtr _dist_out = Marshal.AllocHGlobal(8);
             try
@@ -38,7 +46,11 @@ namespace MEOS.NET.Types
         }
 
         public static SPNNCursor? Open(SPTree sptree, IntPtr query)
-            => MEOSFactory.WrapSPNNCursor(Meos.SptreeNnCursorOpen(sptree.Ptr, query));
+        {
+            using var _held = MEOSHold.Of(sptree);
+
+            return MEOSObject.Keeping(MEOSFactory.WrapSPNNCursor(Meos.SptreeNnCursorOpen(sptree.Ptr, query)), [sptree]);
+        }
 
     }
 }

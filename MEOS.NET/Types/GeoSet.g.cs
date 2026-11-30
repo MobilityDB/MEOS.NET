@@ -12,37 +12,75 @@ namespace MEOS.NET.Types
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class GeoSet : SpatialSet
     {
-        internal GeoSet(IntPtr ptr) : base(ptr) { }
+        internal GeoSet(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
 
         public bool Contains(Geo gs)
-            => Meos.ContainsSetGeo(this.Ptr, gs.Ptr);
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return Meos.ContainsSetGeo(this.Ptr, gs.Ptr);
+        }
 
         public double Distance(GeoSet s2, bool spheroid)
-            => Meos.DistanceGeosetGeoset(this.Ptr, s2.Ptr, spheroid);
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.DistanceGeosetGeoset(this.Ptr, s2.Ptr, spheroid);
+        }
 
         public double Distance(Geo gs, bool spheroid)
-            => Meos.DistanceSetGeo(this.Ptr, gs.Ptr, spheroid);
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return Meos.DistanceSetGeo(this.Ptr, gs.Ptr, spheroid);
+        }
 
         public Geo? EndValue()
-            => MEOSFactory.WrapGeo(Meos.GeosetEndValue(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapGeo(Meos.GeosetEndValue(this.Ptr));
+        }
 
         public Set? Intersection(Geo gs)
-            => MEOSFactory.WrapSet(Meos.IntersectionSetGeo(this.Ptr, gs.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return MEOSFactory.WrapSet(Meos.IntersectionSetGeo(this.Ptr, gs.Ptr));
+        }
 
         public Set? Minus(Geo gs)
-            => MEOSFactory.WrapSet(Meos.MinusSetGeo(this.Ptr, gs.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return MEOSFactory.WrapSet(Meos.MinusSetGeo(this.Ptr, gs.Ptr));
+        }
 
         public Geo? StartValue()
-            => MEOSFactory.WrapGeo(Meos.GeosetStartValue(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapGeo(Meos.GeosetStartValue(this.Ptr));
+        }
 
         public Geo? ToGeo()
-            => MEOSFactory.WrapGeo(Meos.GeosetToGeo(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapGeo(Meos.GeosetToGeo(this.Ptr));
+        }
 
         public Set? Union(Geo gs)
-            => MEOSFactory.WrapSet(Meos.UnionSetGeo(this.Ptr, gs.Ptr));
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return MEOSFactory.WrapSet(Meos.UnionSetGeo(this.Ptr, gs.Ptr));
+        }
 
         public Geo? ValueN(int n)
         {
+            using var _held = MEOSHold.Of(this);
+
             IntPtr _result = Marshal.AllocHGlobal(8);
             try
             {
@@ -60,10 +98,16 @@ namespace MEOS.NET.Types
         }
 
         public Geo?[] Values()
-            => MEOSFactory.WrapGeoArray(Meos.GeosetValues(this.Ptr));
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapGeoArray(Meos.GeosetValues(this.Ptr));
+        }
 
         public static Set? Make(Geo[] values)
         {
+            using var _held = MEOSHold.Of([.. values]);
+
             IntPtr[] _valuesValues = new IntPtr[values.Length];
             for (int i = 0; i < values.Length; i++)
             {

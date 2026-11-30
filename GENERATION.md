@@ -21,8 +21,9 @@ This document states the rule every MobilityDB binding follows, as MobilityDB's
    drops a family, and a `vendored` entry whose `api` is `public`, as `numeric_in` and `numeric_out`
    are, is bound (`#projected`), since libmeos exports it as MEOS's own.
 2. **A binding has two layers.** `Functions/` binds every function rule 1 selects, the internal ones
-   included. `Types/` leaves out the functions of the `meos_internal` group: over `main` it calls 3674
-   distinct functions of `Meos`, and none of the 693 of `Meos.meos_internal*.g.cs`.
+   included. `Types/` leaves out the functions of the `meos_internal` group: over `main` it calls 3673
+   distinct functions of `Meos`, and of the 693 of `Meos.meos_internal*.g.cs` only `skiplist_free`,
+   which no method calls and the owner of a `SkipList` releases it with (see Who releases a value).
 3. **A function is declared from its catalog signature.** Each `[LibraryImport]` declaration is
    written from the catalog signature and binds the C symbol by name; MEOS.NET includes no header
    and reads none.
@@ -31,7 +32,7 @@ This document states the rule every MobilityDB binding follows, as MobilityDB's
    `build-libmeos: "true"` (`.github/workflows/ci.yml`), regenerates both layers and builds and tests
    them against that libmeos.
 5. **A binding's object layer is generated from the catalog's object model.** `tools/objectgen.py`
-   removes `Types/` and writes every file of it again, 161 `.g.cs` files on `main`: every class,
+   removes `Types/` and writes every file of it again, 165 `.g.cs` files on `main`: every class,
    method, name and default string comes from `objectModel`, and no hand-written class stands beside
    them.
 
@@ -39,3 +40,36 @@ This document states the rule every MobilityDB binding follows, as MobilityDB's
 
 `Functions/MeosNetVersion.cs` (MEOS.NET's own version, which the catalog does not state),
 `Functions/MeosSafeExecution.cs`, `Lifecycle/MEOSLifecycle.cs` and `ExampleApp/`.
+
+## Who releases a value
+
+MEOS allocates every value it answers with the C allocator, which the .NET collector cannot see,
+so each value of the object layer has one owner, a `MEOSHandle` (a `SafeHandle`), that releases it
+once: when `Dispose` is called on any object standing for it, or else when the collector finalizes
+the owner. What releases it is the catalog's to say (MEOS-API's `parser/ownership.py`): the
+`release` every function answering one value of the class's C type states, `free` (the C
+allocator's, `MEOSHandle.FreeWithC`) or the releaser taking the pointer alone (`RTree` is released
+with `rtree_free`, `SkipList` with `skiplist_free`, `RTreeNNCursor` with `rtree_nn_cursor_close`);
+that releaser's method disposes the value through the owner. A class whose values the catalog
+states no release of (`MeosArray`, `Pcschema`, `Raster`) gets an owner releasing nothing
+(`MEOSHandle.Unreleased`) (`tools/objectgen.py` #Model.release_of, #class_release, #unreleased).
+
+- Only a pointer a MEOS call answers gets a new owner (`MEOSFactory.Wrap<Root>`). A value read as
+  another class is the same object, by a C# cast, and values MEOS answers one after another in one
+  block (`spanset_spans` answers a `Span *`) share the owner of the block (`Wrap<Root>Block`,
+  #is_block): wrapping a pointer an object already holds would release it twice.
+- Every method holds the owners of the values it hands MEOS until MEOS returns (`MEOSHold`,
+  #hold_line), so a value collected or disposed during the call outlives it, and a disposed value
+  raises `ObjectDisposedException` rather than reaching MEOS. A cursor's owner holds the tree it
+  walks until the cursor is closed (#borrows).
+- An argument the catalog states the call takes (`params[].ownership` `freed`, or `replaced` by
+  the answer: `temporal_append_tinstant`'s `temp`) is given up by its owner after the call
+  (`MEOSObject.Relinquish`, #TAKEN), which then never releases it; a member taking the values of
+  an array argument (`tinstant_make_free`) stays in the flat layer (#takes_an_array). A result
+  the catalog states MEOS keeps (`ownership` `borrowed`) gets no owner of this layer: a member
+  answering one as a class stays in the flat layer.
+- A struct, a byte buffer or a block of structs MEOS answers is copied into .NET and released at
+  once (`MEOSConvert.ToStruct`, `ToStructArray`).
+
+A pointer read off `Ptr` and handed to `Meos` directly is valid while its object is alive; the
+caller keeps the object alive across the call (`GC.KeepAlive`).
