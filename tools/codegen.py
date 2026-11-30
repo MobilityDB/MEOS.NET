@@ -20,6 +20,17 @@ from pathlib import Path
 
 import gapledger
 
+# The catalog of the MEOS the binding is generated from, where tools/refresh.conf's
+# CATALOG_DEST stages it, as every binding reads its catalog at its own.
+CATALOG = Path(__file__).resolve().parent / "meos-idl.json"
+
+
+def require_catalog(path: str) -> None:
+    """Stop with the path and the refresh staging it when the catalog is absent."""
+    if not Path(path).is_file():
+        sys.exit(f"no catalog at {path}: tools/refresh-from-master.sh stages the "
+                 "meos-idl.json of the MEOS the binding is generated from there")
+
 # What this run could not read out of the catalog, or None when the surface is
 # generated for its signatures alone — objectgen.py does that, and keeps its own
 # account.  A fall-through below records into it rather than quietly emitting
@@ -1212,10 +1223,11 @@ def main(idl_path: str, dll_path: str = DLL_PATH) -> None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
         description="Generate MEOS.NET bindings from MEOS-API's meos-idl.json.")
-    parser.add_argument("idl", metavar="meos-idl.json",
-                        help="path to the MEOS-API catalog")
+    parser.add_argument("idl", metavar="meos-idl.json", nargs="?", default=str(CATALOG),
+                        help="path to the MEOS-API catalog (default: tools/meos-idl.json)")
     parser.add_argument("--dll-path", default=DLL_PATH, metavar="NAME",
                         help='native library name embedded in [LibraryImport] '
                              f'(default: "{DLL_PATH}", resolved by the OS loader)')
     args = parser.parse_args()
+    require_catalog(args.idl)
     main(args.idl, args.dll_path)

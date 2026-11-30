@@ -33,10 +33,13 @@ single-line-only regex, hardcoded developer DllPath).
    python run.py                                  # emits output/meos-idl.json
    ```
 
-2. Run the generators from this repo:
+2. Stage it at `tools/meos-idl.json`, where `tools/refresh.conf`'s `CATALOG_DEST`
+   stages it (git ignores it), and run the generators from this repo; either takes
+   another catalog as its argument:
    ```
-   python3 tools/codegen.py /path/to/meos-idl.json
-   python3 tools/objectgen.py /path/to/meos-idl.json --report
+   cp /path/to/meos-idl.json tools/meos-idl.json
+   python3 tools/codegen.py
+   python3 tools/objectgen.py --report
    ```
 
 `MEOS.NET/Functions/` is rewritten with a binding for every MEOS function in
@@ -52,7 +55,7 @@ via `LD_LIBRARY_PATH` (Linux), `DYLD_LIBRARY_PATH` (macOS), or `PATH`
 generator:
 
 ```
-python3 tools/codegen.py /path/to/meos-idl.json --dll-path libmeos.so.1
+python3 tools/codegen.py --dll-path libmeos.so.1
 ```
 
 ## The object layer

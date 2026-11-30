@@ -405,3 +405,5 @@ ASALocalRun/
 .localhistory/
 # tools/refresh-from-master.sh scratch (sibling clones + libmeos prefix).
 .meos-chain/
+# The catalog tools/refresh.conf (CATALOG_DEST) stages
+tools/meos-idl.json
