@@ -61,7 +61,7 @@ states no release of (`MeosArray`, `Pcschema`, `Raster`) gets an owner releasing
 - Every method holds the owners of the values it hands MEOS until MEOS returns (`MEOSHold`,
   #hold_line), so a value collected or disposed during the call outlives it, and a disposed value
   raises `ObjectDisposedException` rather than reaching MEOS. A cursor's owner holds the tree it
-  walks until the cursor is closed (#borrows).
+  walks until the cursor is closed: the catalog states the tree `params[].ownership` "borrowed" (#borrowed_args).
 - An argument the catalog states the call takes (`params[].ownership` `freed`, or `replaced` by
   the answer: `temporal_append_tinstant`'s `temp`) is given up by its owner after the call
   (`MEOSObject.Relinquish`, #TAKEN), which then never releases it; a member taking the values of
