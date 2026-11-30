@@ -127,38 +127,11 @@ namespace MEOS.NET.Types
         public bool Overright(TsTzSpanSet ss2)
             => Meos.OverrightSpansetSpanset(this.Ptr, ss2.Ptr);
 
-        public bool Radjacent(DateTime t)
-            => Meos.AdjacentTimestamptzSpanset(MEOSConvert.ToTimestampTz(t), this.Ptr);
-
-        public bool Rafter(DateTime t)
-            => Meos.AfterTimestamptzSpanset(MEOSConvert.ToTimestampTz(t), this.Ptr);
-
-        public bool Rbefore(DateTime t)
-            => Meos.BeforeTimestamptzSpanset(MEOSConvert.ToTimestampTz(t), this.Ptr);
-
-        public bool Rcontained(DateTime t)
-            => Meos.ContainedTimestamptzSpanset(MEOSConvert.ToTimestampTz(t), this.Ptr);
-
         public bool Right(TsTzSpan s)
             => Meos.RightSpansetSpan(this.Ptr, s.Ptr);
 
         public bool Right(TsTzSpanSet ss2)
             => Meos.RightSpansetSpanset(this.Ptr, ss2.Ptr);
-
-        public SpanSet? Rintersection(DateTime t)
-            => MEOSFactory.WrapSpanSet(Meos.IntersectionTimestamptzSpanset(MEOSConvert.ToTimestampTz(t), this.Ptr));
-
-        public SpanSet? Rminus(DateTime t)
-            => MEOSFactory.WrapSpanSet(Meos.MinusTimestamptzSpanset(MEOSConvert.ToTimestampTz(t), this.Ptr));
-
-        public bool Roverafter(DateTime t)
-            => Meos.OverafterTimestamptzSpanset(MEOSConvert.ToTimestampTz(t), this.Ptr);
-
-        public bool Roverbefore(DateTime t)
-            => Meos.OverbeforeTimestamptzSpanset(MEOSConvert.ToTimestampTz(t), this.Ptr);
-
-        public SpanSet? Runion(DateTime t)
-            => MEOSFactory.WrapSpanSet(Meos.UnionTimestamptzSpanset(MEOSConvert.ToTimestampTz(t), this.Ptr));
 
         public SpanSet? Scale(Interval duration)
         {

@@ -198,6 +198,9 @@ namespace MEOS.NET.Types
             }
         }
 
+        public static Geo? FromBinary(byte[] wkb)
+            => Geography.FromEWKB(wkb);
+
         public static Geo? FromEWKB(byte[] wkb)
         {
             GCHandle _wkb = GCHandle.Alloc(wkb, GCHandleType.Pinned);
@@ -225,9 +228,6 @@ namespace MEOS.NET.Types
 
         public static Geo? FromMFJSON(string geojson)
             => Geography.FromGeoJSON(geojson);
-
-        public static Geo? FromWKB(byte[] wkb)
-            => Geography.FromEWKB(wkb);
 
     }
 }

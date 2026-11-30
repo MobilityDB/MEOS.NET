@@ -79,7 +79,7 @@ namespace MEOS.NET.Types
             => MEOSFactory.WrapCBufferArray(Meos.CbuffersetValues(this.Ptr));
 
         public static Set? FromEWKB(byte[] wkb)
-            => Set.FromWKB(wkb);
+            => Set.FromBinary(wkb);
 
         public static Set? FromEWKT(string str)
             => CBufferSet.FromText(str);

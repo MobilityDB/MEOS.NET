@@ -442,8 +442,8 @@ namespace MEOS.NET.Functions
         public static double DistancePosePose(IntPtr pose1, IntPtr pose2)
             => SafeExecution<double>(() => Native.DistancePosePose(pose1, pose2));
 
-        public static double DistancePoseStbox(IntPtr pose, IntPtr box)
-            => SafeExecution<double>(() => Native.DistancePoseStbox(pose, box));
+        public static double DistancePoseStbox(IntPtr pose, IntPtr bbox)
+            => SafeExecution<double>(() => Native.DistancePoseStbox(pose, bbox));
 
         public static int PoseCmp(IntPtr pose1, IntPtr pose2)
             => SafeExecution<int>(() => Native.PoseCmp(pose1, pose2));
@@ -643,8 +643,8 @@ namespace MEOS.NET.Functions
         public static IntPtr TposeAtGeom(IntPtr temp, IntPtr gs)
             => SafeExecution<IntPtr>(() => Native.TposeAtGeom(temp, gs));
 
-        public static IntPtr TposeAtStbox(IntPtr temp, IntPtr box, bool border_inc)
-            => SafeExecution<IntPtr>(() => Native.TposeAtStbox(temp, box, border_inc));
+        public static IntPtr TposeAtStbox(IntPtr temp, IntPtr bbox, bool border_inc)
+            => SafeExecution<IntPtr>(() => Native.TposeAtStbox(temp, bbox, border_inc));
 
         public static IntPtr TposeAtPose(IntPtr temp, IntPtr pose)
             => SafeExecution<IntPtr>(() => Native.TposeAtPose(temp, pose));
@@ -658,8 +658,8 @@ namespace MEOS.NET.Functions
         public static IntPtr TposeMinusPose(IntPtr temp, IntPtr pose)
             => SafeExecution<IntPtr>(() => Native.TposeMinusPose(temp, pose));
 
-        public static IntPtr TposeMinusStbox(IntPtr temp, IntPtr box, bool border_inc)
-            => SafeExecution<IntPtr>(() => Native.TposeMinusStbox(temp, box, border_inc));
+        public static IntPtr TposeMinusStbox(IntPtr temp, IntPtr bbox, bool border_inc)
+            => SafeExecution<IntPtr>(() => Native.TposeMinusStbox(temp, bbox, border_inc));
 
         public static IntPtr TdistanceTposePose(IntPtr temp, IntPtr pose)
             => SafeExecution<IntPtr>(() => Native.TdistanceTposePose(temp, pose));
@@ -676,8 +676,8 @@ namespace MEOS.NET.Functions
         public static double NadTposePose(IntPtr temp, IntPtr pose)
             => SafeExecution<double>(() => Native.NadTposePose(temp, pose));
 
-        public static double NadTposeStbox(IntPtr temp, IntPtr box)
-            => SafeExecution<double>(() => Native.NadTposeStbox(temp, box));
+        public static double NadTposeStbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<double>(() => Native.NadTposeStbox(temp, bbox));
 
         public static double NadTposeTpose(IntPtr temp1, IntPtr temp2)
             => SafeExecution<double>(() => Native.NadTposeTpose(temp1, temp2));
@@ -718,11 +718,11 @@ namespace MEOS.NET.Functions
         public static int AlwaysNeTposeTpose(IntPtr temp1, IntPtr temp2)
             => SafeExecution<int>(() => Native.AlwaysNeTposeTpose(temp1, temp2));
 
-        public static int AlwaysOverlapsStboxTpose(IntPtr box, IntPtr temp)
-            => SafeExecution<int>(() => Native.AlwaysOverlapsStboxTpose(box, temp));
+        public static int AlwaysOverlapsStboxTpose(IntPtr bbox, IntPtr temp)
+            => SafeExecution<int>(() => Native.AlwaysOverlapsStboxTpose(bbox, temp));
 
-        public static int AlwaysOverlapsTposeStbox(IntPtr temp, IntPtr box)
-            => SafeExecution<int>(() => Native.AlwaysOverlapsTposeStbox(temp, box));
+        public static int AlwaysOverlapsTposeStbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<int>(() => Native.AlwaysOverlapsTposeStbox(temp, bbox));
 
         public static int AlwaysOverlapsTposeTpose(IntPtr temp1, IntPtr temp2)
             => SafeExecution<int>(() => Native.AlwaysOverlapsTposeTpose(temp1, temp2));
@@ -745,11 +745,11 @@ namespace MEOS.NET.Functions
         public static int EverNeTposeTpose(IntPtr temp1, IntPtr temp2)
             => SafeExecution<int>(() => Native.EverNeTposeTpose(temp1, temp2));
 
-        public static int EverOverlapsStboxTpose(IntPtr box, IntPtr temp)
-            => SafeExecution<int>(() => Native.EverOverlapsStboxTpose(box, temp));
+        public static int EverOverlapsStboxTpose(IntPtr bbox, IntPtr temp)
+            => SafeExecution<int>(() => Native.EverOverlapsStboxTpose(bbox, temp));
 
-        public static int EverOverlapsTposeStbox(IntPtr temp, IntPtr box)
-            => SafeExecution<int>(() => Native.EverOverlapsTposeStbox(temp, box));
+        public static int EverOverlapsTposeStbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<int>(() => Native.EverOverlapsTposeStbox(temp, bbox));
 
         public static int EverOverlapsTposeTpose(IntPtr temp1, IntPtr temp2)
             => SafeExecution<int>(() => Native.EverOverlapsTposeTpose(temp1, temp2));
@@ -1046,8 +1046,8 @@ namespace MEOS.NET.Functions
         public static double DistancePosechainPosechain(IntPtr pc1, IntPtr pc2)
             => SafeExecution<double>(() => Native.DistancePosechainPosechain(pc1, pc2));
 
-        public static double DistancePosechainStbox(IntPtr pc, IntPtr box)
-            => SafeExecution<double>(() => Native.DistancePosechainStbox(pc, box));
+        public static double DistancePosechainStbox(IntPtr pc, IntPtr bbox)
+            => SafeExecution<double>(() => Native.DistancePosechainStbox(pc, bbox));
 
         public static IntPtr PosechainsetIn(string str)
             => SafeExecution<IntPtr>(() => Native.PosechainsetIn(str));
@@ -1214,14 +1214,14 @@ namespace MEOS.NET.Functions
         public static IntPtr TposechainTranslate(IntPtr temp, double deltax, double deltay, double deltaz)
             => SafeExecution<IntPtr>(() => Native.TposechainTranslate(temp, deltax, deltay, deltaz));
 
-        public static IntPtr TposechainAtStbox(IntPtr temp, IntPtr box, bool border_inc)
-            => SafeExecution<IntPtr>(() => Native.TposechainAtStbox(temp, box, border_inc));
+        public static IntPtr TposechainAtStbox(IntPtr temp, IntPtr bbox, bool border_inc)
+            => SafeExecution<IntPtr>(() => Native.TposechainAtStbox(temp, bbox, border_inc));
 
         public static IntPtr TposechainAtValue(IntPtr temp, IntPtr pc)
             => SafeExecution<IntPtr>(() => Native.TposechainAtValue(temp, pc));
 
-        public static IntPtr TposechainMinusStbox(IntPtr temp, IntPtr box, bool border_inc)
-            => SafeExecution<IntPtr>(() => Native.TposechainMinusStbox(temp, box, border_inc));
+        public static IntPtr TposechainMinusStbox(IntPtr temp, IntPtr bbox, bool border_inc)
+            => SafeExecution<IntPtr>(() => Native.TposechainMinusStbox(temp, bbox, border_inc));
 
         public static IntPtr TposechainMinusValue(IntPtr temp, IntPtr pc)
             => SafeExecution<IntPtr>(() => Native.TposechainMinusValue(temp, pc));
@@ -1241,8 +1241,8 @@ namespace MEOS.NET.Functions
         public static double NadTposechainPosechain(IntPtr temp, IntPtr pc)
             => SafeExecution<double>(() => Native.NadTposechainPosechain(temp, pc));
 
-        public static double NadTposechainStbox(IntPtr temp, IntPtr box)
-            => SafeExecution<double>(() => Native.NadTposechainStbox(temp, box));
+        public static double NadTposechainStbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<double>(() => Native.NadTposechainStbox(temp, bbox));
 
         public static double NadTposechainTposechain(IntPtr temp1, IntPtr temp2)
             => SafeExecution<double>(() => Native.NadTposechainTposechain(temp1, temp2));
@@ -1283,11 +1283,11 @@ namespace MEOS.NET.Functions
         public static int AlwaysNeTposechainTposechain(IntPtr temp1, IntPtr temp2)
             => SafeExecution<int>(() => Native.AlwaysNeTposechainTposechain(temp1, temp2));
 
-        public static int AlwaysOverlapsStboxTposechain(IntPtr box, IntPtr temp)
-            => SafeExecution<int>(() => Native.AlwaysOverlapsStboxTposechain(box, temp));
+        public static int AlwaysOverlapsStboxTposechain(IntPtr bbox, IntPtr temp)
+            => SafeExecution<int>(() => Native.AlwaysOverlapsStboxTposechain(bbox, temp));
 
-        public static int AlwaysOverlapsTposechainStbox(IntPtr temp, IntPtr box)
-            => SafeExecution<int>(() => Native.AlwaysOverlapsTposechainStbox(temp, box));
+        public static int AlwaysOverlapsTposechainStbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<int>(() => Native.AlwaysOverlapsTposechainStbox(temp, bbox));
 
         public static int EverEqPosechainTposechain(IntPtr posechain, IntPtr temp)
             => SafeExecution<int>(() => Native.EverEqPosechainTposechain(posechain, temp));
@@ -1307,11 +1307,11 @@ namespace MEOS.NET.Functions
         public static int EverNeTposechainTposechain(IntPtr temp1, IntPtr temp2)
             => SafeExecution<int>(() => Native.EverNeTposechainTposechain(temp1, temp2));
 
-        public static int EverOverlapsStboxTposechain(IntPtr box, IntPtr temp)
-            => SafeExecution<int>(() => Native.EverOverlapsStboxTposechain(box, temp));
+        public static int EverOverlapsStboxTposechain(IntPtr bbox, IntPtr temp)
+            => SafeExecution<int>(() => Native.EverOverlapsStboxTposechain(bbox, temp));
 
-        public static int EverOverlapsTposechainStbox(IntPtr temp, IntPtr box)
-            => SafeExecution<int>(() => Native.EverOverlapsTposechainStbox(temp, box));
+        public static int EverOverlapsTposechainStbox(IntPtr temp, IntPtr bbox)
+            => SafeExecution<int>(() => Native.EverOverlapsTposechainStbox(temp, bbox));
 
         public static IntPtr TeqPosechainTposechain(IntPtr posechain, IntPtr temp)
             => SafeExecution<IntPtr>(() => Native.TeqPosechainTposechain(posechain, temp));

@@ -14,8 +14,8 @@ namespace MEOS.NET.Types
     {
         internal TCellIndex(IntPtr ptr) : base(ptr) { }
 
-        public Temporal? AtStbox(STBox box, bool border_inc)
-            => MEOSFactory.WrapTemporal(Meos.TcellindexAtStbox(this.Ptr, box.Ptr, border_inc));
+        public Temporal? AtStbox(STBox bbox, bool border_inc)
+            => MEOSFactory.WrapTemporal(Meos.TcellindexAtStbox(this.Ptr, bbox.Ptr, border_inc));
 
         public Temporal? CellArea()
             => MEOSFactory.WrapTemporal(Meos.TcellindexCellArea(this.Ptr));
@@ -35,8 +35,8 @@ namespace MEOS.NET.Types
         public Temporal? IsValidCell()
             => MEOSFactory.WrapTemporal(Meos.TcellindexIsValidCell(this.Ptr));
 
-        public Temporal? MinusStbox(STBox box, bool border_inc)
-            => MEOSFactory.WrapTemporal(Meos.TcellindexMinusStbox(this.Ptr, box.Ptr, border_inc));
+        public Temporal? MinusStbox(STBox bbox, bool border_inc)
+            => MEOSFactory.WrapTemporal(Meos.TcellindexMinusStbox(this.Ptr, bbox.Ptr, border_inc));
 
     }
 }

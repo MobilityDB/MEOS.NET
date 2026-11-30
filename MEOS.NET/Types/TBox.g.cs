@@ -78,13 +78,7 @@ namespace MEOS.NET.Types
         public int AlwaysOverlaps(TInt temp)
             => Meos.AlwaysOverlapsTboxTnumber(this.Ptr, temp.Ptr);
 
-        public string AsHexWKB(byte variant)
-            => Meos.TboxAsHexwkb(this.Ptr, variant);
-
-        public string AsText(int maxdd)
-            => Meos.TboxOut(this.Ptr, maxdd);
-
-        public byte[]? AsWKB(byte variant)
+        public byte[]? AsBinary(byte variant)
         {
             IntPtr _size_out = Marshal.AllocHGlobal(sizeof(long));
             try
@@ -104,6 +98,12 @@ namespace MEOS.NET.Types
                 Marshal.FreeHGlobal(_size_out);
             }
         }
+
+        public string AsHexWKB(byte variant)
+            => Meos.TboxAsHexwkb(this.Ptr, variant);
+
+        public string AsText(int maxdd)
+            => Meos.TboxOut(this.Ptr, maxdd);
 
         public bool Before(TBox box2)
             => Meos.BeforeTboxTbox(this.Ptr, box2.Ptr);
@@ -835,6 +835,19 @@ namespace MEOS.NET.Types
         public static TBox? FromBigintTstzspan(long i, Span s)
             => MEOSFactory.WrapTBox(Meos.BigintTstzspanToTbox(i, s.Ptr));
 
+        public static TBox? FromBinary(byte[] wkb)
+        {
+            GCHandle _wkb = GCHandle.Alloc(wkb, GCHandleType.Pinned);
+            try
+            {
+                return MEOSFactory.WrapTBox(Meos.TboxFromWkb(_wkb.AddrOfPinnedObject(), (ulong) wkb.Length));
+            }
+            finally
+            {
+                _wkb.Free();
+            }
+        }
+
         public static TBox? FromFloat(double d)
             => MEOSFactory.WrapTBox(Meos.FloatToTbox(d));
 
@@ -867,19 +880,6 @@ namespace MEOS.NET.Types
 
         public static TBox? FromTimestamptz(DateTime t)
             => MEOSFactory.WrapTBox(Meos.TimestamptzToTbox(MEOSConvert.ToTimestampTz(t)));
-
-        public static TBox? FromWKB(byte[] wkb)
-        {
-            GCHandle _wkb = GCHandle.Alloc(wkb, GCHandleType.Pinned);
-            try
-            {
-                return MEOSFactory.WrapTBox(Meos.TboxFromWkb(_wkb.AddrOfPinnedObject(), (ulong) wkb.Length));
-            }
-            finally
-            {
-                _wkb.Free();
-            }
-        }
 
         public static TBox? GetTimeTile(DateTime t, Interval duration, DateTime torigin)
         {

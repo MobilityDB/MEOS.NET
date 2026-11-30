@@ -24,13 +24,7 @@ namespace MEOS.NET.Types
         public bool Adjacent(SpanSet ss)
             => Meos.AdjacentSpanSpanset(this.Ptr, ss.Ptr);
 
-        public string AsHexWKB(byte variant)
-            => Meos.SpanAsHexwkb(this.Ptr, variant);
-
-        public string AsText(int maxdd)
-            => Meos.SpanOut(this.Ptr, maxdd);
-
-        public byte[]? AsWKB(byte variant)
+        public byte[]? AsBinary(byte variant)
         {
             IntPtr _size_out = Marshal.AllocHGlobal(sizeof(long));
             try
@@ -50,6 +44,12 @@ namespace MEOS.NET.Types
                 Marshal.FreeHGlobal(_size_out);
             }
         }
+
+        public string AsHexWKB(byte variant)
+            => Meos.SpanAsHexwkb(this.Ptr, variant);
+
+        public string AsText(int maxdd)
+            => Meos.SpanOut(this.Ptr, maxdd);
 
         public int Cmp(Span s2)
             => Meos.SpanCmp(this.Ptr, s2.Ptr);
@@ -177,10 +177,7 @@ namespace MEOS.NET.Types
         public bool UpperInc()
             => Meos.SpanUpperInc(this.Ptr);
 
-        public static Span? FromHexWKB(string hexwkb)
-            => MEOSFactory.WrapSpan(Meos.SpanFromHexwkb(hexwkb));
-
-        public static Span? FromWKB(byte[] wkb)
+        public static Span? FromBinary(byte[] wkb)
         {
             GCHandle _wkb = GCHandle.Alloc(wkb, GCHandleType.Pinned);
             try
@@ -192,6 +189,9 @@ namespace MEOS.NET.Types
                 _wkb.Free();
             }
         }
+
+        public static Span? FromHexWKB(string hexwkb)
+            => MEOSFactory.WrapSpan(Meos.SpanFromHexwkb(hexwkb));
 
         public static SpanSet? SpanUnionAgg(Span[] values)
         {

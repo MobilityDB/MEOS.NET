@@ -76,7 +76,7 @@ namespace MEOS.NET.Types
             => MEOSFactory.WrapPCPatchArray(Meos.PcpatchsetValues(this.Ptr));
 
         public static Set? FromEWKB(byte[] wkb)
-            => Set.FromWKB(wkb);
+            => Set.FromBinary(wkb);
 
         public static Set? FromEWKT(string str)
             => PCPatchSet.FromText(str);

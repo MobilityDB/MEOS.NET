@@ -81,35 +81,11 @@ namespace MEOS.NET.Types
         public Set? Radians()
             => MEOSFactory.WrapSet(Meos.FloatsetRadians(this.Ptr));
 
-        public bool Rcontained(double d)
-            => Meos.ContainedFloatSet(d, this.Ptr);
-
         public bool Right(double d)
             => Meos.RightSetFloat(this.Ptr, d);
 
         public bool Right(FloatSet s2)
             => Meos.RightSetSet(this.Ptr, s2.Ptr);
-
-        public Set? Rintersection(double d)
-            => MEOSFactory.WrapSet(Meos.IntersectionFloatSet(d, this.Ptr));
-
-        public bool Rleft(double d)
-            => Meos.LeftFloatSet(d, this.Ptr);
-
-        public Set? Rminus(double d)
-            => MEOSFactory.WrapSet(Meos.MinusFloatSet(d, this.Ptr));
-
-        public bool Roverleft(double d)
-            => Meos.OverleftFloatSet(d, this.Ptr);
-
-        public bool Roverright(double d)
-            => Meos.OverrightFloatSet(d, this.Ptr);
-
-        public bool Rright(double d)
-            => Meos.RightFloatSet(d, this.Ptr);
-
-        public Set? Runion(double d)
-            => MEOSFactory.WrapSet(Meos.UnionFloatSet(d, this.Ptr));
 
         public Set? Scale(double width)
             => MEOSFactory.WrapSet(Meos.FloatsetScale(this.Ptr, width));

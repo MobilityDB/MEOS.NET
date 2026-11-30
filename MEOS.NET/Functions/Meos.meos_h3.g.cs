@@ -467,8 +467,14 @@ namespace MEOS.NET.Functions
         public static int EverEqH3indexsetTh3index(IntPtr cells, IntPtr th3idx)
             => SafeExecution<int>(() => Native.EverEqH3indexsetTh3index(cells, th3idx));
 
+        public static int AlwaysEqH3indexsetTh3index(IntPtr cells, IntPtr th3idx)
+            => SafeExecution<int>(() => Native.AlwaysEqH3indexsetTh3index(cells, th3idx));
+
         public static int EverEqTh3indexH3indexset(IntPtr th3idx, IntPtr cells)
             => SafeExecution<int>(() => Native.EverEqTh3indexH3indexset(th3idx, cells));
+
+        public static int AlwaysEqTh3indexH3indexset(IntPtr th3idx, IntPtr cells)
+            => SafeExecution<int>(() => Native.AlwaysEqTh3indexH3indexset(th3idx, cells));
 
         public static IntPtr Th3indexAreNeighborCells(IntPtr origin, IntPtr dest)
             => SafeExecution<IntPtr>(() => Native.Th3indexAreNeighborCells(origin, dest));

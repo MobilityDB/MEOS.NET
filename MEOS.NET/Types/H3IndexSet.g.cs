@@ -18,6 +18,9 @@ namespace MEOS.NET.Types
         public override string ToString()
             => this.AsText(15);
 
+        public int AlwaysEq(TH3Index th3idx)
+            => Meos.AlwaysEqH3indexsetTh3index(this.Ptr, th3idx.Ptr);
+
         public bool Contained(H3IndexSet s2)
             => Meos.ContainedSetSet(this.Ptr, s2.Ptr);
 
@@ -54,18 +57,6 @@ namespace MEOS.NET.Types
         public bool Overlaps(H3IndexSet s2)
             => Meos.OverlapsSetSet(this.Ptr, s2.Ptr);
 
-        public bool Rcontained(H3Index cell)
-            => Meos.ContainedH3indexSet(cell.value, this.Ptr);
-
-        public Set? Rintersection(H3Index cell)
-            => MEOSFactory.WrapSet(Meos.IntersectionH3indexSet(cell.value, this.Ptr));
-
-        public Set? Rminus(H3Index cell)
-            => MEOSFactory.WrapSet(Meos.MinusH3indexSet(cell.value, this.Ptr));
-
-        public Set? Runion(H3Index cell)
-            => MEOSFactory.WrapSet(Meos.UnionH3indexSet(cell.value, this.Ptr));
-
         public H3Index StartValue()
             => new H3Index(Meos.H3indexsetStartValue(this.Ptr));
 
@@ -97,7 +88,7 @@ namespace MEOS.NET.Types
             => Array.ConvertAll(Meos.H3indexsetValues(this.Ptr), v => new H3Index(v));
 
         public static Set? FromEWKB(byte[] wkb)
-            => Set.FromWKB(wkb);
+            => Set.FromBinary(wkb);
 
         public static Set? FromEWKT(string str)
             => H3IndexSet.FromText(str);

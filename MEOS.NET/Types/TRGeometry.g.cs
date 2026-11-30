@@ -63,8 +63,8 @@ namespace MEOS.NET.Types
         public int AlwaysNe(TRGeometry temp2)
             => Meos.AlwaysNeTrgeometryTrgeometry(this.Ptr, temp2.Ptr);
 
-        public int AlwaysOverlaps(STBox box)
-            => Meos.AlwaysOverlapsTrgeometryStbox(this.Ptr, box.Ptr);
+        public int AlwaysOverlaps(STBox bbox)
+            => Meos.AlwaysOverlapsTrgeometryStbox(this.Ptr, bbox.Ptr);
 
         public Temporal? AngularSpeed()
             => MEOSFactory.WrapTemporal(Meos.TrgeometryAngularSpeed(this.Ptr));
@@ -87,8 +87,8 @@ namespace MEOS.NET.Types
         public Temporal? AtGeom(Geo gs)
             => MEOSFactory.WrapTemporal(Meos.TrgeometryAtGeom(this.Ptr, gs.Ptr));
 
-        public Temporal? AtStbox(STBox box, bool border_inc)
-            => MEOSFactory.WrapTemporal(Meos.TrgeometryAtStbox(this.Ptr, box.Ptr, border_inc));
+        public Temporal? AtStbox(STBox bbox, bool border_inc)
+            => MEOSFactory.WrapTemporal(Meos.TrgeometryAtStbox(this.Ptr, bbox.Ptr, border_inc));
 
         public Temporal? AtValue(Pose pose)
             => MEOSFactory.WrapTemporal(Meos.TrgeometryAtValue(this.Ptr, pose.Ptr));
@@ -159,8 +159,8 @@ namespace MEOS.NET.Types
         public int EverNe(TRGeometry temp2)
             => Meos.EverNeTrgeometryTrgeometry(this.Ptr, temp2.Ptr);
 
-        public int EverOverlaps(STBox box)
-            => Meos.EverOverlapsTrgeometryStbox(this.Ptr, box.Ptr);
+        public int EverOverlaps(STBox bbox)
+            => Meos.EverOverlapsTrgeometryStbox(this.Ptr, bbox.Ptr);
 
         public Temporal? Force2D()
             => MEOSFactory.WrapTemporal(Meos.TrgeometryForce2d(this.Ptr));
@@ -189,8 +189,8 @@ namespace MEOS.NET.Types
         public Temporal? MinusGeom(Geo gs)
             => MEOSFactory.WrapTemporal(Meos.TrgeometryMinusGeom(this.Ptr, gs.Ptr));
 
-        public Temporal? MinusStbox(STBox box, bool border_inc)
-            => MEOSFactory.WrapTemporal(Meos.TrgeometryMinusStbox(this.Ptr, box.Ptr, border_inc));
+        public Temporal? MinusStbox(STBox bbox, bool border_inc)
+            => MEOSFactory.WrapTemporal(Meos.TrgeometryMinusStbox(this.Ptr, bbox.Ptr, border_inc));
 
         public Temporal? MinusValue(Pose pose)
             => MEOSFactory.WrapTemporal(Meos.TrgeometryMinusValue(this.Ptr, pose.Ptr));
@@ -198,8 +198,8 @@ namespace MEOS.NET.Types
         public double Nad(Geometry gs)
             => Meos.NadTrgeometryGeo(this.Ptr, gs.Ptr);
 
-        public double Nad(STBox box)
-            => Meos.NadTrgeometryStbox(this.Ptr, box.Ptr);
+        public double Nad(STBox bbox)
+            => Meos.NadTrgeometryStbox(this.Ptr, bbox.Ptr);
 
         public double Nad(TGeomPoint temp2)
             => Meos.NadTrgeometryTpoint(this.Ptr, temp2.Ptr);
@@ -475,7 +475,7 @@ namespace MEOS.NET.Types
         }
 
         public static Temporal? FromEWKB(byte[] wkb)
-            => Temporal.FromWKB(wkb);
+            => Temporal.FromBinary(wkb);
 
         public static Temporal? FromEWKT(string str)
             => TRGeometry.FromText(str);

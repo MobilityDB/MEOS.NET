@@ -89,8 +89,8 @@ namespace MEOS.NET.Types
         public SpanSet? Minus(FloatSpanSet ss)
             => MEOSFactory.WrapSpanSet(Meos.MinusSpanSpanset(this.Ptr, ss.Ptr));
 
-        public double Nad(TBox box)
-            => Meos.NadFloatspanTbox(this.Ptr, box.Ptr);
+        public double Nad(TBox bbox)
+            => Meos.NadFloatspanTbox(this.Ptr, bbox.Ptr);
 
         public bool Overlaps(FloatSpan s2)
             => Meos.OverlapsSpanSpan(this.Ptr, s2.Ptr);
@@ -119,12 +119,6 @@ namespace MEOS.NET.Types
         public Span? Radians()
             => MEOSFactory.WrapSpan(Meos.FloatspanRadians(this.Ptr));
 
-        public bool Radjacent(double d)
-            => Meos.AdjacentFloatSpan(d, this.Ptr);
-
-        public bool Rcontained(double d)
-            => Meos.ContainedFloatSpan(d, this.Ptr);
-
         public bool Right(double d)
             => Meos.RightSpanFloat(this.Ptr, d);
 
@@ -134,29 +128,8 @@ namespace MEOS.NET.Types
         public bool Right(FloatSpanSet ss)
             => Meos.RightSpanSpanset(this.Ptr, ss.Ptr);
 
-        public Span? Rintersection(double d)
-            => MEOSFactory.WrapSpan(Meos.IntersectionFloatSpan(d, this.Ptr));
-
-        public bool Rleft(double d)
-            => Meos.LeftFloatSpan(d, this.Ptr);
-
-        public SpanSet? Rminus(double d)
-            => MEOSFactory.WrapSpanSet(Meos.MinusFloatSpan(d, this.Ptr));
-
         public Span? Round(int maxdd)
             => MEOSFactory.WrapSpan(Meos.FloatspanRound(this.Ptr, maxdd));
-
-        public bool Roverleft(double d)
-            => Meos.OverleftFloatSpan(d, this.Ptr);
-
-        public bool Roverright(double d)
-            => Meos.OverrightFloatSpan(d, this.Ptr);
-
-        public bool Rright(double d)
-            => Meos.RightFloatSpan(d, this.Ptr);
-
-        public SpanSet? Runion(double d)
-            => MEOSFactory.WrapSpanSet(Meos.UnionFloatSpan(d, this.Ptr));
 
         public Span? Scale(double width)
             => MEOSFactory.WrapSpan(Meos.FloatspanScale(this.Ptr, width));
@@ -199,6 +172,9 @@ namespace MEOS.NET.Types
 
         public static Span? Make(double lower, double upper, bool lower_inc, bool upper_inc)
             => MEOSFactory.WrapSpan(Meos.FloatspanMake(lower, upper, lower_inc, upper_inc));
+
+        public static SpanSet? Minus(double d, Span s)
+            => MEOSFactory.WrapSpanSet(Meos.MinusFloatSpan(d, s.Ptr));
 
         public static bool Overleft(double d, Span s)
             => Meos.OverleftFloatSpan(d, s.Ptr);

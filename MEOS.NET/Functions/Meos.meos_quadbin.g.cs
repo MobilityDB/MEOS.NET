@@ -169,8 +169,14 @@ namespace MEOS.NET.Functions
         public static int EverEqQuadbinsetTquadbin(IntPtr cells, IntPtr tqb)
             => SafeExecution<int>(() => Native.EverEqQuadbinsetTquadbin(cells, tqb));
 
+        public static int AlwaysEqQuadbinsetTquadbin(IntPtr cells, IntPtr tqb)
+            => SafeExecution<int>(() => Native.AlwaysEqQuadbinsetTquadbin(cells, tqb));
+
         public static int EverEqTquadbinQuadbinset(IntPtr tqb, IntPtr cells)
             => SafeExecution<int>(() => Native.EverEqTquadbinQuadbinset(tqb, cells));
+
+        public static int AlwaysEqTquadbinQuadbinset(IntPtr tqb, IntPtr cells)
+            => SafeExecution<int>(() => Native.AlwaysEqTquadbinQuadbinset(tqb, cells));
 
         public static IntPtr QuadbinToStbox(ulong cell)
             => SafeExecution<IntPtr>(() => Native.QuadbinToStbox(cell));

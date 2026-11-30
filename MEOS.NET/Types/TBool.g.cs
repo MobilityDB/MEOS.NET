@@ -81,30 +81,6 @@ namespace MEOS.NET.Types
         public bool Overlaps(TBool temp2)
             => Meos.OverlapsTemporalTemporal(this.Ptr, temp2.Ptr);
 
-        public int RalwaysEq(bool b)
-            => Meos.AlwaysEqBoolTbool(b, this.Ptr);
-
-        public int RalwaysNe(bool b)
-            => Meos.AlwaysNeBoolTbool(b, this.Ptr);
-
-        public int ReverEq(bool b)
-            => Meos.EverEqBoolTbool(b, this.Ptr);
-
-        public int ReverNe(bool b)
-            => Meos.EverNeBoolTbool(b, this.Ptr);
-
-        public Temporal? Rtand(bool b)
-            => MEOSFactory.WrapTemporal(Meos.TandBoolTbool(b, this.Ptr));
-
-        public Temporal? Rteq(bool b)
-            => MEOSFactory.WrapTemporal(Meos.TeqBoolTbool(b, this.Ptr));
-
-        public Temporal? Rtne(bool b)
-            => MEOSFactory.WrapTemporal(Meos.TneBoolTbool(b, this.Ptr));
-
-        public Temporal? Rtor(bool b)
-            => MEOSFactory.WrapTemporal(Meos.TorBoolTbool(b, this.Ptr));
-
         public bool Same(TBool temp2)
             => Meos.SameTemporalTemporal(this.Ptr, temp2.Ptr);
 
@@ -193,12 +169,6 @@ namespace MEOS.NET.Types
         public SpanSet? WhenTrue()
             => MEOSFactory.WrapSpanSet(Meos.TboolWhenTrue(this.Ptr));
 
-        public static int AlwaysEq(bool b, Temporal temp)
-            => Meos.AlwaysEqBoolTbool(b, temp.Ptr);
-
-        public static int AlwaysNe(bool b, Temporal temp)
-            => Meos.AlwaysNeBoolTbool(b, temp.Ptr);
-
         public static Temporal? AppendInstantAgg(TBool[] values, string interp, double maxdist, Interval maxt)
         {
             IntPtr _maxt = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
@@ -229,12 +199,6 @@ namespace MEOS.NET.Types
 
             return MEOSFactory.WrapTemporal(Meos.TemporalAppendFinalfn(_state));
         }
-
-        public static int EverEq(bool b, Temporal temp)
-            => Meos.EverEqBoolTbool(b, temp.Ptr);
-
-        public static int EverNe(bool b, Temporal temp)
-            => Meos.EverNeBoolTbool(b, temp.Ptr);
 
         public static Temporal? FromBaseTemp(bool b, Temporal temp)
             => MEOSFactory.WrapTemporal(Meos.TboolFromBaseTemp(b, temp.Ptr));

@@ -192,8 +192,14 @@ namespace MEOS.NET.Functions
         public static int EverEqS2cellsetTs2cell(IntPtr cells, IntPtr temp)
             => SafeExecution<int>(() => Native.EverEqS2cellsetTs2cell(cells, temp));
 
+        public static int AlwaysEqS2cellsetTs2cell(IntPtr cells, IntPtr temp)
+            => SafeExecution<int>(() => Native.AlwaysEqS2cellsetTs2cell(cells, temp));
+
         public static int EverEqTs2cellS2cellset(IntPtr temp, IntPtr cells)
             => SafeExecution<int>(() => Native.EverEqTs2cellS2cellset(temp, cells));
+
+        public static int AlwaysEqTs2cellS2cellset(IntPtr temp, IntPtr cells)
+            => SafeExecution<int>(() => Native.AlwaysEqTs2cellS2cellset(temp, cells));
 
         public static IntPtr S2cellToStbox(ulong cell)
             => SafeExecution<IntPtr>(() => Native.S2cellToStbox(cell));

@@ -174,7 +174,7 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "rtree_insert", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool RtreeInsert(IntPtr rtree, IntPtr box, long id);
+            internal static partial bool RtreeInsert(IntPtr rtree, IntPtr bbox, long id);
 
             [LibraryImport(DllPath, EntryPoint = "rtree_load", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -251,7 +251,7 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "sptree_insert", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool SptreeInsert(IntPtr sptree, IntPtr box, long id);
+            internal static partial bool SptreeInsert(IntPtr sptree, IntPtr bbox, long id);
 
             [LibraryImport(DllPath, EntryPoint = "sptree_load", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -2689,10 +2689,10 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr TstzspansetBins(IntPtr ss, IntPtr duration, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "tbox_as_hexwkb", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TboxAsHexwkb(IntPtr box, byte variant, out nuint size_out);
+            internal static partial IntPtr TboxAsHexwkb(IntPtr bbox, byte variant, out nuint size_out);
 
             [LibraryImport(DllPath, EntryPoint = "tbox_as_wkb", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TboxAsWkb(IntPtr box, byte variant, IntPtr size_out);
+            internal static partial IntPtr TboxAsWkb(IntPtr bbox, byte variant, IntPtr size_out);
 
             [LibraryImport(DllPath, EntryPoint = "tbox_from_hexwkb", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TboxFromHexwkb(string hexwkb);
@@ -2704,7 +2704,7 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr TboxIn(string str);
 
             [LibraryImport(DllPath, EntryPoint = "tbox_out", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TboxOut(IntPtr box, int maxdd, out nuint size_out);
+            internal static partial IntPtr TboxOut(IntPtr bbox, int maxdd, out nuint size_out);
 
             [LibraryImport(DllPath, EntryPoint = "float_timestamptz_to_tbox", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr FloatTimestamptzToTbox(double d, long t);
@@ -2731,7 +2731,7 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr NumspanTimestamptzToTbox(IntPtr span, long t);
 
             [LibraryImport(DllPath, EntryPoint = "tbox_copy", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TboxCopy(IntPtr box);
+            internal static partial IntPtr TboxCopy(IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "tbox_make", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TboxMake(IntPtr s, IntPtr p);
@@ -2755,140 +2755,140 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr SpansetToTbox(IntPtr ss);
 
             [LibraryImport(DllPath, EntryPoint = "tbox_to_intspan", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TboxToIntspan(IntPtr box);
+            internal static partial IntPtr TboxToIntspan(IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "tbox_to_bigintspan", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TboxToBigintspan(IntPtr box);
+            internal static partial IntPtr TboxToBigintspan(IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "tbox_to_floatspan", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TboxToFloatspan(IntPtr box);
+            internal static partial IntPtr TboxToFloatspan(IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "tbox_to_tstzspan", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TboxToTstzspan(IntPtr box);
+            internal static partial IntPtr TboxToTstzspan(IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "timestamptz_to_tbox", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TimestamptzToTbox(long t);
 
             [LibraryImport(DllPath, EntryPoint = "tbox_hash", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial uint TboxHash(IntPtr box);
+            internal static partial uint TboxHash(IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "tbox_hash_extended", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial ulong TboxHashExtended(IntPtr box, ulong seed);
+            internal static partial ulong TboxHashExtended(IntPtr bbox, ulong seed);
 
             [LibraryImport(DllPath, EntryPoint = "tbox_hast", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool TboxHast(IntPtr box);
+            internal static partial bool TboxHast(IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "tbox_hasx", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool TboxHasx(IntPtr box);
+            internal static partial bool TboxHasx(IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "tbox_tmax", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool TboxTmax(IntPtr box, IntPtr result);
+            internal static partial bool TboxTmax(IntPtr bbox, IntPtr result);
 
             [LibraryImport(DllPath, EntryPoint = "tbox_tmax_inc", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool TboxTmaxInc(IntPtr box, IntPtr result);
+            internal static partial bool TboxTmaxInc(IntPtr bbox, IntPtr result);
 
             [LibraryImport(DllPath, EntryPoint = "tbox_tmin", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool TboxTmin(IntPtr box, IntPtr result);
+            internal static partial bool TboxTmin(IntPtr bbox, IntPtr result);
 
             [LibraryImport(DllPath, EntryPoint = "tbox_tmin_inc", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool TboxTminInc(IntPtr box, IntPtr result);
+            internal static partial bool TboxTminInc(IntPtr bbox, IntPtr result);
 
             [LibraryImport(DllPath, EntryPoint = "tbox_xmax", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool TboxXmax(IntPtr box, IntPtr result);
+            internal static partial bool TboxXmax(IntPtr bbox, IntPtr result);
 
             [LibraryImport(DllPath, EntryPoint = "tbox_xmax_inc", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool TboxXmaxInc(IntPtr box, IntPtr result);
+            internal static partial bool TboxXmaxInc(IntPtr bbox, IntPtr result);
 
             [LibraryImport(DllPath, EntryPoint = "tbox_xmin", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool TboxXmin(IntPtr box, IntPtr result);
+            internal static partial bool TboxXmin(IntPtr bbox, IntPtr result);
 
             [LibraryImport(DllPath, EntryPoint = "tbox_xmin_inc", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool TboxXminInc(IntPtr box, IntPtr result);
+            internal static partial bool TboxXminInc(IntPtr bbox, IntPtr result);
 
             [LibraryImport(DllPath, EntryPoint = "tboxfloat_xmax", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool TboxfloatXmax(IntPtr box, IntPtr result);
+            internal static partial bool TboxfloatXmax(IntPtr bbox, IntPtr result);
 
             [LibraryImport(DllPath, EntryPoint = "tboxfloat_xmin", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool TboxfloatXmin(IntPtr box, IntPtr result);
+            internal static partial bool TboxfloatXmin(IntPtr bbox, IntPtr result);
 
             [LibraryImport(DllPath, EntryPoint = "tboxint_xmax", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool TboxintXmax(IntPtr box, IntPtr result);
+            internal static partial bool TboxintXmax(IntPtr bbox, IntPtr result);
 
             [LibraryImport(DllPath, EntryPoint = "tboxbigint_xmax", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool TboxbigintXmax(IntPtr box, IntPtr result);
+            internal static partial bool TboxbigintXmax(IntPtr bbox, IntPtr result);
 
             [LibraryImport(DllPath, EntryPoint = "tboxint_xmin", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool TboxintXmin(IntPtr box, IntPtr result);
+            internal static partial bool TboxintXmin(IntPtr bbox, IntPtr result);
 
             [LibraryImport(DllPath, EntryPoint = "tboxbigint_xmin", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool TboxbigintXmin(IntPtr box, IntPtr result);
+            internal static partial bool TboxbigintXmin(IntPtr bbox, IntPtr result);
 
             [LibraryImport(DllPath, EntryPoint = "tfloatbox_expand", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TfloatboxExpand(IntPtr box, double d);
+            internal static partial IntPtr TfloatboxExpand(IntPtr bbox, double d);
 
             [LibraryImport(DllPath, EntryPoint = "tintbox_expand", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TintboxExpand(IntPtr box, int i);
+            internal static partial IntPtr TintboxExpand(IntPtr bbox, int i);
 
             [LibraryImport(DllPath, EntryPoint = "tbox_expand_time", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TboxExpandTime(IntPtr box, IntPtr interv);
+            internal static partial IntPtr TboxExpandTime(IntPtr bbox, IntPtr interv);
 
             [LibraryImport(DllPath, EntryPoint = "tbox_round", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TboxRound(IntPtr box, int maxdd);
+            internal static partial IntPtr TboxRound(IntPtr bbox, int maxdd);
 
             [LibraryImport(DllPath, EntryPoint = "tfloatbox_scale_value", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TfloatboxScaleValue(IntPtr box, double width);
+            internal static partial IntPtr TfloatboxScaleValue(IntPtr bbox, double width);
 
             [LibraryImport(DllPath, EntryPoint = "tfloatbox_shift_scale_value", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TfloatboxShiftScaleValue(IntPtr box, double shift, double width);
+            internal static partial IntPtr TfloatboxShiftScaleValue(IntPtr bbox, double shift, double width);
 
             [LibraryImport(DllPath, EntryPoint = "tfloatbox_shift_value", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TfloatboxShiftValue(IntPtr box, double shift);
+            internal static partial IntPtr TfloatboxShiftValue(IntPtr bbox, double shift);
 
             [LibraryImport(DllPath, EntryPoint = "tintbox_scale_value", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TintboxScaleValue(IntPtr box, int width);
+            internal static partial IntPtr TintboxScaleValue(IntPtr bbox, int width);
 
             [LibraryImport(DllPath, EntryPoint = "tintbox_shift_scale_value", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TintboxShiftScaleValue(IntPtr box, int shift, int width);
+            internal static partial IntPtr TintboxShiftScaleValue(IntPtr bbox, int shift, int width);
 
             [LibraryImport(DllPath, EntryPoint = "tintbox_shift_value", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TintboxShiftValue(IntPtr box, int shift);
+            internal static partial IntPtr TintboxShiftValue(IntPtr bbox, int shift);
 
             [LibraryImport(DllPath, EntryPoint = "tbox_scale_time", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TboxScaleTime(IntPtr box, IntPtr duration);
+            internal static partial IntPtr TboxScaleTime(IntPtr bbox, IntPtr duration);
 
             [LibraryImport(DllPath, EntryPoint = "tbox_shift_scale_time", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TboxShiftScaleTime(IntPtr box, IntPtr shift, IntPtr duration);
+            internal static partial IntPtr TboxShiftScaleTime(IntPtr bbox, IntPtr shift, IntPtr duration);
 
             [LibraryImport(DllPath, EntryPoint = "tbox_shift_time", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TboxShiftTime(IntPtr box, IntPtr shift);
+            internal static partial IntPtr TboxShiftTime(IntPtr bbox, IntPtr shift);
 
             [LibraryImport(DllPath, EntryPoint = "tbigintbox_expand", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TbigintboxExpand(IntPtr box, long i);
+            internal static partial IntPtr TbigintboxExpand(IntPtr bbox, long i);
 
             [LibraryImport(DllPath, EntryPoint = "tbigintbox_scale_value", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TbigintboxScaleValue(IntPtr box, long width);
+            internal static partial IntPtr TbigintboxScaleValue(IntPtr bbox, long width);
 
             [LibraryImport(DllPath, EntryPoint = "tbigintbox_shift_scale_value", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TbigintboxShiftScaleValue(IntPtr box, long shift, long width);
+            internal static partial IntPtr TbigintboxShiftScaleValue(IntPtr bbox, long shift, long width);
 
             [LibraryImport(DllPath, EntryPoint = "tbigintbox_shift_value", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TbigintboxShiftValue(IntPtr box, long shift);
+            internal static partial IntPtr TbigintboxShiftValue(IntPtr bbox, long shift);
 
             [LibraryImport(DllPath, EntryPoint = "union_tbox_tbox", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr UnionTboxTbox(IntPtr box1, IntPtr box2, [MarshalAs(UnmanagedType.U1)] bool strict);
@@ -2950,147 +2950,147 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "adjacent_numspan_tbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool AdjacentNumspanTbox(IntPtr s, IntPtr box);
+            internal static partial bool AdjacentNumspanTbox(IntPtr s, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "adjacent_tbox_numspan", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool AdjacentTboxNumspan(IntPtr box, IntPtr s);
+            internal static partial bool AdjacentTboxNumspan(IntPtr bbox, IntPtr s);
 
             [LibraryImport(DllPath, EntryPoint = "adjacent_tbox_tstzspan", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool AdjacentTboxTstzspan(IntPtr box, IntPtr s);
+            internal static partial bool AdjacentTboxTstzspan(IntPtr bbox, IntPtr s);
 
             [LibraryImport(DllPath, EntryPoint = "adjacent_tstzspan_tbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool AdjacentTstzspanTbox(IntPtr s, IntPtr box);
+            internal static partial bool AdjacentTstzspanTbox(IntPtr s, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "contained_numspan_tbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool ContainedNumspanTbox(IntPtr s, IntPtr box);
+            internal static partial bool ContainedNumspanTbox(IntPtr s, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "contained_tbox_numspan", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool ContainedTboxNumspan(IntPtr box, IntPtr s);
+            internal static partial bool ContainedTboxNumspan(IntPtr bbox, IntPtr s);
 
             [LibraryImport(DllPath, EntryPoint = "contained_tbox_tstzspan", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool ContainedTboxTstzspan(IntPtr box, IntPtr s);
+            internal static partial bool ContainedTboxTstzspan(IntPtr bbox, IntPtr s);
 
             [LibraryImport(DllPath, EntryPoint = "contained_tstzspan_tbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool ContainedTstzspanTbox(IntPtr s, IntPtr box);
+            internal static partial bool ContainedTstzspanTbox(IntPtr s, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "contains_numspan_tbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool ContainsNumspanTbox(IntPtr s, IntPtr box);
+            internal static partial bool ContainsNumspanTbox(IntPtr s, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "contains_tbox_numspan", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool ContainsTboxNumspan(IntPtr box, IntPtr s);
+            internal static partial bool ContainsTboxNumspan(IntPtr bbox, IntPtr s);
 
             [LibraryImport(DllPath, EntryPoint = "contains_tbox_tstzspan", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool ContainsTboxTstzspan(IntPtr box, IntPtr s);
+            internal static partial bool ContainsTboxTstzspan(IntPtr bbox, IntPtr s);
 
             [LibraryImport(DllPath, EntryPoint = "contains_tstzspan_tbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool ContainsTstzspanTbox(IntPtr s, IntPtr box);
+            internal static partial bool ContainsTstzspanTbox(IntPtr s, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "overlaps_numspan_tbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverlapsNumspanTbox(IntPtr s, IntPtr box);
+            internal static partial bool OverlapsNumspanTbox(IntPtr s, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "overlaps_tbox_numspan", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverlapsTboxNumspan(IntPtr box, IntPtr s);
+            internal static partial bool OverlapsTboxNumspan(IntPtr bbox, IntPtr s);
 
             [LibraryImport(DllPath, EntryPoint = "overlaps_tbox_tstzspan", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverlapsTboxTstzspan(IntPtr box, IntPtr s);
+            internal static partial bool OverlapsTboxTstzspan(IntPtr bbox, IntPtr s);
 
             [LibraryImport(DllPath, EntryPoint = "overlaps_tstzspan_tbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverlapsTstzspanTbox(IntPtr s, IntPtr box);
+            internal static partial bool OverlapsTstzspanTbox(IntPtr s, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "same_numspan_tbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool SameNumspanTbox(IntPtr s, IntPtr box);
+            internal static partial bool SameNumspanTbox(IntPtr s, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "same_tbox_numspan", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool SameTboxNumspan(IntPtr box, IntPtr s);
+            internal static partial bool SameTboxNumspan(IntPtr bbox, IntPtr s);
 
             [LibraryImport(DllPath, EntryPoint = "same_tbox_tstzspan", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool SameTboxTstzspan(IntPtr box, IntPtr s);
+            internal static partial bool SameTboxTstzspan(IntPtr bbox, IntPtr s);
 
             [LibraryImport(DllPath, EntryPoint = "same_tstzspan_tbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool SameTstzspanTbox(IntPtr s, IntPtr box);
+            internal static partial bool SameTstzspanTbox(IntPtr s, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "after_tbox_tstzspan", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool AfterTboxTstzspan(IntPtr box, IntPtr s);
+            internal static partial bool AfterTboxTstzspan(IntPtr bbox, IntPtr s);
 
             [LibraryImport(DllPath, EntryPoint = "after_tstzspan_tbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool AfterTstzspanTbox(IntPtr s, IntPtr box);
+            internal static partial bool AfterTstzspanTbox(IntPtr s, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "before_tbox_tstzspan", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool BeforeTboxTstzspan(IntPtr box, IntPtr s);
+            internal static partial bool BeforeTboxTstzspan(IntPtr bbox, IntPtr s);
 
             [LibraryImport(DllPath, EntryPoint = "before_tstzspan_tbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool BeforeTstzspanTbox(IntPtr s, IntPtr box);
+            internal static partial bool BeforeTstzspanTbox(IntPtr s, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "left_numspan_tbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool LeftNumspanTbox(IntPtr s, IntPtr box);
+            internal static partial bool LeftNumspanTbox(IntPtr s, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "left_tbox_numspan", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool LeftTboxNumspan(IntPtr box, IntPtr s);
+            internal static partial bool LeftTboxNumspan(IntPtr bbox, IntPtr s);
 
             [LibraryImport(DllPath, EntryPoint = "overafter_tbox_tstzspan", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverafterTboxTstzspan(IntPtr box, IntPtr s);
+            internal static partial bool OverafterTboxTstzspan(IntPtr bbox, IntPtr s);
 
             [LibraryImport(DllPath, EntryPoint = "overafter_tstzspan_tbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverafterTstzspanTbox(IntPtr s, IntPtr box);
+            internal static partial bool OverafterTstzspanTbox(IntPtr s, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "overbefore_tbox_tstzspan", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverbeforeTboxTstzspan(IntPtr box, IntPtr s);
+            internal static partial bool OverbeforeTboxTstzspan(IntPtr bbox, IntPtr s);
 
             [LibraryImport(DllPath, EntryPoint = "overbefore_tstzspan_tbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverbeforeTstzspanTbox(IntPtr s, IntPtr box);
+            internal static partial bool OverbeforeTstzspanTbox(IntPtr s, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "overleft_numspan_tbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverleftNumspanTbox(IntPtr s, IntPtr box);
+            internal static partial bool OverleftNumspanTbox(IntPtr s, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "overleft_tbox_numspan", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverleftTboxNumspan(IntPtr box, IntPtr s);
+            internal static partial bool OverleftTboxNumspan(IntPtr bbox, IntPtr s);
 
             [LibraryImport(DllPath, EntryPoint = "overright_numspan_tbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverrightNumspanTbox(IntPtr s, IntPtr box);
+            internal static partial bool OverrightNumspanTbox(IntPtr s, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "overright_tbox_numspan", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverrightTboxNumspan(IntPtr box, IntPtr s);
+            internal static partial bool OverrightTboxNumspan(IntPtr bbox, IntPtr s);
 
             [LibraryImport(DllPath, EntryPoint = "right_numspan_tbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool RightNumspanTbox(IntPtr s, IntPtr box);
+            internal static partial bool RightNumspanTbox(IntPtr s, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "right_tbox_numspan", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool RightTboxNumspan(IntPtr box, IntPtr s);
+            internal static partial bool RightTboxNumspan(IntPtr bbox, IntPtr s);
 
             [LibraryImport(DllPath, EntryPoint = "tbox_cmp", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial int TboxCmp(IntPtr box1, IntPtr box2);
@@ -3120,7 +3120,7 @@ namespace MEOS.NET.Functions
             internal static partial bool TboxNe(IntPtr box1, IntPtr box2);
 
             [LibraryImport(DllPath, EntryPoint = "tbox_sortkey", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TboxSortkey(IntPtr box, IntPtr size);
+            internal static partial IntPtr TboxSortkey(IntPtr bbox, IntPtr size);
 
             [LibraryImport(DllPath, EntryPoint = "tbool_from_mfjson", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TboolFromMfjson(string str);
@@ -3562,13 +3562,13 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr TemparrRound(IntPtr temparr, int count, int maxdd);
 
             [LibraryImport(DllPath, EntryPoint = "temporal_occurrence", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TemporalOccurrence(IntPtr temp, long @ref, long origin);
+            internal static partial IntPtr TemporalOccurrence(IntPtr temp, long reference, long origin);
 
             [LibraryImport(DllPath, EntryPoint = "temporal_occurrence_origins", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TemporalOccurrenceOrigins(IntPtr temp, long @ref, IntPtr origins, IntPtr s);
+            internal static partial IntPtr TemporalOccurrenceOrigins(IntPtr temp, long reference, IntPtr origins, IntPtr s);
 
             [LibraryImport(DllPath, EntryPoint = "temporal_occurrences", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TemporalOccurrences(IntPtr temp, long @ref, IntPtr origins, IntPtr s, IntPtr occ_origins, IntPtr count);
+            internal static partial IntPtr TemporalOccurrences(IntPtr temp, long reference, IntPtr origins, IntPtr s, IntPtr occ_origins, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "temporal_round", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TemporalRound(IntPtr temp, int maxdd);
@@ -3742,7 +3742,7 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr TnumberAtSpanset(IntPtr temp, IntPtr ss);
 
             [LibraryImport(DllPath, EntryPoint = "tnumber_at_tbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TnumberAtTbox(IntPtr temp, IntPtr box);
+            internal static partial IntPtr TnumberAtTbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "tnumber_minus_span", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TnumberMinusSpan(IntPtr temp, IntPtr span);
@@ -3751,7 +3751,7 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr TnumberMinusSpanset(IntPtr temp, IntPtr ss);
 
             [LibraryImport(DllPath, EntryPoint = "tnumber_minus_tbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TnumberMinusTbox(IntPtr temp, IntPtr box);
+            internal static partial IntPtr TnumberMinusTbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "ttext_at_value", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TtextAtValue(IntPtr temp, IntPtr txt);
@@ -3964,7 +3964,7 @@ namespace MEOS.NET.Functions
             internal static partial int AlwaysNeTtextText(IntPtr temp, IntPtr txt);
 
             [LibraryImport(DllPath, EntryPoint = "always_overlaps_tbox_tnumber", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial int AlwaysOverlapsTboxTnumber(IntPtr box, IntPtr temp);
+            internal static partial int AlwaysOverlapsTboxTnumber(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "always_overlaps_temporal_temporal", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial int AlwaysOverlapsTemporalTemporal(IntPtr temp1, IntPtr temp2);
@@ -3973,7 +3973,7 @@ namespace MEOS.NET.Functions
             internal static partial int AlwaysOverlapsTemporalTstzspan(IntPtr temp, IntPtr s);
 
             [LibraryImport(DllPath, EntryPoint = "always_overlaps_tnumber_tbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial int AlwaysOverlapsTnumberTbox(IntPtr temp, IntPtr box);
+            internal static partial int AlwaysOverlapsTnumberTbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "always_overlaps_tstzspan_temporal", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial int AlwaysOverlapsTstzspanTemporal(IntPtr s, IntPtr temp);
@@ -4153,7 +4153,7 @@ namespace MEOS.NET.Functions
             internal static partial int EverNeTtextText(IntPtr temp, IntPtr txt);
 
             [LibraryImport(DllPath, EntryPoint = "ever_overlaps_tbox_tnumber", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial int EverOverlapsTboxTnumber(IntPtr box, IntPtr temp);
+            internal static partial int EverOverlapsTboxTnumber(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "ever_overlaps_temporal_temporal", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial int EverOverlapsTemporalTemporal(IntPtr temp1, IntPtr temp2);
@@ -4162,7 +4162,7 @@ namespace MEOS.NET.Functions
             internal static partial int EverOverlapsTemporalTstzspan(IntPtr temp, IntPtr s);
 
             [LibraryImport(DllPath, EntryPoint = "ever_overlaps_tnumber_tbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial int EverOverlapsTnumberTbox(IntPtr temp, IntPtr box);
+            internal static partial int EverOverlapsTnumberTbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "ever_overlaps_tstzspan_temporal", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial int EverOverlapsTstzspanTemporal(IntPtr s, IntPtr temp);
@@ -4383,7 +4383,7 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "adjacent_tbox_tnumber", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool AdjacentTboxTnumber(IntPtr box, IntPtr temp);
+            internal static partial bool AdjacentTboxTnumber(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "adjacent_temporal_temporal", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -4399,7 +4399,7 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "adjacent_tnumber_tbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool AdjacentTnumberTbox(IntPtr temp, IntPtr box);
+            internal static partial bool AdjacentTnumberTbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "adjacent_tnumber_tnumber", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -4415,7 +4415,7 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "contained_tbox_tnumber", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool ContainedTboxTnumber(IntPtr box, IntPtr temp);
+            internal static partial bool ContainedTboxTnumber(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "contained_temporal_temporal", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -4431,7 +4431,7 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "contained_tnumber_tbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool ContainedTnumberTbox(IntPtr temp, IntPtr box);
+            internal static partial bool ContainedTnumberTbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "contained_tnumber_tnumber", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -4447,7 +4447,7 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "contains_tbox_tnumber", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool ContainsTboxTnumber(IntPtr box, IntPtr temp);
+            internal static partial bool ContainsTboxTnumber(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "contains_temporal_tstzspan", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -4463,7 +4463,7 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "contains_tnumber_tbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool ContainsTnumberTbox(IntPtr temp, IntPtr box);
+            internal static partial bool ContainsTnumberTbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "contains_tnumber_tnumber", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -4479,7 +4479,7 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "overlaps_tbox_tnumber", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverlapsTboxTnumber(IntPtr box, IntPtr temp);
+            internal static partial bool OverlapsTboxTnumber(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "overlaps_temporal_temporal", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -4499,7 +4499,7 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "overlaps_tnumber_tbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverlapsTnumberTbox(IntPtr temp, IntPtr box);
+            internal static partial bool OverlapsTnumberTbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "overlaps_tnumber_tnumber", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -4515,7 +4515,7 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "same_tbox_tnumber", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool SameTboxTnumber(IntPtr box, IntPtr temp);
+            internal static partial bool SameTboxTnumber(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "same_temporal_temporal", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -4531,7 +4531,7 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "same_tnumber_tbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool SameTnumberTbox(IntPtr temp, IntPtr box);
+            internal static partial bool SameTnumberTbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "same_tnumber_tnumber", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -4543,7 +4543,7 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "after_tbox_tnumber", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool AfterTboxTnumber(IntPtr box, IntPtr temp);
+            internal static partial bool AfterTboxTnumber(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "after_temporal_tstzspan", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -4555,7 +4555,7 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "after_tnumber_tbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool AfterTnumberTbox(IntPtr temp, IntPtr box);
+            internal static partial bool AfterTnumberTbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "after_tnumber_tnumber", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -4567,7 +4567,7 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "before_tbox_tnumber", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool BeforeTboxTnumber(IntPtr box, IntPtr temp);
+            internal static partial bool BeforeTboxTnumber(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "before_temporal_tstzspan", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -4579,7 +4579,7 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "before_tnumber_tbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool BeforeTnumberTbox(IntPtr temp, IntPtr box);
+            internal static partial bool BeforeTnumberTbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "before_tnumber_tnumber", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -4591,7 +4591,7 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "left_tbox_tnumber", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool LeftTboxTnumber(IntPtr box, IntPtr temp);
+            internal static partial bool LeftTboxTnumber(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "left_numspan_tnumber", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -4603,7 +4603,7 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "left_tnumber_tbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool LeftTnumberTbox(IntPtr temp, IntPtr box);
+            internal static partial bool LeftTnumberTbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "left_tnumber_tnumber", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -4611,7 +4611,7 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "overafter_tbox_tnumber", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverafterTboxTnumber(IntPtr box, IntPtr temp);
+            internal static partial bool OverafterTboxTnumber(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "overafter_temporal_tstzspan", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -4623,7 +4623,7 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "overafter_tnumber_tbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverafterTnumberTbox(IntPtr temp, IntPtr box);
+            internal static partial bool OverafterTnumberTbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "overafter_tnumber_tnumber", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -4635,7 +4635,7 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "overbefore_tbox_tnumber", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverbeforeTboxTnumber(IntPtr box, IntPtr temp);
+            internal static partial bool OverbeforeTboxTnumber(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "overbefore_temporal_tstzspan", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -4647,7 +4647,7 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "overbefore_tnumber_tbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverbeforeTnumberTbox(IntPtr temp, IntPtr box);
+            internal static partial bool OverbeforeTnumberTbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "overbefore_tnumber_tnumber", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -4663,7 +4663,7 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "overleft_tbox_tnumber", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverleftTboxTnumber(IntPtr box, IntPtr temp);
+            internal static partial bool OverleftTboxTnumber(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "overleft_tnumber_numspan", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -4671,7 +4671,7 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "overleft_tnumber_tbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverleftTnumberTbox(IntPtr temp, IntPtr box);
+            internal static partial bool OverleftTnumberTbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "overleft_tnumber_tnumber", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -4683,7 +4683,7 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "overright_tbox_tnumber", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverrightTboxTnumber(IntPtr box, IntPtr temp);
+            internal static partial bool OverrightTboxTnumber(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "overright_tnumber_numspan", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -4691,7 +4691,7 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "overright_tnumber_tbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverrightTnumberTbox(IntPtr temp, IntPtr box);
+            internal static partial bool OverrightTnumberTbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "overright_tnumber_tnumber", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -4703,7 +4703,7 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "right_tbox_tnumber", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool RightTboxTnumber(IntPtr box, IntPtr temp);
+            internal static partial bool RightTboxTnumber(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "right_tnumber_numspan", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -4711,7 +4711,7 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "right_tnumber_tbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool RightTnumberTbox(IntPtr temp, IntPtr box);
+            internal static partial bool RightTnumberTbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "right_tnumber_tnumber", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -4889,16 +4889,16 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr TdistanceTnumberTnumber(IntPtr temp1, IntPtr temp2);
 
             [LibraryImport(DllPath, EntryPoint = "nad_bigintspan_tbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial long NadBigintspanTbox(IntPtr s, IntPtr box);
+            internal static partial long NadBigintspanTbox(IntPtr s, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "nad_tbox_tbox", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial double NadTboxTbox(IntPtr box1, IntPtr box2);
 
             [LibraryImport(DllPath, EntryPoint = "nad_floatspan_tbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial double NadFloatspanTbox(IntPtr s, IntPtr box);
+            internal static partial double NadFloatspanTbox(IntPtr s, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "nad_intspan_tbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial int NadIntspanTbox(IntPtr s, IntPtr box);
+            internal static partial int NadIntspanTbox(IntPtr s, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "nad_tfloat_float", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial double NadTfloatFloat(IntPtr temp, double d);
@@ -4910,7 +4910,7 @@ namespace MEOS.NET.Functions
             internal static partial double NadTfloatTfloat(IntPtr temp1, IntPtr temp2);
 
             [LibraryImport(DllPath, EntryPoint = "nad_tfloat_tbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial double NadTfloatTbox(IntPtr temp, IntPtr box);
+            internal static partial double NadTfloatTbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "nad_tbigint_bigint", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial long NadTbigintBigint(IntPtr temp, long i);
@@ -4919,7 +4919,7 @@ namespace MEOS.NET.Functions
             internal static partial long NadTbigintBigintspan(IntPtr temp, IntPtr s);
 
             [LibraryImport(DllPath, EntryPoint = "nad_tbigint_tbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial long NadTbigintTbox(IntPtr temp, IntPtr box);
+            internal static partial long NadTbigintTbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "nad_tbigint_tbigint", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial long NadTbigintTbigint(IntPtr temp1, IntPtr temp2);
@@ -4931,7 +4931,7 @@ namespace MEOS.NET.Functions
             internal static partial int NadTintIntspan(IntPtr temp, IntPtr s);
 
             [LibraryImport(DllPath, EntryPoint = "nad_tint_tbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial int NadTintTbox(IntPtr temp, IntPtr box);
+            internal static partial int NadTintTbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "nad_tint_tint", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial int NadTintTint(IntPtr temp1, IntPtr temp2);
@@ -5045,7 +5045,7 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr TintWsumTransfn(IntPtr state, IntPtr temp, IntPtr interv);
 
             [LibraryImport(DllPath, EntryPoint = "tbox_extent_transfn", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TboxExtentTransfn(IntPtr state, IntPtr box);
+            internal static partial IntPtr TboxExtentTransfn(IntPtr state, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "tnumber_extent_transfn", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TnumberExtentTransfn(IntPtr state, IntPtr temp);
@@ -5087,10 +5087,10 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr TtextTminTransfn(IntPtr state, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "temporal_simplify_dp", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TemporalSimplifyDp(IntPtr temp, double dist, [MarshalAs(UnmanagedType.U1)] bool synchronized);
+            internal static partial IntPtr TemporalSimplifyDp(IntPtr temp, double dist, [MarshalAs(UnmanagedType.U1)] bool syncdist);
 
             [LibraryImport(DllPath, EntryPoint = "temporal_simplify_max_dist", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TemporalSimplifyMaxDist(IntPtr temp, double dist, [MarshalAs(UnmanagedType.U1)] bool synchronized);
+            internal static partial IntPtr TemporalSimplifyMaxDist(IntPtr temp, double dist, [MarshalAs(UnmanagedType.U1)] bool syncdist);
 
             [LibraryImport(DllPath, EntryPoint = "temporal_simplify_min_dist", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TemporalSimplifyMinDist(IntPtr temp, double dist);
@@ -5186,13 +5186,13 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr TbigintValueTimeSplit(IntPtr temp, long vsize, IntPtr duration, long vorigin, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr value_bins, IntPtr time_bins, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "tbigintbox_time_tiles", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TbigintboxTimeTiles(IntPtr box, IntPtr duration, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
+            internal static partial IntPtr TbigintboxTimeTiles(IntPtr bbox, IntPtr duration, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "tbigintbox_value_tiles", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TbigintboxValueTiles(IntPtr box, long vsize, long vorigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
+            internal static partial IntPtr TbigintboxValueTiles(IntPtr bbox, long vsize, long vorigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "tbigintbox_value_time_tiles", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TbigintboxValueTimeTiles(IntPtr box, long vsize, IntPtr duration, long vorigin, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
+            internal static partial IntPtr TbigintboxValueTimeTiles(IntPtr bbox, long vsize, IntPtr duration, long vorigin, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "tbox_get_time_tile", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TboxGetTimeTile(long t, IntPtr duration, long torigin);
@@ -5204,7 +5204,7 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr TboxGetValueTimeTile(double value, long t, double vsize, IntPtr duration, double vorigin, long torigin);
 
             [LibraryImport(DllPath, EntryPoint = "tbox_time_tiles", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TboxTimeTiles(IntPtr box, IntPtr duration, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
+            internal static partial IntPtr TboxTimeTiles(IntPtr bbox, IntPtr duration, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "tfloat_time_boxes", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TfloatTimeBoxes(IntPtr temp, IntPtr duration, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
@@ -5225,13 +5225,13 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr TfloatValueTimeSplit(IntPtr temp, double vsize, IntPtr duration, double vorigin, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr value_bins, IntPtr time_bins, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "tfloatbox_time_tiles", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TfloatboxTimeTiles(IntPtr box, IntPtr duration, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
+            internal static partial IntPtr TfloatboxTimeTiles(IntPtr bbox, IntPtr duration, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "tfloatbox_value_tiles", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TfloatboxValueTiles(IntPtr box, double vsize, double vorigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
+            internal static partial IntPtr TfloatboxValueTiles(IntPtr bbox, double vsize, double vorigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "tfloatbox_value_time_tiles", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TfloatboxValueTimeTiles(IntPtr box, double vsize, IntPtr duration, double vorigin, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
+            internal static partial IntPtr TfloatboxValueTimeTiles(IntPtr bbox, double vsize, IntPtr duration, double vorigin, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "tint_time_boxes", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TintTimeBoxes(IntPtr temp, IntPtr duration, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
@@ -5252,13 +5252,13 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr TintValueTimeSplit(IntPtr temp, int vsize, IntPtr duration, int vorigin, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr value_bins, IntPtr time_bins, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "tintbox_time_tiles", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TintboxTimeTiles(IntPtr box, IntPtr duration, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
+            internal static partial IntPtr TintboxTimeTiles(IntPtr bbox, IntPtr duration, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "tintbox_value_tiles", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TintboxValueTiles(IntPtr box, int vsize, int vorigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
+            internal static partial IntPtr TintboxValueTiles(IntPtr bbox, int vsize, int vorigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "tintbox_value_time_tiles", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TintboxValueTimeTiles(IntPtr box, int vsize, IntPtr duration, int vorigin, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
+            internal static partial IntPtr TintboxValueTimeTiles(IntPtr bbox, int vsize, IntPtr duration, int vorigin, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "temptype_subtype", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -5599,7 +5599,7 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr Box3dIn(string str);
 
             [LibraryImport(DllPath, EntryPoint = "box3d_out", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr Box3dOut(IntPtr box, int maxdd, out nuint size_out);
+            internal static partial IntPtr Box3dOut(IntPtr bbox, int maxdd, out nuint size_out);
 
             [LibraryImport(DllPath, EntryPoint = "gbox_make", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr GboxMake([MarshalAs(UnmanagedType.U1)] bool hasz, [MarshalAs(UnmanagedType.U1)] bool hasm, [MarshalAs(UnmanagedType.U1)] bool geodetic, double xmin, double xmax, double ymin, double ymax, double zmin, double zmax, double mmin, double mmax);
@@ -5608,10 +5608,10 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr GboxIn(string str);
 
             [LibraryImport(DllPath, EntryPoint = "gbox_out", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr GboxOut(IntPtr box, int maxdd, out nuint size_out);
+            internal static partial IntPtr GboxOut(IntPtr bbox, int maxdd, out nuint size_out);
 
             [LibraryImport(DllPath, EntryPoint = "geo_as_ewkb", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr GeoAsEwkb(IntPtr gs, string endian, IntPtr size);
+            internal static partial IntPtr GeoAsEwkb(IntPtr gs, byte variant, IntPtr size);
 
             [LibraryImport(DllPath, EntryPoint = "geoarr_as_ewkt", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr GeoarrAsEwkt(IntPtr geoarr, int count, int precision);
@@ -5626,16 +5626,16 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr GeoAsGeojson(IntPtr gs, int option, int precision, string srs, out nuint size_out);
 
             [LibraryImport(DllPath, EntryPoint = "geo_as_hexewkb", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr GeoAsHexewkb(IntPtr gs, string endian, out nuint size_out);
+            internal static partial IntPtr GeoAsHexewkb(IntPtr gs, byte variant, out nuint size_out);
 
             [LibraryImport(DllPath, EntryPoint = "geo_as_hexwkb", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr GeoAsHexwkb(IntPtr gs, string endian, out nuint size_out);
+            internal static partial IntPtr GeoAsHexwkb(IntPtr gs, byte variant, out nuint size_out);
 
             [LibraryImport(DllPath, EntryPoint = "geo_as_text", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr GeoAsText(IntPtr gs, int precision, out nuint size_out);
 
             [LibraryImport(DllPath, EntryPoint = "geo_as_wkb", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr GeoAsWkb(IntPtr gs, string endian, IntPtr size);
+            internal static partial IntPtr GeoAsWkb(IntPtr gs, byte variant, IntPtr size);
 
             [LibraryImport(DllPath, EntryPoint = "geo_from_ewkb", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr GeoFromEwkb(IntPtr wkb, ulong wkb_size, int srid);
@@ -5718,7 +5718,7 @@ namespace MEOS.NET.Functions
             internal static partial double GeoPerimeter(IntPtr gs, [MarshalAs(UnmanagedType.U1)] bool spheroid);
 
             [LibraryImport(DllPath, EntryPoint = "geo_typename", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr GeoTypename(int type);
+            internal static partial IntPtr GeoTypename(int geotype);
 
             [LibraryImport(DllPath, EntryPoint = "geom_azimuth", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -5815,7 +5815,7 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr GeomBoundary(IntPtr gs);
 
             [LibraryImport(DllPath, EntryPoint = "geom_buffer", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr GeomBuffer(IntPtr gs, double size, string @params);
+            internal static partial IntPtr GeomBuffer(IntPtr gs, double size, string options);
 
             [LibraryImport(DllPath, EntryPoint = "geom_convex_hull", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr GeomConvexHull(IntPtr gs);
@@ -5861,7 +5861,7 @@ namespace MEOS.NET.Functions
             internal static partial double LineLocatePoint(IntPtr gs1, IntPtr gs2);
 
             [LibraryImport(DllPath, EntryPoint = "line_substring", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr LineSubstring(IntPtr gs, double from, double to);
+            internal static partial IntPtr LineSubstring(IntPtr gs, double origin, double to);
 
             [LibraryImport(DllPath, EntryPoint = "geog_dwithin", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -6050,19 +6050,19 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr SpatialsetTransformPipeline(IntPtr s, string pipelinestr, int srid, [MarshalAs(UnmanagedType.U1)] bool is_forward);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_as_ewkb", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr StboxAsEwkb(IntPtr box, byte variant, IntPtr size_out);
+            internal static partial IntPtr StboxAsEwkb(IntPtr bbox, byte variant, IntPtr size_out);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_as_hexewkb", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr StboxAsHexewkb(IntPtr box, byte variant, out nuint size_out);
+            internal static partial IntPtr StboxAsHexewkb(IntPtr bbox, byte variant, out nuint size_out);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_as_hexwkb", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr StboxAsHexwkb(IntPtr box, byte variant, out nuint size_out);
+            internal static partial IntPtr StboxAsHexwkb(IntPtr bbox, byte variant, out nuint size_out);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_as_text", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr StboxAsText(IntPtr box, int maxdd, out nuint size_out);
+            internal static partial IntPtr StboxAsText(IntPtr bbox, int maxdd, out nuint size_out);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_as_wkb", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr StboxAsWkb(IntPtr box, byte variant, IntPtr size_out);
+            internal static partial IntPtr StboxAsWkb(IntPtr bbox, byte variant, IntPtr size_out);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_from_hexwkb", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr StboxFromHexwkb(string hexwkb);
@@ -6074,7 +6074,7 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr StboxIn(string str);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_out", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr StboxOut(IntPtr box, int maxdd, out nuint size_out);
+            internal static partial IntPtr StboxOut(IntPtr bbox, int maxdd, out nuint size_out);
 
             [LibraryImport(DllPath, EntryPoint = "geo_timestamptz_to_stbox", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr GeoTimestamptzToStbox(IntPtr gs, long t);
@@ -6083,7 +6083,7 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr GeoTstzspanToStbox(IntPtr gs, IntPtr s);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_copy", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr StboxCopy(IntPtr box);
+            internal static partial IntPtr StboxCopy(IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_make", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr StboxMake([MarshalAs(UnmanagedType.U1)] bool hasx, [MarshalAs(UnmanagedType.U1)] bool hasz, [MarshalAs(UnmanagedType.U1)] bool geodetic, int srid, double xmin, double xmax, double ymin, double ymax, double zmin, double zmax, IntPtr s);
@@ -6095,22 +6095,22 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr SpatialsetToStbox(IntPtr s);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_to_box3d", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr StboxToBox3d(IntPtr box);
+            internal static partial IntPtr StboxToBox3d(IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_to_gbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr StboxToGbox(IntPtr box);
+            internal static partial IntPtr StboxToGbox(IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_to_geo", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr StboxToGeo(IntPtr box);
+            internal static partial IntPtr StboxToGeo(IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_to_geom", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr StboxToGeom(IntPtr box);
+            internal static partial IntPtr StboxToGeom(IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_to_geog", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr StboxToGeog(IntPtr box);
+            internal static partial IntPtr StboxToGeog(IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_to_tstzspan", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr StboxToTstzspan(IntPtr box);
+            internal static partial IntPtr StboxToTstzspan(IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "timestamptz_to_stbox", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TimestamptzToStbox(long t);
@@ -6125,114 +6125,114 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr TstzspansetToStbox(IntPtr ss);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_area", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial double StboxArea(IntPtr box, [MarshalAs(UnmanagedType.U1)] bool spheroid);
+            internal static partial double StboxArea(IntPtr bbox, [MarshalAs(UnmanagedType.U1)] bool spheroid);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_hash", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial uint StboxHash(IntPtr box);
+            internal static partial uint StboxHash(IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_hash_extended", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial ulong StboxHashExtended(IntPtr box, ulong seed);
+            internal static partial ulong StboxHashExtended(IntPtr bbox, ulong seed);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_hast", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool StboxHast(IntPtr box);
+            internal static partial bool StboxHast(IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_hasx", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool StboxHasx(IntPtr box);
+            internal static partial bool StboxHasx(IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_hasz", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool StboxHasz(IntPtr box);
+            internal static partial bool StboxHasz(IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_isgeodetic", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool StboxIsgeodetic(IntPtr box);
+            internal static partial bool StboxIsgeodetic(IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_perimeter", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial double StboxPerimeter(IntPtr box, [MarshalAs(UnmanagedType.U1)] bool spheroid);
+            internal static partial double StboxPerimeter(IntPtr bbox, [MarshalAs(UnmanagedType.U1)] bool spheroid);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_tmax", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool StboxTmax(IntPtr box, IntPtr result);
+            internal static partial bool StboxTmax(IntPtr bbox, IntPtr result);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_tmax_inc", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool StboxTmaxInc(IntPtr box, IntPtr result);
+            internal static partial bool StboxTmaxInc(IntPtr bbox, IntPtr result);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_tmin", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool StboxTmin(IntPtr box, IntPtr result);
+            internal static partial bool StboxTmin(IntPtr bbox, IntPtr result);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_tmin_inc", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool StboxTminInc(IntPtr box, IntPtr result);
+            internal static partial bool StboxTminInc(IntPtr bbox, IntPtr result);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_volume", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial double StboxVolume(IntPtr box);
+            internal static partial double StboxVolume(IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_xmax", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool StboxXmax(IntPtr box, IntPtr result);
+            internal static partial bool StboxXmax(IntPtr bbox, IntPtr result);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_xmin", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool StboxXmin(IntPtr box, IntPtr result);
+            internal static partial bool StboxXmin(IntPtr bbox, IntPtr result);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_ymax", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool StboxYmax(IntPtr box, IntPtr result);
+            internal static partial bool StboxYmax(IntPtr bbox, IntPtr result);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_ymin", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool StboxYmin(IntPtr box, IntPtr result);
+            internal static partial bool StboxYmin(IntPtr bbox, IntPtr result);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_zmax", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool StboxZmax(IntPtr box, IntPtr result);
+            internal static partial bool StboxZmax(IntPtr bbox, IntPtr result);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_zmin", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool StboxZmin(IntPtr box, IntPtr result);
+            internal static partial bool StboxZmin(IntPtr bbox, IntPtr result);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_expand_space", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr StboxExpandSpace(IntPtr box, double d);
+            internal static partial IntPtr StboxExpandSpace(IntPtr bbox, double d);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_expand_time", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr StboxExpandTime(IntPtr box, IntPtr interv);
+            internal static partial IntPtr StboxExpandTime(IntPtr bbox, IntPtr interv);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_get_space", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr StboxGetSpace(IntPtr box);
+            internal static partial IntPtr StboxGetSpace(IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_quad_split", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr StboxQuadSplit(IntPtr box, IntPtr count);
+            internal static partial IntPtr StboxQuadSplit(IntPtr bbox, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_round", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr StboxRound(IntPtr box, int maxdd);
+            internal static partial IntPtr StboxRound(IntPtr bbox, int maxdd);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_scale_time", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr StboxScaleTime(IntPtr box, IntPtr duration);
+            internal static partial IntPtr StboxScaleTime(IntPtr bbox, IntPtr duration);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_shift_scale_time", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr StboxShiftScaleTime(IntPtr box, IntPtr shift, IntPtr duration);
+            internal static partial IntPtr StboxShiftScaleTime(IntPtr bbox, IntPtr shift, IntPtr duration);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_shift_time", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr StboxShiftTime(IntPtr box, IntPtr shift);
+            internal static partial IntPtr StboxShiftTime(IntPtr bbox, IntPtr shift);
 
             [LibraryImport(DllPath, EntryPoint = "stboxarr_round", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr StboxarrRound(IntPtr boxarr, int count, int maxdd);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_set_srid", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr StboxSetSrid(IntPtr box, int srid);
+            internal static partial IntPtr StboxSetSrid(IntPtr bbox, int srid);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_srid", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial int StboxSrid(IntPtr box);
+            internal static partial int StboxSrid(IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_transform", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr StboxTransform(IntPtr box, int srid);
+            internal static partial IntPtr StboxTransform(IntPtr bbox, int srid);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_transform_pipeline", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr StboxTransformPipeline(IntPtr box, string pipelinestr, int srid, [MarshalAs(UnmanagedType.U1)] bool is_forward);
+            internal static partial IntPtr StboxTransformPipeline(IntPtr bbox, string pipelinestr, int srid, [MarshalAs(UnmanagedType.U1)] bool is_forward);
 
             [LibraryImport(DllPath, EntryPoint = "adjacent_stbox_stbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -6352,7 +6352,7 @@ namespace MEOS.NET.Functions
             internal static partial bool StboxNe(IntPtr box1, IntPtr box2);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_sortkey", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr StboxSortkey(IntPtr box, IntPtr size);
+            internal static partial IntPtr StboxSortkey(IntPtr bbox, IntPtr size);
 
             [LibraryImport(DllPath, EntryPoint = "tgeogpoint_from_mfjson", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TgeogpointFromMfjson(string str);
@@ -6430,10 +6430,10 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr TpointseqsetFromBaseTstzspanset(IntPtr gs, IntPtr ss, int interp);
 
             [LibraryImport(DllPath, EntryPoint = "box3d_to_stbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr Box3dToStbox(IntPtr box);
+            internal static partial IntPtr Box3dToStbox(IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "gbox_to_stbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr GboxToStbox(IntPtr box);
+            internal static partial IntPtr GboxToStbox(IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "geomeas_to_tpoint", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr GeomeasToTpoint(IntPtr gs);
@@ -6622,7 +6622,7 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr TgeoAtGeom(IntPtr temp, IntPtr gs);
 
             [LibraryImport(DllPath, EntryPoint = "tgeo_at_stbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TgeoAtStbox(IntPtr temp, IntPtr box, [MarshalAs(UnmanagedType.U1)] bool border_inc);
+            internal static partial IntPtr TgeoAtStbox(IntPtr temp, IntPtr bbox, [MarshalAs(UnmanagedType.U1)] bool border_inc);
 
             [LibraryImport(DllPath, EntryPoint = "tgeo_at_value", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TgeoAtValue(IntPtr temp, IntPtr gs);
@@ -6631,7 +6631,7 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr TgeoMinusGeom(IntPtr temp, IntPtr gs);
 
             [LibraryImport(DllPath, EntryPoint = "tgeo_minus_stbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TgeoMinusStbox(IntPtr temp, IntPtr box, [MarshalAs(UnmanagedType.U1)] bool border_inc);
+            internal static partial IntPtr TgeoMinusStbox(IntPtr temp, IntPtr bbox, [MarshalAs(UnmanagedType.U1)] bool border_inc);
 
             [LibraryImport(DllPath, EntryPoint = "tgeo_minus_value", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TgeoMinusValue(IntPtr temp, IntPtr gs);
@@ -6661,10 +6661,10 @@ namespace MEOS.NET.Functions
             internal static partial int AlwaysNeTgeoTgeo(IntPtr temp1, IntPtr temp2);
 
             [LibraryImport(DllPath, EntryPoint = "always_overlaps_stbox_tgeo", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial int AlwaysOverlapsStboxTgeo(IntPtr box, IntPtr temp);
+            internal static partial int AlwaysOverlapsStboxTgeo(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "always_overlaps_tgeo_stbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial int AlwaysOverlapsTgeoStbox(IntPtr temp, IntPtr box);
+            internal static partial int AlwaysOverlapsTgeoStbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "always_overlaps_tgeo_tgeo", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial int AlwaysOverlapsTgeoTgeo(IntPtr temp1, IntPtr temp2);
@@ -6688,10 +6688,10 @@ namespace MEOS.NET.Functions
             internal static partial int EverNeTgeoTgeo(IntPtr temp1, IntPtr temp2);
 
             [LibraryImport(DllPath, EntryPoint = "ever_overlaps_stbox_tgeo", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial int EverOverlapsStboxTgeo(IntPtr box, IntPtr temp);
+            internal static partial int EverOverlapsStboxTgeo(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "ever_overlaps_tgeo_stbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial int EverOverlapsTgeoStbox(IntPtr temp, IntPtr box);
+            internal static partial int EverOverlapsTgeoStbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "ever_overlaps_tgeo_tgeo", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial int EverOverlapsTgeoTgeo(IntPtr temp1, IntPtr temp2);
@@ -6737,11 +6737,11 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "adjacent_stbox_tspatial", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool AdjacentStboxTspatial(IntPtr box, IntPtr temp);
+            internal static partial bool AdjacentStboxTspatial(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "adjacent_tspatial_stbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool AdjacentTspatialStbox(IntPtr temp, IntPtr box);
+            internal static partial bool AdjacentTspatialStbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "adjacent_tspatial_tspatial", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -6749,11 +6749,11 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "contained_stbox_tspatial", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool ContainedStboxTspatial(IntPtr box, IntPtr temp);
+            internal static partial bool ContainedStboxTspatial(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "contained_tspatial_stbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool ContainedTspatialStbox(IntPtr temp, IntPtr box);
+            internal static partial bool ContainedTspatialStbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "contained_tspatial_tspatial", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -6761,11 +6761,11 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "contains_stbox_tspatial", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool ContainsStboxTspatial(IntPtr box, IntPtr temp);
+            internal static partial bool ContainsStboxTspatial(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "contains_tspatial_stbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool ContainsTspatialStbox(IntPtr temp, IntPtr box);
+            internal static partial bool ContainsTspatialStbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "contains_tspatial_tspatial", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -6773,11 +6773,11 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "overlaps_stbox_tspatial", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverlapsStboxTspatial(IntPtr box, IntPtr temp);
+            internal static partial bool OverlapsStboxTspatial(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "overlaps_tspatial_stbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverlapsTspatialStbox(IntPtr temp, IntPtr box);
+            internal static partial bool OverlapsTspatialStbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "overlaps_tspatial_tspatial", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -6785,11 +6785,11 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "same_stbox_tspatial", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool SameStboxTspatial(IntPtr box, IntPtr temp);
+            internal static partial bool SameStboxTspatial(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "same_tspatial_stbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool SameTspatialStbox(IntPtr temp, IntPtr box);
+            internal static partial bool SameTspatialStbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "same_tspatial_tspatial", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -6797,11 +6797,11 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "above_stbox_tspatial", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool AboveStboxTspatial(IntPtr box, IntPtr temp);
+            internal static partial bool AboveStboxTspatial(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "above_tspatial_stbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool AboveTspatialStbox(IntPtr temp, IntPtr box);
+            internal static partial bool AboveTspatialStbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "above_tspatial_tspatial", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -6809,11 +6809,11 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "after_stbox_tspatial", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool AfterStboxTspatial(IntPtr box, IntPtr temp);
+            internal static partial bool AfterStboxTspatial(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "after_tspatial_stbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool AfterTspatialStbox(IntPtr temp, IntPtr box);
+            internal static partial bool AfterTspatialStbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "after_tspatial_tspatial", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -6821,11 +6821,11 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "back_stbox_tspatial", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool BackStboxTspatial(IntPtr box, IntPtr temp);
+            internal static partial bool BackStboxTspatial(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "back_tspatial_stbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool BackTspatialStbox(IntPtr temp, IntPtr box);
+            internal static partial bool BackTspatialStbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "back_tspatial_tspatial", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -6833,11 +6833,11 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "before_stbox_tspatial", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool BeforeStboxTspatial(IntPtr box, IntPtr temp);
+            internal static partial bool BeforeStboxTspatial(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "before_tspatial_stbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool BeforeTspatialStbox(IntPtr temp, IntPtr box);
+            internal static partial bool BeforeTspatialStbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "before_tspatial_tspatial", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -6845,11 +6845,11 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "below_stbox_tspatial", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool BelowStboxTspatial(IntPtr box, IntPtr temp);
+            internal static partial bool BelowStboxTspatial(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "below_tspatial_stbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool BelowTspatialStbox(IntPtr temp, IntPtr box);
+            internal static partial bool BelowTspatialStbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "below_tspatial_tspatial", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -6857,11 +6857,11 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "front_stbox_tspatial", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool FrontStboxTspatial(IntPtr box, IntPtr temp);
+            internal static partial bool FrontStboxTspatial(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "front_tspatial_stbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool FrontTspatialStbox(IntPtr temp, IntPtr box);
+            internal static partial bool FrontTspatialStbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "front_tspatial_tspatial", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -6869,11 +6869,11 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "left_stbox_tspatial", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool LeftStboxTspatial(IntPtr box, IntPtr temp);
+            internal static partial bool LeftStboxTspatial(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "left_tspatial_stbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool LeftTspatialStbox(IntPtr temp, IntPtr box);
+            internal static partial bool LeftTspatialStbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "left_tspatial_tspatial", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -6881,11 +6881,11 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "overabove_stbox_tspatial", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OveraboveStboxTspatial(IntPtr box, IntPtr temp);
+            internal static partial bool OveraboveStboxTspatial(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "overabove_tspatial_stbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OveraboveTspatialStbox(IntPtr temp, IntPtr box);
+            internal static partial bool OveraboveTspatialStbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "overabove_tspatial_tspatial", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -6893,11 +6893,11 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "overafter_stbox_tspatial", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverafterStboxTspatial(IntPtr box, IntPtr temp);
+            internal static partial bool OverafterStboxTspatial(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "overafter_tspatial_stbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverafterTspatialStbox(IntPtr temp, IntPtr box);
+            internal static partial bool OverafterTspatialStbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "overafter_tspatial_tspatial", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -6905,11 +6905,11 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "overback_stbox_tspatial", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverbackStboxTspatial(IntPtr box, IntPtr temp);
+            internal static partial bool OverbackStboxTspatial(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "overback_tspatial_stbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverbackTspatialStbox(IntPtr temp, IntPtr box);
+            internal static partial bool OverbackTspatialStbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "overback_tspatial_tspatial", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -6917,11 +6917,11 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "overbefore_stbox_tspatial", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverbeforeStboxTspatial(IntPtr box, IntPtr temp);
+            internal static partial bool OverbeforeStboxTspatial(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "overbefore_tspatial_stbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverbeforeTspatialStbox(IntPtr temp, IntPtr box);
+            internal static partial bool OverbeforeTspatialStbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "overbefore_tspatial_tspatial", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -6929,11 +6929,11 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "overbelow_stbox_tspatial", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverbelowStboxTspatial(IntPtr box, IntPtr temp);
+            internal static partial bool OverbelowStboxTspatial(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "overbelow_tspatial_stbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverbelowTspatialStbox(IntPtr temp, IntPtr box);
+            internal static partial bool OverbelowTspatialStbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "overbelow_tspatial_tspatial", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -6941,11 +6941,11 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "overfront_stbox_tspatial", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverfrontStboxTspatial(IntPtr box, IntPtr temp);
+            internal static partial bool OverfrontStboxTspatial(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "overfront_tspatial_stbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverfrontTspatialStbox(IntPtr temp, IntPtr box);
+            internal static partial bool OverfrontTspatialStbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "overfront_tspatial_tspatial", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -6953,11 +6953,11 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "overleft_stbox_tspatial", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverleftStboxTspatial(IntPtr box, IntPtr temp);
+            internal static partial bool OverleftStboxTspatial(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "overleft_tspatial_stbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverleftTspatialStbox(IntPtr temp, IntPtr box);
+            internal static partial bool OverleftTspatialStbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "overleft_tspatial_tspatial", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -6965,11 +6965,11 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "overright_stbox_tspatial", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverrightStboxTspatial(IntPtr box, IntPtr temp);
+            internal static partial bool OverrightStboxTspatial(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "overright_tspatial_stbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverrightTspatialStbox(IntPtr temp, IntPtr box);
+            internal static partial bool OverrightTspatialStbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "overright_tspatial_tspatial", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -6977,11 +6977,11 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "right_stbox_tspatial", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool RightStboxTspatial(IntPtr box, IntPtr temp);
+            internal static partial bool RightStboxTspatial(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "right_tspatial_stbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool RightTspatialStbox(IntPtr temp, IntPtr box);
+            internal static partial bool RightTspatialStbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "right_tspatial_tspatial", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -7222,7 +7222,7 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr TdistanceTgeoTgeo(IntPtr temp1, IntPtr temp2, [MarshalAs(UnmanagedType.U1)] bool spheroid);
 
             [LibraryImport(DllPath, EntryPoint = "nad_stbox_geo", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial double NadStboxGeo(IntPtr box, IntPtr gs, [MarshalAs(UnmanagedType.U1)] bool spheroid);
+            internal static partial double NadStboxGeo(IntPtr bbox, IntPtr gs, [MarshalAs(UnmanagedType.U1)] bool spheroid);
 
             [LibraryImport(DllPath, EntryPoint = "nad_stbox_stbox", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial double NadStboxStbox(IntPtr box1, IntPtr box2, [MarshalAs(UnmanagedType.U1)] bool spheroid);
@@ -7234,7 +7234,7 @@ namespace MEOS.NET.Functions
             internal static partial double NadTgeoGeo(IntPtr temp, IntPtr gs, [MarshalAs(UnmanagedType.U1)] bool spheroid);
 
             [LibraryImport(DllPath, EntryPoint = "nad_tgeo_stbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial double NadTgeoStbox(IntPtr temp, IntPtr box, [MarshalAs(UnmanagedType.U1)] bool spheroid);
+            internal static partial double NadTgeoStbox(IntPtr temp, IntPtr bbox, [MarshalAs(UnmanagedType.U1)] bool spheroid);
 
             [LibraryImport(DllPath, EntryPoint = "nad_tgeo_tgeo", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial double NadTgeoTgeo(IntPtr temp1, IntPtr temp2, [MarshalAs(UnmanagedType.U1)] bool spheroid);
@@ -7264,7 +7264,7 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr TpointTcentroidTransfn(IntPtr state, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_extent_transfn", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr StboxExtentTransfn(IntPtr state, IntPtr box);
+            internal static partial IntPtr StboxExtentTransfn(IntPtr state, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "tspatial_extent_transfn", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TspatialExtentTransfn(IntPtr state, IntPtr temp);
@@ -7426,10 +7426,10 @@ namespace MEOS.NET.Functions
             internal static partial double DistanceCbufferGeo(IntPtr cb, IntPtr gs);
 
             [LibraryImport(DllPath, EntryPoint = "distance_cbuffer_stbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial double DistanceCbufferStbox(IntPtr cb, IntPtr box);
+            internal static partial double DistanceCbufferStbox(IntPtr cb, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "nad_cbuffer_stbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial double NadCbufferStbox(IntPtr cb, IntPtr box);
+            internal static partial double NadCbufferStbox(IntPtr cb, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "cbuffer_cmp", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial int CbufferCmp(IntPtr cb1, IntPtr cb2);
@@ -7605,7 +7605,7 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr TcbufferAtGeom(IntPtr temp, IntPtr gs);
 
             [LibraryImport(DllPath, EntryPoint = "tcbuffer_at_stbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TcbufferAtStbox(IntPtr temp, IntPtr box, [MarshalAs(UnmanagedType.U1)] bool border_inc);
+            internal static partial IntPtr TcbufferAtStbox(IntPtr temp, IntPtr bbox, [MarshalAs(UnmanagedType.U1)] bool border_inc);
 
             [LibraryImport(DllPath, EntryPoint = "tcbuffer_minus_cbuffer", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TcbufferMinusCbuffer(IntPtr temp, IntPtr cb);
@@ -7614,7 +7614,7 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr TcbufferMinusGeom(IntPtr temp, IntPtr gs);
 
             [LibraryImport(DllPath, EntryPoint = "tcbuffer_minus_stbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TcbufferMinusStbox(IntPtr temp, IntPtr box, [MarshalAs(UnmanagedType.U1)] bool border_inc);
+            internal static partial IntPtr TcbufferMinusStbox(IntPtr temp, IntPtr bbox, [MarshalAs(UnmanagedType.U1)] bool border_inc);
 
             [LibraryImport(DllPath, EntryPoint = "tdistance_tcbuffer_cbuffer", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TdistanceTcbufferCbuffer(IntPtr temp, IntPtr cb);
@@ -7632,7 +7632,7 @@ namespace MEOS.NET.Functions
             internal static partial double NadTcbufferGeo(IntPtr temp, IntPtr gs);
 
             [LibraryImport(DllPath, EntryPoint = "nad_tcbuffer_stbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial double NadTcbufferStbox(IntPtr temp, IntPtr box);
+            internal static partial double NadTcbufferStbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "nad_tcbuffer_tcbuffer", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial double NadTcbufferTcbuffer(IntPtr temp1, IntPtr temp2);
@@ -7680,10 +7680,10 @@ namespace MEOS.NET.Functions
             internal static partial int AlwaysNeTcbufferTcbuffer(IntPtr temp1, IntPtr temp2);
 
             [LibraryImport(DllPath, EntryPoint = "always_overlaps_stbox_tcbuffer", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial int AlwaysOverlapsStboxTcbuffer(IntPtr box, IntPtr temp);
+            internal static partial int AlwaysOverlapsStboxTcbuffer(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "always_overlaps_tcbuffer_stbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial int AlwaysOverlapsTcbufferStbox(IntPtr temp, IntPtr box);
+            internal static partial int AlwaysOverlapsTcbufferStbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "always_overlaps_tcbuffer_tcbuffer", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial int AlwaysOverlapsTcbufferTcbuffer(IntPtr temp1, IntPtr temp2);
@@ -7707,10 +7707,10 @@ namespace MEOS.NET.Functions
             internal static partial int EverNeTcbufferTcbuffer(IntPtr temp1, IntPtr temp2);
 
             [LibraryImport(DllPath, EntryPoint = "ever_overlaps_stbox_tcbuffer", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial int EverOverlapsStboxTcbuffer(IntPtr box, IntPtr temp);
+            internal static partial int EverOverlapsStboxTcbuffer(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "ever_overlaps_tcbuffer_stbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial int EverOverlapsTcbufferStbox(IntPtr temp, IntPtr box);
+            internal static partial int EverOverlapsTcbufferStbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "ever_overlaps_tcbuffer_tcbuffer", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial int EverOverlapsTcbufferTcbuffer(IntPtr temp1, IntPtr temp2);
@@ -8016,22 +8016,22 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr TcellindexCellArea(IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "tcellindex_at_stbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TcellindexAtStbox(IntPtr temp, IntPtr box, [MarshalAs(UnmanagedType.U1)] bool border_inc);
+            internal static partial IntPtr TcellindexAtStbox(IntPtr temp, IntPtr bbox, [MarshalAs(UnmanagedType.U1)] bool border_inc);
 
             [LibraryImport(DllPath, EntryPoint = "tcellindex_minus_stbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TcellindexMinusStbox(IntPtr temp, IntPtr box, [MarshalAs(UnmanagedType.U1)] bool border_inc);
+            internal static partial IntPtr TcellindexMinusStbox(IntPtr temp, IntPtr bbox, [MarshalAs(UnmanagedType.U1)] bool border_inc);
 
             [LibraryImport(DllPath, EntryPoint = "ever_overlaps_tcellindex_stbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial int EverOverlapsTcellindexStbox(IntPtr temp, IntPtr box);
+            internal static partial int EverOverlapsTcellindexStbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "always_overlaps_tcellindex_stbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial int AlwaysOverlapsTcellindexStbox(IntPtr temp, IntPtr box);
+            internal static partial int AlwaysOverlapsTcellindexStbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "ever_overlaps_stbox_tcellindex", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial int EverOverlapsStboxTcellindex(IntPtr box, IntPtr temp);
+            internal static partial int EverOverlapsStboxTcellindex(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "always_overlaps_stbox_tcellindex", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial int AlwaysOverlapsStboxTcellindex(IntPtr box, IntPtr temp);
+            internal static partial int AlwaysOverlapsStboxTcellindex(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "h3index_in", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial ulong H3indexIn(string str);
@@ -8386,8 +8386,14 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "ever_eq_h3indexset_th3index", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial int EverEqH3indexsetTh3index(IntPtr cells, IntPtr th3idx);
 
+            [LibraryImport(DllPath, EntryPoint = "always_eq_h3indexset_th3index", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial int AlwaysEqH3indexsetTh3index(IntPtr cells, IntPtr th3idx);
+
             [LibraryImport(DllPath, EntryPoint = "ever_eq_th3index_h3indexset", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial int EverEqTh3indexH3indexset(IntPtr th3idx, IntPtr cells);
+
+            [LibraryImport(DllPath, EntryPoint = "always_eq_th3index_h3indexset", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial int AlwaysEqTh3indexH3indexset(IntPtr th3idx, IntPtr cells);
 
             [LibraryImport(DllPath, EntryPoint = "th3index_are_neighbor_cells", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr Th3indexAreNeighborCells(IntPtr origin, IntPtr dest);
@@ -8457,7 +8463,7 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "basetype_in", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool BasetypeIn(string str, int type, [MarshalAs(UnmanagedType.U1)] bool end, IntPtr result);
+            internal static partial bool BasetypeIn(string str, int basetype, [MarshalAs(UnmanagedType.U1)] bool end, IntPtr result);
 
             [LibraryImport(DllPath, EntryPoint = "datum_ceil", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial ulong DatumCeil(ulong d);
@@ -8632,7 +8638,7 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr SpansetCompact(IntPtr ss);
 
             [LibraryImport(DllPath, EntryPoint = "tbox_expand_value", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TboxExpandValue(IntPtr box, ulong value, int basetyp);
+            internal static partial IntPtr TboxExpandValue(IntPtr bbox, ulong value, int basetyp);
 
             [LibraryImport(DllPath, EntryPoint = "textcat_textset_text_common", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TextcatTextsetTextCommon(IntPtr s, IntPtr txt, [MarshalAs(UnmanagedType.U1)] bool invert);
@@ -8819,21 +8825,21 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "index_op_is_valid", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool IndexOpIsValid(int bboxtype, int op, IntPtr box, IntPtr query);
+            internal static partial bool IndexOpIsValid(int bboxtype, int op, IntPtr bbox, IntPtr query);
 
             [LibraryImport(DllPath, EntryPoint = "index_op_apply", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool IndexOpApply(int bboxtype, int op, IntPtr box, IntPtr query);
+            internal static partial bool IndexOpApply(int bboxtype, int op, IntPtr bbox, IntPtr query);
 
             [LibraryImport(DllPath, EntryPoint = "index_query_project", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial void IndexQueryProject(int bboxtype, IntPtr query, IntPtr box, IntPtr result);
+            internal static partial void IndexQueryProject(int bboxtype, IntPtr query, IntPtr bbox, IntPtr result);
 
             [LibraryImport(DllPath, EntryPoint = "index_distance_is_valid", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool IndexDistanceIsValid(int bboxtype, IntPtr box, IntPtr query);
+            internal static partial bool IndexDistanceIsValid(int bboxtype, IntPtr bbox, IntPtr query);
 
             [LibraryImport(DllPath, EntryPoint = "index_distance_apply", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial double IndexDistanceApply(int bboxtype, IntPtr box, IntPtr query);
+            internal static partial double IndexDistanceApply(int bboxtype, IntPtr bbox, IntPtr query);
 
             [LibraryImport(DllPath, EntryPoint = "ensure_index_result", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -8991,40 +8997,40 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr NumberTimestamptzToTbox(ulong d, int basetype, long t);
 
             [LibraryImport(DllPath, EntryPoint = "tbox_set", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial void TboxSet(IntPtr s, IntPtr p, IntPtr box);
+            internal static partial void TboxSet(IntPtr s, IntPtr p, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "float_set_tbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial void FloatSetTbox(double d, IntPtr box);
+            internal static partial void FloatSetTbox(double d, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "int_set_tbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial void IntSetTbox(int i, IntPtr box);
+            internal static partial void IntSetTbox(int i, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "number_set_tbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial void NumberSetTbox(ulong d, int basetype, IntPtr box);
+            internal static partial void NumberSetTbox(ulong d, int basetype, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "number_tbox", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr NumberTbox(ulong value, int basetype);
 
             [LibraryImport(DllPath, EntryPoint = "numset_set_tbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial void NumsetSetTbox(IntPtr s, IntPtr box);
+            internal static partial void NumsetSetTbox(IntPtr s, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "numspan_set_tbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial void NumspanSetTbox(IntPtr span, IntPtr box);
+            internal static partial void NumspanSetTbox(IntPtr span, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "timestamptz_set_tbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial void TimestamptzSetTbox(long t, IntPtr box);
+            internal static partial void TimestamptzSetTbox(long t, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "tstzset_set_tbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial void TstzsetSetTbox(IntPtr s, IntPtr box);
+            internal static partial void TstzsetSetTbox(IntPtr s, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "tstzspan_set_tbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial void TstzspanSetTbox(IntPtr s, IntPtr box);
+            internal static partial void TstzspanSetTbox(IntPtr s, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "tbox_shift_scale_time_intl", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TboxShiftScaleTimeIntl(IntPtr box, IntPtr shift, IntPtr duration);
+            internal static partial IntPtr TboxShiftScaleTimeIntl(IntPtr bbox, IntPtr shift, IntPtr duration);
 
             [LibraryImport(DllPath, EntryPoint = "tbox_shift_scale_value", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TboxShiftScaleValue(IntPtr box, ulong shift, ulong width, [MarshalAs(UnmanagedType.U1)] bool hasshift, [MarshalAs(UnmanagedType.U1)] bool haswidth);
+            internal static partial IntPtr TboxShiftScaleValue(IntPtr bbox, ulong shift, ulong width, [MarshalAs(UnmanagedType.U1)] bool hasshift, [MarshalAs(UnmanagedType.U1)] bool haswidth);
 
             [LibraryImport(DllPath, EntryPoint = "tbox_expand", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial void TboxExpand(IntPtr box1, IntPtr box2);
@@ -9086,7 +9092,7 @@ namespace MEOS.NET.Functions
             internal static partial bool InterTboxTbox(IntPtr box1, IntPtr box2, IntPtr result);
 
             [LibraryImport(DllPath, EntryPoint = "tbox_sortkey_intl", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TboxSortkeyIntl(IntPtr box, IntPtr size);
+            internal static partial IntPtr TboxSortkeyIntl(IntPtr bbox, IntPtr size);
 
             [LibraryImport(DllPath, EntryPoint = "tboolinst_from_mfjson", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TboolinstFromMfjson(IntPtr mfjson);
@@ -9284,16 +9290,16 @@ namespace MEOS.NET.Functions
             internal static partial void TinstantSetTstzspan(IntPtr inst, IntPtr s);
 
             [LibraryImport(DllPath, EntryPoint = "tnumber_set_tbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial void TnumberSetTbox(IntPtr temp, IntPtr box);
+            internal static partial void TnumberSetTbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "tnumberinst_set_tbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial void TnumberinstSetTbox(IntPtr inst, IntPtr box);
+            internal static partial void TnumberinstSetTbox(IntPtr inst, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "tnumberseq_set_tbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial void TnumberseqSetTbox(IntPtr seq, IntPtr box);
+            internal static partial void TnumberseqSetTbox(IntPtr seq, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "tnumberseqset_set_tbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial void TnumberseqsetSetTbox(IntPtr ss, IntPtr box);
+            internal static partial void TnumberseqsetSetTbox(IntPtr ss, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "tsequence_set_tstzspan", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial void TsequenceSetTstzspan(IntPtr seq, IntPtr s);
@@ -9407,7 +9413,7 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr TemporalSequencesP(IntPtr temp, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "temporal_set_bbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial void TemporalSetBbox(IntPtr temp, IntPtr box);
+            internal static partial void TemporalSetBbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "temporal_start_inst", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TemporalStartInst(IntPtr temp);
@@ -9435,7 +9441,7 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr TinstantInsts(IntPtr inst, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "tinstant_set_bbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial void TinstantSetBbox(IntPtr inst, IntPtr box);
+            internal static partial void TinstantSetBbox(IntPtr inst, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "tinstant_time", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TinstantTime(IntPtr inst);
@@ -9642,7 +9648,7 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr TsequenceShiftScaleTime(IntPtr seq, IntPtr shift, IntPtr duration);
 
             [LibraryImport(DllPath, EntryPoint = "tsequence_subseq", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TsequenceSubseq(IntPtr seq, int from, int to, [MarshalAs(UnmanagedType.U1)] bool lower_inc, [MarshalAs(UnmanagedType.U1)] bool upper_inc);
+            internal static partial IntPtr TsequenceSubseq(IntPtr seq, int origin, int to, [MarshalAs(UnmanagedType.U1)] bool lower_inc, [MarshalAs(UnmanagedType.U1)] bool upper_inc);
 
             [LibraryImport(DllPath, EntryPoint = "tsequence_as_tinstant", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TsequenceAsTinstant(IntPtr seq);
@@ -9744,13 +9750,13 @@ namespace MEOS.NET.Functions
             internal static partial void TsequenceExpandBbox(IntPtr seq, IntPtr inst);
 
             [LibraryImport(DllPath, EntryPoint = "tsequence_set_bbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial void TsequenceSetBbox(IntPtr seq, IntPtr box);
+            internal static partial void TsequenceSetBbox(IntPtr seq, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "tsequenceset_expand_bbox", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial void TsequencesetExpandBbox(IntPtr ss, IntPtr seq);
 
             [LibraryImport(DllPath, EntryPoint = "tsequenceset_set_bbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial void TsequencesetSetBbox(IntPtr ss, IntPtr box);
+            internal static partial void TsequencesetSetBbox(IntPtr ss, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "tcontseq_after_timestamptz", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TcontseqAfterTimestamptz(IntPtr seq, long t, [MarshalAs(UnmanagedType.U1)] bool strict);
@@ -10043,10 +10049,10 @@ namespace MEOS.NET.Functions
             internal static partial ulong NadTnumberNumber(IntPtr temp, ulong value);
 
             [LibraryImport(DllPath, EntryPoint = "nad_tnumber_tbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial ulong NadTnumberTbox(IntPtr temp, IntPtr box);
+            internal static partial ulong NadTnumberTbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "nad_numspan_tbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial ulong NadNumspanTbox(IntPtr s, IntPtr box);
+            internal static partial ulong NadNumspanTbox(IntPtr s, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "nad_tnumber_numspan", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial ulong NadTnumberNumspan(IntPtr temp, IntPtr s);
@@ -10088,10 +10094,10 @@ namespace MEOS.NET.Functions
             internal static partial void SkiplistFree(IntPtr list);
 
             [LibraryImport(DllPath, EntryPoint = "skiplist_splice", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial void SkiplistSplice(IntPtr list, IntPtr keys, IntPtr values, int count, IntPtr func, [MarshalAs(UnmanagedType.U1)] bool crossings, int sktype);
+            internal static partial void SkiplistSplice(IntPtr list, IntPtr keys, IntPtr values, int count, IntPtr aggfunc, [MarshalAs(UnmanagedType.U1)] bool crossings, int sktype);
 
             [LibraryImport(DllPath, EntryPoint = "temporal_skiplist_splice", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial void TemporalSkiplistSplice(IntPtr list, IntPtr values, int count, IntPtr func, [MarshalAs(UnmanagedType.U1)] bool crossings);
+            internal static partial void TemporalSkiplistSplice(IntPtr list, IntPtr values, int count, IntPtr aggfunc, [MarshalAs(UnmanagedType.U1)] bool crossings);
 
             [LibraryImport(DllPath, EntryPoint = "skiplist_values", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr SkiplistValues(IntPtr list);
@@ -10121,7 +10127,7 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr TboxValueTimeTile(ulong value, long t, ulong vsize, IntPtr duration, ulong vorigin, long torigin, int basetype, int spantype);
 
             [LibraryImport(DllPath, EntryPoint = "tbox_value_time_tiles", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TboxValueTimeTiles(IntPtr box, ulong vsize, IntPtr duration, ulong vorigin, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
+            internal static partial IntPtr TboxValueTimeTiles(IntPtr bbox, ulong vsize, IntPtr duration, ulong vorigin, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "tnumber_value_time_split", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TnumberValueTimeSplit(IntPtr temp, ulong vsize, IntPtr duration, ulong vorigin, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr value_bins, IntPtr time_bins, IntPtr count);
@@ -10194,7 +10200,7 @@ namespace MEOS.NET.Functions
             internal static partial void StboxSet([MarshalAs(UnmanagedType.U1)] bool hasx, [MarshalAs(UnmanagedType.U1)] bool hasz, [MarshalAs(UnmanagedType.U1)] bool geodetic, int srid, double xmin, double xmax, double ymin, double ymax, double zmin, double zmax, IntPtr s, IntPtr result);
 
             [LibraryImport(DllPath, EntryPoint = "gbox_set_stbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial void GboxSetStbox(IntPtr box, int srid, IntPtr result);
+            internal static partial void GboxSetStbox(IntPtr bbox, int srid, IntPtr result);
 
             [LibraryImport(DllPath, EntryPoint = "geo_set_stbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -10217,10 +10223,10 @@ namespace MEOS.NET.Functions
             internal static partial ulong DistanceSpatialsetSpatialset(IntPtr s1, IntPtr s2, [MarshalAs(UnmanagedType.U1)] bool spheroid);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_set_box3d", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial void StboxSetBox3d(IntPtr box, IntPtr result);
+            internal static partial void StboxSetBox3d(IntPtr bbox, IntPtr result);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_set_gbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial void StboxSetGbox(IntPtr box, IntPtr result);
+            internal static partial void StboxSetGbox(IntPtr bbox, IntPtr result);
 
             [LibraryImport(DllPath, EntryPoint = "tstzset_set_stbox", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial void TstzsetSetStbox(IntPtr s, IntPtr result);
@@ -10239,10 +10245,10 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "stbox_expand_space_set", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool StboxExpandSpaceSet(IntPtr box, double d, IntPtr result);
+            internal static partial bool StboxExpandSpaceSet(IntPtr bbox, double d, IntPtr result);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_shift_scale_time_intl", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr StboxShiftScaleTimeIntl(IntPtr box, IntPtr shift, IntPtr duration);
+            internal static partial IntPtr StboxShiftScaleTimeIntl(IntPtr bbox, IntPtr shift, IntPtr duration);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_contains", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -10333,10 +10339,10 @@ namespace MEOS.NET.Functions
             internal static partial bool InterStboxStbox(IntPtr box1, IntPtr box2, IntPtr result);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_geo", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr StboxGeo(IntPtr box);
+            internal static partial IntPtr StboxGeo(IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_sortkey_intl", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr StboxSortkeyIntl(IntPtr box, IntPtr size);
+            internal static partial IntPtr StboxSortkeyIntl(IntPtr bbox, IntPtr size);
 
             [LibraryImport(DllPath, EntryPoint = "tgeogpointinst_from_mfjson", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TgeogpointinstFromMfjson(IntPtr mfjson, int srid);
@@ -10421,13 +10427,13 @@ namespace MEOS.NET.Functions
             internal static partial void TspatialSetStbox(IntPtr temp, IntPtr result);
 
             [LibraryImport(DllPath, EntryPoint = "tgeoinst_set_stbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial void TgeoinstSetStbox(IntPtr inst, IntPtr box);
+            internal static partial void TgeoinstSetStbox(IntPtr inst, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "tspatialseq_set_stbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial void TspatialseqSetStbox(IntPtr seq, IntPtr box);
+            internal static partial void TspatialseqSetStbox(IntPtr seq, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "tspatialseqset_set_stbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial void TspatialseqsetSetStbox(IntPtr ss, IntPtr box);
+            internal static partial void TspatialseqsetSetStbox(IntPtr ss, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "tgeo_restrict_elevation", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TgeoRestrictElevation(IntPtr temp, IntPtr s, [MarshalAs(UnmanagedType.U1)] bool atfunc);
@@ -10439,25 +10445,25 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr TgeoRestrictGeom(IntPtr temp, IntPtr gs, [MarshalAs(UnmanagedType.U1)] bool atfunc);
 
             [LibraryImport(DllPath, EntryPoint = "tgeo_restrict_stbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TgeoRestrictStbox(IntPtr temp, IntPtr box, [MarshalAs(UnmanagedType.U1)] bool border_inc, [MarshalAs(UnmanagedType.U1)] bool atfunc);
+            internal static partial IntPtr TgeoRestrictStbox(IntPtr temp, IntPtr bbox, [MarshalAs(UnmanagedType.U1)] bool border_inc, [MarshalAs(UnmanagedType.U1)] bool atfunc);
 
             [LibraryImport(DllPath, EntryPoint = "tgeoinst_restrict_geom", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TgeoinstRestrictGeom(IntPtr inst, IntPtr gs, [MarshalAs(UnmanagedType.U1)] bool atfunc);
 
             [LibraryImport(DllPath, EntryPoint = "tgeoinst_restrict_stbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TgeoinstRestrictStbox(IntPtr inst, IntPtr box, [MarshalAs(UnmanagedType.U1)] bool border_inc, [MarshalAs(UnmanagedType.U1)] bool atfunc);
+            internal static partial IntPtr TgeoinstRestrictStbox(IntPtr inst, IntPtr bbox, [MarshalAs(UnmanagedType.U1)] bool border_inc, [MarshalAs(UnmanagedType.U1)] bool atfunc);
 
             [LibraryImport(DllPath, EntryPoint = "tgeoseq_restrict_geom", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TgeoseqRestrictGeom(IntPtr seq, IntPtr gs, [MarshalAs(UnmanagedType.U1)] bool atfunc);
 
             [LibraryImport(DllPath, EntryPoint = "tgeoseq_restrict_stbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TgeoseqRestrictStbox(IntPtr seq, IntPtr box, [MarshalAs(UnmanagedType.U1)] bool border_inc, [MarshalAs(UnmanagedType.U1)] bool atfunc);
+            internal static partial IntPtr TgeoseqRestrictStbox(IntPtr seq, IntPtr bbox, [MarshalAs(UnmanagedType.U1)] bool border_inc, [MarshalAs(UnmanagedType.U1)] bool atfunc);
 
             [LibraryImport(DllPath, EntryPoint = "tgeoseqset_restrict_geom", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TgeoseqsetRestrictGeom(IntPtr ss, IntPtr gs, [MarshalAs(UnmanagedType.U1)] bool atfunc);
 
             [LibraryImport(DllPath, EntryPoint = "tgeoseqset_restrict_stbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TgeoseqsetRestrictStbox(IntPtr ss, IntPtr box, [MarshalAs(UnmanagedType.U1)] bool border_inc, [MarshalAs(UnmanagedType.U1)] bool atfunc);
+            internal static partial IntPtr TgeoseqsetRestrictStbox(IntPtr ss, IntPtr bbox, [MarshalAs(UnmanagedType.U1)] bool border_inc, [MarshalAs(UnmanagedType.U1)] bool atfunc);
 
             [LibraryImport(DllPath, EntryPoint = "geo_edge_ctx_make", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr GeoEdgeCtxMake(IntPtr gs);
@@ -11141,7 +11147,7 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr ContainsTjsonbTjsonb(IntPtr temp1, IntPtr temp2);
 
             [LibraryImport(DllPath, EntryPoint = "nullhandletype_name", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr NullhandletypeName(int type);
+            internal static partial IntPtr NullhandletypeName(int handletype);
 
             [LibraryImport(DllPath, EntryPoint = "nullhandletype_from_string", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial int NullhandletypeFromString(string str);
@@ -11693,7 +11699,7 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr TnpointAtNpointset(IntPtr temp, IntPtr s);
 
             [LibraryImport(DllPath, EntryPoint = "tnpoint_at_stbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TnpointAtStbox(IntPtr temp, IntPtr box, [MarshalAs(UnmanagedType.U1)] bool border_inc);
+            internal static partial IntPtr TnpointAtStbox(IntPtr temp, IntPtr bbox, [MarshalAs(UnmanagedType.U1)] bool border_inc);
 
             [LibraryImport(DllPath, EntryPoint = "tnpoint_minus_geom", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TnpointMinusGeom(IntPtr temp, IntPtr gs);
@@ -11705,7 +11711,7 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr TnpointMinusNpointset(IntPtr temp, IntPtr s);
 
             [LibraryImport(DllPath, EntryPoint = "tnpoint_minus_stbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TnpointMinusStbox(IntPtr temp, IntPtr box, [MarshalAs(UnmanagedType.U1)] bool border_inc);
+            internal static partial IntPtr TnpointMinusStbox(IntPtr temp, IntPtr bbox, [MarshalAs(UnmanagedType.U1)] bool border_inc);
 
             [LibraryImport(DllPath, EntryPoint = "tdistance_tnpoint_npoint", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TdistanceTnpointNpoint(IntPtr temp, IntPtr np);
@@ -11723,7 +11729,7 @@ namespace MEOS.NET.Functions
             internal static partial double NadTnpointNpoint(IntPtr temp, IntPtr np);
 
             [LibraryImport(DllPath, EntryPoint = "nad_tnpoint_stbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial double NadTnpointStbox(IntPtr temp, IntPtr box);
+            internal static partial double NadTnpointStbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "nad_tnpoint_tnpoint", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial double NadTnpointTnpoint(IntPtr temp1, IntPtr temp2);
@@ -11768,10 +11774,10 @@ namespace MEOS.NET.Functions
             internal static partial int AlwaysNeTnpointTnpoint(IntPtr temp1, IntPtr temp2);
 
             [LibraryImport(DllPath, EntryPoint = "always_overlaps_stbox_tnpoint", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial int AlwaysOverlapsStboxTnpoint(IntPtr box, IntPtr temp);
+            internal static partial int AlwaysOverlapsStboxTnpoint(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "always_overlaps_tnpoint_stbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial int AlwaysOverlapsTnpointStbox(IntPtr temp, IntPtr box);
+            internal static partial int AlwaysOverlapsTnpointStbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "always_overlaps_tnpoint_tnpoint", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial int AlwaysOverlapsTnpointTnpoint(IntPtr temp1, IntPtr temp2);
@@ -11795,10 +11801,10 @@ namespace MEOS.NET.Functions
             internal static partial int EverNeTnpointTnpoint(IntPtr temp1, IntPtr temp2);
 
             [LibraryImport(DllPath, EntryPoint = "ever_overlaps_stbox_tnpoint", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial int EverOverlapsStboxTnpoint(IntPtr box, IntPtr temp);
+            internal static partial int EverOverlapsStboxTnpoint(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "ever_overlaps_tnpoint_stbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial int EverOverlapsTnpointStbox(IntPtr temp, IntPtr box);
+            internal static partial int EverOverlapsTnpointStbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "ever_overlaps_tnpoint_tnpoint", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial int EverOverlapsTnpointTnpoint(IntPtr temp1, IntPtr temp2);
@@ -11927,19 +11933,19 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "pcpoint_get_x", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool PcpointGetX(IntPtr pt, IntPtr @out);
+            internal static partial bool PcpointGetX(IntPtr pt, IntPtr output);
 
             [LibraryImport(DllPath, EntryPoint = "pcpoint_get_y", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool PcpointGetY(IntPtr pt, IntPtr @out);
+            internal static partial bool PcpointGetY(IntPtr pt, IntPtr output);
 
             [LibraryImport(DllPath, EntryPoint = "pcpoint_get_z", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool PcpointGetZ(IntPtr pt, IntPtr @out);
+            internal static partial bool PcpointGetZ(IntPtr pt, IntPtr output);
 
             [LibraryImport(DllPath, EntryPoint = "pcpoint_get_dim", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool PcpointGetDim(IntPtr pt, string name, IntPtr @out);
+            internal static partial bool PcpointGetDim(IntPtr pt, string name, IntPtr output);
 
             [LibraryImport(DllPath, EntryPoint = "pcpoint_to_tpcbox", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr PcpointToTpcbox(IntPtr pt);
@@ -12207,16 +12213,16 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr PointcloudsetTransform(IntPtr s, uint pcid);
 
             [LibraryImport(DllPath, EntryPoint = "tpcbox_as_ewkb", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TpcboxAsEwkb(IntPtr box, byte variant, IntPtr size_out);
+            internal static partial IntPtr TpcboxAsEwkb(IntPtr bbox, byte variant, IntPtr size_out);
 
             [LibraryImport(DllPath, EntryPoint = "tpcbox_as_hexewkb", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TpcboxAsHexewkb(IntPtr box, byte variant, out nuint size_out);
+            internal static partial IntPtr TpcboxAsHexewkb(IntPtr bbox, byte variant, out nuint size_out);
 
             [LibraryImport(DllPath, EntryPoint = "tpcbox_as_hexwkb", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TpcboxAsHexwkb(IntPtr box, byte variant, out nuint size_out);
+            internal static partial IntPtr TpcboxAsHexwkb(IntPtr bbox, byte variant, out nuint size_out);
 
             [LibraryImport(DllPath, EntryPoint = "tpcbox_as_wkb", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TpcboxAsWkb(IntPtr box, byte variant, IntPtr size_out);
+            internal static partial IntPtr TpcboxAsWkb(IntPtr bbox, byte variant, IntPtr size_out);
 
             [LibraryImport(DllPath, EntryPoint = "tpcbox_from_hexwkb", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TpcboxFromHexwkb(string hexwkb);
@@ -12225,19 +12231,19 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr TpcboxFromWkb(IntPtr wkb, ulong size);
 
             [LibraryImport(DllPath, EntryPoint = "tpcbox_as_text", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TpcboxAsText(IntPtr box, int maxdd, out nuint size_out);
+            internal static partial IntPtr TpcboxAsText(IntPtr bbox, int maxdd, out nuint size_out);
 
             [LibraryImport(DllPath, EntryPoint = "tpcbox_in", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TpcboxIn(string str);
 
             [LibraryImport(DllPath, EntryPoint = "tpcbox_out", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TpcboxOut(IntPtr box, int maxdd, out nuint size_out);
+            internal static partial IntPtr TpcboxOut(IntPtr bbox, int maxdd, out nuint size_out);
 
             [LibraryImport(DllPath, EntryPoint = "tpcbox_make", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TpcboxMake([MarshalAs(UnmanagedType.U1)] bool hasx, [MarshalAs(UnmanagedType.U1)] bool hasz, [MarshalAs(UnmanagedType.U1)] bool geodetic, uint pcid, double xmin, double xmax, double ymin, double ymax, double zmin, double zmax, IntPtr period);
 
             [LibraryImport(DllPath, EntryPoint = "tpcbox_copy", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TpcboxCopy(IntPtr box);
+            internal static partial IntPtr TpcboxCopy(IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "pcpatch_to_tpcbox", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr PcpatchToTpcbox(IntPtr pa);
@@ -12268,74 +12274,74 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "tpcbox_hasx", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool TpcboxHasx(IntPtr box);
+            internal static partial bool TpcboxHasx(IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "tpcbox_hasz", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool TpcboxHasz(IntPtr box);
+            internal static partial bool TpcboxHasz(IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "tpcbox_hast", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool TpcboxHast(IntPtr box);
+            internal static partial bool TpcboxHast(IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "tpcbox_geodetic", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool TpcboxGeodetic(IntPtr box);
+            internal static partial bool TpcboxGeodetic(IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "tpcbox_xmin", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool TpcboxXmin(IntPtr box, IntPtr result);
+            internal static partial bool TpcboxXmin(IntPtr bbox, IntPtr result);
 
             [LibraryImport(DllPath, EntryPoint = "tpcbox_xmax", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool TpcboxXmax(IntPtr box, IntPtr result);
+            internal static partial bool TpcboxXmax(IntPtr bbox, IntPtr result);
 
             [LibraryImport(DllPath, EntryPoint = "tpcbox_ymin", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool TpcboxYmin(IntPtr box, IntPtr result);
+            internal static partial bool TpcboxYmin(IntPtr bbox, IntPtr result);
 
             [LibraryImport(DllPath, EntryPoint = "tpcbox_ymax", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool TpcboxYmax(IntPtr box, IntPtr result);
+            internal static partial bool TpcboxYmax(IntPtr bbox, IntPtr result);
 
             [LibraryImport(DllPath, EntryPoint = "tpcbox_zmin", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool TpcboxZmin(IntPtr box, IntPtr result);
+            internal static partial bool TpcboxZmin(IntPtr bbox, IntPtr result);
 
             [LibraryImport(DllPath, EntryPoint = "tpcbox_zmax", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool TpcboxZmax(IntPtr box, IntPtr result);
+            internal static partial bool TpcboxZmax(IntPtr bbox, IntPtr result);
 
             [LibraryImport(DllPath, EntryPoint = "tpcbox_tmin", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool TpcboxTmin(IntPtr box, IntPtr result);
+            internal static partial bool TpcboxTmin(IntPtr bbox, IntPtr result);
 
             [LibraryImport(DllPath, EntryPoint = "tpcbox_tmin_inc", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool TpcboxTminInc(IntPtr box, IntPtr result);
+            internal static partial bool TpcboxTminInc(IntPtr bbox, IntPtr result);
 
             [LibraryImport(DllPath, EntryPoint = "tpcbox_tmax", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool TpcboxTmax(IntPtr box, IntPtr result);
+            internal static partial bool TpcboxTmax(IntPtr bbox, IntPtr result);
 
             [LibraryImport(DllPath, EntryPoint = "tpcbox_tmax_inc", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool TpcboxTmaxInc(IntPtr box, IntPtr result);
+            internal static partial bool TpcboxTmaxInc(IntPtr bbox, IntPtr result);
 
             [LibraryImport(DllPath, EntryPoint = "tpcbox_srid", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial int TpcboxSrid(IntPtr box);
+            internal static partial int TpcboxSrid(IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "tpcbox_pcid", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial uint TpcboxPcid(IntPtr box);
+            internal static partial uint TpcboxPcid(IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "tpcbox_to_stbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TpcboxToStbox(IntPtr box);
+            internal static partial IntPtr TpcboxToStbox(IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "tpcbox_round", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TpcboxRound(IntPtr box, int maxdd);
+            internal static partial IntPtr TpcboxRound(IntPtr bbox, int maxdd);
 
             [LibraryImport(DllPath, EntryPoint = "tpcbox_transform", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TpcboxTransform(IntPtr box, uint pcid);
+            internal static partial IntPtr TpcboxTransform(IntPtr bbox, uint pcid);
 
             [LibraryImport(DllPath, EntryPoint = "union_tpcbox_tpcbox", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr UnionTpcboxTpcbox(IntPtr box1, IntPtr box2, [MarshalAs(UnmanagedType.U1)] bool strict);
@@ -12379,7 +12385,7 @@ namespace MEOS.NET.Functions
             internal static partial bool TpcboxNe(IntPtr box1, IntPtr box2);
 
             [LibraryImport(DllPath, EntryPoint = "tpcbox_sortkey", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TpcboxSortkey(IntPtr box, IntPtr size);
+            internal static partial IntPtr TpcboxSortkey(IntPtr bbox, IntPtr size);
 
             [LibraryImport(DllPath, EntryPoint = "tpcbox_lt", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -12510,10 +12516,10 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr TpcpointseqFromBaseTstzset(IntPtr pt, IntPtr s);
 
             [LibraryImport(DllPath, EntryPoint = "tpcpointseq_from_base_tstzspan", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TpcpointseqFromBaseTstzspan(IntPtr pt, IntPtr sp);
+            internal static partial IntPtr TpcpointseqFromBaseTstzspan(IntPtr pt, IntPtr sp, int interp);
 
             [LibraryImport(DllPath, EntryPoint = "tpcpointseqset_from_base_tstzspanset", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TpcpointseqsetFromBaseTstzspanset(IntPtr pt, IntPtr ss);
+            internal static partial IntPtr TpcpointseqsetFromBaseTstzspanset(IntPtr pt, IntPtr ss, int interp);
 
             [LibraryImport(DllPath, EntryPoint = "tpcpoint_from_base_temp", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TpcpointFromBaseTemp(IntPtr pt, IntPtr temp);
@@ -12560,10 +12566,10 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr TpcpointMinusValue(IntPtr temp, IntPtr pt);
 
             [LibraryImport(DllPath, EntryPoint = "tpcpoint_at_tpcbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TpcpointAtTpcbox(IntPtr temp, IntPtr box, [MarshalAs(UnmanagedType.U1)] bool border_inc);
+            internal static partial IntPtr TpcpointAtTpcbox(IntPtr temp, IntPtr bbox, [MarshalAs(UnmanagedType.U1)] bool border_inc);
 
             [LibraryImport(DllPath, EntryPoint = "tpcpoint_minus_tpcbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TpcpointMinusTpcbox(IntPtr temp, IntPtr box, [MarshalAs(UnmanagedType.U1)] bool border_inc);
+            internal static partial IntPtr TpcpointMinusTpcbox(IntPtr temp, IntPtr bbox, [MarshalAs(UnmanagedType.U1)] bool border_inc);
 
             [LibraryImport(DllPath, EntryPoint = "tpcpoint_pcid", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial uint TpcpointPcid(IntPtr temp);
@@ -12613,16 +12619,16 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr TpcpatchMinusValue(IntPtr temp, IntPtr pa);
 
             [LibraryImport(DllPath, EntryPoint = "tpcpatch_at_tpcbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TpcpatchAtTpcbox(IntPtr temp, IntPtr box, [MarshalAs(UnmanagedType.U1)] bool border_inc);
+            internal static partial IntPtr TpcpatchAtTpcbox(IntPtr temp, IntPtr bbox, [MarshalAs(UnmanagedType.U1)] bool border_inc);
 
             [LibraryImport(DllPath, EntryPoint = "tpcpatch_minus_tpcbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TpcpatchMinusTpcbox(IntPtr temp, IntPtr box, [MarshalAs(UnmanagedType.U1)] bool border_inc);
+            internal static partial IntPtr TpcpatchMinusTpcbox(IntPtr temp, IntPtr bbox, [MarshalAs(UnmanagedType.U1)] bool border_inc);
 
             [LibraryImport(DllPath, EntryPoint = "tpcpatch_at_tpcbox_fine", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TpcpatchAtTpcboxFine(IntPtr temp, IntPtr box, [MarshalAs(UnmanagedType.U1)] bool border_inc);
+            internal static partial IntPtr TpcpatchAtTpcboxFine(IntPtr temp, IntPtr bbox, [MarshalAs(UnmanagedType.U1)] bool border_inc);
 
             [LibraryImport(DllPath, EntryPoint = "tpcpatch_minus_tpcbox_fine", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TpcpatchMinusTpcboxFine(IntPtr temp, IntPtr box, [MarshalAs(UnmanagedType.U1)] bool border_inc);
+            internal static partial IntPtr TpcpatchMinusTpcboxFine(IntPtr temp, IntPtr bbox, [MarshalAs(UnmanagedType.U1)] bool border_inc);
 
             [LibraryImport(DllPath, EntryPoint = "tpcpatch_pcid", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial uint TpcpatchPcid(IntPtr temp);
@@ -12676,16 +12682,16 @@ namespace MEOS.NET.Functions
             internal static partial int AlwaysNeTpcpointTpcpoint(IntPtr temp1, IntPtr temp2);
 
             [LibraryImport(DllPath, EntryPoint = "ever_overlaps_tpcbox_tpcpoint", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial int EverOverlapsTpcboxTpcpoint(IntPtr box, IntPtr temp);
+            internal static partial int EverOverlapsTpcboxTpcpoint(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "ever_overlaps_tpcpoint_tpcbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial int EverOverlapsTpcpointTpcbox(IntPtr temp, IntPtr box);
+            internal static partial int EverOverlapsTpcpointTpcbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "always_overlaps_tpcbox_tpcpoint", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial int AlwaysOverlapsTpcboxTpcpoint(IntPtr box, IntPtr temp);
+            internal static partial int AlwaysOverlapsTpcboxTpcpoint(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "always_overlaps_tpcpoint_tpcbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial int AlwaysOverlapsTpcpointTpcbox(IntPtr temp, IntPtr box);
+            internal static partial int AlwaysOverlapsTpcpointTpcbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "ever_eq_pcpatch_tpcpatch", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial int EverEqPcpatchTpcpatch(IntPtr pa, IntPtr temp);
@@ -12724,16 +12730,16 @@ namespace MEOS.NET.Functions
             internal static partial int AlwaysNeTpcpatchTpcpatch(IntPtr temp1, IntPtr temp2);
 
             [LibraryImport(DllPath, EntryPoint = "ever_overlaps_tpcbox_tpcpatch", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial int EverOverlapsTpcboxTpcpatch(IntPtr box, IntPtr temp);
+            internal static partial int EverOverlapsTpcboxTpcpatch(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "ever_overlaps_tpcpatch_tpcbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial int EverOverlapsTpcpatchTpcbox(IntPtr temp, IntPtr box);
+            internal static partial int EverOverlapsTpcpatchTpcbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "always_overlaps_tpcbox_tpcpatch", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial int AlwaysOverlapsTpcboxTpcpatch(IntPtr box, IntPtr temp);
+            internal static partial int AlwaysOverlapsTpcboxTpcpatch(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "always_overlaps_tpcpatch_tpcbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial int AlwaysOverlapsTpcpatchTpcbox(IntPtr temp, IntPtr box);
+            internal static partial int AlwaysOverlapsTpcpatchTpcbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "teq_pcpoint_tpcpoint", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TeqPcpointTpcpoint(IntPtr pt, IntPtr temp);
@@ -12761,11 +12767,11 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "adjacent_tpcbox_tpointcloud", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool AdjacentTpcboxTpointcloud(IntPtr box, IntPtr temp);
+            internal static partial bool AdjacentTpcboxTpointcloud(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "adjacent_tpointcloud_tpcbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool AdjacentTpointcloudTpcbox(IntPtr temp, IntPtr box);
+            internal static partial bool AdjacentTpointcloudTpcbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "adjacent_tpointcloud_tpointcloud", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -12773,11 +12779,11 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "contained_tpcbox_tpointcloud", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool ContainedTpcboxTpointcloud(IntPtr box, IntPtr temp);
+            internal static partial bool ContainedTpcboxTpointcloud(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "contained_tpointcloud_tpcbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool ContainedTpointcloudTpcbox(IntPtr temp, IntPtr box);
+            internal static partial bool ContainedTpointcloudTpcbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "contained_tpointcloud_tpointcloud", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -12785,11 +12791,11 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "contains_tpcbox_tpointcloud", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool ContainsTpcboxTpointcloud(IntPtr box, IntPtr temp);
+            internal static partial bool ContainsTpcboxTpointcloud(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "contains_tpointcloud_tpcbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool ContainsTpointcloudTpcbox(IntPtr temp, IntPtr box);
+            internal static partial bool ContainsTpointcloudTpcbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "contains_tpointcloud_tpointcloud", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -12797,11 +12803,11 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "overlaps_tpcbox_tpointcloud", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverlapsTpcboxTpointcloud(IntPtr box, IntPtr temp);
+            internal static partial bool OverlapsTpcboxTpointcloud(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "overlaps_tpointcloud_tpcbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverlapsTpointcloudTpcbox(IntPtr temp, IntPtr box);
+            internal static partial bool OverlapsTpointcloudTpcbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "overlaps_tpointcloud_tpointcloud", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -12809,11 +12815,11 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "same_tpcbox_tpointcloud", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool SameTpcboxTpointcloud(IntPtr box, IntPtr temp);
+            internal static partial bool SameTpcboxTpointcloud(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "same_tpointcloud_tpcbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool SameTpointcloudTpcbox(IntPtr temp, IntPtr box);
+            internal static partial bool SameTpointcloudTpcbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "same_tpointcloud_tpointcloud", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -12821,11 +12827,11 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "left_tpcbox_tpointcloud", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool LeftTpcboxTpointcloud(IntPtr box, IntPtr temp);
+            internal static partial bool LeftTpcboxTpointcloud(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "left_tpointcloud_tpcbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool LeftTpointcloudTpcbox(IntPtr temp, IntPtr box);
+            internal static partial bool LeftTpointcloudTpcbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "left_tpointcloud_tpointcloud", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -12833,11 +12839,11 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "overleft_tpcbox_tpointcloud", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverleftTpcboxTpointcloud(IntPtr box, IntPtr temp);
+            internal static partial bool OverleftTpcboxTpointcloud(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "overleft_tpointcloud_tpcbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverleftTpointcloudTpcbox(IntPtr temp, IntPtr box);
+            internal static partial bool OverleftTpointcloudTpcbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "overleft_tpointcloud_tpointcloud", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -12845,11 +12851,11 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "right_tpcbox_tpointcloud", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool RightTpcboxTpointcloud(IntPtr box, IntPtr temp);
+            internal static partial bool RightTpcboxTpointcloud(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "right_tpointcloud_tpcbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool RightTpointcloudTpcbox(IntPtr temp, IntPtr box);
+            internal static partial bool RightTpointcloudTpcbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "right_tpointcloud_tpointcloud", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -12857,11 +12863,11 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "overright_tpcbox_tpointcloud", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverrightTpcboxTpointcloud(IntPtr box, IntPtr temp);
+            internal static partial bool OverrightTpcboxTpointcloud(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "overright_tpointcloud_tpcbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverrightTpointcloudTpcbox(IntPtr temp, IntPtr box);
+            internal static partial bool OverrightTpointcloudTpcbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "overright_tpointcloud_tpointcloud", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -12869,11 +12875,11 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "below_tpcbox_tpointcloud", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool BelowTpcboxTpointcloud(IntPtr box, IntPtr temp);
+            internal static partial bool BelowTpcboxTpointcloud(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "below_tpointcloud_tpcbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool BelowTpointcloudTpcbox(IntPtr temp, IntPtr box);
+            internal static partial bool BelowTpointcloudTpcbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "below_tpointcloud_tpointcloud", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -12881,11 +12887,11 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "overbelow_tpcbox_tpointcloud", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverbelowTpcboxTpointcloud(IntPtr box, IntPtr temp);
+            internal static partial bool OverbelowTpcboxTpointcloud(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "overbelow_tpointcloud_tpcbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverbelowTpointcloudTpcbox(IntPtr temp, IntPtr box);
+            internal static partial bool OverbelowTpointcloudTpcbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "overbelow_tpointcloud_tpointcloud", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -12893,11 +12899,11 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "above_tpcbox_tpointcloud", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool AboveTpcboxTpointcloud(IntPtr box, IntPtr temp);
+            internal static partial bool AboveTpcboxTpointcloud(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "above_tpointcloud_tpcbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool AboveTpointcloudTpcbox(IntPtr temp, IntPtr box);
+            internal static partial bool AboveTpointcloudTpcbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "above_tpointcloud_tpointcloud", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -12905,11 +12911,11 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "overabove_tpcbox_tpointcloud", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OveraboveTpcboxTpointcloud(IntPtr box, IntPtr temp);
+            internal static partial bool OveraboveTpcboxTpointcloud(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "overabove_tpointcloud_tpcbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OveraboveTpointcloudTpcbox(IntPtr temp, IntPtr box);
+            internal static partial bool OveraboveTpointcloudTpcbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "overabove_tpointcloud_tpointcloud", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -12917,11 +12923,11 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "front_tpcbox_tpointcloud", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool FrontTpcboxTpointcloud(IntPtr box, IntPtr temp);
+            internal static partial bool FrontTpcboxTpointcloud(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "front_tpointcloud_tpcbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool FrontTpointcloudTpcbox(IntPtr temp, IntPtr box);
+            internal static partial bool FrontTpointcloudTpcbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "front_tpointcloud_tpointcloud", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -12929,11 +12935,11 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "overfront_tpcbox_tpointcloud", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverfrontTpcboxTpointcloud(IntPtr box, IntPtr temp);
+            internal static partial bool OverfrontTpcboxTpointcloud(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "overfront_tpointcloud_tpcbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverfrontTpointcloudTpcbox(IntPtr temp, IntPtr box);
+            internal static partial bool OverfrontTpointcloudTpcbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "overfront_tpointcloud_tpointcloud", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -12941,11 +12947,11 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "back_tpcbox_tpointcloud", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool BackTpcboxTpointcloud(IntPtr box, IntPtr temp);
+            internal static partial bool BackTpcboxTpointcloud(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "back_tpointcloud_tpcbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool BackTpointcloudTpcbox(IntPtr temp, IntPtr box);
+            internal static partial bool BackTpointcloudTpcbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "back_tpointcloud_tpointcloud", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -12953,11 +12959,11 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "overback_tpcbox_tpointcloud", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverbackTpcboxTpointcloud(IntPtr box, IntPtr temp);
+            internal static partial bool OverbackTpcboxTpointcloud(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "overback_tpointcloud_tpcbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverbackTpointcloudTpcbox(IntPtr temp, IntPtr box);
+            internal static partial bool OverbackTpointcloudTpcbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "overback_tpointcloud_tpointcloud", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -12965,11 +12971,11 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "before_tpcbox_tpointcloud", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool BeforeTpcboxTpointcloud(IntPtr box, IntPtr temp);
+            internal static partial bool BeforeTpcboxTpointcloud(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "before_tpointcloud_tpcbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool BeforeTpointcloudTpcbox(IntPtr temp, IntPtr box);
+            internal static partial bool BeforeTpointcloudTpcbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "before_tpointcloud_tpointcloud", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -12977,11 +12983,11 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "overbefore_tpcbox_tpointcloud", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverbeforeTpcboxTpointcloud(IntPtr box, IntPtr temp);
+            internal static partial bool OverbeforeTpcboxTpointcloud(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "overbefore_tpointcloud_tpcbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverbeforeTpointcloudTpcbox(IntPtr temp, IntPtr box);
+            internal static partial bool OverbeforeTpointcloudTpcbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "overbefore_tpointcloud_tpointcloud", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -12989,11 +12995,11 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "after_tpcbox_tpointcloud", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool AfterTpcboxTpointcloud(IntPtr box, IntPtr temp);
+            internal static partial bool AfterTpcboxTpointcloud(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "after_tpointcloud_tpcbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool AfterTpointcloudTpcbox(IntPtr temp, IntPtr box);
+            internal static partial bool AfterTpointcloudTpcbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "after_tpointcloud_tpointcloud", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -13001,11 +13007,11 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "overafter_tpcbox_tpointcloud", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverafterTpcboxTpointcloud(IntPtr box, IntPtr temp);
+            internal static partial bool OverafterTpcboxTpointcloud(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "overafter_tpointcloud_tpcbox", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OverafterTpointcloudTpcbox(IntPtr temp, IntPtr box);
+            internal static partial bool OverafterTpointcloudTpcbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "overafter_tpointcloud_tpointcloud", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -13015,7 +13021,7 @@ namespace MEOS.NET.Functions
             internal static partial double NadTpcboxTpcbox(IntPtr box1, IntPtr box2);
 
             [LibraryImport(DllPath, EntryPoint = "nad_tpointcloud_tpcbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial double NadTpointcloudTpcbox(IntPtr temp, IntPtr box);
+            internal static partial double NadTpointcloudTpcbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "nad_tpointcloud_tpointcloud", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial double NadTpointcloudTpointcloud(IntPtr temp1, IntPtr temp2);
@@ -13024,7 +13030,7 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr TpcExtentTransfn(IntPtr state, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "tpcbox_extent_transfn", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TpcboxExtentTransfn(IntPtr state, IntPtr box);
+            internal static partial IntPtr TpcboxExtentTransfn(IntPtr state, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "tpcpatch_tdensity_transfn", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TpcpatchTdensityTransfn(IntPtr state, IntPtr temp);
@@ -13245,7 +13251,7 @@ namespace MEOS.NET.Functions
             internal static partial double DistancePosePose(IntPtr pose1, IntPtr pose2);
 
             [LibraryImport(DllPath, EntryPoint = "distance_pose_stbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial double DistancePoseStbox(IntPtr pose, IntPtr box);
+            internal static partial double DistancePoseStbox(IntPtr pose, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "pose_cmp", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial int PoseCmp(IntPtr pose1, IntPtr pose2);
@@ -13412,7 +13418,7 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr TposeAtGeom(IntPtr temp, IntPtr gs);
 
             [LibraryImport(DllPath, EntryPoint = "tpose_at_stbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TposeAtStbox(IntPtr temp, IntPtr box, [MarshalAs(UnmanagedType.U1)] bool border_inc);
+            internal static partial IntPtr TposeAtStbox(IntPtr temp, IntPtr bbox, [MarshalAs(UnmanagedType.U1)] bool border_inc);
 
             [LibraryImport(DllPath, EntryPoint = "tpose_at_pose", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TposeAtPose(IntPtr temp, IntPtr pose);
@@ -13427,7 +13433,7 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr TposeMinusPose(IntPtr temp, IntPtr pose);
 
             [LibraryImport(DllPath, EntryPoint = "tpose_minus_stbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TposeMinusStbox(IntPtr temp, IntPtr box, [MarshalAs(UnmanagedType.U1)] bool border_inc);
+            internal static partial IntPtr TposeMinusStbox(IntPtr temp, IntPtr bbox, [MarshalAs(UnmanagedType.U1)] bool border_inc);
 
             [LibraryImport(DllPath, EntryPoint = "tdistance_tpose_pose", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TdistanceTposePose(IntPtr temp, IntPtr pose);
@@ -13445,7 +13451,7 @@ namespace MEOS.NET.Functions
             internal static partial double NadTposePose(IntPtr temp, IntPtr pose);
 
             [LibraryImport(DllPath, EntryPoint = "nad_tpose_stbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial double NadTposeStbox(IntPtr temp, IntPtr box);
+            internal static partial double NadTposeStbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "nad_tpose_tpose", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial double NadTposeTpose(IntPtr temp1, IntPtr temp2);
@@ -13487,10 +13493,10 @@ namespace MEOS.NET.Functions
             internal static partial int AlwaysNeTposeTpose(IntPtr temp1, IntPtr temp2);
 
             [LibraryImport(DllPath, EntryPoint = "always_overlaps_stbox_tpose", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial int AlwaysOverlapsStboxTpose(IntPtr box, IntPtr temp);
+            internal static partial int AlwaysOverlapsStboxTpose(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "always_overlaps_tpose_stbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial int AlwaysOverlapsTposeStbox(IntPtr temp, IntPtr box);
+            internal static partial int AlwaysOverlapsTposeStbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "always_overlaps_tpose_tpose", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial int AlwaysOverlapsTposeTpose(IntPtr temp1, IntPtr temp2);
@@ -13514,10 +13520,10 @@ namespace MEOS.NET.Functions
             internal static partial int EverNeTposeTpose(IntPtr temp1, IntPtr temp2);
 
             [LibraryImport(DllPath, EntryPoint = "ever_overlaps_stbox_tpose", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial int EverOverlapsStboxTpose(IntPtr box, IntPtr temp);
+            internal static partial int EverOverlapsStboxTpose(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "ever_overlaps_tpose_stbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial int EverOverlapsTposeStbox(IntPtr temp, IntPtr box);
+            internal static partial int EverOverlapsTposeStbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "ever_overlaps_tpose_tpose", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial int EverOverlapsTposeTpose(IntPtr temp1, IntPtr temp2);
@@ -13685,7 +13691,7 @@ namespace MEOS.NET.Functions
             internal static partial double DistancePosechainPosechain(IntPtr pc1, IntPtr pc2);
 
             [LibraryImport(DllPath, EntryPoint = "distance_posechain_stbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial double DistancePosechainStbox(IntPtr pc, IntPtr box);
+            internal static partial double DistancePosechainStbox(IntPtr pc, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "posechainset_in", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr PosechainsetIn(string str);
@@ -13813,13 +13819,13 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr TposechainTranslate(IntPtr temp, double deltax, double deltay, double deltaz);
 
             [LibraryImport(DllPath, EntryPoint = "tposechain_at_stbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TposechainAtStbox(IntPtr temp, IntPtr box, [MarshalAs(UnmanagedType.U1)] bool border_inc);
+            internal static partial IntPtr TposechainAtStbox(IntPtr temp, IntPtr bbox, [MarshalAs(UnmanagedType.U1)] bool border_inc);
 
             [LibraryImport(DllPath, EntryPoint = "tposechain_at_value", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TposechainAtValue(IntPtr temp, IntPtr pc);
 
             [LibraryImport(DllPath, EntryPoint = "tposechain_minus_stbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TposechainMinusStbox(IntPtr temp, IntPtr box, [MarshalAs(UnmanagedType.U1)] bool border_inc);
+            internal static partial IntPtr TposechainMinusStbox(IntPtr temp, IntPtr bbox, [MarshalAs(UnmanagedType.U1)] bool border_inc);
 
             [LibraryImport(DllPath, EntryPoint = "tposechain_minus_value", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TposechainMinusValue(IntPtr temp, IntPtr pc);
@@ -13840,7 +13846,7 @@ namespace MEOS.NET.Functions
             internal static partial double NadTposechainPosechain(IntPtr temp, IntPtr pc);
 
             [LibraryImport(DllPath, EntryPoint = "nad_tposechain_stbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial double NadTposechainStbox(IntPtr temp, IntPtr box);
+            internal static partial double NadTposechainStbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "nad_tposechain_tposechain", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial double NadTposechainTposechain(IntPtr temp1, IntPtr temp2);
@@ -13882,10 +13888,10 @@ namespace MEOS.NET.Functions
             internal static partial int AlwaysNeTposechainTposechain(IntPtr temp1, IntPtr temp2);
 
             [LibraryImport(DllPath, EntryPoint = "always_overlaps_stbox_tposechain", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial int AlwaysOverlapsStboxTposechain(IntPtr box, IntPtr temp);
+            internal static partial int AlwaysOverlapsStboxTposechain(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "always_overlaps_tposechain_stbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial int AlwaysOverlapsTposechainStbox(IntPtr temp, IntPtr box);
+            internal static partial int AlwaysOverlapsTposechainStbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "ever_eq_posechain_tposechain", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial int EverEqPosechainTposechain(IntPtr posechain, IntPtr temp);
@@ -13906,10 +13912,10 @@ namespace MEOS.NET.Functions
             internal static partial int EverNeTposechainTposechain(IntPtr temp1, IntPtr temp2);
 
             [LibraryImport(DllPath, EntryPoint = "ever_overlaps_stbox_tposechain", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial int EverOverlapsStboxTposechain(IntPtr box, IntPtr temp);
+            internal static partial int EverOverlapsStboxTposechain(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "ever_overlaps_tposechain_stbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial int EverOverlapsTposechainStbox(IntPtr temp, IntPtr box);
+            internal static partial int EverOverlapsTposechainStbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "teq_posechain_tposechain", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TeqPosechainTposechain(IntPtr posechain, IntPtr temp);
@@ -14024,8 +14030,14 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "ever_eq_quadbinset_tquadbin", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial int EverEqQuadbinsetTquadbin(IntPtr cells, IntPtr tqb);
 
+            [LibraryImport(DllPath, EntryPoint = "always_eq_quadbinset_tquadbin", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial int AlwaysEqQuadbinsetTquadbin(IntPtr cells, IntPtr tqb);
+
             [LibraryImport(DllPath, EntryPoint = "ever_eq_tquadbin_quadbinset", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial int EverEqTquadbinQuadbinset(IntPtr tqb, IntPtr cells);
+
+            [LibraryImport(DllPath, EntryPoint = "always_eq_tquadbin_quadbinset", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial int AlwaysEqTquadbinQuadbinset(IntPtr tqb, IntPtr cells);
 
             [LibraryImport(DllPath, EntryPoint = "quadbin_to_stbox", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr QuadbinToStbox(ulong cell);
@@ -14930,10 +14942,10 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr TrgeometryMinusGeom(IntPtr temp, IntPtr gs);
 
             [LibraryImport(DllPath, EntryPoint = "trgeometry_at_stbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TrgeometryAtStbox(IntPtr temp, IntPtr box, [MarshalAs(UnmanagedType.U1)] bool border_inc);
+            internal static partial IntPtr TrgeometryAtStbox(IntPtr temp, IntPtr bbox, [MarshalAs(UnmanagedType.U1)] bool border_inc);
 
             [LibraryImport(DllPath, EntryPoint = "trgeometry_minus_stbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TrgeometryMinusStbox(IntPtr temp, IntPtr box, [MarshalAs(UnmanagedType.U1)] bool border_inc);
+            internal static partial IntPtr TrgeometryMinusStbox(IntPtr temp, IntPtr bbox, [MarshalAs(UnmanagedType.U1)] bool border_inc);
 
             [LibraryImport(DllPath, EntryPoint = "trgeometry_at_value", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TrgeometryAtValue(IntPtr temp, IntPtr pose);
@@ -14951,13 +14963,13 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr TdistanceTrgeometryTrgeometry(IntPtr temp1, IntPtr temp2);
 
             [LibraryImport(DllPath, EntryPoint = "nad_stbox_trgeometry", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial double NadStboxTrgeometry(IntPtr box, IntPtr temp);
+            internal static partial double NadStboxTrgeometry(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "nad_trgeometry_geo", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial double NadTrgeometryGeo(IntPtr temp, IntPtr gs);
 
             [LibraryImport(DllPath, EntryPoint = "nad_trgeometry_stbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial double NadTrgeometryStbox(IntPtr temp, IntPtr box);
+            internal static partial double NadTrgeometryStbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "nad_trgeometry_tpoint", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial double NadTrgeometryTpoint(IntPtr temp1, IntPtr temp2);
@@ -15029,10 +15041,10 @@ namespace MEOS.NET.Functions
             internal static partial int AlwaysNeTrgeometryTrgeometry(IntPtr temp1, IntPtr temp2);
 
             [LibraryImport(DllPath, EntryPoint = "always_overlaps_stbox_trgeometry", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial int AlwaysOverlapsStboxTrgeometry(IntPtr box, IntPtr temp);
+            internal static partial int AlwaysOverlapsStboxTrgeometry(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "always_overlaps_trgeometry_stbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial int AlwaysOverlapsTrgeometryStbox(IntPtr temp, IntPtr box);
+            internal static partial int AlwaysOverlapsTrgeometryStbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "ever_eq_geo_trgeometry", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial int EverEqGeoTrgeometry(IntPtr gs, IntPtr temp);
@@ -15053,10 +15065,10 @@ namespace MEOS.NET.Functions
             internal static partial int EverNeTrgeometryTrgeometry(IntPtr temp1, IntPtr temp2);
 
             [LibraryImport(DllPath, EntryPoint = "ever_overlaps_stbox_trgeometry", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial int EverOverlapsStboxTrgeometry(IntPtr box, IntPtr temp);
+            internal static partial int EverOverlapsStboxTrgeometry(IntPtr bbox, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "ever_overlaps_trgeometry_stbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial int EverOverlapsTrgeometryStbox(IntPtr temp, IntPtr box);
+            internal static partial int EverOverlapsTrgeometryStbox(IntPtr temp, IntPtr bbox);
 
             [LibraryImport(DllPath, EntryPoint = "teq_geo_trgeometry", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TeqGeoTrgeometry(IntPtr gs, IntPtr temp);
@@ -15249,8 +15261,14 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "ever_eq_s2cellset_ts2cell", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial int EverEqS2cellsetTs2cell(IntPtr cells, IntPtr temp);
 
+            [LibraryImport(DllPath, EntryPoint = "always_eq_s2cellset_ts2cell", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial int AlwaysEqS2cellsetTs2cell(IntPtr cells, IntPtr temp);
+
             [LibraryImport(DllPath, EntryPoint = "ever_eq_ts2cell_s2cellset", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial int EverEqTs2cellS2cellset(IntPtr temp, IntPtr cells);
+
+            [LibraryImport(DllPath, EntryPoint = "always_eq_ts2cell_s2cellset", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial int AlwaysEqTs2cellS2cellset(IntPtr temp, IntPtr cells);
 
             [LibraryImport(DllPath, EntryPoint = "s2cell_to_stbox", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr S2cellToStbox(ulong cell);

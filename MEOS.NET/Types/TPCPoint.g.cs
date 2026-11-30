@@ -30,16 +30,16 @@ namespace MEOS.NET.Types
         public int AlwaysNe(TPCPoint temp2)
             => Meos.AlwaysNeTpcpointTpcpoint(this.Ptr, temp2.Ptr);
 
-        public int AlwaysOverlaps(TPCBox box)
-            => Meos.AlwaysOverlapsTpcpointTpcbox(this.Ptr, box.Ptr);
+        public int AlwaysOverlaps(TPCBox bbox)
+            => Meos.AlwaysOverlapsTpcpointTpcbox(this.Ptr, bbox.Ptr);
 
-        public Temporal? AtTpcbox(TPCBox box, bool border_inc)
-            => MEOSFactory.WrapTemporal(Meos.TpcpointAtTpcbox(this.Ptr, box.Ptr, border_inc));
+        public Temporal? AtTpcbox(TPCBox bbox, bool border_inc)
+            => MEOSFactory.WrapTemporal(Meos.TpcpointAtTpcbox(this.Ptr, bbox.Ptr, border_inc));
 
         public Temporal? AtValue(PCPoint pt)
             => MEOSFactory.WrapTemporal(Meos.TpcpointAtValue(this.Ptr, pt.Ptr));
 
-        public bool Eintersects(Geo gs)
+        public bool EIntersects(Geometry gs)
             => Meos.EintersectsTpcpointGeo(this.Ptr, gs.Ptr);
 
         public PCPoint? EndValue()
@@ -57,8 +57,8 @@ namespace MEOS.NET.Types
         public int EverNe(TPCPoint temp2)
             => Meos.EverNeTpcpointTpcpoint(this.Ptr, temp2.Ptr);
 
-        public int EverOverlaps(TPCBox box)
-            => Meos.EverOverlapsTpcpointTpcbox(this.Ptr, box.Ptr);
+        public int EverOverlaps(TPCBox bbox)
+            => Meos.EverOverlapsTpcpointTpcbox(this.Ptr, bbox.Ptr);
 
         public Temporal? GetDim(string name)
             => MEOSFactory.WrapTemporal(Meos.TpcpointGetDim(this.Ptr, name));
@@ -72,13 +72,13 @@ namespace MEOS.NET.Types
         public Temporal? GetZ()
             => MEOSFactory.WrapTemporal(Meos.TpcpointGetZ(this.Ptr));
 
-        public Temporal? MinusTpcbox(TPCBox box, bool border_inc)
-            => MEOSFactory.WrapTemporal(Meos.TpcpointMinusTpcbox(this.Ptr, box.Ptr, border_inc));
+        public Temporal? MinusTpcbox(TPCBox bbox, bool border_inc)
+            => MEOSFactory.WrapTemporal(Meos.TpcpointMinusTpcbox(this.Ptr, bbox.Ptr, border_inc));
 
         public Temporal? MinusValue(PCPoint pt)
             => MEOSFactory.WrapTemporal(Meos.TpcpointMinusValue(this.Ptr, pt.Ptr));
 
-        public double Nad(Geo gs)
+        public double Nad(Geometry gs)
             => Meos.NadTpcpointGeo(this.Ptr, gs.Ptr);
 
         public uint Pcid()
@@ -189,7 +189,7 @@ namespace MEOS.NET.Types
             => MEOSFactory.WrapTemporal(Meos.TpcpointFromBaseTemp(pt.Ptr, temp.Ptr));
 
         public static Temporal? FromEWKB(byte[] wkb)
-            => Temporal.FromWKB(wkb);
+            => Temporal.FromBinary(wkb);
 
         public static Temporal? FromEWKT(string str)
             => TPCPoint.FromText(str);

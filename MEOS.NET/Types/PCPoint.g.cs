@@ -24,13 +24,7 @@ namespace MEOS.NET.Types
         public int AlwaysNe(TPCPoint temp)
             => Meos.AlwaysNePcpointTpcpoint(this.Ptr, temp.Ptr);
 
-        public string AsHexWKB(byte variant)
-            => Meos.PcpointAsHexwkb(this.Ptr, variant);
-
-        public string AsText(int maxdd)
-            => Meos.PcpointHexOut(this.Ptr, maxdd);
-
-        public byte[]? AsWKB(byte variant)
+        public byte[]? AsBinary(byte variant)
         {
             IntPtr _size_out = Marshal.AllocHGlobal(sizeof(long));
             try
@@ -50,6 +44,12 @@ namespace MEOS.NET.Types
                 Marshal.FreeHGlobal(_size_out);
             }
         }
+
+        public string AsHexWKB(byte variant)
+            => Meos.PcpointAsHexwkb(this.Ptr, variant);
+
+        public string AsText(int maxdd)
+            => Meos.PcpointHexOut(this.Ptr, maxdd);
 
         public int Cmp(PCPoint pt2)
             => Meos.PcpointCmp(this.Ptr, pt2.Ptr);
@@ -74,19 +74,19 @@ namespace MEOS.NET.Types
 
         public double? GetDim(string name)
         {
-            IntPtr _out = Marshal.AllocHGlobal(8);
+            IntPtr _output = Marshal.AllocHGlobal(8);
             try
             {
-                if (!Meos.PcpointGetDim(this.Ptr, name, _out))
+                if (!Meos.PcpointGetDim(this.Ptr, name, _output))
                 {
                     return null;
                 }
 
-                return Marshal.PtrToStructure<double>(_out);
+                return Marshal.PtrToStructure<double>(_output);
             }
             finally
             {
-                Marshal.FreeHGlobal(_out);
+                Marshal.FreeHGlobal(_output);
             }
         }
 
@@ -95,55 +95,55 @@ namespace MEOS.NET.Types
 
         public double? GetX()
         {
-            IntPtr _out = Marshal.AllocHGlobal(8);
+            IntPtr _output = Marshal.AllocHGlobal(8);
             try
             {
-                if (!Meos.PcpointGetX(this.Ptr, _out))
+                if (!Meos.PcpointGetX(this.Ptr, _output))
                 {
                     return null;
                 }
 
-                return Marshal.PtrToStructure<double>(_out);
+                return Marshal.PtrToStructure<double>(_output);
             }
             finally
             {
-                Marshal.FreeHGlobal(_out);
+                Marshal.FreeHGlobal(_output);
             }
         }
 
         public double? GetY()
         {
-            IntPtr _out = Marshal.AllocHGlobal(8);
+            IntPtr _output = Marshal.AllocHGlobal(8);
             try
             {
-                if (!Meos.PcpointGetY(this.Ptr, _out))
+                if (!Meos.PcpointGetY(this.Ptr, _output))
                 {
                     return null;
                 }
 
-                return Marshal.PtrToStructure<double>(_out);
+                return Marshal.PtrToStructure<double>(_output);
             }
             finally
             {
-                Marshal.FreeHGlobal(_out);
+                Marshal.FreeHGlobal(_output);
             }
         }
 
         public double? GetZ()
         {
-            IntPtr _out = Marshal.AllocHGlobal(8);
+            IntPtr _output = Marshal.AllocHGlobal(8);
             try
             {
-                if (!Meos.PcpointGetZ(this.Ptr, _out))
+                if (!Meos.PcpointGetZ(this.Ptr, _output))
                 {
                     return null;
                 }
 
-                return Marshal.PtrToStructure<double>(_out);
+                return Marshal.PtrToStructure<double>(_output);
             }
             finally
             {
-                Marshal.FreeHGlobal(_out);
+                Marshal.FreeHGlobal(_output);
             }
         }
 
@@ -192,13 +192,7 @@ namespace MEOS.NET.Types
         public Set? Union(PCPointSet s)
             => MEOSFactory.WrapSet(Meos.UnionPcpointSet(this.Ptr, s.Ptr));
 
-        public static PCPoint? FromHexWKB(string hexwkb)
-            => MEOSFactory.WrapPCPoint(Meos.PcpointFromHexwkb(hexwkb));
-
-        public static PCPoint? FromText(string str)
-            => MEOSFactory.WrapPCPoint(Meos.PcpointHexIn(str));
-
-        public static PCPoint? FromWKB(byte[] wkb)
+        public static PCPoint? FromBinary(byte[] wkb)
         {
             GCHandle _wkb = GCHandle.Alloc(wkb, GCHandleType.Pinned);
             try
@@ -210,6 +204,12 @@ namespace MEOS.NET.Types
                 _wkb.Free();
             }
         }
+
+        public static PCPoint? FromHexWKB(string hexwkb)
+            => MEOSFactory.WrapPCPoint(Meos.PcpointFromHexwkb(hexwkb));
+
+        public static PCPoint? FromText(string str)
+            => MEOSFactory.WrapPCPoint(Meos.PcpointHexIn(str));
 
         public static PCPoint? Make(uint pcid, double[] values)
         {

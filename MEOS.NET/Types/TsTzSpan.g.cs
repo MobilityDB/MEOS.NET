@@ -17,8 +17,8 @@ namespace MEOS.NET.Types
         public bool Adjacent(DateTime t)
             => Meos.AdjacentSpanTimestamptz(this.Ptr, MEOSConvert.ToTimestampTz(t));
 
-        public bool Adjacent(TBox box)
-            => Meos.AdjacentTstzspanTbox(this.Ptr, box.Ptr);
+        public bool Adjacent(TBox bbox)
+            => Meos.AdjacentTstzspanTbox(this.Ptr, bbox.Ptr);
 
         public bool Adjacent(Temporal temp)
             => Meos.AdjacentTstzspanTemporal(this.Ptr, temp.Ptr);
@@ -92,8 +92,8 @@ namespace MEOS.NET.Types
         public bool After(DateTime t)
             => Meos.AfterSpanTimestamptz(this.Ptr, MEOSConvert.ToTimestampTz(t));
 
-        public bool After(TBox box)
-            => Meos.AfterTstzspanTbox(this.Ptr, box.Ptr);
+        public bool After(TBox bbox)
+            => Meos.AfterTstzspanTbox(this.Ptr, bbox.Ptr);
 
         public bool After(Temporal temp)
             => Meos.AfterTstzspanTemporal(this.Ptr, temp.Ptr);
@@ -170,8 +170,8 @@ namespace MEOS.NET.Types
         public bool Before(DateTime t)
             => Meos.BeforeSpanTimestamptz(this.Ptr, MEOSConvert.ToTimestampTz(t));
 
-        public bool Before(TBox box)
-            => Meos.BeforeTstzspanTbox(this.Ptr, box.Ptr);
+        public bool Before(TBox bbox)
+            => Meos.BeforeTstzspanTbox(this.Ptr, bbox.Ptr);
 
         public bool Before(Temporal temp)
             => Meos.BeforeTstzspanTemporal(this.Ptr, temp.Ptr);
@@ -250,8 +250,8 @@ namespace MEOS.NET.Types
             }
         }
 
-        public bool Contained(TBox box)
-            => Meos.ContainedTstzspanTbox(this.Ptr, box.Ptr);
+        public bool Contained(TBox bbox)
+            => Meos.ContainedTstzspanTbox(this.Ptr, bbox.Ptr);
 
         public bool Contained(Temporal temp)
             => Meos.ContainedTstzspanTemporal(this.Ptr, temp.Ptr);
@@ -325,8 +325,8 @@ namespace MEOS.NET.Types
         public bool Contains(DateTime t)
             => Meos.ContainsSpanTimestamptz(this.Ptr, MEOSConvert.ToTimestampTz(t));
 
-        public bool Contains(TBox box)
-            => Meos.ContainsTstzspanTbox(this.Ptr, box.Ptr);
+        public bool Contains(TBox bbox)
+            => Meos.ContainsTstzspanTbox(this.Ptr, bbox.Ptr);
 
         public bool Contains(Temporal temp)
             => Meos.ContainsTstzspanTemporal(this.Ptr, temp.Ptr);
@@ -459,8 +459,8 @@ namespace MEOS.NET.Types
         public bool Overafter(DateTime t)
             => Meos.OverafterSpanTimestamptz(this.Ptr, MEOSConvert.ToTimestampTz(t));
 
-        public bool Overafter(TBox box)
-            => Meos.OverafterTstzspanTbox(this.Ptr, box.Ptr);
+        public bool Overafter(TBox bbox)
+            => Meos.OverafterTstzspanTbox(this.Ptr, bbox.Ptr);
 
         public bool Overafter(Temporal temp)
             => Meos.OverafterTstzspanTemporal(this.Ptr, temp.Ptr);
@@ -528,8 +528,8 @@ namespace MEOS.NET.Types
         public bool Overbefore(DateTime t)
             => Meos.OverbeforeSpanTimestamptz(this.Ptr, MEOSConvert.ToTimestampTz(t));
 
-        public bool Overbefore(TBox box)
-            => Meos.OverbeforeTstzspanTbox(this.Ptr, box.Ptr);
+        public bool Overbefore(TBox bbox)
+            => Meos.OverbeforeTstzspanTbox(this.Ptr, bbox.Ptr);
 
         public bool Overbefore(Temporal temp)
             => Meos.OverbeforeTstzspanTemporal(this.Ptr, temp.Ptr);
@@ -594,8 +594,8 @@ namespace MEOS.NET.Types
         public bool Overbefore(TText temp)
             => Meos.OverbeforeTstzspanTemporal(this.Ptr, temp.Ptr);
 
-        public bool Overlaps(TBox box)
-            => Meos.OverlapsTstzspanTbox(this.Ptr, box.Ptr);
+        public bool Overlaps(TBox bbox)
+            => Meos.OverlapsTstzspanTbox(this.Ptr, bbox.Ptr);
 
         public bool Overlaps(Temporal temp)
             => Meos.OverlapsTstzspanTemporal(this.Ptr, temp.Ptr);
@@ -678,41 +678,14 @@ namespace MEOS.NET.Types
         public bool Overright(TsTzSpanSet ss)
             => Meos.OverrightSpanSpanset(this.Ptr, ss.Ptr);
 
-        public bool Radjacent(DateTime t)
-            => Meos.AdjacentTimestamptzSpan(MEOSConvert.ToTimestampTz(t), this.Ptr);
-
-        public bool Rafter(DateTime t)
-            => Meos.AfterTimestamptzSpan(MEOSConvert.ToTimestampTz(t), this.Ptr);
-
-        public bool Rbefore(DateTime t)
-            => Meos.BeforeTimestamptzSpan(MEOSConvert.ToTimestampTz(t), this.Ptr);
-
-        public bool Rcontained(DateTime t)
-            => Meos.ContainedTimestamptzSpan(MEOSConvert.ToTimestampTz(t), this.Ptr);
-
         public bool Right(TsTzSpan s2)
             => Meos.RightSpanSpan(this.Ptr, s2.Ptr);
 
         public bool Right(TsTzSpanSet ss)
             => Meos.RightSpanSpanset(this.Ptr, ss.Ptr);
 
-        public Span? Rintersection(DateTime t)
-            => MEOSFactory.WrapSpan(Meos.IntersectionTimestamptzSpan(MEOSConvert.ToTimestampTz(t), this.Ptr));
-
-        public SpanSet? Rminus(DateTime t)
-            => MEOSFactory.WrapSpanSet(Meos.MinusTimestamptzSpan(MEOSConvert.ToTimestampTz(t), this.Ptr));
-
-        public bool Roverafter(DateTime t)
-            => Meos.OverafterTimestamptzSpan(MEOSConvert.ToTimestampTz(t), this.Ptr);
-
-        public bool Roverbefore(DateTime t)
-            => Meos.OverbeforeTimestamptzSpan(MEOSConvert.ToTimestampTz(t), this.Ptr);
-
-        public SpanSet? Runion(DateTime t)
-            => MEOSFactory.WrapSpanSet(Meos.UnionTimestamptzSpan(MEOSConvert.ToTimestampTz(t), this.Ptr));
-
-        public bool Same(TBox box)
-            => Meos.SameTstzspanTbox(this.Ptr, box.Ptr);
+        public bool Same(TBox bbox)
+            => Meos.SameTstzspanTbox(this.Ptr, bbox.Ptr);
 
         public bool Same(Temporal temp)
             => Meos.SameTstzspanTemporal(this.Ptr, temp.Ptr);

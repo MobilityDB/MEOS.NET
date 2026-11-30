@@ -26,20 +26,20 @@ namespace MEOS.NET.Types
         public new bool Adjacent(TsTzSpan s)
             => Meos.AdjacentTemporalTstzspan(this.Ptr, s.Ptr);
 
-        public bool Adjacent(TBox box)
-            => Meos.AdjacentTnumberTbox(this.Ptr, box.Ptr);
+        public bool Adjacent(TBox bbox)
+            => Meos.AdjacentTnumberTbox(this.Ptr, bbox.Ptr);
 
         public bool Adjacent(TNumber temp2)
             => Meos.AdjacentTnumberTnumber(this.Ptr, temp2.Ptr);
 
-        public bool After(TBox box)
-            => Meos.AfterTnumberTbox(this.Ptr, box.Ptr);
+        public bool After(TBox bbox)
+            => Meos.AfterTnumberTbox(this.Ptr, bbox.Ptr);
 
         public bool After(TNumber temp2)
             => Meos.AfterTnumberTnumber(this.Ptr, temp2.Ptr);
 
-        public int AlwaysOverlaps(TBox box)
-            => Meos.AlwaysOverlapsTnumberTbox(this.Ptr, box.Ptr);
+        public int AlwaysOverlaps(TBox bbox)
+            => Meos.AlwaysOverlapsTnumberTbox(this.Ptr, bbox.Ptr);
 
         public Temporal? AngularDifference()
             => MEOSFactory.WrapTemporal(Meos.TnumberAngularDifference(this.Ptr));
@@ -50,14 +50,14 @@ namespace MEOS.NET.Types
         public Temporal? AtSpanset(SpanSet ss)
             => MEOSFactory.WrapTemporal(Meos.TnumberAtSpanset(this.Ptr, ss.Ptr));
 
-        public Temporal? AtTbox(TBox box)
-            => MEOSFactory.WrapTemporal(Meos.TnumberAtTbox(this.Ptr, box.Ptr));
+        public Temporal? AtTbox(TBox bbox)
+            => MEOSFactory.WrapTemporal(Meos.TnumberAtTbox(this.Ptr, bbox.Ptr));
 
         public double AvgValue()
             => Meos.TnumberAvgValue(this.Ptr);
 
-        public bool Before(TBox box)
-            => Meos.BeforeTnumberTbox(this.Ptr, box.Ptr);
+        public bool Before(TBox bbox)
+            => Meos.BeforeTnumberTbox(this.Ptr, bbox.Ptr);
 
         public bool Before(TNumber temp2)
             => Meos.BeforeTnumberTnumber(this.Ptr, temp2.Ptr);
@@ -68,8 +68,8 @@ namespace MEOS.NET.Types
         public new bool Contained(TsTzSpan s)
             => Meos.ContainedTemporalTstzspan(this.Ptr, s.Ptr);
 
-        public bool Contained(TBox box)
-            => Meos.ContainedTnumberTbox(this.Ptr, box.Ptr);
+        public bool Contained(TBox bbox)
+            => Meos.ContainedTnumberTbox(this.Ptr, bbox.Ptr);
 
         public bool Contained(TNumber temp2)
             => Meos.ContainedTnumberTnumber(this.Ptr, temp2.Ptr);
@@ -80,8 +80,8 @@ namespace MEOS.NET.Types
         public new bool Contains(TsTzSpan s)
             => Meos.ContainsTemporalTstzspan(this.Ptr, s.Ptr);
 
-        public bool Contains(TBox box)
-            => Meos.ContainsTnumberTbox(this.Ptr, box.Ptr);
+        public bool Contains(TBox bbox)
+            => Meos.ContainsTnumberTbox(this.Ptr, bbox.Ptr);
 
         public bool Contains(TNumber temp2)
             => Meos.ContainsTnumberTnumber(this.Ptr, temp2.Ptr);
@@ -92,8 +92,8 @@ namespace MEOS.NET.Types
         public Temporal? Div(TNumber tnumber2)
             => MEOSFactory.WrapTemporal(Meos.DivTnumberTnumber(this.Ptr, tnumber2.Ptr));
 
-        public int EverOverlaps(TBox box)
-            => Meos.EverOverlapsTnumberTbox(this.Ptr, box.Ptr);
+        public int EverOverlaps(TBox bbox)
+            => Meos.EverOverlapsTnumberTbox(this.Ptr, bbox.Ptr);
 
         public double Integral()
             => Meos.TnumberIntegral(this.Ptr);
@@ -101,8 +101,8 @@ namespace MEOS.NET.Types
         public bool Left(Span s)
             => Meos.LeftTnumberNumspan(this.Ptr, s.Ptr);
 
-        public bool Left(TBox box)
-            => Meos.LeftTnumberTbox(this.Ptr, box.Ptr);
+        public bool Left(TBox bbox)
+            => Meos.LeftTnumberTbox(this.Ptr, bbox.Ptr);
 
         public bool Left(TNumber temp2)
             => Meos.LeftTnumberTnumber(this.Ptr, temp2.Ptr);
@@ -122,20 +122,20 @@ namespace MEOS.NET.Types
         public Temporal? MinusSpanset(SpanSet ss)
             => MEOSFactory.WrapTemporal(Meos.TnumberMinusSpanset(this.Ptr, ss.Ptr));
 
-        public Temporal? MinusTbox(TBox box)
-            => MEOSFactory.WrapTemporal(Meos.TnumberMinusTbox(this.Ptr, box.Ptr));
+        public Temporal? MinusTbox(TBox bbox)
+            => MEOSFactory.WrapTemporal(Meos.TnumberMinusTbox(this.Ptr, bbox.Ptr));
 
         public Temporal? Mul(TNumber tnumber2)
             => MEOSFactory.WrapTemporal(Meos.MulTnumberTnumber(this.Ptr, tnumber2.Ptr));
 
-        public bool Overafter(TBox box)
-            => Meos.OverafterTnumberTbox(this.Ptr, box.Ptr);
+        public bool Overafter(TBox bbox)
+            => Meos.OverafterTnumberTbox(this.Ptr, bbox.Ptr);
 
         public bool Overafter(TNumber temp2)
             => Meos.OverafterTnumberTnumber(this.Ptr, temp2.Ptr);
 
-        public bool Overbefore(TBox box)
-            => Meos.OverbeforeTnumberTbox(this.Ptr, box.Ptr);
+        public bool Overbefore(TBox bbox)
+            => Meos.OverbeforeTnumberTbox(this.Ptr, bbox.Ptr);
 
         public bool Overbefore(TNumber temp2)
             => Meos.OverbeforeTnumberTnumber(this.Ptr, temp2.Ptr);
@@ -146,8 +146,8 @@ namespace MEOS.NET.Types
         public new bool Overlaps(TsTzSpan s)
             => Meos.OverlapsTemporalTstzspan(this.Ptr, s.Ptr);
 
-        public bool Overlaps(TBox box)
-            => Meos.OverlapsTnumberTbox(this.Ptr, box.Ptr);
+        public bool Overlaps(TBox bbox)
+            => Meos.OverlapsTnumberTbox(this.Ptr, bbox.Ptr);
 
         public bool Overlaps(TNumber temp2)
             => Meos.OverlapsTnumberTnumber(this.Ptr, temp2.Ptr);
@@ -155,8 +155,8 @@ namespace MEOS.NET.Types
         public bool Overleft(Span s)
             => Meos.OverleftTnumberNumspan(this.Ptr, s.Ptr);
 
-        public bool Overleft(TBox box)
-            => Meos.OverleftTnumberTbox(this.Ptr, box.Ptr);
+        public bool Overleft(TBox bbox)
+            => Meos.OverleftTnumberTbox(this.Ptr, bbox.Ptr);
 
         public bool Overleft(TNumber temp2)
             => Meos.OverleftTnumberTnumber(this.Ptr, temp2.Ptr);
@@ -164,8 +164,8 @@ namespace MEOS.NET.Types
         public bool Overright(Span s)
             => Meos.OverrightTnumberNumspan(this.Ptr, s.Ptr);
 
-        public bool Overright(TBox box)
-            => Meos.OverrightTnumberTbox(this.Ptr, box.Ptr);
+        public bool Overright(TBox bbox)
+            => Meos.OverrightTnumberTbox(this.Ptr, bbox.Ptr);
 
         public bool Overright(TNumber temp2)
             => Meos.OverrightTnumberTnumber(this.Ptr, temp2.Ptr);
@@ -173,8 +173,8 @@ namespace MEOS.NET.Types
         public bool Right(Span s)
             => Meos.RightTnumberNumspan(this.Ptr, s.Ptr);
 
-        public bool Right(TBox box)
-            => Meos.RightTnumberTbox(this.Ptr, box.Ptr);
+        public bool Right(TBox bbox)
+            => Meos.RightTnumberTbox(this.Ptr, bbox.Ptr);
 
         public bool Right(TNumber temp2)
             => Meos.RightTnumberTnumber(this.Ptr, temp2.Ptr);
@@ -185,8 +185,8 @@ namespace MEOS.NET.Types
         public new bool Same(TsTzSpan s)
             => Meos.SameTemporalTstzspan(this.Ptr, s.Ptr);
 
-        public bool Same(TBox box)
-            => Meos.SameTnumberTbox(this.Ptr, box.Ptr);
+        public bool Same(TBox bbox)
+            => Meos.SameTnumberTbox(this.Ptr, bbox.Ptr);
 
         public bool Same(TNumber temp2)
             => Meos.SameTnumberTnumber(this.Ptr, temp2.Ptr);

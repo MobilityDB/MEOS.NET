@@ -14,12 +14,12 @@ namespace MEOS.NET.Tests
         {
             Span span = FloatSpan.FromText("[8, 10]")!;
 
-            byte[]? wkb = span.AsWKB(0);
+            byte[]? wkb = span.AsBinary(0);
 
             Assert.IsNotNull(wkb);
             Assert.IsTrue(wkb!.Length > 0);
 
-            Span? read = Span.FromWKB(wkb);
+            Span? read = Span.FromBinary(wkb);
 
             Assert.IsNotNull(read);
             Assert.AreEqual("[8, 10]", read!.ToString());
@@ -30,11 +30,11 @@ namespace MEOS.NET.Tests
         {
             Temporal temp = TFloat.FromText("[25.5@2024-12-06, 27.5@2024-12-08]")!;
 
-            byte[]? wkb = temp.AsWKB(0);
+            byte[]? wkb = temp.AsBinary(0);
 
             Assert.IsNotNull(wkb);
 
-            Temporal? read = Temporal.FromWKB(wkb!);
+            Temporal? read = Temporal.FromBinary(wkb!);
 
             Assert.IsNotNull(read);
             Assert.AreEqual(temp.ToString(), read!.ToString());

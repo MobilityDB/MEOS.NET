@@ -18,6 +18,27 @@ namespace MEOS.NET.Types
         public override string ToString()
             => this.AsText(15);
 
+        public byte[]? AsBinary(byte variant)
+        {
+            IntPtr _size_out = Marshal.AllocHGlobal(sizeof(long));
+            try
+            {
+                IntPtr _bytes = Meos.NsegmentAsWkb(this.Ptr, variant, _size_out);
+                if (_bytes == IntPtr.Zero)
+                {
+                    return null;
+                }
+
+                byte[] _wkb = new byte[Marshal.ReadInt64(_size_out)];
+                Marshal.Copy(_bytes, _wkb, 0, _wkb.Length);
+                return _wkb;
+            }
+            finally
+            {
+                Marshal.FreeHGlobal(_size_out);
+            }
+        }
+
         public byte[]? AsEWKB(byte variant)
         {
             IntPtr _size_out = Marshal.AllocHGlobal(sizeof(long));
@@ -50,27 +71,6 @@ namespace MEOS.NET.Types
 
         public string AsText(int maxdd)
             => Meos.NsegmentAsText(this.Ptr, maxdd);
-
-        public byte[]? AsWKB(byte variant)
-        {
-            IntPtr _size_out = Marshal.AllocHGlobal(sizeof(long));
-            try
-            {
-                IntPtr _bytes = Meos.NsegmentAsWkb(this.Ptr, variant, _size_out);
-                if (_bytes == IntPtr.Zero)
-                {
-                    return null;
-                }
-
-                byte[] _wkb = new byte[Marshal.ReadInt64(_size_out)];
-                Marshal.Copy(_bytes, _wkb, 0, _wkb.Length);
-                return _wkb;
-            }
-            finally
-            {
-                Marshal.FreeHGlobal(_size_out);
-            }
-        }
 
         public int Cmp(NSegment ns2)
             => Meos.NsegmentCmp(this.Ptr, ns2.Ptr);
@@ -141,8 +141,21 @@ namespace MEOS.NET.Types
         public STBox? ToStbox()
             => MEOSFactory.WrapSTBox(Meos.NsegmentToStbox(this.Ptr));
 
+        public static NSegment? FromBinary(byte[] wkb)
+        {
+            GCHandle _wkb = GCHandle.Alloc(wkb, GCHandleType.Pinned);
+            try
+            {
+                return MEOSFactory.WrapNSegment(Meos.NsegmentFromWkb(_wkb.AddrOfPinnedObject(), (ulong) wkb.Length));
+            }
+            finally
+            {
+                _wkb.Free();
+            }
+        }
+
         public static NSegment? FromEWKB(byte[] wkb)
-            => NSegment.FromWKB(wkb);
+            => NSegment.FromBinary(wkb);
 
         public static NSegment? FromEWKT(string str)
             => NSegment.FromText(str);
@@ -155,19 +168,6 @@ namespace MEOS.NET.Types
 
         public static NSegment? FromText(string str)
             => MEOSFactory.WrapNSegment(Meos.NsegmentIn(str));
-
-        public static NSegment? FromWKB(byte[] wkb)
-        {
-            GCHandle _wkb = GCHandle.Alloc(wkb, GCHandleType.Pinned);
-            try
-            {
-                return MEOSFactory.WrapNSegment(Meos.NsegmentFromWkb(_wkb.AddrOfPinnedObject(), (ulong) wkb.Length));
-            }
-            finally
-            {
-                _wkb.Free();
-            }
-        }
 
         public static NSegment? Make(long rid, double pos1, double pos2)
             => MEOSFactory.WrapNSegment(Meos.NsegmentMake(rid, pos1, pos2));

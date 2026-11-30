@@ -18,6 +18,9 @@ namespace MEOS.NET.Types
         public override string ToString()
             => this.AsText(15);
 
+        public int AlwaysEq(TQuadbin tqb)
+            => Meos.AlwaysEqQuadbinsetTquadbin(this.Ptr, tqb.Ptr);
+
         public Set? CompactCells()
             => MEOSFactory.WrapSet(Meos.QuadbinsetCompactCells(this.Ptr));
 
@@ -57,18 +60,6 @@ namespace MEOS.NET.Types
         public bool Overlaps(QuadbinSet s2)
             => Meos.OverlapsSetSet(this.Ptr, s2.Ptr);
 
-        public bool Rcontained(Quadbin cell)
-            => Meos.ContainedQuadbinSet(cell.value, this.Ptr);
-
-        public Set? Rintersection(Quadbin cell)
-            => MEOSFactory.WrapSet(Meos.IntersectionQuadbinSet(cell.value, this.Ptr));
-
-        public Set? Rminus(Quadbin cell)
-            => MEOSFactory.WrapSet(Meos.MinusQuadbinSet(cell.value, this.Ptr));
-
-        public Set? Runion(Quadbin cell)
-            => MEOSFactory.WrapSet(Meos.UnionQuadbinSet(cell.value, this.Ptr));
-
         public Quadbin StartValue()
             => new Quadbin(Meos.QuadbinsetStartValue(this.Ptr));
 
@@ -103,7 +94,7 @@ namespace MEOS.NET.Types
             => Array.ConvertAll(Meos.QuadbinsetValues(this.Ptr), v => new Quadbin(v));
 
         public static Set? FromEWKB(byte[] wkb)
-            => Set.FromWKB(wkb);
+            => Set.FromBinary(wkb);
 
         public static Set? FromEWKT(string str)
             => QuadbinSet.FromText(str);

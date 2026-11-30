@@ -93,8 +93,8 @@ namespace MEOS.NET.Types
         public int AlwaysNe(TCBuffer temp2)
             => Meos.AlwaysNeTcbufferTcbuffer(this.Ptr, temp2.Ptr);
 
-        public int AlwaysOverlaps(STBox box)
-            => Meos.AlwaysOverlapsTcbufferStbox(this.Ptr, box.Ptr);
+        public int AlwaysOverlaps(STBox bbox)
+            => Meos.AlwaysOverlapsTcbufferStbox(this.Ptr, bbox.Ptr);
 
         public int AlwaysOverlaps(TCBuffer temp2)
             => Meos.AlwaysOverlapsTcbufferTcbuffer(this.Ptr, temp2.Ptr);
@@ -105,8 +105,8 @@ namespace MEOS.NET.Types
         public Temporal? AtGeom(Geo gs)
             => MEOSFactory.WrapTemporal(Meos.TcbufferAtGeom(this.Ptr, gs.Ptr));
 
-        public Temporal? AtStbox(STBox box, bool border_inc)
-            => MEOSFactory.WrapTemporal(Meos.TcbufferAtStbox(this.Ptr, box.Ptr, border_inc));
+        public Temporal? AtStbox(STBox bbox, bool border_inc)
+            => MEOSFactory.WrapTemporal(Meos.TcbufferAtStbox(this.Ptr, bbox.Ptr, border_inc));
 
         public bool Before(TCBuffer temp2)
             => Meos.BeforeTspatialTspatial(this.Ptr, temp2.Ptr);
@@ -192,8 +192,8 @@ namespace MEOS.NET.Types
         public int EverNe(TCBuffer temp2)
             => Meos.EverNeTcbufferTcbuffer(this.Ptr, temp2.Ptr);
 
-        public int EverOverlaps(STBox box)
-            => Meos.EverOverlapsTcbufferStbox(this.Ptr, box.Ptr);
+        public int EverOverlaps(STBox bbox)
+            => Meos.EverOverlapsTcbufferStbox(this.Ptr, bbox.Ptr);
 
         public int EverOverlaps(TCBuffer temp2)
             => Meos.EverOverlapsTcbufferTcbuffer(this.Ptr, temp2.Ptr);
@@ -216,8 +216,8 @@ namespace MEOS.NET.Types
         public Temporal? MinusGeom(Geo gs)
             => MEOSFactory.WrapTemporal(Meos.TcbufferMinusGeom(this.Ptr, gs.Ptr));
 
-        public Temporal? MinusStbox(STBox box, bool border_inc)
-            => MEOSFactory.WrapTemporal(Meos.TcbufferMinusStbox(this.Ptr, box.Ptr, border_inc));
+        public Temporal? MinusStbox(STBox bbox, bool border_inc)
+            => MEOSFactory.WrapTemporal(Meos.TcbufferMinusStbox(this.Ptr, bbox.Ptr, border_inc));
 
         public double Nad(CBuffer cb)
             => Meos.NadTcbufferCbuffer(this.Ptr, cb.Ptr);
@@ -225,8 +225,8 @@ namespace MEOS.NET.Types
         public double Nad(Geometry gs)
             => Meos.NadTcbufferGeo(this.Ptr, gs.Ptr);
 
-        public double Nad(STBox box)
-            => Meos.NadTcbufferStbox(this.Ptr, box.Ptr);
+        public double Nad(STBox bbox)
+            => Meos.NadTcbufferStbox(this.Ptr, bbox.Ptr);
 
         public double Nad(TCBuffer temp2)
             => Meos.NadTcbufferTcbuffer(this.Ptr, temp2.Ptr);
@@ -468,7 +468,7 @@ namespace MEOS.NET.Types
             => MEOSFactory.WrapTemporal(Meos.TcbufferFromBaseTemp(cb.Ptr, temp.Ptr));
 
         public static Temporal? FromEWKB(byte[] wkb)
-            => Temporal.FromWKB(wkb);
+            => Temporal.FromBinary(wkb);
 
         public static Temporal? FromEWKT(string str)
             => TCBuffer.FromText(str);

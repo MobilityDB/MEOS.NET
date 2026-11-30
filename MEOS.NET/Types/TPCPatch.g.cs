@@ -30,14 +30,14 @@ namespace MEOS.NET.Types
         public int AlwaysNe(TPCPatch temp2)
             => Meos.AlwaysNeTpcpatchTpcpatch(this.Ptr, temp2.Ptr);
 
-        public int AlwaysOverlaps(TPCBox box)
-            => Meos.AlwaysOverlapsTpcpatchTpcbox(this.Ptr, box.Ptr);
+        public int AlwaysOverlaps(TPCBox bbox)
+            => Meos.AlwaysOverlapsTpcpatchTpcbox(this.Ptr, bbox.Ptr);
 
-        public Temporal? AtTpcbox(TPCBox box, bool border_inc)
-            => MEOSFactory.WrapTemporal(Meos.TpcpatchAtTpcbox(this.Ptr, box.Ptr, border_inc));
+        public Temporal? AtTpcbox(TPCBox bbox, bool border_inc)
+            => MEOSFactory.WrapTemporal(Meos.TpcpatchAtTpcbox(this.Ptr, bbox.Ptr, border_inc));
 
-        public Temporal? AtTpcboxFine(TPCBox box, bool border_inc)
-            => MEOSFactory.WrapTemporal(Meos.TpcpatchAtTpcboxFine(this.Ptr, box.Ptr, border_inc));
+        public Temporal? AtTpcboxFine(TPCBox bbox, bool border_inc)
+            => MEOSFactory.WrapTemporal(Meos.TpcpatchAtTpcboxFine(this.Ptr, bbox.Ptr, border_inc));
 
         public Temporal? AtValue(PCPatch pa)
             => MEOSFactory.WrapTemporal(Meos.TpcpatchAtValue(this.Ptr, pa.Ptr));
@@ -60,14 +60,14 @@ namespace MEOS.NET.Types
         public int EverNe(TPCPatch temp2)
             => Meos.EverNeTpcpatchTpcpatch(this.Ptr, temp2.Ptr);
 
-        public int EverOverlaps(TPCBox box)
-            => Meos.EverOverlapsTpcpatchTpcbox(this.Ptr, box.Ptr);
+        public int EverOverlaps(TPCBox bbox)
+            => Meos.EverOverlapsTpcpatchTpcbox(this.Ptr, bbox.Ptr);
 
-        public Temporal? MinusTpcbox(TPCBox box, bool border_inc)
-            => MEOSFactory.WrapTemporal(Meos.TpcpatchMinusTpcbox(this.Ptr, box.Ptr, border_inc));
+        public Temporal? MinusTpcbox(TPCBox bbox, bool border_inc)
+            => MEOSFactory.WrapTemporal(Meos.TpcpatchMinusTpcbox(this.Ptr, bbox.Ptr, border_inc));
 
-        public Temporal? MinusTpcboxFine(TPCBox box, bool border_inc)
-            => MEOSFactory.WrapTemporal(Meos.TpcpatchMinusTpcboxFine(this.Ptr, box.Ptr, border_inc));
+        public Temporal? MinusTpcboxFine(TPCBox bbox, bool border_inc)
+            => MEOSFactory.WrapTemporal(Meos.TpcpatchMinusTpcboxFine(this.Ptr, bbox.Ptr, border_inc));
 
         public Temporal? MinusValue(PCPatch pa)
             => MEOSFactory.WrapTemporal(Meos.TpcpatchMinusValue(this.Ptr, pa.Ptr));
@@ -200,7 +200,7 @@ namespace MEOS.NET.Types
             => MEOSFactory.WrapTemporal(Meos.TpcpatchFromBaseTemp(pa.Ptr, temp.Ptr));
 
         public static Temporal? FromEWKB(byte[] wkb)
-            => Temporal.FromWKB(wkb);
+            => Temporal.FromBinary(wkb);
 
         public static Temporal? FromEWKT(string str)
             => TPCPatch.FromText(str);

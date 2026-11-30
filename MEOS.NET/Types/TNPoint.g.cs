@@ -39,8 +39,8 @@ namespace MEOS.NET.Types
         public int AlwaysNe(TNPoint temp2)
             => Meos.AlwaysNeTnpointTnpoint(this.Ptr, temp2.Ptr);
 
-        public int AlwaysOverlaps(STBox box)
-            => Meos.AlwaysOverlapsTnpointStbox(this.Ptr, box.Ptr);
+        public int AlwaysOverlaps(STBox bbox)
+            => Meos.AlwaysOverlapsTnpointStbox(this.Ptr, bbox.Ptr);
 
         public int AlwaysOverlaps(TNPoint temp2)
             => Meos.AlwaysOverlapsTnpointTnpoint(this.Ptr, temp2.Ptr);
@@ -54,8 +54,8 @@ namespace MEOS.NET.Types
         public Temporal? AtNpointset(Set s)
             => MEOSFactory.WrapTemporal(Meos.TnpointAtNpointset(this.Ptr, s.Ptr));
 
-        public Temporal? AtStbox(STBox box, bool border_inc)
-            => MEOSFactory.WrapTemporal(Meos.TnpointAtStbox(this.Ptr, box.Ptr, border_inc));
+        public Temporal? AtStbox(STBox bbox, bool border_inc)
+            => MEOSFactory.WrapTemporal(Meos.TnpointAtStbox(this.Ptr, bbox.Ptr, border_inc));
 
         public bool Before(TNPoint temp2)
             => Meos.BeforeTspatialTspatial(this.Ptr, temp2.Ptr);
@@ -117,8 +117,8 @@ namespace MEOS.NET.Types
         public int EverNe(TNPoint temp2)
             => Meos.EverNeTnpointTnpoint(this.Ptr, temp2.Ptr);
 
-        public int EverOverlaps(STBox box)
-            => Meos.EverOverlapsTnpointStbox(this.Ptr, box.Ptr);
+        public int EverOverlaps(STBox bbox)
+            => Meos.EverOverlapsTnpointStbox(this.Ptr, bbox.Ptr);
 
         public int EverOverlaps(TNPoint temp2)
             => Meos.EverOverlapsTnpointTnpoint(this.Ptr, temp2.Ptr);
@@ -138,8 +138,8 @@ namespace MEOS.NET.Types
         public Temporal? MinusNpointset(Set s)
             => MEOSFactory.WrapTemporal(Meos.TnpointMinusNpointset(this.Ptr, s.Ptr));
 
-        public Temporal? MinusStbox(STBox box, bool border_inc)
-            => MEOSFactory.WrapTemporal(Meos.TnpointMinusStbox(this.Ptr, box.Ptr, border_inc));
+        public Temporal? MinusStbox(STBox bbox, bool border_inc)
+            => MEOSFactory.WrapTemporal(Meos.TnpointMinusStbox(this.Ptr, bbox.Ptr, border_inc));
 
         public double Nad(Geometry gs)
             => Meos.NadTnpointGeo(this.Ptr, gs.Ptr);
@@ -147,8 +147,8 @@ namespace MEOS.NET.Types
         public double Nad(NPoint np)
             => Meos.NadTnpointNpoint(this.Ptr, np.Ptr);
 
-        public double Nad(STBox box)
-            => Meos.NadTnpointStbox(this.Ptr, box.Ptr);
+        public double Nad(STBox bbox)
+            => Meos.NadTnpointStbox(this.Ptr, bbox.Ptr);
 
         public double Nad(TNPoint temp2)
             => Meos.NadTnpointTnpoint(this.Ptr, temp2.Ptr);
@@ -192,9 +192,6 @@ namespace MEOS.NET.Types
         public NSegment?[] Positions()
             => MEOSFactory.WrapNSegmentArray(Meos.TnpointPositions(this.Ptr));
 
-        public bool RcontainedRid(long rid)
-            => Meos.ContainedRidBigintTnpoint(rid, this.Ptr);
-
         public bool Right(TNPoint temp2)
             => Meos.RightTspatialTspatial(this.Ptr, temp2.Ptr);
 
@@ -203,9 +200,6 @@ namespace MEOS.NET.Types
 
         public Set? Routes()
             => MEOSFactory.WrapSet(Meos.TnpointRoutes(this.Ptr));
-
-        public bool RsameRid(long rid)
-            => Meos.SameRidBigintTnpoint(rid, this.Ptr);
 
         public bool Same(TNPoint temp2)
             => Meos.SameTspatialTspatial(this.Ptr, temp2.Ptr);
@@ -354,7 +348,7 @@ namespace MEOS.NET.Types
             => MEOSFactory.WrapTemporal(Meos.TnpointFromBaseTemp(np.Ptr, temp.Ptr));
 
         public static Temporal? FromEWKB(byte[] wkb)
-            => Temporal.FromWKB(wkb);
+            => Temporal.FromBinary(wkb);
 
         public static Temporal? FromEWKT(string str)
             => TNPoint.FromText(str);

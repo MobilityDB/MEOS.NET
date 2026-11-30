@@ -20,8 +20,8 @@ namespace MEOS.NET.Types
         public int Height()
             => Meos.RtreeHeight(this.Ptr);
 
-        public bool Insert(IntPtr box, long id)
-            => Meos.RtreeInsert(this.Ptr, box, id);
+        public bool Insert(IntPtr bbox, long id)
+            => Meos.RtreeInsert(this.Ptr, bbox, id);
 
         public bool InsertTemporal(Temporal temp, long id)
             => Meos.RtreeInsertTemporal(this.Ptr, temp.Ptr, id);

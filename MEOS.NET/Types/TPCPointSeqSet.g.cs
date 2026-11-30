@@ -14,8 +14,8 @@ namespace MEOS.NET.Types
     {
         internal TPCPointSeqSet(IntPtr ptr) : base(ptr) { }
 
-        public static Temporal? FromBaseTstzspanset(PCPoint pt, SpanSet ss)
-            => MEOSFactory.WrapTemporal(Meos.TpcpointseqsetFromBaseTstzspanset(pt.Ptr, ss.Ptr));
+        public static Temporal? FromBaseTstzspanset(PCPoint pt, SpanSet ss, string interp)
+            => MEOSFactory.WrapTemporal(Meos.TpcpointseqsetFromBaseTstzspanset(pt.Ptr, ss.Ptr, Meos.InterptypeFromString(interp)));
 
     }
 }

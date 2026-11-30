@@ -39,12 +39,33 @@ namespace MEOS.NET.Types
         public double Area(bool spheroid)
             => Meos.GeoArea(this.Ptr, spheroid);
 
-        public byte[]? AsEWKB(string endian)
+        public byte[]? AsBinary(byte variant)
         {
             IntPtr _size = Marshal.AllocHGlobal(sizeof(long));
             try
             {
-                IntPtr _bytes = Meos.GeoAsEwkb(this.Ptr, endian, _size);
+                IntPtr _bytes = Meos.GeoAsWkb(this.Ptr, variant, _size);
+                if (_bytes == IntPtr.Zero)
+                {
+                    return null;
+                }
+
+                byte[] _wkb = new byte[Marshal.ReadInt64(_size)];
+                Marshal.Copy(_bytes, _wkb, 0, _wkb.Length);
+                return _wkb;
+            }
+            finally
+            {
+                Marshal.FreeHGlobal(_size);
+            }
+        }
+
+        public byte[]? AsEWKB(byte variant)
+        {
+            IntPtr _size = Marshal.AllocHGlobal(sizeof(long));
+            try
+            {
+                IntPtr _bytes = Meos.GeoAsEwkb(this.Ptr, variant, _size);
                 if (_bytes == IntPtr.Zero)
                 {
                     return null;
@@ -66,35 +87,14 @@ namespace MEOS.NET.Types
         public string AsGeoJSON(int option, int precision, string srs)
             => Meos.GeoAsGeojson(this.Ptr, option, precision, srs);
 
-        public string AsHexEWKB(string endian)
-            => Meos.GeoAsHexewkb(this.Ptr, endian);
+        public string AsHexEWKB(byte variant)
+            => Meos.GeoAsHexewkb(this.Ptr, variant);
 
-        public string AsHexWKB(string endian)
-            => Meos.GeoAsHexwkb(this.Ptr, endian);
+        public string AsHexWKB(byte variant)
+            => Meos.GeoAsHexwkb(this.Ptr, variant);
 
         public string AsText(int precision)
             => Meos.GeoAsText(this.Ptr, precision);
-
-        public byte[]? AsWKB(string endian)
-        {
-            IntPtr _size = Marshal.AllocHGlobal(sizeof(long));
-            try
-            {
-                IntPtr _bytes = Meos.GeoAsWkb(this.Ptr, endian, _size);
-                if (_bytes == IntPtr.Zero)
-                {
-                    return null;
-                }
-
-                byte[] _wkb = new byte[Marshal.ReadInt64(_size)];
-                Marshal.Copy(_bytes, _wkb, 0, _wkb.Length);
-                return _wkb;
-            }
-            finally
-            {
-                Marshal.FreeHGlobal(_size);
-            }
-        }
 
         public double? Bearing(Geo gs2)
         {
@@ -450,8 +450,8 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSet(Meos.SetUnionFinalfn(_state));
         }
 
-        public static string? Typename(int type)
-            => Meos.GeoTypename(type);
+        public static string? Typename(int geotype)
+            => Meos.GeoTypename(geotype);
 
     }
 }

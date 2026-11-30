@@ -192,8 +192,8 @@ namespace MEOS.NET.Types
         public double Nad(TFloat temp2)
             => Meos.NadTfloatTfloat(this.Ptr, temp2.Ptr);
 
-        public double Nad(TBox box)
-            => Meos.NadTfloatTbox(this.Ptr, box.Ptr);
+        public double Nad(TBox bbox)
+            => Meos.NadTfloatTbox(this.Ptr, bbox.Ptr);
 
         public bool Overafter(TFloat temp2)
             => Meos.OverafterTnumberTnumber(this.Ptr, temp2.Ptr);
@@ -219,80 +219,14 @@ namespace MEOS.NET.Types
         public bool Overright(TFloat temp2)
             => Meos.OverrightTnumberTnumber(this.Ptr, temp2.Ptr);
 
-        public Temporal? Radd(double d)
-            => MEOSFactory.WrapTemporal(Meos.AddFloatTfloat(d, this.Ptr));
-
         public Temporal? Radians()
             => MEOSFactory.WrapTemporal(Meos.TfloatRadians(this.Ptr));
-
-        public int RalwaysEq(double d)
-            => Meos.AlwaysEqFloatTfloat(d, this.Ptr);
-
-        public int RalwaysGe(double d)
-            => Meos.AlwaysGeFloatTfloat(d, this.Ptr);
-
-        public int RalwaysGt(double d)
-            => Meos.AlwaysGtFloatTfloat(d, this.Ptr);
-
-        public int RalwaysLe(double d)
-            => Meos.AlwaysLeFloatTfloat(d, this.Ptr);
-
-        public int RalwaysLt(double d)
-            => Meos.AlwaysLtFloatTfloat(d, this.Ptr);
-
-        public int RalwaysNe(double d)
-            => Meos.AlwaysNeFloatTfloat(d, this.Ptr);
-
-        public Temporal? Rdiv(double d)
-            => MEOSFactory.WrapTemporal(Meos.DivFloatTfloat(d, this.Ptr));
-
-        public int ReverEq(double d)
-            => Meos.EverEqFloatTfloat(d, this.Ptr);
-
-        public int ReverGe(double d)
-            => Meos.EverGeFloatTfloat(d, this.Ptr);
-
-        public int ReverGt(double d)
-            => Meos.EverGtFloatTfloat(d, this.Ptr);
-
-        public int ReverLe(double d)
-            => Meos.EverLeFloatTfloat(d, this.Ptr);
-
-        public int ReverLt(double d)
-            => Meos.EverLtFloatTfloat(d, this.Ptr);
-
-        public int ReverNe(double d)
-            => Meos.EverNeFloatTfloat(d, this.Ptr);
 
         public bool Right(FloatSpan s)
             => Meos.RightTnumberNumspan(this.Ptr, s.Ptr);
 
         public bool Right(TFloat temp2)
             => Meos.RightTnumberTnumber(this.Ptr, temp2.Ptr);
-
-        public Temporal? Rmul(double d)
-            => MEOSFactory.WrapTemporal(Meos.MulFloatTfloat(d, this.Ptr));
-
-        public Temporal? Rsub(double d)
-            => MEOSFactory.WrapTemporal(Meos.SubFloatTfloat(d, this.Ptr));
-
-        public Temporal? Rteq(double d)
-            => MEOSFactory.WrapTemporal(Meos.TeqFloatTfloat(d, this.Ptr));
-
-        public Temporal? Rtge(double d)
-            => MEOSFactory.WrapTemporal(Meos.TgeFloatTfloat(d, this.Ptr));
-
-        public Temporal? Rtgt(double d)
-            => MEOSFactory.WrapTemporal(Meos.TgtFloatTfloat(d, this.Ptr));
-
-        public Temporal? Rtle(double d)
-            => MEOSFactory.WrapTemporal(Meos.TleFloatTfloat(d, this.Ptr));
-
-        public Temporal? Rtlt(double d)
-            => MEOSFactory.WrapTemporal(Meos.TltFloatTfloat(d, this.Ptr));
-
-        public Temporal? Rtne(double d)
-            => MEOSFactory.WrapTemporal(Meos.TneFloatTfloat(d, this.Ptr));
 
         public bool Same(FloatSpan s)
             => Meos.SameTnumberNumspan(this.Ptr, s.Ptr);
@@ -478,24 +412,6 @@ namespace MEOS.NET.Types
         public double[] Values()
             => Meos.TfloatValues(this.Ptr);
 
-        public static int AlwaysEq(double d, Temporal temp)
-            => Meos.AlwaysEqFloatTfloat(d, temp.Ptr);
-
-        public static int AlwaysGe(double d, Temporal temp)
-            => Meos.AlwaysGeFloatTfloat(d, temp.Ptr);
-
-        public static int AlwaysGt(double d, Temporal temp)
-            => Meos.AlwaysGtFloatTfloat(d, temp.Ptr);
-
-        public static int AlwaysLe(double d, Temporal temp)
-            => Meos.AlwaysLeFloatTfloat(d, temp.Ptr);
-
-        public static int AlwaysLt(double d, Temporal temp)
-            => Meos.AlwaysLtFloatTfloat(d, temp.Ptr);
-
-        public static int AlwaysNe(double d, Temporal temp)
-            => Meos.AlwaysNeFloatTfloat(d, temp.Ptr);
-
         public static Temporal? AppendInstantAgg(TFloat[] values, string interp, double maxdist, Interval maxt)
         {
             IntPtr _maxt = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
@@ -529,24 +445,6 @@ namespace MEOS.NET.Types
 
         public static Temporal? Div(double d, Temporal tnumber)
             => MEOSFactory.WrapTemporal(Meos.DivFloatTfloat(d, tnumber.Ptr));
-
-        public static int EverEq(double d, Temporal temp)
-            => Meos.EverEqFloatTfloat(d, temp.Ptr);
-
-        public static int EverGe(double d, Temporal temp)
-            => Meos.EverGeFloatTfloat(d, temp.Ptr);
-
-        public static int EverGt(double d, Temporal temp)
-            => Meos.EverGtFloatTfloat(d, temp.Ptr);
-
-        public static int EverLe(double d, Temporal temp)
-            => Meos.EverLeFloatTfloat(d, temp.Ptr);
-
-        public static int EverLt(double d, Temporal temp)
-            => Meos.EverLtFloatTfloat(d, temp.Ptr);
-
-        public static int EverNe(double d, Temporal temp)
-            => Meos.EverNeFloatTfloat(d, temp.Ptr);
 
         public static Temporal? FromBaseTemp(double d, Temporal temp)
             => MEOSFactory.WrapTemporal(Meos.TfloatFromBaseTemp(d, temp.Ptr));

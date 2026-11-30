@@ -75,32 +75,8 @@ namespace MEOS.NET.Types
         public bool Overright(DateSet s2)
             => Meos.OverrightSetSet(this.Ptr, s2.Ptr);
 
-        public bool Rafter(DateOnly d)
-            => Meos.AfterDateSet(MEOSConvert.ToDateADT(d), this.Ptr);
-
-        public bool Rbefore(DateOnly d)
-            => Meos.BeforeDateSet(MEOSConvert.ToDateADT(d), this.Ptr);
-
-        public bool Rcontained(DateOnly d)
-            => Meos.ContainedDateSet(MEOSConvert.ToDateADT(d), this.Ptr);
-
         public bool Right(DateSet s2)
             => Meos.RightSetSet(this.Ptr, s2.Ptr);
-
-        public Set? Rintersection(DateOnly d)
-            => MEOSFactory.WrapSet(Meos.IntersectionDateSet(MEOSConvert.ToDateADT(d), this.Ptr));
-
-        public Set? Rminus(DateOnly d)
-            => MEOSFactory.WrapSet(Meos.MinusDateSet(MEOSConvert.ToDateADT(d), this.Ptr));
-
-        public bool Roverafter(DateOnly d)
-            => Meos.OverafterDateSet(MEOSConvert.ToDateADT(d), this.Ptr);
-
-        public bool Roverbefore(DateOnly d)
-            => Meos.OverbeforeDateSet(MEOSConvert.ToDateADT(d), this.Ptr);
-
-        public Set? Runion(DateOnly d)
-            => MEOSFactory.WrapSet(Meos.UnionDateSet(MEOSConvert.ToDateADT(d), this.Ptr));
 
         public Set? Scale(int width)
             => MEOSFactory.WrapSet(Meos.DatesetScale(this.Ptr, width));

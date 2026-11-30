@@ -28,13 +28,7 @@ namespace MEOS.NET.Types
         public override string ToString()
             => this.AsText();
 
-        public string AsHexWKB(byte variant)
-            => Meos.H3indexAsHexwkb(this.value, variant);
-
-        public string AsText()
-            => Meos.H3indexOut(this.value);
-
-        public byte[]? AsWKB(byte variant)
+        public byte[]? AsBinary(byte variant)
         {
             IntPtr _size_out = Marshal.AllocHGlobal(sizeof(long));
             try
@@ -54,6 +48,12 @@ namespace MEOS.NET.Types
                 Marshal.FreeHGlobal(_size_out);
             }
         }
+
+        public string AsHexWKB(byte variant)
+            => Meos.H3indexAsHexwkb(this.value, variant);
+
+        public string AsText()
+            => Meos.H3indexOut(this.value);
 
         public double CellArea()
             => Meos.H3indexCellArea(this.value);
@@ -112,13 +112,7 @@ namespace MEOS.NET.Types
         public STBox? TstzspanToStbox(Span s)
             => MEOSFactory.WrapSTBox(Meos.H3indexTstzspanToStbox(this.value, s.Ptr));
 
-        public static H3Index FromHexWKB(string hexwkb)
-            => new H3Index(Meos.H3indexFromHexwkb(hexwkb));
-
-        public static H3Index FromText(string str)
-            => new H3Index(Meos.H3indexIn(str));
-
-        public static H3Index FromWKB(byte[] wkb)
+        public static H3Index FromBinary(byte[] wkb)
         {
             GCHandle _wkb = GCHandle.Alloc(wkb, GCHandleType.Pinned);
             try
@@ -130,6 +124,12 @@ namespace MEOS.NET.Types
                 _wkb.Free();
             }
         }
+
+        public static H3Index FromHexWKB(string hexwkb)
+            => new H3Index(Meos.H3indexFromHexwkb(hexwkb));
+
+        public static H3Index FromText(string str)
+            => new H3Index(Meos.H3indexIn(str));
 
     }
 }

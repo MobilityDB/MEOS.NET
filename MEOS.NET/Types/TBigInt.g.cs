@@ -165,8 +165,8 @@ namespace MEOS.NET.Types
         public long Nad(BigIntSpan s)
             => Meos.NadTbigintBigintspan(this.Ptr, s.Ptr);
 
-        public long Nad(TBox box)
-            => Meos.NadTbigintTbox(this.Ptr, box.Ptr);
+        public long Nad(TBox bbox)
+            => Meos.NadTbigintTbox(this.Ptr, bbox.Ptr);
 
         public long Nad(TBigInt temp2)
             => Meos.NadTbigintTbigint(this.Ptr, temp2.Ptr);
@@ -195,77 +195,11 @@ namespace MEOS.NET.Types
         public bool Overright(TBigInt temp2)
             => Meos.OverrightTnumberTnumber(this.Ptr, temp2.Ptr);
 
-        public Temporal? Radd(long i)
-            => MEOSFactory.WrapTemporal(Meos.AddBigintTbigint(i, this.Ptr));
-
-        public int RalwaysEq(long i)
-            => Meos.AlwaysEqBigintTbigint(i, this.Ptr);
-
-        public int RalwaysGe(long i)
-            => Meos.AlwaysGeBigintTbigint(i, this.Ptr);
-
-        public int RalwaysGt(long i)
-            => Meos.AlwaysGtBigintTbigint(i, this.Ptr);
-
-        public int RalwaysLe(long i)
-            => Meos.AlwaysLeBigintTbigint(i, this.Ptr);
-
-        public int RalwaysLt(long i)
-            => Meos.AlwaysLtBigintTbigint(i, this.Ptr);
-
-        public int RalwaysNe(long i)
-            => Meos.AlwaysNeBigintTbigint(i, this.Ptr);
-
-        public Temporal? Rdiv(long i)
-            => MEOSFactory.WrapTemporal(Meos.DivBigintTbigint(i, this.Ptr));
-
-        public int ReverEq(long i)
-            => Meos.EverEqBigintTbigint(i, this.Ptr);
-
-        public int ReverGe(long i)
-            => Meos.EverGeBigintTbigint(i, this.Ptr);
-
-        public int ReverGt(long i)
-            => Meos.EverGtBigintTbigint(i, this.Ptr);
-
-        public int ReverLe(long i)
-            => Meos.EverLeBigintTbigint(i, this.Ptr);
-
-        public int ReverLt(long i)
-            => Meos.EverLtBigintTbigint(i, this.Ptr);
-
-        public int ReverNe(long i)
-            => Meos.EverNeBigintTbigint(i, this.Ptr);
-
         public bool Right(BigIntSpan s)
             => Meos.RightTnumberNumspan(this.Ptr, s.Ptr);
 
         public bool Right(TBigInt temp2)
             => Meos.RightTnumberTnumber(this.Ptr, temp2.Ptr);
-
-        public Temporal? Rmul(long i)
-            => MEOSFactory.WrapTemporal(Meos.MulBigintTbigint(i, this.Ptr));
-
-        public Temporal? Rsub(long i)
-            => MEOSFactory.WrapTemporal(Meos.SubBigintTbigint(i, this.Ptr));
-
-        public Temporal? Rteq(long i)
-            => MEOSFactory.WrapTemporal(Meos.TeqBigintTbigint(i, this.Ptr));
-
-        public Temporal? Rtge(long i)
-            => MEOSFactory.WrapTemporal(Meos.TgeBigintTbigint(i, this.Ptr));
-
-        public Temporal? Rtgt(long i)
-            => MEOSFactory.WrapTemporal(Meos.TgtBigintTbigint(i, this.Ptr));
-
-        public Temporal? Rtle(long i)
-            => MEOSFactory.WrapTemporal(Meos.TleBigintTbigint(i, this.Ptr));
-
-        public Temporal? Rtlt(long i)
-            => MEOSFactory.WrapTemporal(Meos.TltBigintTbigint(i, this.Ptr));
-
-        public Temporal? Rtne(long i)
-            => MEOSFactory.WrapTemporal(Meos.TneBigintTbigint(i, this.Ptr));
 
         public bool Same(BigIntSpan s)
             => Meos.SameTnumberNumspan(this.Ptr, s.Ptr);
@@ -451,24 +385,6 @@ namespace MEOS.NET.Types
         public long[] Values()
             => Meos.TbigintValues(this.Ptr);
 
-        public static int AlwaysEq(long i, Temporal temp)
-            => Meos.AlwaysEqBigintTbigint(i, temp.Ptr);
-
-        public static int AlwaysGe(long i, Temporal temp)
-            => Meos.AlwaysGeBigintTbigint(i, temp.Ptr);
-
-        public static int AlwaysGt(long i, Temporal temp)
-            => Meos.AlwaysGtBigintTbigint(i, temp.Ptr);
-
-        public static int AlwaysLe(long i, Temporal temp)
-            => Meos.AlwaysLeBigintTbigint(i, temp.Ptr);
-
-        public static int AlwaysLt(long i, Temporal temp)
-            => Meos.AlwaysLtBigintTbigint(i, temp.Ptr);
-
-        public static int AlwaysNe(long i, Temporal temp)
-            => Meos.AlwaysNeBigintTbigint(i, temp.Ptr);
-
         public static Temporal? AppendInstantAgg(TBigInt[] values, string interp, double maxdist, Interval maxt)
         {
             IntPtr _maxt = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
@@ -502,24 +418,6 @@ namespace MEOS.NET.Types
 
         public static Temporal? Div(long i, Temporal tnumber)
             => MEOSFactory.WrapTemporal(Meos.DivBigintTbigint(i, tnumber.Ptr));
-
-        public static int EverEq(long i, Temporal temp)
-            => Meos.EverEqBigintTbigint(i, temp.Ptr);
-
-        public static int EverGe(long i, Temporal temp)
-            => Meos.EverGeBigintTbigint(i, temp.Ptr);
-
-        public static int EverGt(long i, Temporal temp)
-            => Meos.EverGtBigintTbigint(i, temp.Ptr);
-
-        public static int EverLe(long i, Temporal temp)
-            => Meos.EverLeBigintTbigint(i, temp.Ptr);
-
-        public static int EverLt(long i, Temporal temp)
-            => Meos.EverLtBigintTbigint(i, temp.Ptr);
-
-        public static int EverNe(long i, Temporal temp)
-            => Meos.EverNeBigintTbigint(i, temp.Ptr);
 
         public static Temporal? FromBaseTemp(long i, Temporal temp)
             => MEOSFactory.WrapTemporal(Meos.TbigintFromBaseTemp(i, temp.Ptr));

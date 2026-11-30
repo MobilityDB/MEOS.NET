@@ -27,6 +27,27 @@ namespace MEOS.NET.Types
         public PoseChain? Append(Pose pose)
             => MEOSFactory.WrapPoseChain(Meos.PosechainAppend(this.Ptr, pose.Ptr));
 
+        public byte[]? AsBinary(byte variant)
+        {
+            IntPtr _size_out = Marshal.AllocHGlobal(sizeof(long));
+            try
+            {
+                IntPtr _bytes = Meos.PosechainAsWkb(this.Ptr, variant, _size_out);
+                if (_bytes == IntPtr.Zero)
+                {
+                    return null;
+                }
+
+                byte[] _wkb = new byte[Marshal.ReadInt64(_size_out)];
+                Marshal.Copy(_bytes, _wkb, 0, _wkb.Length);
+                return _wkb;
+            }
+            finally
+            {
+                Marshal.FreeHGlobal(_size_out);
+            }
+        }
+
         public byte[]? AsEWKB(byte variant)
         {
             IntPtr _size_out = Marshal.AllocHGlobal(sizeof(long));
@@ -60,27 +81,6 @@ namespace MEOS.NET.Types
         public string AsText(int maxdd)
             => Meos.PosechainAsText(this.Ptr, maxdd);
 
-        public byte[]? AsWKB(byte variant)
-        {
-            IntPtr _size_out = Marshal.AllocHGlobal(sizeof(long));
-            try
-            {
-                IntPtr _bytes = Meos.PosechainAsWkb(this.Ptr, variant, _size_out);
-                if (_bytes == IntPtr.Zero)
-                {
-                    return null;
-                }
-
-                byte[] _wkb = new byte[Marshal.ReadInt64(_size_out)];
-                Marshal.Copy(_bytes, _wkb, 0, _wkb.Length);
-                return _wkb;
-            }
-            finally
-            {
-                Marshal.FreeHGlobal(_size_out);
-            }
-        }
-
         public int Cmp(PoseChain pc2)
             => Meos.PosechainCmp(this.Ptr, pc2.Ptr);
 
@@ -96,8 +96,8 @@ namespace MEOS.NET.Types
         public double Distance(PoseChain pc2)
             => Meos.DistancePosechainPosechain(this.Ptr, pc2.Ptr);
 
-        public double Distance(STBox box)
-            => Meos.DistancePosechainStbox(this.Ptr, box.Ptr);
+        public double Distance(STBox bbox)
+            => Meos.DistancePosechainStbox(this.Ptr, bbox.Ptr);
 
         public double Distance(Geography gs)
             => Meos.DistancePosechainGeo(this.Ptr, gs.Ptr);
@@ -207,8 +207,21 @@ namespace MEOS.NET.Types
         public Set? Union(PoseChainSet s)
             => MEOSFactory.WrapSet(Meos.UnionPosechainSet(this.Ptr, s.Ptr));
 
+        public static PoseChain? FromBinary(byte[] wkb)
+        {
+            GCHandle _wkb = GCHandle.Alloc(wkb, GCHandleType.Pinned);
+            try
+            {
+                return MEOSFactory.WrapPoseChain(Meos.PosechainFromWkb(_wkb.AddrOfPinnedObject(), (ulong) wkb.Length));
+            }
+            finally
+            {
+                _wkb.Free();
+            }
+        }
+
         public static PoseChain? FromEWKB(byte[] wkb)
-            => PoseChain.FromWKB(wkb);
+            => PoseChain.FromBinary(wkb);
 
         public static PoseChain? FromEWKT(string str)
             => PoseChain.FromText(str);
@@ -221,19 +234,6 @@ namespace MEOS.NET.Types
 
         public static PoseChain? FromText(string str)
             => MEOSFactory.WrapPoseChain(Meos.PosechainIn(str));
-
-        public static PoseChain? FromWKB(byte[] wkb)
-        {
-            GCHandle _wkb = GCHandle.Alloc(wkb, GCHandleType.Pinned);
-            try
-            {
-                return MEOSFactory.WrapPoseChain(Meos.PosechainFromWkb(_wkb.AddrOfPinnedObject(), (ulong) wkb.Length));
-            }
-            finally
-            {
-                _wkb.Free();
-            }
-        }
 
         public static PoseChain? Make(Pose[] poses)
         {

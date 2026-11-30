@@ -26,6 +26,27 @@ namespace MEOS.NET.Types
         public Raster? AddBandRaster(Raster fromrast, int fromband, int toindex)
             => MEOSFactory.WrapRaster(Meos.RasterAddBandRaster(this.Ptr, fromrast.Ptr, fromband, toindex));
 
+        public byte[]? AsBinary(byte variant)
+        {
+            IntPtr _size_out = Marshal.AllocHGlobal(sizeof(long));
+            try
+            {
+                IntPtr _bytes = Meos.RasterAsWkb(this.Ptr, variant, _size_out);
+                if (_bytes == IntPtr.Zero)
+                {
+                    return null;
+                }
+
+                byte[] _wkb = new byte[Marshal.ReadInt64(_size_out)];
+                Marshal.Copy(_bytes, _wkb, 0, _wkb.Length);
+                return _wkb;
+            }
+            finally
+            {
+                Marshal.FreeHGlobal(_size_out);
+            }
+        }
+
         public string AsCoverageJSON()
             => Meos.RasterAsCoveragejson(this.Ptr);
 
@@ -148,27 +169,6 @@ namespace MEOS.NET.Types
             }
         }
 
-        public byte[]? AsWKB(byte variant)
-        {
-            IntPtr _size_out = Marshal.AllocHGlobal(sizeof(long));
-            try
-            {
-                IntPtr _bytes = Meos.RasterAsWkb(this.Ptr, variant, _size_out);
-                if (_bytes == IntPtr.Zero)
-                {
-                    return null;
-                }
-
-                byte[] _wkb = new byte[Marshal.ReadInt64(_size_out)];
-                Marshal.Copy(_bytes, _wkb, 0, _wkb.Length);
-                return _wkb;
-            }
-            finally
-            {
-                Marshal.FreeHGlobal(_size_out);
-            }
-        }
-
         public bool BandHasNoDataValue(int band)
             => Meos.RasterBandHasNodataValue(this.Ptr, band);
 
@@ -277,18 +277,6 @@ namespace MEOS.NET.Types
 
         public Pixel[] PixelAsPoints(int band, bool exclude_nodata)
             => Pixel.FromAnswer(Meos.RasterPixelAsPoints(this.Ptr, band, exclude_nodata), (array, count) => Meos.PixelArrFree(array, count));
-
-        public Raster? RAdd(double d)
-            => MEOSFactory.WrapRaster(Meos.AddFloatRaster(d, this.Ptr));
-
-        public Raster? RDiv(double d)
-            => MEOSFactory.WrapRaster(Meos.DivFloatRaster(d, this.Ptr));
-
-        public Raster? RMul(double d)
-            => MEOSFactory.WrapRaster(Meos.MulFloatRaster(d, this.Ptr));
-
-        public Raster? RSub(double d)
-            => MEOSFactory.WrapRaster(Meos.SubFloatRaster(d, this.Ptr));
 
         public Raster? Reclass(int band, string expr, string pixeltype, bool has_nodata, double nodataval)
             => MEOSFactory.WrapRaster(Meos.RasterReclass(this.Ptr, band, expr, pixeltype, has_nodata, nodataval));
@@ -601,6 +589,19 @@ namespace MEOS.NET.Types
             }
         }
 
+        public static Raster? FromBinary(byte[] wkb)
+        {
+            GCHandle _wkb = GCHandle.Alloc(wkb, GCHandleType.Pinned);
+            try
+            {
+                return MEOSFactory.WrapRaster(Meos.RasterFromWkb(_wkb.AddrOfPinnedObject(), (ulong) wkb.Length));
+            }
+            finally
+            {
+                _wkb.Free();
+            }
+        }
+
         public static Raster? FromGdal(byte[] data, int srid)
         {
             GCHandle _data = GCHandle.Alloc(data, GCHandleType.Pinned);
@@ -616,19 +617,6 @@ namespace MEOS.NET.Types
 
         public static Raster? FromHexWKB(string hexwkb)
             => MEOSFactory.WrapRaster(Meos.RasterFromHexwkb(hexwkb));
-
-        public static Raster? FromWKB(byte[] wkb)
-        {
-            GCHandle _wkb = GCHandle.Alloc(wkb, GCHandleType.Pinned);
-            try
-            {
-                return MEOSFactory.WrapRaster(Meos.RasterFromWkb(_wkb.AddrOfPinnedObject(), (ulong) wkb.Length));
-            }
-            finally
-            {
-                _wkb.Free();
-            }
-        }
 
         public static Raster? Make(int width, int height, double upperleftx, double upperlefty, double scalex, double scaley, double skewx, double skewy, int srid, string pixeltype, double nodataval, bool has_nodata, byte[] pixels)
         {

@@ -118,38 +118,11 @@ namespace MEOS.NET.Types
         public bool Overright(DateSpanSet ss)
             => Meos.OverrightSpanSpanset(this.Ptr, ss.Ptr);
 
-        public bool Radjacent(DateOnly d)
-            => Meos.AdjacentDateSpan(MEOSConvert.ToDateADT(d), this.Ptr);
-
-        public bool Rafter(DateOnly d)
-            => Meos.AfterDateSpan(MEOSConvert.ToDateADT(d), this.Ptr);
-
-        public bool Rbefore(DateOnly d)
-            => Meos.BeforeDateSpan(MEOSConvert.ToDateADT(d), this.Ptr);
-
-        public bool Rcontained(DateOnly d)
-            => Meos.ContainedDateSpan(MEOSConvert.ToDateADT(d), this.Ptr);
-
         public bool Right(DateSpan s2)
             => Meos.RightSpanSpan(this.Ptr, s2.Ptr);
 
         public bool Right(DateSpanSet ss)
             => Meos.RightSpanSpanset(this.Ptr, ss.Ptr);
-
-        public Span? Rintersection(DateOnly d)
-            => MEOSFactory.WrapSpan(Meos.IntersectionDateSpan(MEOSConvert.ToDateADT(d), this.Ptr));
-
-        public SpanSet? Rminus(DateOnly d)
-            => MEOSFactory.WrapSpanSet(Meos.MinusDateSpan(MEOSConvert.ToDateADT(d), this.Ptr));
-
-        public bool Roverafter(DateOnly d)
-            => Meos.OverafterDateSpan(MEOSConvert.ToDateADT(d), this.Ptr);
-
-        public bool Roverbefore(DateOnly d)
-            => Meos.OverbeforeDateSpan(MEOSConvert.ToDateADT(d), this.Ptr);
-
-        public SpanSet? Runion(DateOnly d)
-            => MEOSFactory.WrapSpanSet(Meos.UnionDateSpan(MEOSConvert.ToDateADT(d), this.Ptr));
 
         public Span? Scale(int width)
             => MEOSFactory.WrapSpan(Meos.DatespanScale(this.Ptr, width));

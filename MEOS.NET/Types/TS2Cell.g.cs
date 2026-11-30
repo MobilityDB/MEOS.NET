@@ -27,6 +27,9 @@ namespace MEOS.NET.Types
         public bool After(TS2Cell temp2)
             => Meos.AfterTspatialTspatial(this.Ptr, temp2.Ptr);
 
+        public int AlwaysEq(S2CellSet cells)
+            => Meos.AlwaysEqTs2cellS2cellset(this.Ptr, cells.Ptr);
+
         public int AlwaysEq(S2Cell cell)
             => Meos.AlwaysEqTs2cellS2cell(this.Ptr, cell.value);
 
@@ -117,26 +120,8 @@ namespace MEOS.NET.Types
         public bool Overright(TS2Cell temp2)
             => Meos.OverrightTspatialTspatial(this.Ptr, temp2.Ptr);
 
-        public int RalwaysEq(S2Cell cell)
-            => Meos.AlwaysEqS2cellTs2cell(cell.value, this.Ptr);
-
-        public int RalwaysNe(S2Cell cell)
-            => Meos.AlwaysNeS2cellTs2cell(cell.value, this.Ptr);
-
-        public int ReverEq(S2Cell cell)
-            => Meos.EverEqS2cellTs2cell(cell.value, this.Ptr);
-
-        public int ReverNe(S2Cell cell)
-            => Meos.EverNeS2cellTs2cell(cell.value, this.Ptr);
-
         public bool Right(TS2Cell temp2)
             => Meos.RightTspatialTspatial(this.Ptr, temp2.Ptr);
-
-        public Temporal? Rteq(S2Cell cell)
-            => MEOSFactory.WrapTemporal(Meos.TeqS2cellTs2cell(cell.value, this.Ptr));
-
-        public Temporal? Rtne(S2Cell cell)
-            => MEOSFactory.WrapTemporal(Meos.TneS2cellTs2cell(cell.value, this.Ptr));
 
         public bool Same(TS2Cell temp2)
             => Meos.SameTspatialTspatial(this.Ptr, temp2.Ptr);
@@ -211,12 +196,6 @@ namespace MEOS.NET.Types
         public S2Cell[] Values()
             => Array.ConvertAll(Meos.Ts2cellValues(this.Ptr), v => new S2Cell(v));
 
-        public static int AlwaysEq(S2Cell cell, Temporal temp)
-            => Meos.AlwaysEqS2cellTs2cell(cell.value, temp.Ptr);
-
-        public static int AlwaysNe(S2Cell cell, Temporal temp)
-            => Meos.AlwaysNeS2cellTs2cell(cell.value, temp.Ptr);
-
         public static Temporal? AppendInstantAgg(TS2Cell[] values, string interp, double maxdist, Interval maxt)
         {
             IntPtr _maxt = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
@@ -248,17 +227,11 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TemporalAppendFinalfn(_state));
         }
 
-        public static int EverEq(S2Cell cell, Temporal temp)
-            => Meos.EverEqS2cellTs2cell(cell.value, temp.Ptr);
-
-        public static int EverNe(S2Cell cell, Temporal temp)
-            => Meos.EverNeS2cellTs2cell(cell.value, temp.Ptr);
-
         public static Temporal? FromBaseTemp(S2Cell value, Temporal temp)
             => MEOSFactory.WrapTemporal(Meos.Ts2cellFromBaseTemp(value.value, temp.Ptr));
 
         public static Temporal? FromEWKB(byte[] wkb)
-            => Temporal.FromWKB(wkb);
+            => Temporal.FromBinary(wkb);
 
         public static Temporal? FromEWKT(string str)
             => TS2Cell.FromText(str);

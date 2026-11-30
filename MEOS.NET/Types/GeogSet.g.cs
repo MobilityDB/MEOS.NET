@@ -58,7 +58,7 @@ namespace MEOS.NET.Types
             => MEOSFactory.WrapSet(Meos.UnionSetGeo(this.Ptr, gs.Ptr));
 
         public static Set? FromEWKB(byte[] wkb)
-            => Set.FromWKB(wkb);
+            => Set.FromBinary(wkb);
 
         public static Set? FromEWKT(string str)
             => GeogSet.FromText(str);

@@ -69,35 +69,11 @@ namespace MEOS.NET.Types
         public bool Overright(IntSet s2)
             => Meos.OverrightSetSet(this.Ptr, s2.Ptr);
 
-        public bool Rcontained(int i)
-            => Meos.ContainedIntSet(i, this.Ptr);
-
         public bool Right(int i)
             => Meos.RightSetInt(this.Ptr, i);
 
         public bool Right(IntSet s2)
             => Meos.RightSetSet(this.Ptr, s2.Ptr);
-
-        public Set? Rintersection(int i)
-            => MEOSFactory.WrapSet(Meos.IntersectionIntSet(i, this.Ptr));
-
-        public bool Rleft(int i)
-            => Meos.LeftIntSet(i, this.Ptr);
-
-        public Set? Rminus(int i)
-            => MEOSFactory.WrapSet(Meos.MinusIntSet(i, this.Ptr));
-
-        public bool Roverleft(int i)
-            => Meos.OverleftIntSet(i, this.Ptr);
-
-        public bool Roverright(int i)
-            => Meos.OverrightIntSet(i, this.Ptr);
-
-        public bool Rright(int i)
-            => Meos.RightIntSet(i, this.Ptr);
-
-        public Set? Runion(int i)
-            => MEOSFactory.WrapSet(Meos.UnionIntSet(i, this.Ptr));
 
         public Set? Scale(int width)
             => MEOSFactory.WrapSet(Meos.IntsetScale(this.Ptr, width));

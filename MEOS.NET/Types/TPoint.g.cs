@@ -115,8 +115,45 @@ namespace MEOS.NET.Types
         public new static Temporal? FromBaseTemp(Geo gs, Temporal temp)
             => MEOSFactory.WrapTemporal(Meos.TpointFromBaseTemp(gs.Ptr, temp.Ptr));
 
+        public new static Temporal? FromBaseTstzset(Geo gs, Set s)
+            => MEOSFactory.WrapTemporal(Meos.TpointseqFromBaseTstzset(gs.Ptr, s.Ptr));
+
+        public new static Temporal? FromBaseTstzspan(Geo gs, Span s, string interp)
+            => MEOSFactory.WrapTemporal(Meos.TpointseqFromBaseTstzspan(gs.Ptr, s.Ptr, Meos.InterptypeFromString(interp)));
+
+        public new static Temporal? FromBaseTstzspanset(Geo gs, SpanSet ss, string interp)
+            => MEOSFactory.WrapTemporal(Meos.TpointseqsetFromBaseTstzspanset(gs.Ptr, ss.Ptr, Meos.InterptypeFromString(interp)));
+
         public static Temporal? FromGeomeas(Geo gs)
             => MEOSFactory.WrapTemporal(Meos.GeomeasToTpoint(gs.Ptr));
+
+        public new static Temporal? Make(Geo gs, DateTime t)
+            => MEOSFactory.WrapTemporal(Meos.TpointinstMake(gs.Ptr, MEOSConvert.ToTimestampTz(t)));
+
+        public static Temporal? MakeCoords(double[] xcoords, double[] ycoords, double[] zcoords, long[] times, int srid, bool geodetic, bool lower_inc, bool upper_inc, string interp, bool normalize)
+        {
+            if (xcoords.Length != ycoords.Length || xcoords.Length != zcoords.Length || xcoords.Length != times.Length)
+            {
+                throw new ArgumentException(
+                    "xcoords, ycoords, zcoords and times are read in step, so they hold the same number of elements.");
+            }
+
+            GCHandle _xcoords = GCHandle.Alloc(xcoords, GCHandleType.Pinned);
+            GCHandle _ycoords = GCHandle.Alloc(ycoords, GCHandleType.Pinned);
+            GCHandle _zcoords = GCHandle.Alloc(zcoords, GCHandleType.Pinned);
+            GCHandle _times = GCHandle.Alloc(times, GCHandleType.Pinned);
+            try
+            {
+                return MEOSFactory.WrapTemporal(Meos.TpointseqMakeCoords(_xcoords.AddrOfPinnedObject(), _ycoords.AddrOfPinnedObject(), _zcoords.AddrOfPinnedObject(), _times.AddrOfPinnedObject(), xcoords.Length, srid, geodetic, lower_inc, upper_inc, Meos.InterptypeFromString(interp), normalize));
+            }
+            finally
+            {
+                _xcoords.Free();
+                _ycoords.Free();
+                _zcoords.Free();
+                _times.Free();
+            }
+        }
 
     }
 }
