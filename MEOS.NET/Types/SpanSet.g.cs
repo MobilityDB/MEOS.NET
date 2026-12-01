@@ -466,6 +466,19 @@ namespace MEOS.NET.Types
             }
         }
 
+        public static SpanSet? SpanUnionAgg(SpanSet[] values)
+        {
+            using var _held = MEOSHold.Of([.. values]);
+
+            IntPtr _state = IntPtr.Zero;
+            foreach (var _v in values)
+            {
+                _state = Meos.SpansetUnionTransfn(_state, _v.Ptr);
+            }
+
+            return MEOSFactory.WrapSpanSet(Meos.SpansetUnionFinalfn(_state));
+        }
+
         public static SpanSet? SpansetUnionAgg(SpanSet[] values)
         {
             using var _held = MEOSHold.Of([.. values]);
