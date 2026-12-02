@@ -29,10 +29,9 @@ jobs:
 
       # The committed generated tree is what a consumer of this repository
       # compiles, and every step below overwrites it, so whether it still holds
-      # together is decided HERE or nowhere. Drift against a freshly derived
-      # catalog is ordinary — MobilityDB master moves independently of this
-      # binding — but a snapshot declaring a function MEOS no longer exports
-      # reaches that consumer as an EntryPointNotFoundException at run time.
+      # together is decided HERE or nowhere: a snapshot declaring a function MEOS
+      # no longer exports reaches that consumer as an EntryPointNotFoundException
+      # at run time.
       - name: Resolve the COMMITTED snapshot against MEOS
         run: |
           dotnet build MEOS.NET.sln -c Release
@@ -51,8 +50,20 @@ jobs:
       - name: Regenerate the object layer
         run: python3 tools/objectgen.py --report
 
-      - name: Report binding drift
-        run: git --no-pager diff --stat -- MEOS.NET/Functions MEOS.NET/Types || true
+      # The committed tree is what the catalog of MobilityDB master declares, in
+      # every path tools/refresh.conf's GEN_PATHS names: meos-surface-refresh.yml
+      # opens the pull request that brings it there each day MobilityDB moves, so
+      # a difference here fails rather than lets the snapshot fall behind MEOS.
+      - name: The committed bindings are what the catalog declares
+        run: |
+          paths="MEOS.NET/Functions MEOS.NET/Structures MEOS.NET/Types MEOS.NET/Errors MEOS.NET/Exceptions MEOS.NET/Enums"
+          if [ -n "$(git status --porcelain -- $paths)" ]; then
+            echo "::error::the committed bindings are not what the catalog of MobilityDB master declares. Regenerate them: tools/refresh-from-master.sh"
+            git status --short -- $paths
+            git --no-pager diff --stat -- $paths
+            exit 1
+          fi
+          echo "the committed bindings are what the catalog of MobilityDB master declares"
 
       - name: Build solution
         run: dotnet build MEOS.NET.sln -c Release
