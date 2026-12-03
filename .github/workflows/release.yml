@@ -1,0 +1,95 @@
+name: Release
+
+# The packages a .NET consumer binds reach them as release assets. A run builds them
+# from the MobilityDB ref it is given: a release of the ecosystem is a tag of
+# MobilityDB, and every binding releases from that tag, so the tag is the one
+# statement of the commit a release binds. Given a release of this repository, the
+# run attaches the packages to it; without one it keeps them on the run, so the path
+# is exercisable without cutting a release.
+#
+# The bindings are regenerated from the catalog of that ref, as tools/refresh.conf's
+# GEN_CMD regenerates them, so a package carries the surface the ref defines, and the
+# whole suite runs against the libmeos of the same ref before anything is packed.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mobilitydb-ref:
+        description: MobilityDB tag the release binds (a branch or SHA for a trial)
+        required: true
+        default: master
+      release:
+        description: Tag of the release of this repository to attach the packages to (empty keeps them on the run)
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build the packages and attach them to the release
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '8.0.x'
+
+      # The catalog and the all-families libmeos, from one MobilityDB ref, through
+      # the shared composite action ci.yml uses.
+      - name: Provision MEOS catalog + libmeos
+        id: provision
+        uses: MobilityDB/MEOS-API/.github/actions/provision-meos@master
+        with:
+          mobilitydb-ref: ${{ inputs.mobilitydb-ref }}
+          build-libmeos: "true"
+
+      - name: Stage the catalog
+        # Where tools/refresh.conf's CATALOG_DEST stages it, which both generators read
+        run: cp "${{ steps.provision.outputs.catalog-path }}" tools/meos-idl.json
+
+      - name: Regenerate the bindings
+        run: |
+          python3 tools/codegen.py
+          python3 tools/objectgen.py
+
+      - name: Build solution
+        run: dotnet build MEOS.NET.sln -c Release
+
+      - name: Run tests
+        run: dotnet test MEOS.NET.sln -c Release --no-build
+        env:
+          LD_LIBRARY_PATH: ${{ steps.provision.outputs.libmeos-prefix }}/lib
+
+      - name: Pack
+        run: |
+          dotnet pack MEOS.NET/MEOS.NET.csproj -c Release --no-build -o packages
+          dotnet pack MEOS.NET.NpgSql/MEOS.NET.NpgSql.csproj -c Release --no-build -o packages
+
+      # The catalog stamps the MobilityDB commit it was derived from, so the run
+      # states which surface the packages carry.
+      - name: Name the surface the packages carry
+        run: |
+          echo "MobilityDB ref: ${{ inputs.mobilitydb-ref }}"
+          python3 -c "import json;print('MobilityDB commit:', json.load(open('tools/meos-idl.json'))['sourceCommit'])"
+          ls -l packages/
+
+      # A run given a release attaches the assets to it; a run given none keeps
+      # them on the run, which is what makes this workflow exercisable without a
+      # release.
+      - name: Attach the packages to the release
+        if: inputs.release != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload "${{ inputs.release }}" packages/*.nupkg --clobber
+
+      - name: Keep the packages on the run
+        if: inputs.release == ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: meosnet-packages
+          path: packages/*.nupkg
+          if-no-files-found: error
