@@ -10,14 +10,14 @@ A kind with no rows is a site the generators watch and that nothing reached in
 this run.  It prints so that an empty class reads as a measurement rather than
 as a class nobody looked at.
 
-Generated from `meos-idl.json` at MobilityDB `ad88840cabb0e1a6073937ee28b54b52907a84a9` by `tools/codegen.py`
+Generated from `meos-idl.json` at MobilityDB `ba766b34d9ad3778cb8951e93a5e73df8dbcfed6` by `tools/codegen.py`
 and `tools/objectgen.py`.  Do not edit.
 
 <!-- gap-ledger:begin flat surface -->
 
 ## The flat surface — `tools/codegen.py`
 
-### parameter nullability — 4535
+### parameter nullability — 4538
 
 `shape.nullable` names the parameters a function accepts NULL for, and the catalog carries no field saying a parameter is required. A pointer parameter named in neither reaches the surface with its contract unstated: the wrapper takes it, and nothing says whether zero is an argument or a fault.
 
@@ -677,6 +677,7 @@ and `tools/objectgen.py`.  Do not edit.
 | datespan_shift_scale | s |
 | datespan_to_tstzspan | s |
 | datespan_upper | s |
+| datespan_weekdays | s |
 | datespanset_bins | ss, duration, count |
 | datespanset_date_n | ss, result |
 | datespanset_dates | ss |
@@ -1104,7 +1105,7 @@ and `tools/objectgen.py`.  Do not edit.
 | geo_from_ewkb | wkb |
 | geo_from_geojson | geojson |
 | geo_from_text | wkt |
-| geo_geo_n | geom |
+| geo_geometry_n | geom |
 | geo_intersects2d | gs1, gs2 |
 | geo_intersects2d_ctx | gs, ctx |
 | geo_is_empty | gs |
@@ -1119,7 +1120,7 @@ and `tools/objectgen.py`.  Do not edit.
 | geo_merge_each_n_stboxes | gs, count |
 | geo_merge_n_stboxes | gs, count |
 | geo_merge_query_stboxes | gs, query, count |
-| geo_num_geos | gs |
+| geo_num_geometries | gs |
 | geo_num_points | gs |
 | geo_out | gs, size_out |
 | geo_perimeter | gs |
@@ -1128,7 +1129,7 @@ and `tools/objectgen.py`.  Do not edit.
 | geo_points_covered | pts, gs |
 | geo_reverse | gs |
 | geo_rotate | gs |
-| geo_rotate_geo | gs, origin |
+| geo_rotate_origin | gs, origin |
 | geo_rotate_x | gs |
 | geo_rotate_y | gs |
 | geo_rotate_z | gs |
@@ -1574,7 +1575,7 @@ and `tools/objectgen.py`.  Do not edit.
 | lfnadj_span_span | s1, s2 |
 | line_interpolate_point | gs |
 | line_locate_point | gs1, gs2 |
-| line_numpoints | gs |
+| line_num_points | gs |
 | line_point_n | geom |
 | line_substring | gs |
 | meos_array_add | array, value |
@@ -2085,7 +2086,7 @@ and `tools/objectgen.py`.  Do not edit.
 | pcpatch_make_coords | values |
 | pcpatch_mem_size | pa |
 | pcpatch_ne | pa1, pa2 |
-| pcpatch_npoints | pa |
+| pcpatch_num_points | pa |
 | pcpatch_point_n | pa |
 | pcpatch_points | pa, count |
 | pcpatch_to_geog | pa |
@@ -3060,18 +3061,19 @@ and `tools/objectgen.py`.  Do not edit.
 | temporal_delete_tstzspan | temp, s |
 | temporal_delete_tstzspanset | temp, ss |
 | temporal_derivative | temp |
+| temporal_douglas_peucker_simplify | temp |
 | temporal_duration | temp |
-| temporal_dyntimewarp_distance | temp1, temp2 |
-| temporal_dyntimewarp_path | temp1, temp2, count |
+| temporal_dyn_time_warp_distance | temp1, temp2 |
+| temporal_dyn_time_warp_path | temp1, temp2, count |
 | temporal_end_inst | temp |
 | temporal_end_instant | temp |
 | temporal_end_sequence | temp |
 | temporal_end_timestamptz | temp |
 | temporal_end_value | temp |
 | temporal_eq | temp1, temp2 |
-| temporal_ext_kalman_filter | temp |
+| temporal_extended_kalman_filter | temp |
 | temporal_frechet_distance | temp1, temp2 |
-| temporal_frechet_path | temp1, temp2, count |
+| temporal_frechet_distance_path | temp1, temp2, count |
 | temporal_from_base_temp | temp |
 | temporal_from_hexwkb | hexwkb |
 | temporal_from_mfjson | mfjson |
@@ -3092,6 +3094,7 @@ and `tools/objectgen.py`.  Do not edit.
 | temporal_le | temp1, temp2 |
 | temporal_lower_inc | temp |
 | temporal_lt | temp1, temp2 |
+| temporal_max_dist_simplify | temp |
 | temporal_max_inst_p | temp |
 | temporal_max_instant | temp |
 | temporal_max_value | temp |
@@ -3104,8 +3107,10 @@ and `tools/objectgen.py`.  Do not edit.
 | temporal_merge_n_spans_intl | temp, count |
 | temporal_merge_query_spans | temp, query, count |
 | temporal_merge_query_spans_intl | temp, query, count |
+| temporal_min_dist_simplify | temp |
 | temporal_min_inst_p | temp |
 | temporal_min_instant | temp |
+| temporal_min_time_delta_simplify | temp, mint |
 | temporal_min_value | temp |
 | temporal_minus_max | temp |
 | temporal_minus_min | temp |
@@ -3121,6 +3126,7 @@ and `tools/objectgen.py`.  Do not edit.
 | temporal_occurrence | temp |
 | temporal_occurrence_origins | temp, origins, s |
 | temporal_occurrences | temp, origins, s, occ_origins, count |
+| temporal_occurrences_rows | s |
 | temporal_out | temp, size_out |
 | temporal_reachability_filter | temp |
 | temporal_reachability_filter_finalfn | state |
@@ -3135,7 +3141,8 @@ and `tools/objectgen.py`.  Do not edit.
 | temporal_restrict_values | temp, set |
 | temporal_round | temp |
 | temporal_scale_time | temp, duration |
-| temporal_segm_duration | temp, duration |
+| temporal_segment_max_duration | temp, duration |
+| temporal_segment_min_duration | temp, duration |
 | temporal_segments | temp, count |
 | temporal_sequence_n | temp |
 | temporal_sequences | temp, count |
@@ -3146,10 +3153,6 @@ and `tools/objectgen.py`.  Do not edit.
 | temporal_shift_scale_time | temp, shift, duration |
 | temporal_shift_scale_time_intl | temp, shift, duration |
 | temporal_shift_time | temp, shift |
-| temporal_simplify_dp | temp |
-| temporal_simplify_max_dist | temp |
-| temporal_simplify_min_dist | temp |
-| temporal_simplify_min_tdelta | temp, mint |
 | temporal_skiplist_splice | list, values |
 | temporal_sortkey | temp, size |
 | temporal_sortkey_intl | temp, size |
@@ -3378,7 +3381,7 @@ and `tools/objectgen.py`.  Do not edit.
 | tgeo_restrict_geom | temp, gs |
 | tgeo_restrict_stbox | temp, bbox |
 | tgeo_rotate | temp |
-| tgeo_rotate_geo | temp, origin |
+| tgeo_rotate_origin | temp, origin |
 | tgeo_rotate_x | temp |
 | tgeo_rotate_y | temp |
 | tgeo_rotate_z | temp |
@@ -3960,7 +3963,7 @@ and `tools/objectgen.py`.  Do not edit.
 | tpcpatch_at_tpcbox | temp, bbox |
 | tpcpatch_at_tpcbox_fine | temp, bbox |
 | tpcpatch_at_value | temp, pa |
-| tpcpatch_end_npoints | temp |
+| tpcpatch_end_num_points | temp |
 | tpcpatch_end_value | temp |
 | tpcpatch_from_base_temp | pa, temp |
 | tpcpatch_from_mfjson | mfjson |
@@ -3968,9 +3971,9 @@ and `tools/objectgen.py`.  Do not edit.
 | tpcpatch_minus_tpcbox | temp, bbox |
 | tpcpatch_minus_tpcbox_fine | temp, bbox |
 | tpcpatch_minus_value | temp, pa |
-| tpcpatch_npoints | temp |
+| tpcpatch_num_points | temp |
 | tpcpatch_pcid | temp |
-| tpcpatch_start_npoints | temp |
+| tpcpatch_start_num_points | temp |
 | tpcpatch_start_value | temp |
 | tpcpatch_swath | temp |
 | tpcpatch_to_tgeography | temp |
