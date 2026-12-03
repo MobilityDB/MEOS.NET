@@ -74,11 +74,11 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TpcpatchAtValue(this.Ptr, pa.Ptr));
         }
 
-        public uint EndNpoints()
+        public uint EndNumPoints()
         {
             using var _held = MEOSHold.Of(this);
 
-            return Meos.TpcpatchEndNpoints(this.Ptr);
+            return Meos.TpcpatchEndNumPoints(this.Ptr);
         }
 
         public PCPatch? EndValue()
@@ -144,11 +144,11 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TpcpatchMinusValue(this.Ptr, pa.Ptr));
         }
 
-        public long Npoints()
+        public long NumPoints()
         {
             using var _held = MEOSHold.Of(this);
 
-            return Meos.TpcpatchNpoints(this.Ptr);
+            return Meos.TpcpatchNumPoints(this.Ptr);
         }
 
         public uint Pcid()
@@ -158,11 +158,11 @@ namespace MEOS.NET.Types
             return Meos.TpcpatchPcid(this.Ptr);
         }
 
-        public uint StartNpoints()
+        public uint StartNumPoints()
         {
             using var _held = MEOSHold.Of(this);
 
-            return Meos.TpcpatchStartNpoints(this.Ptr);
+            return Meos.TpcpatchStartNumPoints(this.Ptr);
         }
 
         public PCPatch? StartValue()
@@ -376,6 +376,19 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TemporalTaggFinalfn(_state));
         }
 
+        public static Temporal? TNumPoints(TPCPatch[] values)
+        {
+            using var _held = MEOSHold.Of([.. values]);
+
+            IntPtr _state = IntPtr.Zero;
+            foreach (var _v in values)
+            {
+                _state = Meos.TpcpatchTnumPointsTransfn(_state, _v.Ptr);
+            }
+
+            return MEOSFactory.WrapTemporal(Meos.TemporalTaggFinalfn(_state));
+        }
+
         public static Temporal? Tdensity(TPCPatch[] values)
         {
             using var _held = MEOSHold.Of([.. values]);
@@ -384,19 +397,6 @@ namespace MEOS.NET.Types
             foreach (var _v in values)
             {
                 _state = Meos.TpcpatchTdensityTransfn(_state, _v.Ptr);
-            }
-
-            return MEOSFactory.WrapTemporal(Meos.TemporalTaggFinalfn(_state));
-        }
-
-        public static Temporal? Tnpoints(TPCPatch[] values)
-        {
-            using var _held = MEOSHold.Of([.. values]);
-
-            IntPtr _state = IntPtr.Zero;
-            foreach (var _v in values)
-            {
-                _state = Meos.TpcpatchTnpointsTransfn(_state, _v.Ptr);
             }
 
             return MEOSFactory.WrapTemporal(Meos.TemporalTaggFinalfn(_state));
