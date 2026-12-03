@@ -1,0 +1,9 @@
+<Project>
+
+  <PropertyGroup>
+    <!-- The MEOS line this binding implements, as every binding of MEOS numbers its version;
+         every project of the solution, and so every package it packs, carries it -->
+    <Version>1.4.0</Version>
+  </PropertyGroup>
+
+</Project>
