@@ -14,6 +14,7 @@ The application features :
 - The MEOS.NET wrapper
 - The unit tests of MEOS.NET
 - An example application based on the wrapper
+- Ports of the MEOS examples of MobilityDB, each printing what its C program prints
 - An empty project that will host the code for database communication later
 
 ## Build
@@ -48,4 +49,23 @@ A sample application is provided under the ExampleApp/ folder. To run the applic
 
 ```
 dotnet run
+```
+
+## Run the ports of the MEOS examples
+
+The Examples/ folder ports the C programs of MobilityDB's meos/examples, one file each, named
+after the program it ports. A port reads and writes the data/ folder of meos/examples, so it runs
+from that folder:
+
+```
+cd <MobilityDB>/meos/examples
+dotnet run --project <MEOS.NET>/Examples -- 01_hello_world
+```
+
+tools/compare_examples.py builds each C program against the installed libmeos, runs it and its
+port, and fails when they print anything different; CI runs it on every push:
+
+```
+dotnet build MEOS.NET.sln -c Release
+python3 tools/compare_examples.py <MobilityDB>
 ```
