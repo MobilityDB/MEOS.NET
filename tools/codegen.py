@@ -484,6 +484,30 @@ def public_name(c_name: str) -> str:
     return "".join(part[:1].upper() + part[1:] for part in c_name.split("_") if part)
 
 
+def constant_name(c_name: str) -> str:
+    """The C# name of a MEOS macro: `WKB_XDR` reads `WkbXdr`, the rule
+    objectgen.py's #enum_member gives an enum constant, so a value MEOS names
+    reads the same whether a macro or an enum states it."""
+    return "".join(part.capitalize() for part in c_name.lower().split("_") if part)
+
+
+def macro_constant(m: dict) -> list[str]:
+    """The declaration of a macro the catalog states a value for: a bool value
+    a `bool`, an integer an `int`, or a `long` where it does not fit one. A
+    value of any other kind stops the run rather than reaching C# guessed."""
+    value = m["value"]
+    if isinstance(value, bool):
+        cs_type, text = "bool", "true" if value else "false"
+    elif isinstance(value, int):
+        cs_type = "int" if -2**31 <= value < 2**31 else "long"
+        text = str(value)
+    else:
+        raise SystemExit(f"codegen: macro {m['name']} has a value of type "
+                         f"{type(value).__name__}, which maps to no C# constant")
+    return [f"        /// <summary><c>{m['name']}</c></summary>",
+            f"        public const {cs_type} {constant_name(m['name'])} = {text};"]
+
+
 def csharp_param_name(name: str) -> str:
     """Avoid C# reserved keywords as parameter names."""
     reserved = {
@@ -988,8 +1012,10 @@ def _unstated_element(f: dict) -> str | None:
             f"read an element as nor the width to step by")
 
 
-def gen_exposed_functions(funcs: list[dict], header: str | None = None) -> str:
-    """Generate the public wrappers, for one MEOS header or for all of them.
+def gen_exposed_functions(funcs: list[dict], header: str | None = None,
+                          macros: list[dict] | None = None) -> str:
+    """Generate the public wrappers, for one MEOS header or for all of them,
+    after the constants of the macros the header defines (#macro_constant).
 
     Each wrapper either delegates straight through SafeExecution or, when
     meos-idl.json carries a ``shape`` annotation for the function, lifts
@@ -1008,11 +1034,15 @@ def gen_exposed_functions(funcs: list[dict], header: str | None = None) -> str:
     lines.append(f"namespace {NAMESPACE}")
     lines.append("{")
     if header:
-        lines.append(f"    /// <summary>The MEOS functions <c>{header}</c> declares.</summary>")
+        what = "functions and constants" if macros else "functions"
+        lines.append(f"    /// <summary>The MEOS {what} <c>{header}</c> declares.</summary>")
     # The attribute names the whole partial type, so it sits on the one part that
     # holds the native declarations; a second part carrying it is a duplicate.
     lines.append(f"    public static partial class {CLASS}")
     lines.append("    {")
+    for m in macros or []:
+        lines.extend(macro_constant(m))
+        lines.append("")
 
     for f in funcs:
         ext_params, ext_args = _format_params(f)
@@ -1177,6 +1207,9 @@ def main(idl_path: str, dll_path: str = DLL_PATH) -> None:
     _declare_kinds(LEDGER)
     # A binding projects MEOS's own surface (#projected).
     funcs = [f for f in idl["functions"] if projected(f)]
+    # A macro is MEOS's surface by the same predicate as a function
+    macros = sorted((m for m in idl.get("macros", []) if projected(m)),
+                    key=lambda m: m["name"])
     repo_root = Path(__file__).resolve().parent.parent
     out_dir = repo_root / "MEOS.NET" / "Functions"
     struct_dir = repo_root / "MEOS.NET" / "Structures"
@@ -1184,6 +1217,8 @@ def main(idl_path: str, dll_path: str = DLL_PATH) -> None:
     collisions = {}
     for f in funcs:
         collisions.setdefault(public_name(f["name"]), []).append(f["name"])
+    for m in macros:
+        collisions.setdefault(constant_name(m["name"]), []).append(m["name"])
     clashing = {k: v for k, v in collisions.items() if len(v) > 1}
     if clashing:
         raise SystemExit(f"codegen: C names sharing one C# name: {clashing}")
@@ -1192,9 +1227,11 @@ def main(idl_path: str, dll_path: str = DLL_PATH) -> None:
     # nothing stops the run with the committed files in place.
     rendered = {out_dir / "Meos.Native.g.cs": gen_external_functions(funcs)}
     grouped = by_header(funcs)
-    for header, group in sorted(grouped.items()):
+    grouped_macros = by_header(macros)
+    for header in sorted(grouped.keys() | grouped_macros.keys()):
         stem = header.removesuffix(".h")
-        rendered[out_dir / f"Meos.{stem}.g.cs"] = gen_exposed_functions(group, header)
+        rendered[out_dir / f"Meos.{stem}.g.cs"] = gen_exposed_functions(
+            grouped.get(header, []), header, grouped_macros.get(header, []))
     # The structs come last: a value struct reads and writes itself through the
     # wrappers above, so the signature registry has to hold them first.
     rendered[struct_dir / "MeosStructs.g.cs"] = gen_structs()
@@ -1213,7 +1250,8 @@ def main(idl_path: str, dll_path: str = DLL_PATH) -> None:
     ledger_path = LEDGER.write(repo_root, idl.get("sourceCommit", "unknown"))
 
     vendored = len(idl["functions"]) - len(funcs)
-    print(f"Wrote {len(funcs)} functions across {len(grouped)} headers "
+    print(f"Wrote {len(funcs)} functions and {len(macros)} constants across "
+          f"{len(grouped.keys() | grouped_macros.keys())} headers "
           f"to MEOS.NET/Functions/, {len(BY_VALUE_STRUCTS)} by-value structs, "
           f"{vendored} vendored declarations left to their own project, "
           f"{LEDGER.total} gaps to {ledger_path.name}",

@@ -7,6 +7,10 @@ one file per MEOS header exactly as the catalog groups the declarations, plus
 C name in PascalCase — `tfloat_in` reads `TfloatIn`, `meos_initialize` reads
 `MeosInitialize` — the spelling GoMEOS exports, so one rule serves the
 ecosystem rather than a per-binding invention.
+A macro the catalog states a value for is a constant of the file of its
+header, named as an enum constant is: `WKB_XDR` reads `Meos.WkbXdr`. A
+macro and a function are MEOS's surface by the same predicate, so a
+vendored project's macros stay out as its functions do.
 
 `objectgen.py` regenerates `MEOS.NET/Types/*.g.cs` — the object layer —
 the error taxonomy under `MEOS.NET/Errors/` and `MEOS.NET/Exceptions/`, and

@@ -10,14 +10,14 @@ A kind with no rows is a site the generators watch and that nothing reached in
 this run.  It prints so that an empty class reads as a measurement rather than
 as a class nobody looked at.
 
-Generated from `meos-idl.json` at MobilityDB `ba766b34d9ad3778cb8951e93a5e73df8dbcfed6` by `tools/codegen.py`
+Generated from `meos-idl.json` at MobilityDB `b3566c956f740c5d704d704195e7b0f6513df6a4` by `tools/codegen.py`
 and `tools/objectgen.py`.  Do not edit.
 
 <!-- gap-ledger:begin flat surface -->
 
 ## The flat surface — `tools/codegen.py`
 
-### parameter nullability — 4538
+### parameter nullability — 4539
 
 `shape.nullable` names the parameters a function accepts NULL for, and the catalog carries no field saying a parameter is required. A pointer parameter named in neither reaches the surface with its contract unstated: the wrapper takes it, and nothing says whether zero is an argument or a fault.
 
@@ -1596,6 +1596,7 @@ and `tools/objectgen.py`.  Do not edit.
 | meos_pc_patch_serialize_to_uncompressed | patch_in |
 | meos_pc_patch_serialized_size | patch |
 | meos_pc_point_deserialize | serpt, schema |
+| meos_pc_point_ensure_finite | pcpt |
 | meos_pc_point_serialize | pcpt |
 | meos_pc_schema_from_dims | dims |
 | meos_pc_schema_register | schema |
