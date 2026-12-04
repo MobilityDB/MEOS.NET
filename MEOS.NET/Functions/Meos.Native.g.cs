@@ -17237,6 +17237,10 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "timestamptz_zone", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial long TimestamptzZone(long tstz, IntPtr zone);
 
+            [LibraryImport(DllPath, EntryPoint = "meos_pc_point_ensure_finite", StringMarshalling = StringMarshalling.Utf8)]
+            [return: MarshalAs(UnmanagedType.U1)]
+            internal static partial bool MeosPcPointEnsureFinite(IntPtr pcpt);
+
             [LibraryImport(DllPath, EntryPoint = "meos_pc_point_serialize", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr MeosPcPointSerialize(IntPtr pcpt);
 
