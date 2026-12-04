@@ -94,3 +94,11 @@ jobs:
         run: dotnet run --project ExampleApp/ExampleApp.csproj -c Release --no-build
         env:
           LD_LIBRARY_PATH: ${{ steps.provision.outputs.libmeos-prefix }}/lib
+
+      # Each port under Examples prints what the MEOS example of MobilityDB it
+      # ports prints, that program built against the same libmeos.
+      - name: The example ports print what their C programs print
+        run: python3 tools/compare_examples.py "${{ steps.provision.outputs.mobilitydb-src }}"
+        env:
+          PKG_CONFIG_PATH: ${{ steps.provision.outputs.libmeos-prefix }}/lib/pkgconfig
+          LD_LIBRARY_PATH: ${{ steps.provision.outputs.libmeos-prefix }}/lib
