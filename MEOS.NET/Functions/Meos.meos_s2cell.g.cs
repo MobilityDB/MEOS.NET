@@ -6,9 +6,21 @@ using MEOS.NET.Structures;
 
 namespace MEOS.NET.Functions
 {
-    /// <summary>The MEOS functions <c>meos_s2cell.h</c> declares.</summary>
+    /// <summary>The MEOS functions and constants <c>meos_s2cell.h</c> declares.</summary>
     public static partial class Meos
     {
+        /// <summary><c>S2_MAX_LEVEL</c></summary>
+        public const int S2MaxLevel = 30;
+
+        /// <summary><c>S2_MIN_LEVEL</c></summary>
+        public const int S2MinLevel = 0;
+
+        /// <summary><c>S2_NUM_FACES</c></summary>
+        public const int S2NumFaces = 6;
+
+        /// <summary><c>S2_TOKEN_MAXLEN</c></summary>
+        public const int S2TokenMaxlen = 16;
+
         public static string S2cellAsHexwkb(ulong cell, byte variant)
         {
             nuint _size = 0;

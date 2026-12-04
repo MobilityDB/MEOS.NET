@@ -7,7 +7,8 @@ This document states the rule every MobilityDB binding follows, as MobilityDB's
 ## The generators
 
 - `tools/codegen.py` writes the flat layer, `MEOS.NET/Functions/`: the P/Invoke declarations of
-  `Meos.Native.g.cs` and the public `Meos` class, one file per header the catalog's `file` names.
+  `Meos.Native.g.cs` and the public `Meos` class, one file per header the catalog's `file` names,
+  which also holds a constant for each macro of that header the catalog states a value for.
 - `tools/objectgen.py` writes the object layer, `MEOS.NET/Types/`, the error taxonomy and one C# enum
   per catalog enum under `MEOS.NET/Enums/`, from the catalog's `objectModel` and `enums`.
 - `tools/refresh-from-master.sh` derives the catalog and libmeos from MobilityDB master through

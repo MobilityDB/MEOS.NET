@@ -6,9 +6,12 @@ using MEOS.NET.Structures;
 
 namespace MEOS.NET.Functions
 {
-    /// <summary>The MEOS functions <c>meos_internal_geo.h</c> declares.</summary>
+    /// <summary>The MEOS functions and constants <c>meos_internal_geo.h</c> declares.</summary>
     public static partial class Meos
     {
+        /// <summary><c>LWFLAG_VERSBIT2</c></summary>
+        public const int LwflagVersbit2 = 128;
+
         public static IntPtr MeosProjGetContext()
             => SafeExecution<IntPtr>(() => Native.MeosProjGetContext());
 

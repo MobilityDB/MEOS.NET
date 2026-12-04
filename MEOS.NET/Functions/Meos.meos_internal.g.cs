@@ -6,9 +6,48 @@ using MEOS.NET.Structures;
 
 namespace MEOS.NET.Functions
 {
-    /// <summary>The MEOS functions <c>meos_internal.h</c> declares.</summary>
+    /// <summary>The MEOS functions and constants <c>meos_internal.h</c> declares.</summary>
     public static partial class Meos
     {
+        /// <summary><c>MEOS_ARRAY_INITIAL_SIZE</c></summary>
+        public const int MeosArrayInitialSize = 16;
+
+        /// <summary><c>MEOS_FLAGS_INTERP</c></summary>
+        public const int MeosFlagsInterp = 12;
+
+        /// <summary><c>MEOS_FLAG_BYVAL</c></summary>
+        public const int MeosFlagByval = 1;
+
+        /// <summary><c>MEOS_FLAG_CONTINUOUS</c></summary>
+        public const int MeosFlagContinuous = 2;
+
+        /// <summary><c>MEOS_FLAG_GEODETIC</c></summary>
+        public const int MeosFlagGeodetic = 128;
+
+        /// <summary><c>MEOS_FLAG_GEOM</c></summary>
+        public const int MeosFlagGeom = 256;
+
+        /// <summary><c>MEOS_FLAG_ORDERED</c></summary>
+        public const int MeosFlagOrdered = 2;
+
+        /// <summary><c>MEOS_FLAG_PARTS</c></summary>
+        public const int MeosFlagParts = 512;
+
+        /// <summary><c>MEOS_FLAG_T</c></summary>
+        public const int MeosFlagT = 64;
+
+        /// <summary><c>MEOS_FLAG_WHOLE</c></summary>
+        public const int MeosFlagWhole = 1024;
+
+        /// <summary><c>MEOS_FLAG_X</c></summary>
+        public const int MeosFlagX = 16;
+
+        /// <summary><c>MEOS_FLAG_Z</c></summary>
+        public const int MeosFlagZ = 32;
+
+        /// <summary><c>SKIPLIST_MAXLEVEL</c></summary>
+        public const int SkiplistMaxlevel = 32;
+
         public static void MeosArrayAddIntl(IntPtr array, IntPtr value)
             => SafeExecution(() => Native.MeosArrayAddIntl(array, value));
 
