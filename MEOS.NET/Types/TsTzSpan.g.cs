@@ -14,6 +14,27 @@ namespace MEOS.NET.Types
     {
         internal TsTzSpan(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
 
+        public int AOverlaps(TAlpha temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AlwaysOverlapsTstzspanTemporal(this.Ptr, temp.Ptr);
+        }
+
+        public int AOverlaps(TBool temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AlwaysOverlapsTstzspanTemporal(this.Ptr, temp.Ptr);
+        }
+
+        public int AOverlaps(TText temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AlwaysOverlapsTstzspanTemporal(this.Ptr, temp.Ptr);
+        }
+
         public bool Adjacent(DateTime t)
         {
             using var _held = MEOSHold.Of(this);
@@ -348,27 +369,6 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.AfterTstzspanTemporal(this.Ptr, temp.Ptr);
-        }
-
-        public int AlwaysOverlaps(TAlpha temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return Meos.AlwaysOverlapsTstzspanTemporal(this.Ptr, temp.Ptr);
-        }
-
-        public int AlwaysOverlaps(TBool temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return Meos.AlwaysOverlapsTstzspanTemporal(this.Ptr, temp.Ptr);
-        }
-
-        public int AlwaysOverlaps(TText temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return Meos.AlwaysOverlapsTstzspanTemporal(this.Ptr, temp.Ptr);
         }
 
         public bool Before(DateTime t)
@@ -912,21 +912,21 @@ namespace MEOS.NET.Types
             return MEOSConvert.ToStruct<Interval>(Meos.TstzspanDuration(this.Ptr));
         }
 
-        public int EverOverlaps(TAlpha temp)
+        public int EOverlaps(TAlpha temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.EverOverlapsTstzspanTemporal(this.Ptr, temp.Ptr);
         }
 
-        public int EverOverlaps(TBool temp)
+        public int EOverlaps(TBool temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.EverOverlapsTstzspanTemporal(this.Ptr, temp.Ptr);
         }
 
-        public int EverOverlaps(TText temp)
+        public int EOverlaps(TText temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
