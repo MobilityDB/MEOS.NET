@@ -414,7 +414,7 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return MEOSFactory.WrapTemporal(Meos.TeqTemporalTemporal(this.Ptr, temp2.Ptr));
+            return MEOSFactory.WrapTemporal(Meos.TeqTh3indexTh3index(this.Ptr, temp2.Ptr));
         }
 
         public Temporal? TNotEqual(H3Index cell)
@@ -425,20 +425,6 @@ namespace MEOS.NET.Types
         }
 
         public Temporal? TNotEqual(TH3Index temp2)
-        {
-            using var _held = MEOSHold.Of(this, temp2);
-
-            return MEOSFactory.WrapTemporal(Meos.TneTemporalTemporal(this.Ptr, temp2.Ptr));
-        }
-
-        public Temporal? Teq(TH3Index temp2)
-        {
-            using var _held = MEOSHold.Of(this, temp2);
-
-            return MEOSFactory.WrapTemporal(Meos.TeqTh3indexTh3index(this.Ptr, temp2.Ptr));
-        }
-
-        public Temporal? Tne(TH3Index temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
