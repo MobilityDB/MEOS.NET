@@ -60,6 +60,13 @@ namespace MEOS.NET.Types
             return Meos.AlwaysNeTextTtext(this.Ptr, temp.Ptr);
         }
 
+        public Set? Concat(TextSet s)
+        {
+            using var _held = MEOSHold.Of(this, s);
+
+            return MEOSFactory.WrapSet(Meos.TextcatTextTextset(this.Ptr, s.Ptr));
+        }
+
         public bool Contained(TextSet s)
         {
             using var _held = MEOSHold.Of(this, s);
@@ -233,13 +240,6 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, txt2);
 
             return MEOSFactory.WrapText(Meos.TextcatTextText(this.Ptr, txt2.Ptr));
-        }
-
-        public Set? Textcat(TextSet s)
-        {
-            using var _held = MEOSHold.Of(this, s);
-
-            return MEOSFactory.WrapSet(Meos.TextcatTextTextset(this.Ptr, s.Ptr));
         }
 
         public Set? ToSet()
