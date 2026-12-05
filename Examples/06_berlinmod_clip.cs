@@ -38,7 +38,7 @@ namespace MEOS.NET.Examples
 
             buf.Append("\n                --");
             Rule(1, NUM_COMMUNES + 2);
-            buf.Append("\n                | Commmunes");
+            buf.Append("\n                | Communes");
             buf.Append("\n    --------------");
             Rule(1, NUM_COMMUNES + 2);
             buf.Append("\nVeh | Distance | ");

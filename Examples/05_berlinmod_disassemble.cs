@@ -59,8 +59,8 @@ namespace MEOS.NET.Examples
             }
             File.WriteAllText("data/berlinmod_instants.csv", string.Join("\n", lines) + "\n");
 
-            Console.Write($"{trips.Count} trip records read from file 'berlimod_trips.csv'.");
-            Console.Write($"\n{lines.Count - 1} observation records written in file 'berlimod_instants.csv'.\n");
+            Console.Write($"{trips.Count} trip records read from file 'berlinmod_trips.csv'.");
+            Console.Write($"\n{lines.Count - 1} observation records written in file 'berlinmod_instants.csv'.\n");
             Console.WriteLine($"The program took {watch.Elapsed.TotalSeconds:F6} seconds to execute");
             MEOSLifecycle.Terminate();
             return 0;
