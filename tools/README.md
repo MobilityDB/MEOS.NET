@@ -93,14 +93,14 @@ its formats under the portable names, and its `ToString` is its text.
 
 The operators the model assigns a class (`classes.<C>.operators`) are
 built the same way, one overload of the method their `ooName` names:
-`ever_eq_tfloat_float` is `TFloat.EverEq(double)` beside the inherited
-`Temporal.EverEq(Temporal)`. An operator reflected onto its right operand
+`ever_eq_tfloat_float` is `TFloat.EEqual(double)` beside the inherited
+`Temporal.EEqual(Temporal)`. An operator reflected onto its right operand
 (`receiver: right`) is called on its second parameter, and the other operand
 is typed as the `otherClass` the model instantiates it to where that class is
 below the one its C type maps to. An operator the model makes static
 (`receiver: none`, an operation with no SQL commutator onto its right
 operand) is a static method of its class taking the operands in SQL order:
-`sub_float_tfloat` is `TFloat.Sub(double, Temporal)`. Each pair of an operator's `instantiations` that narrows the other
+`sub_float_tfloat` is `TFloat.TSub(double, Temporal)`. Each pair of an operator's `instantiations` that narrows the other
 operand is a member of the pair's receiver class, calling the same C function:
 `contains_tnumber_numspan` is `TFloat.Contains(FloatSpan)` and
 `TInt.Contains(IntSpan)`. A pair a class's own operator already takes the

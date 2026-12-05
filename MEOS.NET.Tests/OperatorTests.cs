@@ -20,8 +20,8 @@ namespace MEOS.NET.Tests
         public void EverEqualToAScalarIsTheOverloadTakingThatScalar()
         {
             // ever_eq_tfloat_float: the sequence passes through 2 and never 5.
-            Assert.AreEqual(1, Rising().EverEq(2.0));
-            Assert.AreEqual(0, Rising().EverEq(5.0));
+            Assert.AreEqual(1, Rising().EEqual(2.0));
+            Assert.AreEqual(0, Rising().EEqual(5.0));
         }
 
         [TestMethod]
@@ -29,7 +29,7 @@ namespace MEOS.NET.Tests
         {
             // add_tnumber_tnumber, its other operand typed as the TNumber its SQL
             // signatures instantiate rather than any Temporal.
-            TNumber sum = (TNumber)Rising().Add((TNumber)Rising())!;
+            TNumber sum = (TNumber)Rising().TAdd((TNumber)Rising())!;
 
             Assert.AreEqual(2.0, ((TFloat)sum).StartValue());
         }
@@ -50,11 +50,11 @@ namespace MEOS.NET.Tests
         [TestMethod]
         public void SubtractionFromAValueIsAStaticOfTheClass()
         {
-            // sub_float_tfloat(10, temp) is 10 - temp, the static TFloat.Sub
+            // sub_float_tfloat(10, temp) is 10 - temp, the static TFloat.TSub
             // taking its operands in SQL order, so it starts at 9; the
             // left-receiver sub_tfloat_float(temp, 10) starts at -9.
-            Assert.AreEqual(9.0, ((TFloat)TFloat.Sub(10.0, Rising())!).StartValue());
-            Assert.AreEqual(-9.0, ((TFloat)Rising().Sub(10.0)!).StartValue());
+            Assert.AreEqual(9.0, ((TFloat)TFloat.TSub(10.0, Rising())!).StartValue());
+            Assert.AreEqual(-9.0, ((TFloat)Rising().TSub(10.0)!).StartValue());
         }
 
         [TestMethod]
