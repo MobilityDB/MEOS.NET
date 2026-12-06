@@ -60,6 +60,41 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapGeo(Meos.GeoAffine(this.Ptr, a, b, c, d, e, f, g, h, i, xoff, yoff, zoff));
         }
 
+        public int AlwaysDisjoint(TGeo temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AdisjointGeoTgeo(this.Ptr, temp.Ptr);
+        }
+
+        public int AlwaysDwithin(TGeo temp, double dist, bool spheroid)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AdwithinGeoTgeo(this.Ptr, temp.Ptr, dist, spheroid);
+        }
+
+        public int AlwaysEqual(TGeo temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AlwaysEqGeoTgeo(this.Ptr, temp.Ptr);
+        }
+
+        public int AlwaysIntersects(TGeo temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AintersectsGeoTgeo(this.Ptr, temp.Ptr);
+        }
+
+        public int AlwaysNotEqual(TGeo temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AlwaysNeGeoTgeo(this.Ptr, temp.Ptr);
+        }
+
         public double Area(bool spheroid)
         {
             using var _held = MEOSHold.Of(this);
@@ -257,6 +292,41 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, gs2);
 
             return Meos.GeoEquals(this.Ptr, gs2.Ptr);
+        }
+
+        public int EverDisjoint(TGeo temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.EdisjointGeoTgeo(this.Ptr, temp.Ptr);
+        }
+
+        public int EverDwithin(TSpatial temp, double dist, bool spheroid)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.EdwithinGeoTgeo(this.Ptr, temp.Ptr, dist, spheroid);
+        }
+
+        public int EverEqual(TGeo temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.EverEqGeoTgeo(this.Ptr, temp.Ptr);
+        }
+
+        public int EverIntersects(TSpatial temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.EintersectsGeoTgeo(this.Ptr, temp.Ptr);
+        }
+
+        public int EverNotEqual(TGeo temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.EverNeGeoTgeo(this.Ptr, temp.Ptr);
         }
 
         public Geo? GeometryN(int n)
@@ -519,6 +589,41 @@ namespace MEOS.NET.Types
         }
 
         public Temporal? TNotEqual(TGeo temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSFactory.WrapTemporal(Meos.TneGeoTgeo(this.Ptr, temp.Ptr));
+        }
+
+        public Temporal? TemporalDisjoint(TGeo temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSFactory.WrapTemporal(Meos.TdisjointGeoTgeo(this.Ptr, temp.Ptr));
+        }
+
+        public Temporal? TemporalDwithin(TGeo temp, double dist, bool spheroid)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSFactory.WrapTemporal(Meos.TdwithinGeoTgeo(this.Ptr, temp.Ptr, dist, spheroid));
+        }
+
+        public Temporal? TemporalEqual(TGeo temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSFactory.WrapTemporal(Meos.TeqGeoTgeo(this.Ptr, temp.Ptr));
+        }
+
+        public Temporal? TemporalIntersects(TGeo temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSFactory.WrapTemporal(Meos.TintersectsGeoTgeo(this.Ptr, temp.Ptr));
+        }
+
+        public Temporal? TemporalNotEqual(TGeo temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 

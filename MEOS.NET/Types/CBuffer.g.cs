@@ -74,6 +74,62 @@ namespace MEOS.NET.Types
             return Meos.AtouchesCbufferTcbuffer(this.Ptr, temp.Ptr);
         }
 
+        public int AlwaysContains(TCBuffer temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AcontainsCbufferTcbuffer(this.Ptr, temp.Ptr);
+        }
+
+        public int AlwaysCovers(TCBuffer temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AcoversCbufferTcbuffer(this.Ptr, temp.Ptr);
+        }
+
+        public int AlwaysDisjoint(TCBuffer temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AdisjointCbufferTcbuffer(this.Ptr, temp.Ptr);
+        }
+
+        public int AlwaysDwithin(TCBuffer temp, double dist)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AdwithinCbufferTcbuffer(this.Ptr, temp.Ptr, dist);
+        }
+
+        public int AlwaysEqual(TCBuffer temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AlwaysEqCbufferTcbuffer(this.Ptr, temp.Ptr);
+        }
+
+        public int AlwaysIntersects(TCBuffer temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AintersectsCbufferTcbuffer(this.Ptr, temp.Ptr);
+        }
+
+        public int AlwaysNotEqual(TCBuffer temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AlwaysNeCbufferTcbuffer(this.Ptr, temp.Ptr);
+        }
+
+        public int AlwaysTouches(TCBuffer temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AtouchesCbufferTcbuffer(this.Ptr, temp.Ptr);
+        }
+
         public byte[]? AsBinary(byte variant)
         {
             using var _held = MEOSHold.Of(this);
@@ -295,6 +351,62 @@ namespace MEOS.NET.Types
             return Meos.CbufferEq(this.Ptr, cb2.Ptr);
         }
 
+        public int EverContains(TCBuffer temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.EcontainsCbufferTcbuffer(this.Ptr, temp.Ptr);
+        }
+
+        public int EverCovers(TCBuffer temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.EcoversCbufferTcbuffer(this.Ptr, temp.Ptr);
+        }
+
+        public int EverDisjoint(TCBuffer temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.EdisjointCbufferTcbuffer(this.Ptr, temp.Ptr);
+        }
+
+        public int EverDwithin(TCBuffer temp, double dist)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.EdwithinCbufferTcbuffer(this.Ptr, temp.Ptr, dist);
+        }
+
+        public int EverEqual(TCBuffer temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.EverEqCbufferTcbuffer(this.Ptr, temp.Ptr);
+        }
+
+        public int EverIntersects(TCBuffer temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.EintersectsCbufferTcbuffer(this.Ptr, temp.Ptr);
+        }
+
+        public int EverNotEqual(TCBuffer temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.EverNeCbufferTcbuffer(this.Ptr, temp.Ptr);
+        }
+
+        public int EverTouches(TCBuffer temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.EtouchesCbufferTcbuffer(this.Ptr, temp.Ptr);
+        }
+
         public bool Ge(CBuffer cb2)
         {
             using var _held = MEOSHold.Of(this, cb2);
@@ -464,6 +576,62 @@ namespace MEOS.NET.Types
         }
 
         public Temporal? TTouches(TCBuffer temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSFactory.WrapTemporal(Meos.TtouchesCbufferTcbuffer(this.Ptr, temp.Ptr));
+        }
+
+        public Temporal? TemporalContains(TCBuffer temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSFactory.WrapTemporal(Meos.TcontainsCbufferTcbuffer(this.Ptr, temp.Ptr));
+        }
+
+        public Temporal? TemporalCovers(TCBuffer temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSFactory.WrapTemporal(Meos.TcoversCbufferTcbuffer(this.Ptr, temp.Ptr));
+        }
+
+        public Temporal? TemporalDisjoint(TCBuffer temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSFactory.WrapTemporal(Meos.TdisjointCbufferTcbuffer(this.Ptr, temp.Ptr));
+        }
+
+        public Temporal? TemporalDwithin(TCBuffer temp, double dist)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSFactory.WrapTemporal(Meos.TdwithinCbufferTcbuffer(this.Ptr, temp.Ptr, dist));
+        }
+
+        public Temporal? TemporalEqual(TCBuffer temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSFactory.WrapTemporal(Meos.TeqCbufferTcbuffer(this.Ptr, temp.Ptr));
+        }
+
+        public Temporal? TemporalIntersects(TCBuffer temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSFactory.WrapTemporal(Meos.TintersectsCbufferTcbuffer(this.Ptr, temp.Ptr));
+        }
+
+        public Temporal? TemporalNotEqual(TCBuffer temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSFactory.WrapTemporal(Meos.TneCbufferTcbuffer(this.Ptr, temp.Ptr));
+        }
+
+        public Temporal? TemporalTouches(TCBuffer temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 

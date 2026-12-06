@@ -32,6 +32,20 @@ namespace MEOS.NET.Types
             return Meos.AlwaysNePosechainTposechain(this.Ptr, temp.Ptr);
         }
 
+        public int AlwaysEqual(TPoseChain temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AlwaysEqPosechainTposechain(this.Ptr, temp.Ptr);
+        }
+
+        public int AlwaysNotEqual(TPoseChain temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AlwaysNePosechainTposechain(this.Ptr, temp.Ptr);
+        }
+
         public PoseChain? Append(Pose pose)
         {
             using var _held = MEOSHold.Of(this, pose);
@@ -211,6 +225,20 @@ namespace MEOS.NET.Types
             return Meos.PosechainEq(this.Ptr, pc2.Ptr);
         }
 
+        public int EverEqual(TPoseChain temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.EverEqPosechainTposechain(this.Ptr, temp.Ptr);
+        }
+
+        public int EverNotEqual(TPoseChain temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.EverNePosechainTposechain(this.Ptr, temp.Ptr);
+        }
+
         public bool Ge(PoseChain pc2)
         {
             using var _held = MEOSHold.Of(this, pc2);
@@ -345,6 +373,20 @@ namespace MEOS.NET.Types
         }
 
         public Temporal? TNotEqual(TPoseChain temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSFactory.WrapTemporal(Meos.TnePosechainTposechain(this.Ptr, temp.Ptr));
+        }
+
+        public Temporal? TemporalEqual(TPoseChain temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSFactory.WrapTemporal(Meos.TeqPosechainTposechain(this.Ptr, temp.Ptr));
+        }
+
+        public Temporal? TemporalNotEqual(TPoseChain temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 

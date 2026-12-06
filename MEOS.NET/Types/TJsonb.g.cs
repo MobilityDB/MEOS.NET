@@ -60,6 +60,34 @@ namespace MEOS.NET.Types
             return Meos.AfterTemporalTemporal(this.Ptr, temp2.Ptr);
         }
 
+        public int AlwaysEqual(Jsonb jb)
+        {
+            using var _held = MEOSHold.Of(this, jb);
+
+            return Meos.AlwaysEqTjsonbJsonb(this.Ptr, jb.Ptr);
+        }
+
+        public int AlwaysEqual(TJsonb temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.AlwaysEqTjsonbTjsonb(this.Ptr, temp2.Ptr);
+        }
+
+        public int AlwaysNotEqual(Jsonb jb)
+        {
+            using var _held = MEOSHold.Of(this, jb);
+
+            return Meos.AlwaysNeTjsonbJsonb(this.Ptr, jb.Ptr);
+        }
+
+        public int AlwaysNotEqual(TJsonb temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.AlwaysNeTjsonbTjsonb(this.Ptr, temp2.Ptr);
+        }
+
         public Temporal? ArrayElement(int idx, string null_handle)
         {
             using var _held = MEOSHold.Of(this);
@@ -198,6 +226,34 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this);
 
             return MEOSFactory.WrapJsonb(Meos.TjsonbEndValue(this.Ptr));
+        }
+
+        public int EverEqual(Jsonb jb)
+        {
+            using var _held = MEOSHold.Of(this, jb);
+
+            return Meos.EverEqTjsonbJsonb(this.Ptr, jb.Ptr);
+        }
+
+        public int EverEqual(TJsonb temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.EverEqTjsonbTjsonb(this.Ptr, temp2.Ptr);
+        }
+
+        public int EverNotEqual(Jsonb jb)
+        {
+            using var _held = MEOSHold.Of(this, jb);
+
+            return Meos.EverNeTjsonbJsonb(this.Ptr, jb.Ptr);
+        }
+
+        public int EverNotEqual(TJsonb temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.EverNeTjsonbTjsonb(this.Ptr, temp2.Ptr);
         }
 
         public Temporal? Exists(Text key)
@@ -509,6 +565,34 @@ namespace MEOS.NET.Types
         }
 
         public Temporal? TNotEqual(TJsonb temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return MEOSFactory.WrapTemporal(Meos.TneTemporalTemporal(this.Ptr, temp2.Ptr));
+        }
+
+        public Temporal? TemporalEqual(Jsonb jb)
+        {
+            using var _held = MEOSHold.Of(this, jb);
+
+            return MEOSFactory.WrapTemporal(Meos.TeqTjsonbJsonb(this.Ptr, jb.Ptr));
+        }
+
+        public Temporal? TemporalEqual(TJsonb temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return MEOSFactory.WrapTemporal(Meos.TeqTemporalTemporal(this.Ptr, temp2.Ptr));
+        }
+
+        public Temporal? TemporalNotEqual(Jsonb jb)
+        {
+            using var _held = MEOSHold.Of(this, jb);
+
+            return MEOSFactory.WrapTemporal(Meos.TneTjsonbJsonb(this.Ptr, jb.Ptr));
+        }
+
+        public Temporal? TemporalNotEqual(TJsonb temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 

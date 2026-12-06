@@ -25,6 +25,13 @@ namespace MEOS.NET.Types
             return Meos.AlwaysEqS2cellsetTs2cell(this.Ptr, temp.Ptr);
         }
 
+        public int AlwaysEqual(TS2Cell temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AlwaysEqS2cellsetTs2cell(this.Ptr, temp.Ptr);
+        }
+
         public Set? CompactCells()
         {
             using var _held = MEOSHold.Of(this);
@@ -72,6 +79,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this);
 
             return new S2Cell(Meos.S2cellsetEndValue(this.Ptr));
+        }
+
+        public int EverEqual(TS2Cell temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.EverEqS2cellsetTs2cell(this.Ptr, temp.Ptr);
         }
 
         public Set? Intersection(S2Cell cell)

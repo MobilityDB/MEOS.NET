@@ -70,6 +70,13 @@ namespace MEOS.NET.Types
             return Meos.AfterTnumberTnumber(this.Ptr, temp2.Ptr);
         }
 
+        public int AlwaysOverlaps(TBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.AlwaysOverlapsTnumberTbox(this.Ptr, bbox.Ptr);
+        }
+
         public Temporal? AngularDifference()
         {
             using var _held = MEOSHold.Of(this);
@@ -183,6 +190,13 @@ namespace MEOS.NET.Types
         }
 
         public int EOverlaps(TBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.EverOverlapsTnumberTbox(this.Ptr, bbox.Ptr);
+        }
+
+        public int EverOverlaps(TBox bbox)
         {
             using var _held = MEOSHold.Of(this, bbox);
 

@@ -116,6 +116,20 @@ namespace MEOS.NET.Types
             return Meos.AfterTpcboxTpointcloud(this.Ptr, temp.Ptr);
         }
 
+        public int AlwaysOverlaps(TPCPoint temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AlwaysOverlapsTpcboxTpcpoint(this.Ptr, temp.Ptr);
+        }
+
+        public int AlwaysOverlaps(TPCPatch temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AlwaysOverlapsTpcboxTpcpatch(this.Ptr, temp.Ptr);
+        }
+
         public byte[]? AsBinary(byte variant)
         {
             using var _held = MEOSHold.Of(this);
@@ -377,6 +391,20 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, box2);
 
             return Meos.TpcboxEq(this.Ptr, box2.Ptr);
+        }
+
+        public int EverOverlaps(TPCPoint temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.EverOverlapsTpcboxTpcpoint(this.Ptr, temp.Ptr);
+        }
+
+        public int EverOverlaps(TPCPatch temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.EverOverlapsTpcboxTpcpatch(this.Ptr, temp.Ptr);
         }
 
         public bool Front(TPCBox box2)

@@ -215,12 +215,31 @@ def ident(name: str) -> str:
     return f"@{name}" if name in RESERVED else name
 
 
+def with_readable_names(om: dict) -> dict:
+    """The object model with each member the catalog gives a `readableName`
+    (`everLessThan` on `eLessThan`, `temporalDwithin` on `tDwithin`) also stated
+    under that name, so the class carries the method of each name, built as
+    #method_for builds every member and overloaded with the members of its name.
+    The catalog states the names (parser/readable.py of MEOS-API); the binding
+    keeps no rule of its own, as #with_readable_names of GoMEOS's
+    tools/objectgen.py reads them."""
+    classes = {}
+    for cls, spec in (om.get("classes") or {}).items():
+        spec = dict(spec)
+        for kind in ("methods", "operators"):
+            members = spec.get(kind) or []
+            spec[kind] = members + [dict(e, ooName=e["readableName"])
+                                    for e in members if e.get("readableName")]
+        classes[cls] = spec
+    return dict(om, classes=classes)
+
+
 class Model:
     """The class hierarchy the catalog defines, indexed for emission."""
 
     def __init__(self, idl: dict):
         self.idl = idl
-        self.om = idl["objectModel"]
+        self.om = with_readable_names(idl["objectModel"])
         self.functions = {f["name"]: f for f in idl["functions"]}
         self.enum_values = {
             e["name"]: {v["name"]: v["value"] for v in e.get("values", [])}

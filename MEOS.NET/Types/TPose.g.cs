@@ -81,6 +81,48 @@ namespace MEOS.NET.Types
             return Meos.AfterTspatialTspatial(this.Ptr, temp2.Ptr);
         }
 
+        public int AlwaysEqual(Pose pose)
+        {
+            using var _held = MEOSHold.Of(this, pose);
+
+            return Meos.AlwaysEqTposePose(this.Ptr, pose.Ptr);
+        }
+
+        public int AlwaysEqual(TPose temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.AlwaysEqTposeTpose(this.Ptr, temp2.Ptr);
+        }
+
+        public int AlwaysNotEqual(Pose pose)
+        {
+            using var _held = MEOSHold.Of(this, pose);
+
+            return Meos.AlwaysNeTposePose(this.Ptr, pose.Ptr);
+        }
+
+        public int AlwaysNotEqual(TPose temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.AlwaysNeTposeTpose(this.Ptr, temp2.Ptr);
+        }
+
+        public int AlwaysOverlaps(STBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.AlwaysOverlapsTposeStbox(this.Ptr, bbox.Ptr);
+        }
+
+        public int AlwaysOverlaps(TPose temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.AlwaysOverlapsTposeTpose(this.Ptr, temp2.Ptr);
+        }
+
         public Temporal? AngularSpeed()
         {
             using var _held = MEOSHold.Of(this);
@@ -289,6 +331,90 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this);
 
             return MEOSFactory.WrapPose(Meos.TposeEndValue(this.Ptr));
+        }
+
+        public int EverDwithin(Geography gs, double dist, bool spheroid)
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return Meos.EdwithinTgeoGeo(this.Ptr, gs.Ptr, dist, spheroid);
+        }
+
+        public int EverDwithin(Geometry gs, double dist, bool spheroid)
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return Meos.EdwithinTgeoGeo(this.Ptr, gs.Ptr, dist, spheroid);
+        }
+
+        public int EverDwithin(TPose temp2, double dist, bool spheroid)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.EdwithinTgeoTgeo(this.Ptr, temp2.Ptr, dist, spheroid);
+        }
+
+        public int EverEqual(Pose pose)
+        {
+            using var _held = MEOSHold.Of(this, pose);
+
+            return Meos.EverEqTposePose(this.Ptr, pose.Ptr);
+        }
+
+        public int EverEqual(TPose temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.EverEqTposeTpose(this.Ptr, temp2.Ptr);
+        }
+
+        public int EverIntersects(Geography gs)
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return Meos.EintersectsTgeoGeo(this.Ptr, gs.Ptr);
+        }
+
+        public int EverIntersects(Geometry gs)
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return Meos.EintersectsTgeoGeo(this.Ptr, gs.Ptr);
+        }
+
+        public int EverIntersects(TPose temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.EintersectsTgeoTgeo(this.Ptr, temp2.Ptr);
+        }
+
+        public int EverNotEqual(Pose pose)
+        {
+            using var _held = MEOSHold.Of(this, pose);
+
+            return Meos.EverNeTposePose(this.Ptr, pose.Ptr);
+        }
+
+        public int EverNotEqual(TPose temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.EverNeTposeTpose(this.Ptr, temp2.Ptr);
+        }
+
+        public int EverOverlaps(STBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.EverOverlapsTposeStbox(this.Ptr, bbox.Ptr);
+        }
+
+        public int EverOverlaps(TPose temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.EverOverlapsTposeTpose(this.Ptr, temp2.Ptr);
         }
 
         public Temporal? Force2D()
@@ -663,6 +789,34 @@ namespace MEOS.NET.Types
         }
 
         public Temporal? TNotEqual(TPose temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return MEOSFactory.WrapTemporal(Meos.TneTemporalTemporal(this.Ptr, temp2.Ptr));
+        }
+
+        public Temporal? TemporalEqual(Pose pose)
+        {
+            using var _held = MEOSHold.Of(this, pose);
+
+            return MEOSFactory.WrapTemporal(Meos.TeqTposePose(this.Ptr, pose.Ptr));
+        }
+
+        public Temporal? TemporalEqual(TPose temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return MEOSFactory.WrapTemporal(Meos.TeqTemporalTemporal(this.Ptr, temp2.Ptr));
+        }
+
+        public Temporal? TemporalNotEqual(Pose pose)
+        {
+            using var _held = MEOSHold.Of(this, pose);
+
+            return MEOSFactory.WrapTemporal(Meos.TneTposePose(this.Ptr, pose.Ptr));
+        }
+
+        public Temporal? TemporalNotEqual(TPose temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 

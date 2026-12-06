@@ -32,6 +32,20 @@ namespace MEOS.NET.Types
             return Meos.AlwaysNeNpointTnpoint(this.Ptr, temp.Ptr);
         }
 
+        public int AlwaysEqual(TNPoint temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AlwaysEqNpointTnpoint(this.Ptr, temp.Ptr);
+        }
+
+        public int AlwaysNotEqual(TNPoint temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AlwaysNeNpointTnpoint(this.Ptr, temp.Ptr);
+        }
+
         public byte[]? AsBinary(byte variant)
         {
             using var _held = MEOSHold.Of(this);
@@ -167,6 +181,20 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, np2);
 
             return Meos.NpointEq(this.Ptr, np2.Ptr);
+        }
+
+        public int EverEqual(TNPoint temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.EverEqNpointTnpoint(this.Ptr, temp.Ptr);
+        }
+
+        public int EverNotEqual(TNPoint temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.EverNeNpointTnpoint(this.Ptr, temp.Ptr);
         }
 
         public bool Ge(NPoint np2)

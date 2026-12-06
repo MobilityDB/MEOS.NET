@@ -130,6 +130,97 @@ namespace MEOS.NET.Types
             return Meos.AfterTnumberTnumber(this.Ptr, temp2.Ptr);
         }
 
+        public int AlwaysEqual(int i)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.AlwaysEqTintInt(this.Ptr, i);
+        }
+
+        public int AlwaysEqual(TInt temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.AlwaysEqTemporalTemporal(this.Ptr, temp2.Ptr);
+        }
+
+        public int AlwaysGreaterEqual(int i)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.AlwaysGeTintInt(this.Ptr, i);
+        }
+
+        public int AlwaysGreaterEqual(TInt temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.AlwaysGeTemporalTemporal(this.Ptr, temp2.Ptr);
+        }
+
+        public int AlwaysGreaterThan(int i)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.AlwaysGtTintInt(this.Ptr, i);
+        }
+
+        public int AlwaysGreaterThan(TInt temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.AlwaysGtTemporalTemporal(this.Ptr, temp2.Ptr);
+        }
+
+        public int AlwaysLessEqual(int i)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.AlwaysLeTintInt(this.Ptr, i);
+        }
+
+        public int AlwaysLessEqual(TInt temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.AlwaysLeTemporalTemporal(this.Ptr, temp2.Ptr);
+        }
+
+        public int AlwaysLessThan(int i)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.AlwaysLtTintInt(this.Ptr, i);
+        }
+
+        public int AlwaysLessThan(TInt temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.AlwaysLtTemporalTemporal(this.Ptr, temp2.Ptr);
+        }
+
+        public int AlwaysNotEqual(int i)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.AlwaysNeTintInt(this.Ptr, i);
+        }
+
+        public int AlwaysNotEqual(TInt temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.AlwaysNeTemporalTemporal(this.Ptr, temp2.Ptr);
+        }
+
+        public int AlwaysOverlaps(TInt temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.AlwaysOverlapsTemporalTemporal(this.Ptr, temp2.Ptr);
+        }
+
         public Temporal? AtValue(int i)
         {
             using var _held = MEOSHold.Of(this);
@@ -268,6 +359,97 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this);
 
             return Meos.TintEndValue(this.Ptr);
+        }
+
+        public int EverEqual(int i)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.EverEqTintInt(this.Ptr, i);
+        }
+
+        public int EverEqual(TInt temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.EverEqTemporalTemporal(this.Ptr, temp2.Ptr);
+        }
+
+        public int EverGreaterEqual(int i)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.EverGeTintInt(this.Ptr, i);
+        }
+
+        public int EverGreaterEqual(TInt temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.EverGeTemporalTemporal(this.Ptr, temp2.Ptr);
+        }
+
+        public int EverGreaterThan(int i)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.EverGtTintInt(this.Ptr, i);
+        }
+
+        public int EverGreaterThan(TInt temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.EverGtTemporalTemporal(this.Ptr, temp2.Ptr);
+        }
+
+        public int EverLessEqual(int i)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.EverLeTintInt(this.Ptr, i);
+        }
+
+        public int EverLessEqual(TInt temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.EverLeTemporalTemporal(this.Ptr, temp2.Ptr);
+        }
+
+        public int EverLessThan(int i)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.EverLtTintInt(this.Ptr, i);
+        }
+
+        public int EverLessThan(TInt temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.EverLtTemporalTemporal(this.Ptr, temp2.Ptr);
+        }
+
+        public int EverNotEqual(int i)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.EverNeTintInt(this.Ptr, i);
+        }
+
+        public int EverNotEqual(TInt temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.EverNeTemporalTemporal(this.Ptr, temp2.Ptr);
+        }
+
+        public int EverOverlaps(TInt temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.EverOverlapsTemporalTemporal(this.Ptr, temp2.Ptr);
         }
 
         public bool Left(IntSpan s)
@@ -597,6 +779,90 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, tnumber2);
 
             return MEOSFactory.WrapTemporal(Meos.SubTnumberTnumber(this.Ptr, tnumber2.Ptr));
+        }
+
+        public Temporal? TemporalEqual(int i)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.TeqTintInt(this.Ptr, i));
+        }
+
+        public Temporal? TemporalEqual(TInt temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return MEOSFactory.WrapTemporal(Meos.TeqTemporalTemporal(this.Ptr, temp2.Ptr));
+        }
+
+        public Temporal? TemporalGreaterEqual(int i)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.TgeTintInt(this.Ptr, i));
+        }
+
+        public Temporal? TemporalGreaterEqual(TInt temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return MEOSFactory.WrapTemporal(Meos.TgeTemporalTemporal(this.Ptr, temp2.Ptr));
+        }
+
+        public Temporal? TemporalGreaterThan(int i)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.TgtTintInt(this.Ptr, i));
+        }
+
+        public Temporal? TemporalGreaterThan(TInt temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return MEOSFactory.WrapTemporal(Meos.TgtTemporalTemporal(this.Ptr, temp2.Ptr));
+        }
+
+        public Temporal? TemporalLessEqual(int i)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.TleTintInt(this.Ptr, i));
+        }
+
+        public Temporal? TemporalLessEqual(TInt temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return MEOSFactory.WrapTemporal(Meos.TleTemporalTemporal(this.Ptr, temp2.Ptr));
+        }
+
+        public Temporal? TemporalLessThan(int i)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.TltTintInt(this.Ptr, i));
+        }
+
+        public Temporal? TemporalLessThan(TInt temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return MEOSFactory.WrapTemporal(Meos.TltTemporalTemporal(this.Ptr, temp2.Ptr));
+        }
+
+        public Temporal? TemporalNotEqual(int i)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.TneTintInt(this.Ptr, i));
+        }
+
+        public Temporal? TemporalNotEqual(TInt temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return MEOSFactory.WrapTemporal(Meos.TneTemporalTemporal(this.Ptr, temp2.Ptr));
         }
 
         public TBox?[] TimeBoxes(Interval duration, DateTime torigin, bool border_inc)

@@ -32,6 +32,20 @@ namespace MEOS.NET.Types
             return Meos.AlwaysNePcpointTpcpoint(this.Ptr, temp.Ptr);
         }
 
+        public int AlwaysEqual(TPCPoint temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AlwaysEqPcpointTpcpoint(this.Ptr, temp.Ptr);
+        }
+
+        public int AlwaysNotEqual(TPCPoint temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AlwaysNePcpointTpcpoint(this.Ptr, temp.Ptr);
+        }
+
         public byte[]? AsBinary(byte variant)
         {
             using var _held = MEOSHold.Of(this);
@@ -116,6 +130,20 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, pt2);
 
             return Meos.PcpointEq(this.Ptr, pt2.Ptr);
+        }
+
+        public int EverEqual(TPCPoint temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.EverEqPcpointTpcpoint(this.Ptr, temp.Ptr);
+        }
+
+        public int EverNotEqual(TPCPoint temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.EverNePcpointTpcpoint(this.Ptr, temp.Ptr);
         }
 
         public bool Ge(PCPoint pt2)
@@ -283,6 +311,20 @@ namespace MEOS.NET.Types
         }
 
         public Temporal? TNotEqual(TPCPoint temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSFactory.WrapTemporal(Meos.TnePcpointTpcpoint(this.Ptr, temp.Ptr));
+        }
+
+        public Temporal? TemporalEqual(TPCPoint temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSFactory.WrapTemporal(Meos.TeqPcpointTpcpoint(this.Ptr, temp.Ptr));
+        }
+
+        public Temporal? TemporalNotEqual(TPCPoint temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 

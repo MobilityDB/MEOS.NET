@@ -32,6 +32,20 @@ namespace MEOS.NET.Types
             return Meos.AlwaysNePoseTpose(this.Ptr, temp.Ptr);
         }
 
+        public int AlwaysEqual(TPose temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AlwaysEqPoseTpose(this.Ptr, temp.Ptr);
+        }
+
+        public int AlwaysNotEqual(TPose temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AlwaysNePoseTpose(this.Ptr, temp.Ptr);
+        }
+
         public double AngularDistance(Pose pose2)
         {
             using var _held = MEOSHold.Of(this, pose2);
@@ -232,6 +246,20 @@ namespace MEOS.NET.Types
             return Meos.PoseEq(this.Ptr, pose2.Ptr);
         }
 
+        public int EverEqual(TPose temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.EverEqPoseTpose(this.Ptr, temp.Ptr);
+        }
+
+        public int EverNotEqual(TPose temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.EverNePoseTpose(this.Ptr, temp.Ptr);
+        }
+
         public bool Ge(Pose pose2)
         {
             using var _held = MEOSHold.Of(this, pose2);
@@ -366,6 +394,20 @@ namespace MEOS.NET.Types
         }
 
         public Temporal? TNotEqual(TPose temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSFactory.WrapTemporal(Meos.TnePoseTpose(this.Ptr, temp.Ptr));
+        }
+
+        public Temporal? TemporalEqual(TPose temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSFactory.WrapTemporal(Meos.TeqPoseTpose(this.Ptr, temp.Ptr));
+        }
+
+        public Temporal? TemporalNotEqual(TPose temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 

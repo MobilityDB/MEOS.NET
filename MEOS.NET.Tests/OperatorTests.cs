@@ -25,6 +25,19 @@ namespace MEOS.NET.Tests
         }
 
         [TestMethod]
+        public void TheReadableNameOfAComparisonAnswersAsItsShortName()
+        {
+            // ever_eq_tfloat_float under EEqual and EverEqual, always_lt_tfloat_float
+            // under ALessThan and AlwaysLessThan, as #EverEqualToAScalarIsTheOverloadTakingThatScalar
+            // reads EEqual.
+            Assert.AreEqual(Rising().EEqual(2.0), Rising().EverEqual(2.0));
+            Assert.AreEqual(1, Rising().EverEqual(2.0));
+            Assert.AreEqual(Rising().ALessThan(5.0), Rising().AlwaysLessThan(5.0));
+            Assert.AreEqual(1, Rising().AlwaysLessThan(5.0));
+            Assert.AreEqual(0, Rising().AlwaysLessThan(2.0));
+        }
+
+        [TestMethod]
         public void AddingATemporalNumberIsTheOverloadTakingTheClass()
         {
             // add_tnumber_tnumber, its other operand typed as the TNumber its SQL

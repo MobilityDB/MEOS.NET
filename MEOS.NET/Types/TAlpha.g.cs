@@ -35,6 +35,13 @@ namespace MEOS.NET.Types
             return Meos.AfterTemporalTemporal(this.Ptr, temp2.Ptr);
         }
 
+        public int AlwaysOverlaps(TsTzSpan s)
+        {
+            using var _held = MEOSHold.Of(this, s);
+
+            return Meos.AlwaysOverlapsTemporalTstzspan(this.Ptr, s.Ptr);
+        }
+
         public bool Before(TAlpha temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
@@ -57,6 +64,13 @@ namespace MEOS.NET.Types
         }
 
         public int EOverlaps(TsTzSpan s)
+        {
+            using var _held = MEOSHold.Of(this, s);
+
+            return Meos.EverOverlapsTemporalTstzspan(this.Ptr, s.Ptr);
+        }
+
+        public int EverOverlaps(TsTzSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
 
