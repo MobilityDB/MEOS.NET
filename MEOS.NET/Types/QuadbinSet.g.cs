@@ -25,6 +25,13 @@ namespace MEOS.NET.Types
             return Meos.AlwaysEqQuadbinsetTquadbin(this.Ptr, tqb.Ptr);
         }
 
+        public int AlwaysEqual(TQuadbin tqb)
+        {
+            using var _held = MEOSHold.Of(this, tqb);
+
+            return Meos.AlwaysEqQuadbinsetTquadbin(this.Ptr, tqb.Ptr);
+        }
+
         public Set? CompactCells()
         {
             using var _held = MEOSHold.Of(this);
@@ -72,6 +79,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this);
 
             return new Quadbin(Meos.QuadbinsetEndValue(this.Ptr));
+        }
+
+        public int EverEqual(TQuadbin tqb)
+        {
+            using var _held = MEOSHold.Of(this, tqb);
+
+            return Meos.EverEqQuadbinsetTquadbin(this.Ptr, tqb.Ptr);
         }
 
         public Set? GridDisk(int k)

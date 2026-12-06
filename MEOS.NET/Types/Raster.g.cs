@@ -706,6 +706,120 @@ namespace MEOS.NET.Types
             }
         }
 
+        public static int AlwaysTileValue(Temporal traj, RaQuet rq, Span vspan)
+        {
+            using var _held = MEOSHold.Of(traj, rq, vspan);
+
+            return Meos.ArasterTileValue(traj.Ptr, rq.Ptr, vspan.Ptr);
+        }
+
+        public static int AlwaysTileValueArray(Temporal traj, RaQuet[] rqarr, Span vspan)
+        {
+            using var _held = MEOSHold.Of([traj, .. rqarr, vspan]);
+
+            IntPtr[] _rqarrValues = new IntPtr[rqarr.Length];
+            for (int i = 0; i < rqarr.Length; i++)
+            {
+                _rqarrValues[i] = rqarr[i].Ptr;
+            }
+
+            GCHandle _rqarr = GCHandle.Alloc(_rqarrValues, GCHandleType.Pinned);
+            try
+            {
+                return Meos.ArasterTileValueArray(traj.Ptr, _rqarr.AddrOfPinnedObject(), rqarr.Length, vspan.Ptr);
+            }
+            finally
+            {
+                _rqarr.Free();
+            }
+        }
+
+        public static int AlwaysTileValueSeries(Temporal traj, RaQuet[] rqarr, Span[] spans, Span vspan)
+        {
+            using var _held = MEOSHold.Of([traj, .. rqarr, .. spans, vspan]);
+
+            if (rqarr.Length != spans.Length)
+            {
+                throw new ArgumentException(
+                    "rqarr and spans are read in step, so they hold the same number of elements.");
+            }
+
+            IntPtr _spans = Marshal.AllocHGlobal(24 * Math.Max(spans.Length, 1));
+            byte[] _spansValue = new byte[24];
+            for (int i = 0; i < spans.Length; i++)
+            {
+                Marshal.Copy(spans[i].Ptr, _spansValue, 0, 24);
+                Marshal.Copy(_spansValue, 0, IntPtr.Add(_spans, i * 24), 24);
+            }
+
+            IntPtr[] _rqarrValues = new IntPtr[rqarr.Length];
+            for (int i = 0; i < rqarr.Length; i++)
+            {
+                _rqarrValues[i] = rqarr[i].Ptr;
+            }
+
+            GCHandle _rqarr = GCHandle.Alloc(_rqarrValues, GCHandleType.Pinned);
+            try
+            {
+                return Meos.ArasterTileValueSeries(traj.Ptr, _rqarr.AddrOfPinnedObject(), _spans, rqarr.Length, vspan.Ptr);
+            }
+            finally
+            {
+                Marshal.FreeHGlobal(_spans);
+                _rqarr.Free();
+            }
+        }
+
+        public static int AlwaysValue(Temporal traj, Raster rast, int band, Span vspan)
+        {
+            using var _held = MEOSHold.Of(traj, rast, vspan);
+
+            return Meos.ArasterValue(traj.Ptr, rast.Ptr, band, vspan.Ptr);
+        }
+
+        public static int AlwaysValueGdal(Temporal traj, string path, int band, Span vspan)
+        {
+            using var _held = MEOSHold.Of(traj, vspan);
+
+            return Meos.ArasterValueGdal(traj.Ptr, path, band, vspan.Ptr);
+        }
+
+        public static int AlwaysValueSeries(Temporal traj, Raster[] rasts, Span[] spans, int band, Span vspan)
+        {
+            using var _held = MEOSHold.Of([traj, .. rasts, .. spans, vspan]);
+
+            if (rasts.Length != spans.Length)
+            {
+                throw new ArgumentException(
+                    "rasts and spans are read in step, so they hold the same number of elements.");
+            }
+
+            IntPtr _spans = Marshal.AllocHGlobal(24 * Math.Max(spans.Length, 1));
+            byte[] _spansValue = new byte[24];
+            for (int i = 0; i < spans.Length; i++)
+            {
+                Marshal.Copy(spans[i].Ptr, _spansValue, 0, 24);
+                Marshal.Copy(_spansValue, 0, IntPtr.Add(_spans, i * 24), 24);
+            }
+
+            IntPtr[] _rastsValues = new IntPtr[rasts.Length];
+            for (int i = 0; i < rasts.Length; i++)
+            {
+                _rastsValues[i] = rasts[i].Ptr;
+            }
+
+            GCHandle _rasts = GCHandle.Alloc(_rastsValues, GCHandleType.Pinned);
+            try
+            {
+                return Meos.ArasterValueSeries(traj.Ptr, _rasts.AddrOfPinnedObject(), _spans, rasts.Length, band, vspan.Ptr);
+            }
+            finally
+            {
+                Marshal.FreeHGlobal(_spans);
+                _rasts.Free();
+            }
+        }
+
         public static Temporal? AtValue(Temporal traj, Raster rast, int band, Span vspan)
         {
             using var _held = MEOSHold.Of(traj, rast, vspan);
@@ -842,6 +956,120 @@ namespace MEOS.NET.Types
         }
 
         public static int EValueSeries(Temporal traj, Raster[] rasts, Span[] spans, int band, Span vspan)
+        {
+            using var _held = MEOSHold.Of([traj, .. rasts, .. spans, vspan]);
+
+            if (rasts.Length != spans.Length)
+            {
+                throw new ArgumentException(
+                    "rasts and spans are read in step, so they hold the same number of elements.");
+            }
+
+            IntPtr _spans = Marshal.AllocHGlobal(24 * Math.Max(spans.Length, 1));
+            byte[] _spansValue = new byte[24];
+            for (int i = 0; i < spans.Length; i++)
+            {
+                Marshal.Copy(spans[i].Ptr, _spansValue, 0, 24);
+                Marshal.Copy(_spansValue, 0, IntPtr.Add(_spans, i * 24), 24);
+            }
+
+            IntPtr[] _rastsValues = new IntPtr[rasts.Length];
+            for (int i = 0; i < rasts.Length; i++)
+            {
+                _rastsValues[i] = rasts[i].Ptr;
+            }
+
+            GCHandle _rasts = GCHandle.Alloc(_rastsValues, GCHandleType.Pinned);
+            try
+            {
+                return Meos.ErasterValueSeries(traj.Ptr, _rasts.AddrOfPinnedObject(), _spans, rasts.Length, band, vspan.Ptr);
+            }
+            finally
+            {
+                Marshal.FreeHGlobal(_spans);
+                _rasts.Free();
+            }
+        }
+
+        public static int EverTileValue(Temporal traj, RaQuet rq, Span vspan)
+        {
+            using var _held = MEOSHold.Of(traj, rq, vspan);
+
+            return Meos.ErasterTileValue(traj.Ptr, rq.Ptr, vspan.Ptr);
+        }
+
+        public static int EverTileValueArray(Temporal traj, RaQuet[] rqarr, Span vspan)
+        {
+            using var _held = MEOSHold.Of([traj, .. rqarr, vspan]);
+
+            IntPtr[] _rqarrValues = new IntPtr[rqarr.Length];
+            for (int i = 0; i < rqarr.Length; i++)
+            {
+                _rqarrValues[i] = rqarr[i].Ptr;
+            }
+
+            GCHandle _rqarr = GCHandle.Alloc(_rqarrValues, GCHandleType.Pinned);
+            try
+            {
+                return Meos.ErasterTileValueArray(traj.Ptr, _rqarr.AddrOfPinnedObject(), rqarr.Length, vspan.Ptr);
+            }
+            finally
+            {
+                _rqarr.Free();
+            }
+        }
+
+        public static int EverTileValueSeries(Temporal traj, RaQuet[] rqarr, Span[] spans, Span vspan)
+        {
+            using var _held = MEOSHold.Of([traj, .. rqarr, .. spans, vspan]);
+
+            if (rqarr.Length != spans.Length)
+            {
+                throw new ArgumentException(
+                    "rqarr and spans are read in step, so they hold the same number of elements.");
+            }
+
+            IntPtr _spans = Marshal.AllocHGlobal(24 * Math.Max(spans.Length, 1));
+            byte[] _spansValue = new byte[24];
+            for (int i = 0; i < spans.Length; i++)
+            {
+                Marshal.Copy(spans[i].Ptr, _spansValue, 0, 24);
+                Marshal.Copy(_spansValue, 0, IntPtr.Add(_spans, i * 24), 24);
+            }
+
+            IntPtr[] _rqarrValues = new IntPtr[rqarr.Length];
+            for (int i = 0; i < rqarr.Length; i++)
+            {
+                _rqarrValues[i] = rqarr[i].Ptr;
+            }
+
+            GCHandle _rqarr = GCHandle.Alloc(_rqarrValues, GCHandleType.Pinned);
+            try
+            {
+                return Meos.ErasterTileValueSeries(traj.Ptr, _rqarr.AddrOfPinnedObject(), _spans, rqarr.Length, vspan.Ptr);
+            }
+            finally
+            {
+                Marshal.FreeHGlobal(_spans);
+                _rqarr.Free();
+            }
+        }
+
+        public static int EverValue(Temporal traj, Raster rast, int band, Span vspan)
+        {
+            using var _held = MEOSHold.Of(traj, rast, vspan);
+
+            return Meos.ErasterValue(traj.Ptr, rast.Ptr, band, vspan.Ptr);
+        }
+
+        public static int EverValueGdal(Temporal traj, string path, int band, Span vspan)
+        {
+            using var _held = MEOSHold.Of(traj, vspan);
+
+            return Meos.ErasterValueGdal(traj.Ptr, path, band, vspan.Ptr);
+        }
+
+        public static int EverValueSeries(Temporal traj, Raster[] rasts, Span[] spans, int band, Span vspan)
         {
             using var _held = MEOSHold.Of([traj, .. rasts, .. spans, vspan]);
 

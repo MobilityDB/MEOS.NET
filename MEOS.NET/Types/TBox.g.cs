@@ -158,6 +158,34 @@ namespace MEOS.NET.Types
             return Meos.AfterTboxTnumber(this.Ptr, temp.Ptr);
         }
 
+        public int AlwaysOverlaps(TNumber temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AlwaysOverlapsTboxTnumber(this.Ptr, temp.Ptr);
+        }
+
+        public int AlwaysOverlaps(TBigInt temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AlwaysOverlapsTboxTnumber(this.Ptr, temp.Ptr);
+        }
+
+        public int AlwaysOverlaps(TFloat temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AlwaysOverlapsTboxTnumber(this.Ptr, temp.Ptr);
+        }
+
+        public int AlwaysOverlaps(TInt temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AlwaysOverlapsTboxTnumber(this.Ptr, temp.Ptr);
+        }
+
         public byte[]? AsBinary(byte variant)
         {
             using var _held = MEOSHold.Of(this);
@@ -431,6 +459,34 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, box2);
 
             return Meos.TboxEq(this.Ptr, box2.Ptr);
+        }
+
+        public int EverOverlaps(TNumber temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.EverOverlapsTboxTnumber(this.Ptr, temp.Ptr);
+        }
+
+        public int EverOverlaps(TBigInt temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.EverOverlapsTboxTnumber(this.Ptr, temp.Ptr);
+        }
+
+        public int EverOverlaps(TFloat temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.EverOverlapsTboxTnumber(this.Ptr, temp.Ptr);
+        }
+
+        public int EverOverlaps(TInt temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.EverOverlapsTboxTnumber(this.Ptr, temp.Ptr);
         }
 
         public TBox? ExpandBigint(long i)

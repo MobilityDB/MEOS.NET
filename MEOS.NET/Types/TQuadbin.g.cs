@@ -81,6 +81,48 @@ namespace MEOS.NET.Types
             return Meos.AfterTspatialTspatial(this.Ptr, temp2.Ptr);
         }
 
+        public int AlwaysEqual(QuadbinSet cells)
+        {
+            using var _held = MEOSHold.Of(this, cells);
+
+            return Meos.AlwaysEqTquadbinQuadbinset(this.Ptr, cells.Ptr);
+        }
+
+        public int AlwaysEqual(Quadbin cell)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.AlwaysEqTquadbinQuadbin(this.Ptr, cell.value);
+        }
+
+        public int AlwaysEqual(TQuadbin temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.AlwaysEqTquadbinTquadbin(this.Ptr, temp2.Ptr);
+        }
+
+        public int AlwaysNotEqual(Quadbin cell)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.AlwaysNeTquadbinQuadbin(this.Ptr, cell.value);
+        }
+
+        public int AlwaysNotEqual(TQuadbin temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.AlwaysNeTquadbinTquadbin(this.Ptr, temp2.Ptr);
+        }
+
+        public int AlwaysOverlaps(STBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.AlwaysOverlapsTcellindexStbox(this.Ptr, bbox.Ptr);
+        }
+
         public Temporal? AtValue(Quadbin cell)
         {
             using var _held = MEOSHold.Of(this);
@@ -200,6 +242,76 @@ namespace MEOS.NET.Types
             return new Quadbin(Meos.TquadbinEndValue(this.Ptr));
         }
 
+        public int EverDwithin(Geometry gs, double dist, bool spheroid)
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return Meos.EdwithinTgeoGeo(this.Ptr, gs.Ptr, dist, spheroid);
+        }
+
+        public int EverDwithin(TQuadbin temp2, double dist, bool spheroid)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.EdwithinTgeoTgeo(this.Ptr, temp2.Ptr, dist, spheroid);
+        }
+
+        public int EverEqual(QuadbinSet cells)
+        {
+            using var _held = MEOSHold.Of(this, cells);
+
+            return Meos.EverEqTquadbinQuadbinset(this.Ptr, cells.Ptr);
+        }
+
+        public int EverEqual(Quadbin cell)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.EverEqTquadbinQuadbin(this.Ptr, cell.value);
+        }
+
+        public int EverEqual(TQuadbin temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.EverEqTquadbinTquadbin(this.Ptr, temp2.Ptr);
+        }
+
+        public int EverIntersects(Geometry gs)
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return Meos.EintersectsTgeoGeo(this.Ptr, gs.Ptr);
+        }
+
+        public int EverIntersects(TQuadbin temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.EintersectsTgeoTgeo(this.Ptr, temp2.Ptr);
+        }
+
+        public int EverNotEqual(Quadbin cell)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.EverNeTquadbinQuadbin(this.Ptr, cell.value);
+        }
+
+        public int EverNotEqual(TQuadbin temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.EverNeTquadbinTquadbin(this.Ptr, temp2.Ptr);
+        }
+
+        public int EverOverlaps(STBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.EverOverlapsTcellindexStbox(this.Ptr, bbox.Ptr);
+        }
+
         public Temporal? GridDistance(Temporal dest)
         {
             using var _held = MEOSHold.Of(this, dest);
@@ -313,6 +425,34 @@ namespace MEOS.NET.Types
         }
 
         public Temporal? TNotEqual(TQuadbin temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return MEOSFactory.WrapTemporal(Meos.TneTquadbinTquadbin(this.Ptr, temp2.Ptr));
+        }
+
+        public Temporal? TemporalEqual(Quadbin cell)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.TeqTquadbinQuadbin(this.Ptr, cell.value));
+        }
+
+        public Temporal? TemporalEqual(TQuadbin temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return MEOSFactory.WrapTemporal(Meos.TeqTquadbinTquadbin(this.Ptr, temp2.Ptr));
+        }
+
+        public Temporal? TemporalNotEqual(Quadbin cell)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.TneTquadbinQuadbin(this.Ptr, cell.value));
+        }
+
+        public Temporal? TemporalNotEqual(TQuadbin temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 

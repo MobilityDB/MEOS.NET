@@ -53,6 +53,41 @@ namespace MEOS.NET.Types
             return Meos.AlwaysOverlapsTpcpatchTpcbox(this.Ptr, bbox.Ptr);
         }
 
+        public int AlwaysEqual(PCPatch pa)
+        {
+            using var _held = MEOSHold.Of(this, pa);
+
+            return Meos.AlwaysEqTpcpatchPcpatch(this.Ptr, pa.Ptr);
+        }
+
+        public int AlwaysEqual(TPCPatch temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.AlwaysEqTpcpatchTpcpatch(this.Ptr, temp2.Ptr);
+        }
+
+        public int AlwaysNotEqual(PCPatch pa)
+        {
+            using var _held = MEOSHold.Of(this, pa);
+
+            return Meos.AlwaysNeTpcpatchPcpatch(this.Ptr, pa.Ptr);
+        }
+
+        public int AlwaysNotEqual(TPCPatch temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.AlwaysNeTpcpatchTpcpatch(this.Ptr, temp2.Ptr);
+        }
+
+        public int AlwaysOverlaps(TPCBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.AlwaysOverlapsTpcpatchTpcbox(this.Ptr, bbox.Ptr);
+        }
+
         public Temporal? AtTpcbox(TPCBox bbox, bool border_inc)
         {
             using var _held = MEOSHold.Of(this, bbox);
@@ -121,6 +156,41 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this);
 
             return MEOSFactory.WrapPCPatch(Meos.TpcpatchEndValue(this.Ptr));
+        }
+
+        public int EverEqual(PCPatch pa)
+        {
+            using var _held = MEOSHold.Of(this, pa);
+
+            return Meos.EverEqTpcpatchPcpatch(this.Ptr, pa.Ptr);
+        }
+
+        public int EverEqual(TPCPatch temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.EverEqTpcpatchTpcpatch(this.Ptr, temp2.Ptr);
+        }
+
+        public int EverNotEqual(PCPatch pa)
+        {
+            using var _held = MEOSHold.Of(this, pa);
+
+            return Meos.EverNeTpcpatchPcpatch(this.Ptr, pa.Ptr);
+        }
+
+        public int EverNotEqual(TPCPatch temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.EverNeTpcpatchTpcpatch(this.Ptr, temp2.Ptr);
+        }
+
+        public int EverOverlaps(TPCBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.EverOverlapsTpcpatchTpcbox(this.Ptr, bbox.Ptr);
         }
 
         public Temporal? MinusTpcbox(TPCBox bbox, bool border_inc)
@@ -210,6 +280,34 @@ namespace MEOS.NET.Types
         }
 
         public Temporal? TNotEqual(TPCPatch temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return MEOSFactory.WrapTemporal(Meos.TneTemporalTemporal(this.Ptr, temp2.Ptr));
+        }
+
+        public Temporal? TemporalEqual(PCPatch pa)
+        {
+            using var _held = MEOSHold.Of(this, pa);
+
+            return MEOSFactory.WrapTemporal(Meos.TeqTpcpatchPcpatch(this.Ptr, pa.Ptr));
+        }
+
+        public Temporal? TemporalEqual(TPCPatch temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return MEOSFactory.WrapTemporal(Meos.TeqTemporalTemporal(this.Ptr, temp2.Ptr));
+        }
+
+        public Temporal? TemporalNotEqual(PCPatch pa)
+        {
+            using var _held = MEOSHold.Of(this, pa);
+
+            return MEOSFactory.WrapTemporal(Meos.TneTpcpatchPcpatch(this.Ptr, pa.Ptr));
+        }
+
+        public Temporal? TemporalNotEqual(TPCPatch temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 

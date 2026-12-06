@@ -25,6 +25,13 @@ namespace MEOS.NET.Types
             return Meos.AlwaysEqH3indexsetTh3index(this.Ptr, th3idx.Ptr);
         }
 
+        public int AlwaysEqual(TH3Index th3idx)
+        {
+            using var _held = MEOSHold.Of(this, th3idx);
+
+            return Meos.AlwaysEqH3indexsetTh3index(this.Ptr, th3idx.Ptr);
+        }
+
         public bool Contained(H3IndexSet s2)
         {
             using var _held = MEOSHold.Of(this, s2);
@@ -65,6 +72,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this);
 
             return new H3Index(Meos.H3indexsetEndValue(this.Ptr));
+        }
+
+        public int EverEqual(TH3Index th3idx)
+        {
+            using var _held = MEOSHold.Of(this, th3idx);
+
+            return Meos.EverEqH3indexsetTh3index(this.Ptr, th3idx.Ptr);
         }
 
         public Set? GridDisk(int k)
