@@ -25,11 +25,25 @@ namespace MEOS.NET.Types
             return Meos.AfterSetTimestamptz(this.Ptr, MEOSConvert.ToTimestampTz(t));
         }
 
+        public bool After(TsTzSet s2)
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.RightSetSet(this.Ptr, s2.Ptr);
+        }
+
         public bool Before(DateTime t)
         {
             using var _held = MEOSHold.Of(this);
 
             return Meos.BeforeSetTimestamptz(this.Ptr, MEOSConvert.ToTimestampTz(t));
+        }
+
+        public bool Before(TsTzSet s2)
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.LeftSetSet(this.Ptr, s2.Ptr);
         }
 
         public bool Contained(TsTzSet s2)
@@ -116,11 +130,25 @@ namespace MEOS.NET.Types
             return Meos.OverafterSetTimestamptz(this.Ptr, MEOSConvert.ToTimestampTz(t));
         }
 
+        public bool Overafter(TsTzSet s2)
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.OverrightSetSet(this.Ptr, s2.Ptr);
+        }
+
         public bool Overbefore(DateTime t)
         {
             using var _held = MEOSHold.Of(this);
 
             return Meos.OverbeforeSetTimestamptz(this.Ptr, MEOSConvert.ToTimestampTz(t));
+        }
+
+        public bool Overbefore(TsTzSet s2)
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.OverleftSetSet(this.Ptr, s2.Ptr);
         }
 
         public bool Overlaps(TsTzSet s2)

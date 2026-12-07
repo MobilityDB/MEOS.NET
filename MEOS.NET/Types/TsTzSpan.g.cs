@@ -231,6 +231,20 @@ namespace MEOS.NET.Types
             return Meos.AfterTstzspanTemporal(this.Ptr, temp.Ptr);
         }
 
+        public bool After(TsTzSpan s2)
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.RightSpanSpan(this.Ptr, s2.Ptr);
+        }
+
+        public bool After(TsTzSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.RightSpanSpanset(this.Ptr, ss.Ptr);
+        }
+
         public bool After(TBigInt temp)
         {
             using var _held = MEOSHold.Of(this, temp);
@@ -411,6 +425,20 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.BeforeTstzspanTemporal(this.Ptr, temp.Ptr);
+        }
+
+        public bool Before(TsTzSpan s2)
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.LeftSpanSpan(this.Ptr, s2.Ptr);
+        }
+
+        public bool Before(TsTzSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.LeftSpanSpanset(this.Ptr, ss.Ptr);
         }
 
         public bool Before(TBigInt temp)
@@ -1075,6 +1103,20 @@ namespace MEOS.NET.Types
             return Meos.OverafterTstzspanTemporal(this.Ptr, temp.Ptr);
         }
 
+        public bool Overafter(TsTzSpan s2)
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.OverrightSpanSpan(this.Ptr, s2.Ptr);
+        }
+
+        public bool Overafter(TsTzSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.OverrightSpanSpanset(this.Ptr, ss.Ptr);
+        }
+
         public bool Overafter(TBigInt temp)
         {
             using var _held = MEOSHold.Of(this, temp);
@@ -1234,6 +1276,20 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.OverbeforeTstzspanTemporal(this.Ptr, temp.Ptr);
+        }
+
+        public bool Overbefore(TsTzSpan s2)
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.OverleftSpanSpan(this.Ptr, s2.Ptr);
+        }
+
+        public bool Overbefore(TsTzSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.OverleftSpanSpanset(this.Ptr, ss.Ptr);
         }
 
         public bool Overbefore(TBigInt temp)

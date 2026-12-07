@@ -42,11 +42,39 @@ namespace MEOS.NET.Types
             return Meos.AfterSpansetTimestamptz(this.Ptr, MEOSConvert.ToTimestampTz(t));
         }
 
+        public bool After(TsTzSpan s)
+        {
+            using var _held = MEOSHold.Of(this, s);
+
+            return Meos.RightSpansetSpan(this.Ptr, s.Ptr);
+        }
+
+        public bool After(TsTzSpanSet ss2)
+        {
+            using var _held = MEOSHold.Of(this, ss2);
+
+            return Meos.RightSpansetSpanset(this.Ptr, ss2.Ptr);
+        }
+
         public bool Before(DateTime t)
         {
             using var _held = MEOSHold.Of(this);
 
             return Meos.BeforeSpansetTimestamptz(this.Ptr, MEOSConvert.ToTimestampTz(t));
+        }
+
+        public bool Before(TsTzSpan s)
+        {
+            using var _held = MEOSHold.Of(this, s);
+
+            return Meos.LeftSpansetSpan(this.Ptr, s.Ptr);
+        }
+
+        public bool Before(TsTzSpanSet ss2)
+        {
+            using var _held = MEOSHold.Of(this, ss2);
+
+            return Meos.LeftSpansetSpanset(this.Ptr, ss2.Ptr);
         }
 
         public Span?[] Bins(Interval duration, DateTime torigin, bool border_inc)
@@ -212,11 +240,39 @@ namespace MEOS.NET.Types
             return Meos.OverafterSpansetTimestamptz(this.Ptr, MEOSConvert.ToTimestampTz(t));
         }
 
+        public bool Overafter(TsTzSpan s)
+        {
+            using var _held = MEOSHold.Of(this, s);
+
+            return Meos.OverrightSpansetSpan(this.Ptr, s.Ptr);
+        }
+
+        public bool Overafter(TsTzSpanSet ss2)
+        {
+            using var _held = MEOSHold.Of(this, ss2);
+
+            return Meos.OverrightSpansetSpanset(this.Ptr, ss2.Ptr);
+        }
+
         public bool Overbefore(DateTime t)
         {
             using var _held = MEOSHold.Of(this);
 
             return Meos.OverbeforeSpansetTimestamptz(this.Ptr, MEOSConvert.ToTimestampTz(t));
+        }
+
+        public bool Overbefore(TsTzSpan s)
+        {
+            using var _held = MEOSHold.Of(this, s);
+
+            return Meos.OverleftSpansetSpan(this.Ptr, s.Ptr);
+        }
+
+        public bool Overbefore(TsTzSpanSet ss2)
+        {
+            using var _held = MEOSHold.Of(this, ss2);
+
+            return Meos.OverleftSpansetSpanset(this.Ptr, ss2.Ptr);
         }
 
         public bool Overlaps(TsTzSpan s)

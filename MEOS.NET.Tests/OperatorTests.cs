@@ -93,6 +93,21 @@ namespace MEOS.NET.Tests
         }
 
         [TestMethod]
+        public void ATimeSpanIsBeforeAnotherAsSpanBeforeAnswers()
+        {
+            // left_span_span, the SQL spanBefore over two tstzspans: its
+            // (TsTzSpan, TsTzSpan) pair is named before, and the pair is also a
+            // member under the entry's own name, Left.
+            TsTzSpan early = (TsTzSpan)TsTzSpan.FromText("[2024-12-06, 2024-12-07]")!;
+            TsTzSpan late = (TsTzSpan)TsTzSpan.FromText("[2025-01-01, 2025-01-02]")!;
+
+            Assert.IsTrue(early.Before(late));
+            Assert.IsFalse(late.Before(early));
+            Assert.IsTrue(late.After(early));
+            Assert.AreEqual(early.Left(late), early.Before(late));
+        }
+
+        [TestMethod]
         public void ContainsOnATemporalNumberTakesANumberSpanAndATimeSpan()
         {
             // On the common class: contains_tnumber_numspan takes the number
