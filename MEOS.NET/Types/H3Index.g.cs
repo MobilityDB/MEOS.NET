@@ -71,8 +71,8 @@ namespace MEOS.NET.Types
         public Set? CellToCover(int resolution)
             => MEOSFactory.WrapSet(Meos.H3indexCellToCover(this.value, resolution));
 
-        public H3Index CellToParent(uint parent_resolution)
-            => new H3Index(Meos.H3indexCellToParent(this.value, parent_resolution));
+        public H3Index CellToParent(uint resolution)
+            => new H3Index(Meos.H3indexCellToParent(this.value, resolution));
 
         public Geo? CellToPoint()
             => MEOSFactory.WrapGeo(Meos.H3indexCellToPoint(this.value));

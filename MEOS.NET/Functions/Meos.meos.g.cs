@@ -3472,10 +3472,10 @@ namespace MEOS.NET.Functions
             }
         }
 
-        public static string TemporalAsMfjson(IntPtr temp, int option, int flags, int precision, string srs)
+        public static string TemporalAsMfjson(IntPtr temp, int option, int flags, int maxdd, string srs)
         {
             nuint _size = 0;
-            IntPtr _p = SafeExecution<IntPtr>(() => Native.TemporalAsMfjson(temp, option, flags, precision, srs, out _size));
+            IntPtr _p = SafeExecution<IntPtr>(() => Native.TemporalAsMfjson(temp, option, flags, maxdd, srs, out _size));
             if (_p == IntPtr.Zero)
             {
                 return null!;

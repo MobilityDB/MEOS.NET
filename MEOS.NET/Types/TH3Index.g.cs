@@ -151,11 +151,11 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.Th3indexCellToCenterChildNext(this.Ptr));
         }
 
-        public Temporal? CellToChildPos(int parent_res)
+        public Temporal? CellToChildPos(int resolution)
         {
             using var _held = MEOSHold.Of(this);
 
-            return MEOSFactory.WrapTemporal(Meos.Th3indexCellToChildPos(this.Ptr, parent_res));
+            return MEOSFactory.WrapTemporal(Meos.Th3indexCellToChildPos(this.Ptr, resolution));
         }
 
         public Temporal? CellToLocalIj(Temporal cell)
@@ -186,11 +186,11 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.Th3indexCellsToDirectedEdge(this.Ptr, dest.Ptr));
         }
 
-        public Temporal? ChildPosToCell(Temporal parent, int child_res)
+        public Temporal? ChildPosToCell(Temporal parent, int resolution)
         {
             using var _held = MEOSHold.Of(this, parent);
 
-            return MEOSFactory.WrapTemporal(Meos.Th3indexChildPosToCell(this.Ptr, parent.Ptr, child_res));
+            return MEOSFactory.WrapTemporal(Meos.Th3indexChildPosToCell(this.Ptr, parent.Ptr, resolution));
         }
 
         public bool Contained(TH3Index temp2)

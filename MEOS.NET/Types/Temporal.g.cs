@@ -197,11 +197,11 @@ namespace MEOS.NET.Types
             return Meos.TemporalAsHexwkb(this.Ptr, variant);
         }
 
-        public string AsMFJSON(int option, int flags, int precision, string srs)
+        public string AsMFJSON(int option, int flags, int maxdd, string srs)
         {
             using var _held = MEOSHold.Of(this);
 
-            return Meos.TemporalAsMfjson(this.Ptr, option, flags, precision, srs);
+            return Meos.TemporalAsMfjson(this.Ptr, option, flags, maxdd, srs);
         }
 
         public string AsText(int maxdd)

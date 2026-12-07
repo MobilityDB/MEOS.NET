@@ -109,11 +109,11 @@ namespace MEOS.NET.Types
             return Meos.AlwaysOverlapsTposechainStbox(this.Ptr, bbox.Ptr);
         }
 
-        public string AsGeoPose(int precision)
+        public string AsGeoPose(int maxdd)
         {
             using var _held = MEOSHold.Of(this);
 
-            return Meos.TposechainAsGeopose(this.Ptr, precision);
+            return Meos.TposechainAsGeopose(this.Ptr, maxdd);
         }
 
         public Temporal? AtStbox(STBox bbox, bool border_inc)

@@ -370,11 +370,18 @@ namespace MEOS.NET.Types
         public static NPoint? FromEWKT(string str)
             => NPoint.FromText(str);
 
-        public static NPoint? FromGeompoint(Geo gs, double tolerance)
+        public static NPoint? FromGeompoint(Geo gs)
         {
             using var _held = MEOSHold.Of(gs);
 
-            return MEOSFactory.WrapNPoint(Meos.GeompointToNpoint(gs.Ptr, tolerance));
+            return MEOSFactory.WrapNPoint(Meos.GeompointToNpoint(gs.Ptr));
+        }
+
+        public static NPoint? FromGeompointTolerance(Geo gs, double tolerance)
+        {
+            using var _held = MEOSHold.Of(gs);
+
+            return MEOSFactory.WrapNPoint(Meos.GeompointToNpointTolerance(gs.Ptr, tolerance));
         }
 
         public static NPoint? FromHexEWKB(string hexwkb)
