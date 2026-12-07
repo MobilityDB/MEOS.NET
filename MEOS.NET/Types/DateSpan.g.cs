@@ -42,11 +42,39 @@ namespace MEOS.NET.Types
             return Meos.AfterSpanDate(this.Ptr, MEOSConvert.ToDateADT(d));
         }
 
+        public bool After(DateSpan s2)
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.RightSpanSpan(this.Ptr, s2.Ptr);
+        }
+
+        public bool After(DateSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.RightSpanSpanset(this.Ptr, ss.Ptr);
+        }
+
         public bool Before(DateOnly d)
         {
             using var _held = MEOSHold.Of(this);
 
             return Meos.BeforeSpanDate(this.Ptr, MEOSConvert.ToDateADT(d));
+        }
+
+        public bool Before(DateSpan s2)
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.LeftSpanSpan(this.Ptr, s2.Ptr);
+        }
+
+        public bool Before(DateSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.LeftSpanSpanset(this.Ptr, ss.Ptr);
         }
 
         public Span?[] Bins(Interval duration, DateOnly torigin, bool border_inc)
@@ -191,11 +219,39 @@ namespace MEOS.NET.Types
             return Meos.OverafterSpanDate(this.Ptr, MEOSConvert.ToDateADT(d));
         }
 
+        public bool Overafter(DateSpan s2)
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.OverrightSpanSpan(this.Ptr, s2.Ptr);
+        }
+
+        public bool Overafter(DateSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.OverrightSpanSpanset(this.Ptr, ss.Ptr);
+        }
+
         public bool Overbefore(DateOnly d)
         {
             using var _held = MEOSHold.Of(this);
 
             return Meos.OverbeforeSpanDate(this.Ptr, MEOSConvert.ToDateADT(d));
+        }
+
+        public bool Overbefore(DateSpan s2)
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.OverleftSpanSpan(this.Ptr, s2.Ptr);
+        }
+
+        public bool Overbefore(DateSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.OverleftSpanSpanset(this.Ptr, ss.Ptr);
         }
 
         public bool Overlaps(DateSpan s2)

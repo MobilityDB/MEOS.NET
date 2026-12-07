@@ -25,11 +25,25 @@ namespace MEOS.NET.Types
             return Meos.AfterSetDate(this.Ptr, MEOSConvert.ToDateADT(d));
         }
 
+        public bool After(DateSet s2)
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.RightSetSet(this.Ptr, s2.Ptr);
+        }
+
         public bool Before(DateOnly d)
         {
             using var _held = MEOSHold.Of(this);
 
             return Meos.BeforeSetDate(this.Ptr, MEOSConvert.ToDateADT(d));
+        }
+
+        public bool Before(DateSet s2)
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.LeftSetSet(this.Ptr, s2.Ptr);
         }
 
         public bool Contained(DateSet s2)
@@ -123,11 +137,25 @@ namespace MEOS.NET.Types
             return Meos.OverafterSetDate(this.Ptr, MEOSConvert.ToDateADT(d));
         }
 
+        public bool Overafter(DateSet s2)
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.OverrightSetSet(this.Ptr, s2.Ptr);
+        }
+
         public bool Overbefore(DateOnly d)
         {
             using var _held = MEOSHold.Of(this);
 
             return Meos.OverbeforeSetDate(this.Ptr, MEOSConvert.ToDateADT(d));
+        }
+
+        public bool Overbefore(DateSet s2)
+        {
+            using var _held = MEOSHold.Of(this, s2);
+
+            return Meos.OverleftSetSet(this.Ptr, s2.Ptr);
         }
 
         public bool Overlaps(DateSet s2)

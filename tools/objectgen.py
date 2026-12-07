@@ -277,17 +277,25 @@ class Model:
         Span, and each pair is the member that keeps it, `TFloat.contains` with
         a FloatSpan, calling the same C function. A pair is a member only where
         it narrows the other operand: one that keeps the entry's other class is
-        a call the receiver class already inherits."""
+        a call the receiver class already inherits.
+
+        A pair whose SQL signature names another operation carries that name as
+        its `ooName` (`left_span_span` is spanBefore over tstzspan): the pair is
+        also a member of that name, even where it keeps the entry's other class,
+        beside the member of the entry's name, as #with_readable_names states a
+        member under its readable name beside its own."""
         for owner, spec in self.om["classes"].items():
             for entry in spec.get("operators", []):
                 for pair in entry.get("instantiations") or []:
                     receiver, other = pair["receiverClass"], pair["otherClass"]
+                    member = {k: v for k, v in entry.items() if k != "instantiations"}
+                    member["otherClass"] = other
+                    if pair.get("ooName") and pair["ooName"] != entry.get("ooName"):
+                        self.instantiated[receiver].append(dict(member, ooName=pair["ooName"]))
                     # A pair with the entry's own other class narrows only the
                     # receiver, and the receiver class inherits the entry.
                     if other == entry.get("otherClass"):
                         continue
-                    member = {k: v for k, v in entry.items() if k != "instantiations"}
-                    member["otherClass"] = other
                     self.instantiated[receiver].append(member)
 
     def _build(self) -> None:
