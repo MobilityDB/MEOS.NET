@@ -127,11 +127,11 @@ namespace MEOS.NET.Types
             return Meos.PoseAsEwkt(this.Ptr, maxdd);
         }
 
-        public string AsGeoPose(int conformance, int precision)
+        public string AsGeoPose(int conformance, int maxdd)
         {
             using var _held = MEOSHold.Of(this);
 
-            return Meos.PoseAsGeopose(this.Ptr, conformance, precision);
+            return Meos.PoseAsGeopose(this.Ptr, conformance, maxdd);
         }
 
         public string AsHexEWKB(byte variant)

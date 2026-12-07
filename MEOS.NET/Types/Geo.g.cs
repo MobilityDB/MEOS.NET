@@ -162,18 +162,18 @@ namespace MEOS.NET.Types
             }
         }
 
-        public string AsEWKT(int precision)
+        public string AsEWKT(int maxdd)
         {
             using var _held = MEOSHold.Of(this);
 
-            return Meos.GeoAsEwkt(this.Ptr, precision);
+            return Meos.GeoAsEwkt(this.Ptr, maxdd);
         }
 
-        public string AsGeoJSON(int option, int precision, string srs)
+        public string AsGeoJSON(int option, int maxdd, string srs)
         {
             using var _held = MEOSHold.Of(this);
 
-            return Meos.GeoAsGeojson(this.Ptr, option, precision, srs);
+            return Meos.GeoAsGeojson(this.Ptr, option, maxdd, srs);
         }
 
         public string AsHexEWKB(byte variant)
@@ -190,11 +190,11 @@ namespace MEOS.NET.Types
             return Meos.GeoAsHexwkb(this.Ptr, variant);
         }
 
-        public string AsText(int precision)
+        public string AsText(int maxdd)
         {
             using var _held = MEOSHold.Of(this);
 
-            return Meos.GeoAsText(this.Ptr, precision);
+            return Meos.GeoAsText(this.Ptr, maxdd);
         }
 
         public double? Bearing(Geo gs2)
@@ -665,18 +665,18 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSet(Meos.GeoToQuadbinSet(this.Ptr, resolution));
         }
 
-        public S2Cell ToS2cellCell(int level)
+        public S2Cell ToS2cellCell(int resolution)
         {
             using var _held = MEOSHold.Of(this);
 
-            return new S2Cell(Meos.GeoToS2cellCell(this.Ptr, level));
+            return new S2Cell(Meos.GeoToS2cellCell(this.Ptr, resolution));
         }
 
-        public Set? ToS2cellSet(int level)
+        public Set? ToS2cellSet(int resolution)
         {
             using var _held = MEOSHold.Of(this);
 
-            return MEOSFactory.WrapSet(Meos.GeoToS2cellSet(this.Ptr, level));
+            return MEOSFactory.WrapSet(Meos.GeoToS2cellSet(this.Ptr, resolution));
         }
 
         public Set? ToSet()

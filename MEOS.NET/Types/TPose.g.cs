@@ -137,32 +137,32 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TposeApplyGeo(this.Ptr, body.Ptr));
         }
 
-        public string AsGeoPose(int conformance, int precision)
+        public string AsGeoPose(int conformance, int maxdd)
         {
             using var _held = MEOSHold.Of(this);
 
-            return Meos.TposeAsGeopose(this.Ptr, conformance, precision);
+            return Meos.TposeAsGeopose(this.Ptr, conformance, maxdd);
         }
 
-        public string AsGeoPoseStream(int precision)
+        public string AsGeoPoseStream(int maxdd)
         {
             using var _held = MEOSHold.Of(this);
 
-            return Meos.TposeAsGeoposeStream(this.Ptr, precision);
+            return Meos.TposeAsGeoposeStream(this.Ptr, maxdd);
         }
 
-        public string AsGeoPoseStreamElement(Temporal inst, int precision)
+        public string AsGeoPoseStreamElement(Temporal inst, int maxdd)
         {
             using var _held = MEOSHold.Of(this, inst);
 
-            return Meos.TposeAsGeoposeStreamElement(this.Ptr, inst.Ptr, precision);
+            return Meos.TposeAsGeoposeStreamElement(this.Ptr, inst.Ptr, maxdd);
         }
 
-        public string AsGeoPoseStreamHeader(int precision)
+        public string AsGeoPoseStreamHeader(int maxdd)
         {
             using var _held = MEOSHold.Of(this);
 
-            return Meos.TposeAsGeoposeStreamHeader(this.Ptr, precision);
+            return Meos.TposeAsGeoposeStreamHeader(this.Ptr, maxdd);
         }
 
         public Temporal? AtElevation(Span s)

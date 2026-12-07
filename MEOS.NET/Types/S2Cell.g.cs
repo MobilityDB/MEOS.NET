@@ -68,14 +68,14 @@ namespace MEOS.NET.Types
         public bool CellContains(S2Cell other)
             => Meos.S2cellCellContains(this.value, other.value);
 
-        public S2Cell CellToChild(uint level, uint position)
-            => new S2Cell(Meos.S2cellCellToChild(this.value, level, position));
+        public S2Cell CellToChild(uint resolution, uint position)
+            => new S2Cell(Meos.S2cellCellToChild(this.value, resolution, position));
 
-        public S2Cell[] CellToChildren(uint level)
-            => Array.ConvertAll(Meos.S2cellCellToChildren(this.value, level), v => new S2Cell(v));
+        public S2Cell[] CellToChildren(uint resolution)
+            => Array.ConvertAll(Meos.S2cellCellToChildren(this.value, resolution), v => new S2Cell(v));
 
-        public Set? CellToChildrenSet(int children_level)
-            => MEOSFactory.WrapSet(Meos.S2cellCellToChildrenSet(this.value, children_level));
+        public Set? CellToChildrenSet(int resolution)
+            => MEOSFactory.WrapSet(Meos.S2cellCellToChildrenSet(this.value, resolution));
 
         public Set? CellToCover(int resolution)
             => MEOSFactory.WrapSet(Meos.S2cellCellToCover(this.value, resolution));
@@ -86,8 +86,8 @@ namespace MEOS.NET.Types
         public Geo? CellToGeogpoint()
             => MEOSFactory.WrapGeo(Meos.S2cellCellToGeogpoint(this.value));
 
-        public S2Cell CellToParent(uint level)
-            => new S2Cell(Meos.S2cellCellToParent(this.value, level));
+        public S2Cell CellToParent(uint resolution)
+            => new S2Cell(Meos.S2cellCellToParent(this.value, resolution));
 
         public string CellToToken()
             => Meos.S2cellCellToToken(this.value);
@@ -181,8 +181,8 @@ namespace MEOS.NET.Types
         public static S2Cell FromText(string str)
             => new S2Cell(Meos.S2cellIn(str));
 
-        public static S2Cell PointToCell(double longitude, double latitude, uint level)
-            => new S2Cell(Meos.S2cellPointToCell(longitude, latitude, level));
+        public static S2Cell PointToCell(double longitude, double latitude, uint resolution)
+            => new S2Cell(Meos.S2cellPointToCell(longitude, latitude, resolution));
 
         public static S2Cell TokenToCell(string token)
             => new S2Cell(Meos.S2cellTokenToCell(token));

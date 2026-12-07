@@ -113,28 +113,28 @@ namespace MEOS.NET.Functions
         public static IntPtr GeoAsEwkb(IntPtr gs, byte variant, IntPtr size)
             => SafeExecution<IntPtr>(() => Native.GeoAsEwkb(gs, variant, size));
 
-        public static byte[] GeoarrAsEwkt(IntPtr geoarr, int count, int precision)
+        public static byte[] GeoarrAsEwkt(IntPtr geoarr, int count, int maxdd)
         {
-            IntPtr _p = SafeExecution<IntPtr>(() => Native.GeoarrAsEwkt(geoarr, count, precision));
+            IntPtr _p = SafeExecution<IntPtr>(() => Native.GeoarrAsEwkt(geoarr, count, maxdd));
             int _n = count;
             byte[] _out = new byte[_n];
             Marshal.Copy(_p, _out, 0, _n);
             return _out;
         }
 
-        public static byte[] GeoarrAsText(IntPtr geoarr, int count, int precision)
+        public static byte[] GeoarrAsText(IntPtr geoarr, int count, int maxdd)
         {
-            IntPtr _p = SafeExecution<IntPtr>(() => Native.GeoarrAsText(geoarr, count, precision));
+            IntPtr _p = SafeExecution<IntPtr>(() => Native.GeoarrAsText(geoarr, count, maxdd));
             int _n = count;
             byte[] _out = new byte[_n];
             Marshal.Copy(_p, _out, 0, _n);
             return _out;
         }
 
-        public static string GeoAsEwkt(IntPtr gs, int precision)
+        public static string GeoAsEwkt(IntPtr gs, int maxdd)
         {
             nuint _size = 0;
-            IntPtr _p = SafeExecution<IntPtr>(() => Native.GeoAsEwkt(gs, precision, out _size));
+            IntPtr _p = SafeExecution<IntPtr>(() => Native.GeoAsEwkt(gs, maxdd, out _size));
             if (_p == IntPtr.Zero)
             {
                 return null!;
@@ -150,10 +150,10 @@ namespace MEOS.NET.Functions
             }
         }
 
-        public static string GeoAsGeojson(IntPtr gs, int option, int precision, string srs)
+        public static string GeoAsGeojson(IntPtr gs, int option, int maxdd, string srs)
         {
             nuint _size = 0;
-            IntPtr _p = SafeExecution<IntPtr>(() => Native.GeoAsGeojson(gs, option, precision, srs, out _size));
+            IntPtr _p = SafeExecution<IntPtr>(() => Native.GeoAsGeojson(gs, option, maxdd, srs, out _size));
             if (_p == IntPtr.Zero)
             {
                 return null!;
@@ -207,10 +207,10 @@ namespace MEOS.NET.Functions
             }
         }
 
-        public static string GeoAsText(IntPtr gs, int precision)
+        public static string GeoAsText(IntPtr gs, int maxdd)
         {
             nuint _size = 0;
-            IntPtr _p = SafeExecution<IntPtr>(() => Native.GeoAsText(gs, precision, out _size));
+            IntPtr _p = SafeExecution<IntPtr>(() => Native.GeoAsText(gs, maxdd, out _size));
             if (_p == IntPtr.Zero)
             {
                 return null!;

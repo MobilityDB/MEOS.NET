@@ -3135,7 +3135,7 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr TemporalAsHexwkb(IntPtr temp, byte variant, out nuint size_out);
 
             [LibraryImport(DllPath, EntryPoint = "temporal_as_mfjson", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TemporalAsMfjson(IntPtr temp, int option, int flags, int precision, string srs, out nuint size_out);
+            internal static partial IntPtr TemporalAsMfjson(IntPtr temp, int option, int flags, int maxdd, string srs, out nuint size_out);
 
             [LibraryImport(DllPath, EntryPoint = "temporal_as_wkb", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TemporalAsWkb(IntPtr temp, byte variant, IntPtr size_out);
@@ -5626,16 +5626,16 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr GeoAsEwkb(IntPtr gs, byte variant, IntPtr size);
 
             [LibraryImport(DllPath, EntryPoint = "geoarr_as_ewkt", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr GeoarrAsEwkt(IntPtr geoarr, int count, int precision);
+            internal static partial IntPtr GeoarrAsEwkt(IntPtr geoarr, int count, int maxdd);
 
             [LibraryImport(DllPath, EntryPoint = "geoarr_as_text", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr GeoarrAsText(IntPtr geoarr, int count, int precision);
+            internal static partial IntPtr GeoarrAsText(IntPtr geoarr, int count, int maxdd);
 
             [LibraryImport(DllPath, EntryPoint = "geo_as_ewkt", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr GeoAsEwkt(IntPtr gs, int precision, out nuint size_out);
+            internal static partial IntPtr GeoAsEwkt(IntPtr gs, int maxdd, out nuint size_out);
 
             [LibraryImport(DllPath, EntryPoint = "geo_as_geojson", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr GeoAsGeojson(IntPtr gs, int option, int precision, string srs, out nuint size_out);
+            internal static partial IntPtr GeoAsGeojson(IntPtr gs, int option, int maxdd, string srs, out nuint size_out);
 
             [LibraryImport(DllPath, EntryPoint = "geo_as_hexewkb", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr GeoAsHexewkb(IntPtr gs, byte variant, out nuint size_out);
@@ -5644,7 +5644,7 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr GeoAsHexwkb(IntPtr gs, byte variant, out nuint size_out);
 
             [LibraryImport(DllPath, EntryPoint = "geo_as_text", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr GeoAsText(IntPtr gs, int precision, out nuint size_out);
+            internal static partial IntPtr GeoAsText(IntPtr gs, int maxdd, out nuint size_out);
 
             [LibraryImport(DllPath, EntryPoint = "geo_as_wkb", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr GeoAsWkb(IntPtr gs, byte variant, IntPtr size);
@@ -8103,13 +8103,13 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr H3GridDisk(ulong origin, int k);
 
             [LibraryImport(DllPath, EntryPoint = "h3_cell_to_children", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr H3CellToChildren(ulong origin, int childRes);
+            internal static partial IntPtr H3CellToChildren(ulong origin, int resolution);
 
             [LibraryImport(DllPath, EntryPoint = "h3_compact_cells", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr H3CompactCells(IntPtr cells);
 
             [LibraryImport(DllPath, EntryPoint = "h3_uncompact_cells", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr H3UncompactCells(IntPtr cells, int res);
+            internal static partial IntPtr H3UncompactCells(IntPtr cells, int resolution);
 
             [LibraryImport(DllPath, EntryPoint = "h3_grid_ring", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr H3GridRing(ulong origin, int k);
@@ -8142,7 +8142,7 @@ namespace MEOS.NET.Functions
             internal static partial uint H3indexGetResolution(ulong cell);
 
             [LibraryImport(DllPath, EntryPoint = "h3index_cell_to_parent", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial ulong H3indexCellToParent(ulong cell, uint parent_resolution);
+            internal static partial ulong H3indexCellToParent(ulong cell, uint resolution);
 
             [LibraryImport(DllPath, EntryPoint = "h3index_cell_to_point", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr H3indexCellToPoint(ulong cell);
@@ -8297,10 +8297,10 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr Th3indexCellToCenterChildNext(IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "th3index_cell_to_child_pos", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr Th3indexCellToChildPos(IntPtr temp, int parent_res);
+            internal static partial IntPtr Th3indexCellToChildPos(IntPtr temp, int resolution);
 
             [LibraryImport(DllPath, EntryPoint = "th3index_child_pos_to_cell", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr Th3indexChildPosToCell(IntPtr child_pos, IntPtr parent, int child_res);
+            internal static partial IntPtr Th3indexChildPosToCell(IntPtr child_pos, IntPtr parent, int resolution);
 
             [LibraryImport(DllPath, EntryPoint = "tgeogpoint_to_th3index", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TgeogpointToTh3index(IntPtr temp, int resolution, [MarshalAs(UnmanagedType.U1)] bool border_inc);
@@ -11432,7 +11432,10 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr NsegmentMake(long rid, double pos1, double pos2);
 
             [LibraryImport(DllPath, EntryPoint = "geompoint_to_npoint", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr GeompointToNpoint(IntPtr gs, double tolerance);
+            internal static partial IntPtr GeompointToNpoint(IntPtr gs);
+
+            [LibraryImport(DllPath, EntryPoint = "geompoint_to_npoint_tolerance", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr GeompointToNpointTolerance(IntPtr gs, double tolerance);
 
             [LibraryImport(DllPath, EntryPoint = "geom_to_nsegment", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr GeomToNsegment(IntPtr gs);
@@ -11551,6 +11554,12 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "nsegment_gt", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
             internal static partial bool NsegmentGt(IntPtr ns1, IntPtr ns2);
+
+            [LibraryImport(DllPath, EntryPoint = "nsegment_hash", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial uint NsegmentHash(IntPtr ns);
+
+            [LibraryImport(DllPath, EntryPoint = "nsegment_hash_extended", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial ulong NsegmentHashExtended(IntPtr ns, ulong seed);
 
             [LibraryImport(DllPath, EntryPoint = "nsegment_le", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -13100,22 +13109,22 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr PoseFromGeopose(string json);
 
             [LibraryImport(DllPath, EntryPoint = "pose_as_geopose", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr PoseAsGeopose(IntPtr pose, int conformance, int precision, out nuint size_out);
+            internal static partial IntPtr PoseAsGeopose(IntPtr pose, int conformance, int maxdd, out nuint size_out);
 
             [LibraryImport(DllPath, EntryPoint = "tpose_from_geopose", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TposeFromGeopose(string json);
 
             [LibraryImport(DllPath, EntryPoint = "tpose_as_geopose", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TposeAsGeopose(IntPtr temp, int conformance, int precision, out nuint size_out);
+            internal static partial IntPtr TposeAsGeopose(IntPtr temp, int conformance, int maxdd, out nuint size_out);
 
             [LibraryImport(DllPath, EntryPoint = "tpose_as_geopose_stream_header", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TposeAsGeoposeStreamHeader(IntPtr temp, int precision, out nuint size_out);
+            internal static partial IntPtr TposeAsGeoposeStreamHeader(IntPtr temp, int maxdd, out nuint size_out);
 
             [LibraryImport(DllPath, EntryPoint = "tpose_as_geopose_stream_element", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TposeAsGeoposeStreamElement(IntPtr temp, IntPtr inst, int precision, out nuint size_out);
+            internal static partial IntPtr TposeAsGeoposeStreamElement(IntPtr temp, IntPtr inst, int maxdd, out nuint size_out);
 
             [LibraryImport(DllPath, EntryPoint = "tpose_as_geopose_stream", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TposeAsGeoposeStream(IntPtr temp, int precision, out nuint size_out);
+            internal static partial IntPtr TposeAsGeoposeStream(IntPtr temp, int maxdd, out nuint size_out);
 
             [LibraryImport(DllPath, EntryPoint = "geopose_frames", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr GeoposeFrames(IntPtr count);
@@ -13664,10 +13673,10 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr TposechainFromGeopose(string json);
 
             [LibraryImport(DllPath, EntryPoint = "tposechain_as_geopose", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TposechainAsGeopose(IntPtr temp, int precision, out nuint size_out);
+            internal static partial IntPtr TposechainAsGeopose(IntPtr temp, int maxdd, out nuint size_out);
 
             [LibraryImport(DllPath, EntryPoint = "tposechainarr_as_geopose", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TposechainarrAsGeopose(IntPtr temparr, int count, int precision, out nuint size_out);
+            internal static partial IntPtr TposechainarrAsGeopose(IntPtr temparr, int count, int maxdd, out nuint size_out);
 
             [LibraryImport(DllPath, EntryPoint = "posechain_eq", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -14013,10 +14022,10 @@ namespace MEOS.NET.Functions
             internal static partial uint QuadbinGetResolution(ulong cell);
 
             [LibraryImport(DllPath, EntryPoint = "quadbin_cell_to_parent", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial ulong QuadbinCellToParent(ulong cell, uint parent_resolution);
+            internal static partial ulong QuadbinCellToParent(ulong cell, uint resolution);
 
             [LibraryImport(DllPath, EntryPoint = "quadbin_cell_to_children", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr QuadbinCellToChildren(ulong cell, uint children_resolution, IntPtr count);
+            internal static partial IntPtr QuadbinCellToChildren(ulong cell, uint resolution, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "quadbin_cell_sibling", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial ulong QuadbinCellSibling(ulong cell, string direction);
@@ -14079,7 +14088,7 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr QuadbinsetGridDisk(IntPtr cells, int k);
 
             [LibraryImport(DllPath, EntryPoint = "quadbin_cell_to_children_set", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr QuadbinCellToChildrenSet(ulong origin, int children_resolution);
+            internal static partial IntPtr QuadbinCellToChildrenSet(ulong origin, int resolution);
 
             [LibraryImport(DllPath, EntryPoint = "quadbinset_compact_cells", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr QuadbinsetCompactCells(IntPtr cells);
@@ -15225,13 +15234,13 @@ namespace MEOS.NET.Functions
             internal static partial uint S2cellGetFace(ulong cell);
 
             [LibraryImport(DllPath, EntryPoint = "s2cell_cell_to_parent", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial ulong S2cellCellToParent(ulong cell, uint level);
+            internal static partial ulong S2cellCellToParent(ulong cell, uint resolution);
 
             [LibraryImport(DllPath, EntryPoint = "s2cell_cell_to_child", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial ulong S2cellCellToChild(ulong cell, uint level, uint position);
+            internal static partial ulong S2cellCellToChild(ulong cell, uint resolution, uint position);
 
             [LibraryImport(DllPath, EntryPoint = "s2cell_cell_to_children", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr S2cellCellToChildren(ulong cell, uint level, IntPtr count);
+            internal static partial IntPtr S2cellCellToChildren(ulong cell, uint resolution, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "s2cell_cell_contains", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -15250,7 +15259,7 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr S2cellEdgeNeighbors(ulong cell, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "s2cell_point_to_cell", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial ulong S2cellPointToCell(double longitude, double latitude, uint level);
+            internal static partial ulong S2cellPointToCell(double longitude, double latitude, uint resolution);
 
             [LibraryImport(DllPath, EntryPoint = "s2cell_cell_area", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial double S2cellCellArea(ulong cell);
@@ -15259,10 +15268,10 @@ namespace MEOS.NET.Functions
             internal static partial double S2cellEdgeLength(ulong cell, uint edge);
 
             [LibraryImport(DllPath, EntryPoint = "geo_to_s2cell_cell", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial ulong GeoToS2cellCell(IntPtr point, int level);
+            internal static partial ulong GeoToS2cellCell(IntPtr point, int resolution);
 
             [LibraryImport(DllPath, EntryPoint = "geo_to_s2cell_set", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr GeoToS2cellSet(IntPtr gs, int level);
+            internal static partial IntPtr GeoToS2cellSet(IntPtr gs, int resolution);
 
             [LibraryImport(DllPath, EntryPoint = "s2cell_cell_to_geogpoint", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr S2cellCellToGeogpoint(ulong cell);
@@ -15295,7 +15304,7 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr S2cellEdgeNeighborsSet(ulong cell);
 
             [LibraryImport(DllPath, EntryPoint = "s2cell_cell_to_children_set", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr S2cellCellToChildrenSet(ulong cell, int children_level);
+            internal static partial IntPtr S2cellCellToChildrenSet(ulong cell, int resolution);
 
             [LibraryImport(DllPath, EntryPoint = "s2cellset_compact_cells", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr S2cellsetCompactCells(IntPtr cells);
@@ -15429,16 +15438,16 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr Ts2cellToTgeompoint(IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "tgeogpoint_to_ts2cell", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TgeogpointToTs2cell(IntPtr temp, int level, [MarshalAs(UnmanagedType.U1)] bool border_inc);
+            internal static partial IntPtr TgeogpointToTs2cell(IntPtr temp, int resolution, [MarshalAs(UnmanagedType.U1)] bool border_inc);
 
             [LibraryImport(DllPath, EntryPoint = "tgeompoint_to_ts2cell", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TgeompointToTs2cell(IntPtr temp, int level, [MarshalAs(UnmanagedType.U1)] bool border_inc);
+            internal static partial IntPtr TgeompointToTs2cell(IntPtr temp, int resolution, [MarshalAs(UnmanagedType.U1)] bool border_inc);
 
             [LibraryImport(DllPath, EntryPoint = "tgeogpoint_s2cell_split", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TgeogpointS2cellSplit(IntPtr temp, int level, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr cells, IntPtr count);
+            internal static partial IntPtr TgeogpointS2cellSplit(IntPtr temp, int resolution, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr cells, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "tgeompoint_s2cell_split", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TgeompointS2cellSplit(IntPtr temp, int level, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr cells, IntPtr count);
+            internal static partial IntPtr TgeompointS2cellSplit(IntPtr temp, int resolution, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr cells, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "ts2cell_at_value", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr Ts2cellAtValue(IntPtr temp, ulong cell);

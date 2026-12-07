@@ -154,8 +154,8 @@ namespace MEOS.NET.Types
             return Meos.AlwaysNeGeoTgeo(this.Ptr, temp.Ptr);
         }
 
-        public string AsMFJSON(int option, int precision, string srs)
-            => this.AsGeoJSON(option, precision, srs);
+        public string AsMFJSON(int option, int maxdd, string srs)
+            => this.AsGeoJSON(option, maxdd, srs);
 
         public double? Bearing(Geography gs2)
         {

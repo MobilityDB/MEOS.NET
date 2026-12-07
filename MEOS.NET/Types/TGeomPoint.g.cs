@@ -554,11 +554,11 @@ namespace MEOS.NET.Types
             return Meos.RightTspatialTspatial(this.Ptr, temp2.Ptr);
         }
 
-        public (Temporal?[], S2Cell[]) S2cellSplit(int level, bool border_inc)
+        public (Temporal?[], S2Cell[]) S2cellSplit(int resolution, bool border_inc)
         {
             using var _held = MEOSHold.Of(this);
 
-            var _answered = Meos.TgeompointS2cellSplit(this.Ptr, level, border_inc);
+            var _answered = Meos.TgeompointS2cellSplit(this.Ptr, resolution, border_inc);
 
             return (MEOSFactory.WrapTemporalArray(_answered.Item1), Array.ConvertAll(_answered.Item2, v => new S2Cell(v)));
         }
@@ -773,11 +773,11 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TgeompointToTquadbin(this.Ptr, resolution, border_inc));
         }
 
-        public Temporal? ToTs2cell(int level, bool border_inc)
+        public Temporal? ToTs2cell(int resolution, bool border_inc)
         {
             using var _held = MEOSHold.Of(this);
 
-            return MEOSFactory.WrapTemporal(Meos.TgeompointToTs2cell(this.Ptr, level, border_inc));
+            return MEOSFactory.WrapTemporal(Meos.TgeompointToTs2cell(this.Ptr, resolution, border_inc));
         }
 
         public static Temporal? AppendInstantAgg(TGeomPoint[] values, string interp, double maxdist, Interval maxt)
