@@ -455,12 +455,6 @@ namespace MEOS.NET.Functions
         public static IntPtr GeomOrientedEnvelope(IntPtr gs)
             => SafeExecution<IntPtr>(() => Native.GeomOrientedEnvelope(gs));
 
-        public static IntPtr GeomShortestline2d(IntPtr gs1, IntPtr gs2)
-            => SafeExecution<IntPtr>(() => Native.GeomShortestline2d(gs1, gs2));
-
-        public static IntPtr GeomShortestline3d(IntPtr gs1, IntPtr gs2)
-            => SafeExecution<IntPtr>(() => Native.GeomShortestline3d(gs1, gs2));
-
         public static IntPtr GeomSymdifference2d(IntPtr gs1, IntPtr gs2)
             => SafeExecution<IntPtr>(() => Native.GeomSymdifference2d(gs1, gs2));
 
@@ -479,40 +473,25 @@ namespace MEOS.NET.Functions
         public static IntPtr LineSubstring(IntPtr gs, double origin, double to)
             => SafeExecution<IntPtr>(() => Native.LineSubstring(gs, origin, to));
 
-        public static bool GeogCovers(IntPtr gs1, IntPtr gs2)
-            => SafeExecution<bool>(() => Native.GeogCovers(gs1, gs2));
+        public static bool GeoContains(IntPtr gs1, IntPtr gs2)
+            => SafeExecution<bool>(() => Native.GeoContains(gs1, gs2));
 
-        public static bool GeogDwithin(IntPtr g1, IntPtr g2, double tolerance, bool use_spheroid)
-            => SafeExecution<bool>(() => Native.GeogDwithin(g1, g2, tolerance, use_spheroid));
+        public static bool GeoCovers(IntPtr gs1, IntPtr gs2)
+            => SafeExecution<bool>(() => Native.GeoCovers(gs1, gs2));
 
-        public static bool GeogDisjoint(IntPtr gs1, IntPtr gs2, bool use_spheroid)
-            => SafeExecution<bool>(() => Native.GeogDisjoint(gs1, gs2, use_spheroid));
+        public static bool GeoDisjoint(IntPtr gs1, IntPtr gs2, bool spheroid)
+            => SafeExecution<bool>(() => Native.GeoDisjoint(gs1, gs2, spheroid));
 
-        public static bool GeogIntersects(IntPtr gs1, IntPtr gs2, bool use_spheroid)
-            => SafeExecution<bool>(() => Native.GeogIntersects(gs1, gs2, use_spheroid));
+        public static bool GeoDwithin(IntPtr gs1, IntPtr gs2, double dist, bool spheroid)
+            => SafeExecution<bool>(() => Native.GeoDwithin(gs1, gs2, dist, spheroid));
 
-        public static bool GeomContains(IntPtr gs1, IntPtr gs2)
-            => SafeExecution<bool>(() => Native.GeomContains(gs1, gs2));
+        public static bool GeoIntersects(IntPtr gs1, IntPtr gs2, bool spheroid)
+            => SafeExecution<bool>(() => Native.GeoIntersects(gs1, gs2, spheroid));
 
-        public static bool GeomCovers(IntPtr gs1, IntPtr gs2)
-            => SafeExecution<bool>(() => Native.GeomCovers(gs1, gs2));
-
-        public static bool GeomDisjoint(IntPtr gs1, IntPtr gs2)
-            => SafeExecution<bool>(() => Native.GeomDisjoint(gs1, gs2));
-
-        public static bool GeomDisjoint2d(IntPtr gs1, IntPtr gs2)
-            => SafeExecution<bool>(() => Native.GeomDisjoint2d(gs1, gs2));
-
-        public static bool GeomDwithin(IntPtr gs1, IntPtr gs2, double dist)
-            => SafeExecution<bool>(() => Native.GeomDwithin(gs1, gs2, dist));
-
-        public static bool GeomIntersects(IntPtr gs1, IntPtr gs2)
-            => SafeExecution<bool>(() => Native.GeomIntersects(gs1, gs2));
-
-        public static string GeomRelate(IntPtr gs1, IntPtr gs2)
+        public static string GeoRelate(IntPtr gs1, IntPtr gs2)
         {
             nuint _size = 0;
-            IntPtr _p = SafeExecution<IntPtr>(() => Native.GeomRelate(gs1, gs2, out _size));
+            IntPtr _p = SafeExecution<IntPtr>(() => Native.GeoRelate(gs1, gs2, out _size));
             if (_p == IntPtr.Zero)
             {
                 return null!;
@@ -528,11 +507,11 @@ namespace MEOS.NET.Functions
             }
         }
 
-        public static bool GeomRelatePattern(IntPtr gs1, IntPtr gs2, string patt)
-            => SafeExecution<bool>(() => Native.GeomRelatePattern(gs1, gs2, patt));
+        public static bool GeoRelatePattern(IntPtr gs1, IntPtr gs2, string patt)
+            => SafeExecution<bool>(() => Native.GeoRelatePattern(gs1, gs2, patt));
 
-        public static bool GeomTouches(IntPtr gs1, IntPtr gs2)
-            => SafeExecution<bool>(() => Native.GeomTouches(gs1, gs2));
+        public static bool GeoTouches(IntPtr gs1, IntPtr gs2)
+            => SafeExecution<bool>(() => Native.GeoTouches(gs1, gs2));
 
         public static IntPtr[] GeoStboxes(IntPtr gs)
         {
@@ -627,23 +606,11 @@ namespace MEOS.NET.Functions
         public static double GeoDistance(IntPtr gs1, IntPtr gs2, bool spheroid)
             => SafeExecution<double>(() => Native.GeoDistance(gs1, gs2, spheroid));
 
+        public static double GeoMaxDistance(IntPtr gs1, IntPtr gs2)
+            => SafeExecution<double>(() => Native.GeoMaxDistance(gs1, gs2));
+
         public static IntPtr GeoShortestline(IntPtr gs1, IntPtr gs2, bool spheroid)
             => SafeExecution<IntPtr>(() => Native.GeoShortestline(gs1, gs2, spheroid));
-
-        public static double GeogDistance(IntPtr g1, IntPtr g2, bool use_spheroid)
-            => SafeExecution<double>(() => Native.GeogDistance(g1, g2, use_spheroid));
-
-        public static double GeomDistance(IntPtr gs1, IntPtr gs2)
-            => SafeExecution<double>(() => Native.GeomDistance(gs1, gs2));
-
-        public static double GeomDistance2d(IntPtr gs1, IntPtr gs2)
-            => SafeExecution<double>(() => Native.GeomDistance2d(gs1, gs2));
-
-        public static double GeomMaxDistance(IntPtr gs1, IntPtr gs2)
-            => SafeExecution<double>(() => Native.GeomMaxDistance(gs1, gs2));
-
-        public static double GeomDistance3d(IntPtr gs1, IntPtr gs2)
-            => SafeExecution<double>(() => Native.GeomDistance3d(gs1, gs2));
 
         public static int GeoEquals(IntPtr gs1, IntPtr gs2)
             => SafeExecution<int>(() => Native.GeoEquals(gs1, gs2));

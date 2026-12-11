@@ -802,6 +802,13 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TtouchesTgeoTgeo(this.Ptr, temp2.Ptr));
         }
 
+        public Temporal? TTouches(Geometry gs)
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return MEOSFactory.WrapTemporal(Meos.TtouchesTgeoGeo(this.Ptr, gs.Ptr));
+        }
+
         public Temporal? TemporalContains(Geometry gs)
         {
             using var _held = MEOSHold.Of(this, gs);
@@ -905,6 +912,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, temp2);
 
             return MEOSFactory.WrapTemporal(Meos.TtouchesTgeoTgeo(this.Ptr, temp2.Ptr));
+        }
+
+        public Temporal? TemporalTouches(Geometry gs)
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return MEOSFactory.WrapTemporal(Meos.TtouchesTgeoGeo(this.Ptr, gs.Ptr));
         }
 
         public Temporal? ToTcbuffer()

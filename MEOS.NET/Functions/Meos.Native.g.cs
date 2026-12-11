@@ -6088,12 +6088,6 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "geom_oriented_envelope", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr GeomOrientedEnvelope(IntPtr gs);
 
-            [LibraryImport(DllPath, EntryPoint = "geom_shortestline2d", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr GeomShortestline2d(IntPtr gs1, IntPtr gs2);
-
-            [LibraryImport(DllPath, EntryPoint = "geom_shortestline3d", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr GeomShortestline3d(IntPtr gs1, IntPtr gs2);
-
             [LibraryImport(DllPath, EntryPoint = "geom_symdifference2d", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr GeomSymdifference2d(IntPtr gs1, IntPtr gs2);
 
@@ -6112,56 +6106,36 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "line_substring", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr LineSubstring(IntPtr gs, double origin, double to);
 
-            [LibraryImport(DllPath, EntryPoint = "geog_covers", StringMarshalling = StringMarshalling.Utf8)]
+            [LibraryImport(DllPath, EntryPoint = "geo_contains", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool GeogCovers(IntPtr gs1, IntPtr gs2);
+            internal static partial bool GeoContains(IntPtr gs1, IntPtr gs2);
 
-            [LibraryImport(DllPath, EntryPoint = "geog_dwithin", StringMarshalling = StringMarshalling.Utf8)]
+            [LibraryImport(DllPath, EntryPoint = "geo_covers", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool GeogDwithin(IntPtr g1, IntPtr g2, double tolerance, [MarshalAs(UnmanagedType.U1)] bool use_spheroid);
+            internal static partial bool GeoCovers(IntPtr gs1, IntPtr gs2);
 
-            [LibraryImport(DllPath, EntryPoint = "geog_disjoint", StringMarshalling = StringMarshalling.Utf8)]
+            [LibraryImport(DllPath, EntryPoint = "geo_disjoint", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool GeogDisjoint(IntPtr gs1, IntPtr gs2, [MarshalAs(UnmanagedType.U1)] bool use_spheroid);
+            internal static partial bool GeoDisjoint(IntPtr gs1, IntPtr gs2, [MarshalAs(UnmanagedType.U1)] bool spheroid);
 
-            [LibraryImport(DllPath, EntryPoint = "geog_intersects", StringMarshalling = StringMarshalling.Utf8)]
+            [LibraryImport(DllPath, EntryPoint = "geo_dwithin", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool GeogIntersects(IntPtr gs1, IntPtr gs2, [MarshalAs(UnmanagedType.U1)] bool use_spheroid);
+            internal static partial bool GeoDwithin(IntPtr gs1, IntPtr gs2, double dist, [MarshalAs(UnmanagedType.U1)] bool spheroid);
 
-            [LibraryImport(DllPath, EntryPoint = "geom_contains", StringMarshalling = StringMarshalling.Utf8)]
+            [LibraryImport(DllPath, EntryPoint = "geo_intersects", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool GeomContains(IntPtr gs1, IntPtr gs2);
+            internal static partial bool GeoIntersects(IntPtr gs1, IntPtr gs2, [MarshalAs(UnmanagedType.U1)] bool spheroid);
 
-            [LibraryImport(DllPath, EntryPoint = "geom_covers", StringMarshalling = StringMarshalling.Utf8)]
+            [LibraryImport(DllPath, EntryPoint = "geo_relate", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr GeoRelate(IntPtr gs1, IntPtr gs2, out nuint size_out);
+
+            [LibraryImport(DllPath, EntryPoint = "geo_relate_pattern", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool GeomCovers(IntPtr gs1, IntPtr gs2);
+            internal static partial bool GeoRelatePattern(IntPtr gs1, IntPtr gs2, string patt);
 
-            [LibraryImport(DllPath, EntryPoint = "geom_disjoint", StringMarshalling = StringMarshalling.Utf8)]
+            [LibraryImport(DllPath, EntryPoint = "geo_touches", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool GeomDisjoint(IntPtr gs1, IntPtr gs2);
-
-            [LibraryImport(DllPath, EntryPoint = "geom_disjoint2d", StringMarshalling = StringMarshalling.Utf8)]
-            [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool GeomDisjoint2d(IntPtr gs1, IntPtr gs2);
-
-            [LibraryImport(DllPath, EntryPoint = "geom_dwithin", StringMarshalling = StringMarshalling.Utf8)]
-            [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool GeomDwithin(IntPtr gs1, IntPtr gs2, double dist);
-
-            [LibraryImport(DllPath, EntryPoint = "geom_intersects", StringMarshalling = StringMarshalling.Utf8)]
-            [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool GeomIntersects(IntPtr gs1, IntPtr gs2);
-
-            [LibraryImport(DllPath, EntryPoint = "geom_relate", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr GeomRelate(IntPtr gs1, IntPtr gs2, out nuint size_out);
-
-            [LibraryImport(DllPath, EntryPoint = "geom_relate_pattern", StringMarshalling = StringMarshalling.Utf8)]
-            [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool GeomRelatePattern(IntPtr gs1, IntPtr gs2, string patt);
-
-            [LibraryImport(DllPath, EntryPoint = "geom_touches", StringMarshalling = StringMarshalling.Utf8)]
-            [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool GeomTouches(IntPtr gs1, IntPtr gs2);
+            internal static partial bool GeoTouches(IntPtr gs1, IntPtr gs2);
 
             [LibraryImport(DllPath, EntryPoint = "geo_stboxes", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr GeoStboxes(IntPtr gs, IntPtr count);
@@ -6184,23 +6158,11 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "geo_distance", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial double GeoDistance(IntPtr gs1, IntPtr gs2, [MarshalAs(UnmanagedType.U1)] bool spheroid);
 
+            [LibraryImport(DllPath, EntryPoint = "geo_max_distance", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial double GeoMaxDistance(IntPtr gs1, IntPtr gs2);
+
             [LibraryImport(DllPath, EntryPoint = "geo_shortestline", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr GeoShortestline(IntPtr gs1, IntPtr gs2, [MarshalAs(UnmanagedType.U1)] bool spheroid);
-
-            [LibraryImport(DllPath, EntryPoint = "geog_distance", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial double GeogDistance(IntPtr g1, IntPtr g2, [MarshalAs(UnmanagedType.U1)] bool use_spheroid);
-
-            [LibraryImport(DllPath, EntryPoint = "geom_distance", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial double GeomDistance(IntPtr gs1, IntPtr gs2);
-
-            [LibraryImport(DllPath, EntryPoint = "geom_distance2d", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial double GeomDistance2d(IntPtr gs1, IntPtr gs2);
-
-            [LibraryImport(DllPath, EntryPoint = "geom_max_distance", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial double GeomMaxDistance(IntPtr gs1, IntPtr gs2);
-
-            [LibraryImport(DllPath, EntryPoint = "geom_distance3d", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial double GeomDistance3d(IntPtr gs1, IntPtr gs2);
 
             [LibraryImport(DllPath, EntryPoint = "geo_equals", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial int GeoEquals(IntPtr gs1, IntPtr gs2);
@@ -10565,6 +10527,56 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "geom_shortestline", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr GeomShortestline(IntPtr gs1, IntPtr gs2);
 
+            [LibraryImport(DllPath, EntryPoint = "geom_shortestline2d", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr GeomShortestline2d(IntPtr gs1, IntPtr gs2);
+
+            [LibraryImport(DllPath, EntryPoint = "geom_shortestline3d", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr GeomShortestline3d(IntPtr gs1, IntPtr gs2);
+
+            [LibraryImport(DllPath, EntryPoint = "geog_contains", StringMarshalling = StringMarshalling.Utf8)]
+            [return: MarshalAs(UnmanagedType.U1)]
+            internal static partial bool GeogContains(IntPtr gs1, IntPtr gs2);
+
+            [LibraryImport(DllPath, EntryPoint = "geog_covers", StringMarshalling = StringMarshalling.Utf8)]
+            [return: MarshalAs(UnmanagedType.U1)]
+            internal static partial bool GeogCovers(IntPtr gs1, IntPtr gs2);
+
+            [LibraryImport(DllPath, EntryPoint = "geog_disjoint", StringMarshalling = StringMarshalling.Utf8)]
+            [return: MarshalAs(UnmanagedType.U1)]
+            internal static partial bool GeogDisjoint(IntPtr gs1, IntPtr gs2, [MarshalAs(UnmanagedType.U1)] bool use_spheroid);
+
+            [LibraryImport(DllPath, EntryPoint = "geog_dwithin", StringMarshalling = StringMarshalling.Utf8)]
+            [return: MarshalAs(UnmanagedType.U1)]
+            internal static partial bool GeogDwithin(IntPtr g1, IntPtr g2, double tolerance, [MarshalAs(UnmanagedType.U1)] bool use_spheroid);
+
+            [LibraryImport(DllPath, EntryPoint = "geog_intersects", StringMarshalling = StringMarshalling.Utf8)]
+            [return: MarshalAs(UnmanagedType.U1)]
+            internal static partial bool GeogIntersects(IntPtr gs1, IntPtr gs2, [MarshalAs(UnmanagedType.U1)] bool use_spheroid);
+
+            [LibraryImport(DllPath, EntryPoint = "geog_touches", StringMarshalling = StringMarshalling.Utf8)]
+            [return: MarshalAs(UnmanagedType.U1)]
+            internal static partial bool GeogTouches(IntPtr gs1, IntPtr gs2);
+
+            [LibraryImport(DllPath, EntryPoint = "geom_contains", StringMarshalling = StringMarshalling.Utf8)]
+            [return: MarshalAs(UnmanagedType.U1)]
+            internal static partial bool GeomContains(IntPtr gs1, IntPtr gs2);
+
+            [LibraryImport(DllPath, EntryPoint = "geom_covers", StringMarshalling = StringMarshalling.Utf8)]
+            [return: MarshalAs(UnmanagedType.U1)]
+            internal static partial bool GeomCovers(IntPtr gs1, IntPtr gs2);
+
+            [LibraryImport(DllPath, EntryPoint = "geom_disjoint", StringMarshalling = StringMarshalling.Utf8)]
+            [return: MarshalAs(UnmanagedType.U1)]
+            internal static partial bool GeomDisjoint(IntPtr gs1, IntPtr gs2);
+
+            [LibraryImport(DllPath, EntryPoint = "geom_disjoint2d", StringMarshalling = StringMarshalling.Utf8)]
+            [return: MarshalAs(UnmanagedType.U1)]
+            internal static partial bool GeomDisjoint2d(IntPtr gs1, IntPtr gs2);
+
+            [LibraryImport(DllPath, EntryPoint = "geom_dwithin", StringMarshalling = StringMarshalling.Utf8)]
+            [return: MarshalAs(UnmanagedType.U1)]
+            internal static partial bool GeomDwithin(IntPtr gs1, IntPtr gs2, double dist);
+
             [LibraryImport(DllPath, EntryPoint = "geom_dwithin2d", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
             internal static partial bool GeomDwithin2d(IntPtr gs1, IntPtr gs2, double dist);
@@ -10572,6 +10584,10 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "geom_dwithin3d", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
             internal static partial bool GeomDwithin3d(IntPtr gs1, IntPtr gs2, double dist);
+
+            [LibraryImport(DllPath, EntryPoint = "geom_intersects", StringMarshalling = StringMarshalling.Utf8)]
+            [return: MarshalAs(UnmanagedType.U1)]
+            internal static partial bool GeomIntersects(IntPtr gs1, IntPtr gs2);
 
             [LibraryImport(DllPath, EntryPoint = "geom_intersects2d", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -10581,8 +10597,22 @@ namespace MEOS.NET.Functions
             [return: MarshalAs(UnmanagedType.U1)]
             internal static partial bool GeomIntersects3d(IntPtr gs1, IntPtr gs2);
 
+            [LibraryImport(DllPath, EntryPoint = "geom_relate", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr GeomRelate(IntPtr gs1, IntPtr gs2, out nuint size_out);
+
+            [LibraryImport(DllPath, EntryPoint = "geom_relate_pattern", StringMarshalling = StringMarshalling.Utf8)]
+            [return: MarshalAs(UnmanagedType.U1)]
+            internal static partial bool GeomRelatePattern(IntPtr gs1, IntPtr gs2, string patt);
+
+            [LibraryImport(DllPath, EntryPoint = "geom_touches", StringMarshalling = StringMarshalling.Utf8)]
+            [return: MarshalAs(UnmanagedType.U1)]
+            internal static partial bool GeomTouches(IntPtr gs1, IntPtr gs2);
+
             [LibraryImport(DllPath, EntryPoint = "geog_area", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial double GeogArea(IntPtr gs, [MarshalAs(UnmanagedType.U1)] bool use_spheroid);
+
+            [LibraryImport(DllPath, EntryPoint = "geog_distance", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial double GeogDistance(IntPtr g1, IntPtr g2, [MarshalAs(UnmanagedType.U1)] bool use_spheroid);
 
             [LibraryImport(DllPath, EntryPoint = "geog_length", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial double GeogLength(IntPtr gs, [MarshalAs(UnmanagedType.U1)] bool use_spheroid);
@@ -10593,8 +10623,20 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "geom_area", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial double GeomArea(IntPtr gs);
 
+            [LibraryImport(DllPath, EntryPoint = "geom_distance", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial double GeomDistance(IntPtr gs1, IntPtr gs2);
+
+            [LibraryImport(DllPath, EntryPoint = "geom_distance2d", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial double GeomDistance2d(IntPtr gs1, IntPtr gs2);
+
+            [LibraryImport(DllPath, EntryPoint = "geom_distance3d", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial double GeomDistance3d(IntPtr gs1, IntPtr gs2);
+
             [LibraryImport(DllPath, EntryPoint = "geom_length", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial double GeomLength(IntPtr gs);
+
+            [LibraryImport(DllPath, EntryPoint = "geom_max_distance", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial double GeomMaxDistance(IntPtr gs1, IntPtr gs2);
 
             [LibraryImport(DllPath, EntryPoint = "geom_max_distance2d", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial double GeomMaxDistance2d(IntPtr gs1, IntPtr gs2);
@@ -10911,14 +10953,6 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "geo_edge_ctx_free", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial void GeoEdgeCtxFree(IntPtr ctx);
-
-            [LibraryImport(DllPath, EntryPoint = "geo_intersects2d", StringMarshalling = StringMarshalling.Utf8)]
-            [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool GeoIntersects2d(IntPtr gs1, IntPtr gs2);
-
-            [LibraryImport(DllPath, EntryPoint = "geo_intersects2d_ctx", StringMarshalling = StringMarshalling.Utf8)]
-            [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool GeoIntersects2dCtx(IntPtr gs, IntPtr ctx);
 
             [LibraryImport(DllPath, EntryPoint = "geo_covers2d", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
