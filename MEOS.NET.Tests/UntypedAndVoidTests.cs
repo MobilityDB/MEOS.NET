@@ -41,10 +41,10 @@ namespace MEOS.NET.Tests
             // `meos_pc_schema_clear()` answers nothing and is called for what
             // it does; a cleared cache holds no schema, and MEOS says so by
             // raising rather than by answering null.
-            Pcschema.Clear();
+            PCSchema.Clear();
 
             Assert.ThrowsException<MEOS.NET.Exceptions.MEOSInternalErrorException>(
-                () => Pcschema.Get(1));
+                () => PCSchema.Get(1));
         }
     }
 }

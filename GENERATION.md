@@ -52,7 +52,7 @@ the owner. What releases it is the catalog's to say (MEOS-API's `parser/ownershi
 allocator's, `MEOSHandle.FreeWithC`) or the releaser taking the pointer alone (`RTree` is released
 with `rtree_free`, `SkipList` with `skiplist_free`, `RTreeNNCursor` with `rtree_nn_cursor_close`);
 that releaser's method disposes the value through the owner. A class whose values the catalog
-states no release of (`MeosArray`, `Pcschema`, `Raster`) gets an owner releasing nothing
+states no release of (`MeosArray`, `PCSchema`, `Raster`) gets an owner releasing nothing
 (`MEOSHandle.Unreleased`) (`tools/objectgen.py` #Model.release_of, #class_release, #unreleased).
 
 - Only a pointer a MEOS call answers gets a new owner (`MEOSFactory.Wrap<Root>`). A value read as
