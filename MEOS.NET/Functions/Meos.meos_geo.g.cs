@@ -479,6 +479,9 @@ namespace MEOS.NET.Functions
         public static IntPtr LineSubstring(IntPtr gs, double origin, double to)
             => SafeExecution<IntPtr>(() => Native.LineSubstring(gs, origin, to));
 
+        public static bool GeogCovers(IntPtr gs1, IntPtr gs2)
+            => SafeExecution<bool>(() => Native.GeogCovers(gs1, gs2));
+
         public static bool GeogDwithin(IntPtr g1, IntPtr g2, double tolerance, bool use_spheroid)
             => SafeExecution<bool>(() => Native.GeogDwithin(g1, g2, tolerance, use_spheroid));
 
@@ -1114,6 +1117,114 @@ namespace MEOS.NET.Functions
 
         public static bool RightStboxStbox(IntPtr box1, IntPtr box2)
             => SafeExecution<bool>(() => Native.RightStboxStbox(box1, box2));
+
+        public static bool AdjacentStboxTstzspan(IntPtr bbox, IntPtr s)
+            => SafeExecution<bool>(() => Native.AdjacentStboxTstzspan(bbox, s));
+
+        public static bool AdjacentTstzspanStbox(IntPtr s, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.AdjacentTstzspanStbox(s, bbox));
+
+        public static bool ContainedStboxTstzspan(IntPtr bbox, IntPtr s)
+            => SafeExecution<bool>(() => Native.ContainedStboxTstzspan(bbox, s));
+
+        public static bool ContainedTstzspanStbox(IntPtr s, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.ContainedTstzspanStbox(s, bbox));
+
+        public static bool ContainsStboxTstzspan(IntPtr bbox, IntPtr s)
+            => SafeExecution<bool>(() => Native.ContainsStboxTstzspan(bbox, s));
+
+        public static bool ContainsTstzspanStbox(IntPtr s, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.ContainsTstzspanStbox(s, bbox));
+
+        public static bool OverlapsStboxTstzspan(IntPtr bbox, IntPtr s)
+            => SafeExecution<bool>(() => Native.OverlapsStboxTstzspan(bbox, s));
+
+        public static bool OverlapsTstzspanStbox(IntPtr s, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.OverlapsTstzspanStbox(s, bbox));
+
+        public static bool SameStboxTstzspan(IntPtr bbox, IntPtr s)
+            => SafeExecution<bool>(() => Native.SameStboxTstzspan(bbox, s));
+
+        public static bool SameTstzspanStbox(IntPtr s, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.SameTstzspanStbox(s, bbox));
+
+        public static bool AfterStboxTstzspan(IntPtr bbox, IntPtr s)
+            => SafeExecution<bool>(() => Native.AfterStboxTstzspan(bbox, s));
+
+        public static bool AfterTstzspanStbox(IntPtr s, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.AfterTstzspanStbox(s, bbox));
+
+        public static bool BeforeStboxTstzspan(IntPtr bbox, IntPtr s)
+            => SafeExecution<bool>(() => Native.BeforeStboxTstzspan(bbox, s));
+
+        public static bool BeforeTstzspanStbox(IntPtr s, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.BeforeTstzspanStbox(s, bbox));
+
+        public static bool OverafterStboxTstzspan(IntPtr bbox, IntPtr s)
+            => SafeExecution<bool>(() => Native.OverafterStboxTstzspan(bbox, s));
+
+        public static bool OverafterTstzspanStbox(IntPtr s, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.OverafterTstzspanStbox(s, bbox));
+
+        public static bool OverbeforeStboxTstzspan(IntPtr bbox, IntPtr s)
+            => SafeExecution<bool>(() => Native.OverbeforeStboxTstzspan(bbox, s));
+
+        public static bool OverbeforeTstzspanStbox(IntPtr s, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.OverbeforeTstzspanStbox(s, bbox));
+
+        public static bool AdjacentStboxTstzspanset(IntPtr bbox, IntPtr ss)
+            => SafeExecution<bool>(() => Native.AdjacentStboxTstzspanset(bbox, ss));
+
+        public static bool AdjacentTstzspansetStbox(IntPtr ss, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.AdjacentTstzspansetStbox(ss, bbox));
+
+        public static bool ContainedStboxTstzspanset(IntPtr bbox, IntPtr ss)
+            => SafeExecution<bool>(() => Native.ContainedStboxTstzspanset(bbox, ss));
+
+        public static bool ContainedTstzspansetStbox(IntPtr ss, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.ContainedTstzspansetStbox(ss, bbox));
+
+        public static bool ContainsStboxTstzspanset(IntPtr bbox, IntPtr ss)
+            => SafeExecution<bool>(() => Native.ContainsStboxTstzspanset(bbox, ss));
+
+        public static bool ContainsTstzspansetStbox(IntPtr ss, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.ContainsTstzspansetStbox(ss, bbox));
+
+        public static bool OverlapsStboxTstzspanset(IntPtr bbox, IntPtr ss)
+            => SafeExecution<bool>(() => Native.OverlapsStboxTstzspanset(bbox, ss));
+
+        public static bool OverlapsTstzspansetStbox(IntPtr ss, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.OverlapsTstzspansetStbox(ss, bbox));
+
+        public static bool SameStboxTstzspanset(IntPtr bbox, IntPtr ss)
+            => SafeExecution<bool>(() => Native.SameStboxTstzspanset(bbox, ss));
+
+        public static bool SameTstzspansetStbox(IntPtr ss, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.SameTstzspansetStbox(ss, bbox));
+
+        public static bool AfterStboxTstzspanset(IntPtr bbox, IntPtr ss)
+            => SafeExecution<bool>(() => Native.AfterStboxTstzspanset(bbox, ss));
+
+        public static bool AfterTstzspansetStbox(IntPtr ss, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.AfterTstzspansetStbox(ss, bbox));
+
+        public static bool BeforeStboxTstzspanset(IntPtr bbox, IntPtr ss)
+            => SafeExecution<bool>(() => Native.BeforeStboxTstzspanset(bbox, ss));
+
+        public static bool BeforeTstzspansetStbox(IntPtr ss, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.BeforeTstzspansetStbox(ss, bbox));
+
+        public static bool OverafterStboxTstzspanset(IntPtr bbox, IntPtr ss)
+            => SafeExecution<bool>(() => Native.OverafterStboxTstzspanset(bbox, ss));
+
+        public static bool OverafterTstzspansetStbox(IntPtr ss, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.OverafterTstzspansetStbox(ss, bbox));
+
+        public static bool OverbeforeStboxTstzspanset(IntPtr bbox, IntPtr ss)
+            => SafeExecution<bool>(() => Native.OverbeforeStboxTstzspanset(bbox, ss));
+
+        public static bool OverbeforeTstzspansetStbox(IntPtr ss, IntPtr bbox)
+            => SafeExecution<bool>(() => Native.OverbeforeTstzspansetStbox(ss, bbox));
 
         public static IntPtr UnionStboxStbox(IntPtr box1, IntPtr box2, bool strict)
             => SafeExecution<IntPtr>(() => Native.UnionStboxStbox(box1, box2, strict));
@@ -2458,6 +2569,12 @@ namespace MEOS.NET.Functions
 
         public static IntPtr TdistanceTgeoTgeo(IntPtr temp1, IntPtr temp2, bool spheroid)
             => SafeExecution<IntPtr>(() => Native.TdistanceTgeoTgeo(temp1, temp2, spheroid));
+
+        public static IntPtr DistanceTstzspanStbox(IntPtr s, IntPtr bbox)
+            => SafeExecution<IntPtr>(() => Native.DistanceTstzspanStbox(s, bbox));
+
+        public static IntPtr DistanceTstzspansetStbox(IntPtr ss, IntPtr bbox)
+            => SafeExecution<IntPtr>(() => Native.DistanceTstzspansetStbox(ss, bbox));
 
         public static double NadStboxGeo(IntPtr bbox, IntPtr gs, bool spheroid)
             => SafeExecution<double>(() => Native.NadStboxGeo(bbox, gs, spheroid));

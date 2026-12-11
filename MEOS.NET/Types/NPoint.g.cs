@@ -295,13 +295,6 @@ namespace MEOS.NET.Types
             return Meos.SameRidNpointTnpoint(this.Ptr, temp.Ptr);
         }
 
-        public STBox? TimestamptzToStbox(DateTime t)
-        {
-            using var _held = MEOSHold.Of(this);
-
-            return MEOSFactory.WrapSTBox(Meos.NpointTimestamptzToStbox(this.Ptr, MEOSConvert.ToTimestampTz(t)));
-        }
-
         public Geo? ToGeog()
         {
             using var _held = MEOSHold.Of(this);
@@ -335,13 +328,6 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this);
 
             return MEOSFactory.WrapSTBox(Meos.NpointToStbox(this.Ptr));
-        }
-
-        public STBox? TstzspanToStbox(Span s)
-        {
-            using var _held = MEOSHold.Of(this, s);
-
-            return MEOSFactory.WrapSTBox(Meos.NpointTstzspanToStbox(this.Ptr, s.Ptr));
         }
 
         public Set? Union(NPointSet s)

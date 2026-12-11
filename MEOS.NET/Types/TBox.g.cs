@@ -67,6 +67,13 @@ namespace MEOS.NET.Types
             return Meos.AdjacentTboxTstzspan(this.Ptr, s.Ptr);
         }
 
+        public bool Adjacent(TsTzSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.AdjacentTboxTstzspanset(this.Ptr, ss.Ptr);
+        }
+
         public bool Adjacent(TNumber temp)
         {
             using var _held = MEOSHold.Of(this, temp);
@@ -128,6 +135,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, s);
 
             return Meos.AfterTboxTstzspan(this.Ptr, s.Ptr);
+        }
+
+        public bool After(TsTzSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.AfterTboxTstzspanset(this.Ptr, ss.Ptr);
         }
 
         public bool After(TNumber temp)
@@ -244,6 +258,13 @@ namespace MEOS.NET.Types
             return Meos.BeforeTboxTstzspan(this.Ptr, s.Ptr);
         }
 
+        public bool Before(TsTzSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.BeforeTboxTstzspanset(this.Ptr, ss.Ptr);
+        }
+
         public bool Before(TNumber temp)
         {
             using var _held = MEOSHold.Of(this, temp);
@@ -298,6 +319,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, s);
 
             return Meos.ContainedTboxTstzspan(this.Ptr, s.Ptr);
+        }
+
+        public bool Contained(TsTzSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.ContainedTboxTstzspanset(this.Ptr, ss.Ptr);
         }
 
         public bool Contained(TNumber temp)
@@ -368,6 +396,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, s);
 
             return Meos.ContainsTboxTstzspan(this.Ptr, s.Ptr);
+        }
+
+        public bool Contains(TsTzSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.ContainsTboxTstzspanset(this.Ptr, ss.Ptr);
         }
 
         public bool Contains(TNumber temp)
@@ -680,6 +715,13 @@ namespace MEOS.NET.Types
             return Meos.OverafterTboxTstzspan(this.Ptr, s.Ptr);
         }
 
+        public bool Overafter(TsTzSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.OverafterTboxTstzspanset(this.Ptr, ss.Ptr);
+        }
+
         public bool Overafter(TNumber temp)
         {
             using var _held = MEOSHold.Of(this, temp);
@@ -720,6 +762,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, s);
 
             return Meos.OverbeforeTboxTstzspan(this.Ptr, s.Ptr);
+        }
+
+        public bool Overbefore(TsTzSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.OverbeforeTboxTstzspanset(this.Ptr, ss.Ptr);
         }
 
         public bool Overbefore(TNumber temp)
@@ -769,6 +818,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, s);
 
             return Meos.OverlapsTboxTstzspan(this.Ptr, s.Ptr);
+        }
+
+        public bool Overlaps(TsTzSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.OverlapsTboxTstzspanset(this.Ptr, ss.Ptr);
         }
 
         public bool Overlaps(TNumber temp)
@@ -1035,6 +1091,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, s);
 
             return Meos.SameTboxTstzspan(this.Ptr, s.Ptr);
+        }
+
+        public bool Same(TsTzSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.SameTboxTstzspanset(this.Ptr, ss.Ptr);
         }
 
         public bool Same(TNumber temp)
@@ -1393,6 +1456,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this);
 
             return MEOSFactory.WrapSpan(Meos.TboxToIntspan(this.Ptr));
+        }
+
+        public Span? ToSpan()
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSpan(Meos.TboxToSpan(this.Ptr));
         }
 
         public Span? ToTstzspan()

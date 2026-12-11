@@ -49,13 +49,6 @@ namespace MEOS.NET.Types
             return Meos.AcontainsGeoTgeo(this.Ptr, temp.Ptr);
         }
 
-        public int ACovers(TGeo temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return Meos.AcoversGeoTgeo(this.Ptr, temp.Ptr);
-        }
-
         public int ACovers(TCBuffer temp)
         {
             using var _held = MEOSHold.Of(this, temp);
@@ -243,13 +236,6 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.AcontainsGeoTgeo(this.Ptr, temp.Ptr);
-        }
-
-        public int AlwaysCovers(TGeo temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return Meos.AcoversGeoTgeo(this.Ptr, temp.Ptr);
         }
 
         public int AlwaysCovers(TCBuffer temp)
@@ -582,13 +568,6 @@ namespace MEOS.NET.Types
             return Meos.EcontainsGeoTgeo(this.Ptr, temp.Ptr);
         }
 
-        public int ECovers(TGeo temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return Meos.EcoversGeoTgeo(this.Ptr, temp.Ptr);
-        }
-
         public int ECovers(TCBuffer temp)
         {
             using var _held = MEOSHold.Of(this, temp);
@@ -832,13 +811,6 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.EcontainsGeoTgeo(this.Ptr, temp.Ptr);
-        }
-
-        public int EverCovers(TGeo temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return Meos.EcoversGeoTgeo(this.Ptr, temp.Ptr);
         }
 
         public int EverCovers(TCBuffer temp)
@@ -1187,13 +1159,6 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TcontainsGeoTgeo(this.Ptr, temp.Ptr));
         }
 
-        public Temporal? TCovers(TGeo temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return MEOSFactory.WrapTemporal(Meos.TcoversGeoTgeo(this.Ptr, temp.Ptr));
-        }
-
         public Temporal? TCovers(TCBuffer temp)
         {
             using var _held = MEOSHold.Of(this, temp);
@@ -1397,13 +1362,6 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TcontainsGeoTgeo(this.Ptr, temp.Ptr));
         }
 
-        public Temporal? TemporalCovers(TGeo temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return MEOSFactory.WrapTemporal(Meos.TcoversGeoTgeo(this.Ptr, temp.Ptr));
-        }
-
         public Temporal? TemporalCovers(TCBuffer temp)
         {
             using var _held = MEOSHold.Of(this, temp);
@@ -1605,13 +1563,6 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, gs2);
 
             return Meos.GeomTouches(this.Ptr, gs2.Ptr);
-        }
-
-        public Temporal? TposeToTrgeometry(Temporal temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return MEOSFactory.WrapTemporal(Meos.GeometryTposeToTrgeometry(this.Ptr, temp.Ptr));
         }
 
         public Geo? UnaryUnion()

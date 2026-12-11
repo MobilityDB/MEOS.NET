@@ -70,11 +70,25 @@ namespace MEOS.NET.Types
             return Meos.AdjacentTemporalTstzspan(this.Ptr, s.Ptr);
         }
 
+        public bool Adjacent(TsTzSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.AdjacentTemporalTstzspanset(this.Ptr, ss.Ptr);
+        }
+
         public bool After(TsTzSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
 
             return Meos.AfterTemporalTstzspan(this.Ptr, s.Ptr);
+        }
+
+        public bool After(TsTzSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.AfterTemporalTstzspanset(this.Ptr, ss.Ptr);
         }
 
         public Temporal? AfterTimestamptz(DateTime t, bool strict)
@@ -302,6 +316,13 @@ namespace MEOS.NET.Types
             return Meos.BeforeTemporalTstzspan(this.Ptr, s.Ptr);
         }
 
+        public bool Before(TsTzSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.BeforeTemporalTstzspanset(this.Ptr, ss.Ptr);
+        }
+
         public Temporal? BeforeTimestamptz(DateTime t, bool strict)
         {
             using var _held = MEOSHold.Of(this);
@@ -323,11 +344,25 @@ namespace MEOS.NET.Types
             return Meos.ContainedTemporalTstzspan(this.Ptr, s.Ptr);
         }
 
+        public bool Contained(TsTzSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.ContainedTemporalTstzspanset(this.Ptr, ss.Ptr);
+        }
+
         public bool Contains(TsTzSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
 
             return Meos.ContainsTemporalTstzspan(this.Ptr, s.Ptr);
+        }
+
+        public bool Contains(TsTzSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.ContainsTemporalTstzspanset(this.Ptr, ss.Ptr);
         }
 
         public Temporal? Copy()
@@ -824,6 +859,13 @@ namespace MEOS.NET.Types
             return Meos.OverafterTemporalTstzspan(this.Ptr, s.Ptr);
         }
 
+        public bool Overafter(TsTzSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.OverafterTemporalTstzspanset(this.Ptr, ss.Ptr);
+        }
+
         public bool Overbefore(TsTzSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
@@ -831,11 +873,25 @@ namespace MEOS.NET.Types
             return Meos.OverbeforeTemporalTstzspan(this.Ptr, s.Ptr);
         }
 
+        public bool Overbefore(TsTzSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.OverbeforeTemporalTstzspanset(this.Ptr, ss.Ptr);
+        }
+
         public bool Overlaps(TsTzSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
 
             return Meos.OverlapsTemporalTstzspan(this.Ptr, s.Ptr);
+        }
+
+        public bool Overlaps(TsTzSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.OverlapsTemporalTstzspanset(this.Ptr, ss.Ptr);
         }
 
         public Temporal? ReachabilityFilter(double maxspeed)
@@ -857,6 +913,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, s);
 
             return Meos.SameTemporalTstzspan(this.Ptr, s.Ptr);
+        }
+
+        public bool Same(TsTzSpanSet ss)
+        {
+            using var _held = MEOSHold.Of(this, ss);
+
+            return Meos.SameTemporalTstzspanset(this.Ptr, ss.Ptr);
         }
 
         public Temporal? ScaleTime(Interval duration)
