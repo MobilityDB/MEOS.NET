@@ -146,21 +146,11 @@ namespace MEOS.NET.Types
         public S2Cell RangeMin()
             => new S2Cell(Meos.S2cellRangeMin(this.value));
 
-        public STBox? TimestamptzToStbox(DateTime t)
-            => MEOSFactory.WrapSTBox(Meos.S2cellTimestamptzToStbox(this.value, MEOSConvert.ToTimestampTz(t)));
-
         public Set? ToSet()
             => MEOSFactory.WrapSet(Meos.S2cellToSet(this.value));
 
         public STBox? ToStbox()
             => MEOSFactory.WrapSTBox(Meos.S2cellToStbox(this.value));
-
-        public STBox? TstzspanToStbox(Span s)
-        {
-            using var _held = MEOSHold.Of(s);
-
-            return MEOSFactory.WrapSTBox(Meos.S2cellTstzspanToStbox(this.value, s.Ptr));
-        }
 
         public static S2Cell FromBinary(byte[] wkb)
         {

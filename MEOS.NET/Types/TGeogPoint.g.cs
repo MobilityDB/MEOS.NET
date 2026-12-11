@@ -95,6 +95,13 @@ namespace MEOS.NET.Types
             return Meos.AlwaysOverlapsTgeoTgeo(this.Ptr, temp2.Ptr);
         }
 
+        public int ATouches(Geography gs)
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return Meos.AtouchesTpointGeo(this.Ptr, gs.Ptr);
+        }
+
         public bool Adjacent(TGeogPoint temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
@@ -184,6 +191,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, temp2);
 
             return Meos.AlwaysOverlapsTgeoTgeo(this.Ptr, temp2.Ptr);
+        }
+
+        public int AlwaysTouches(Geography gs)
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return Meos.AtouchesTpointGeo(this.Ptr, gs.Ptr);
         }
 
         public Temporal? Bearing(Geography gs)
@@ -291,6 +305,13 @@ namespace MEOS.NET.Types
             return Meos.EverOverlapsTgeoTgeo(this.Ptr, temp2.Ptr);
         }
 
+        public int ETouches(Geography gs)
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return Meos.EtouchesTpointGeo(this.Ptr, gs.Ptr);
+        }
+
         public int EverDisjoint(Geography gs)
         {
             using var _held = MEOSHold.Of(this, gs);
@@ -366,6 +387,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, temp2);
 
             return Meos.EverOverlapsTgeoTgeo(this.Ptr, temp2.Ptr);
+        }
+
+        public int EverTouches(Geography gs)
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return Meos.EtouchesTpointGeo(this.Ptr, gs.Ptr);
         }
 
         public Temporal? GreatCircleDistance(Temporal b)
@@ -556,6 +584,13 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TneTgeoGeo(this.Ptr, gs.Ptr));
         }
 
+        public Temporal? TTouches(Geography gs)
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return MEOSFactory.WrapTemporal(Meos.TtouchesTgeoGeo(this.Ptr, gs.Ptr));
+        }
+
         public Temporal? TemporalDisjoint(Geography gs)
         {
             using var _held = MEOSHold.Of(this, gs);
@@ -624,6 +659,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, gs);
 
             return MEOSFactory.WrapTemporal(Meos.TneTgeoGeo(this.Ptr, gs.Ptr));
+        }
+
+        public Temporal? TemporalTouches(Geography gs)
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return MEOSFactory.WrapTemporal(Meos.TtouchesTgeoGeo(this.Ptr, gs.Ptr));
         }
 
         public Temporal? ToTgeography()

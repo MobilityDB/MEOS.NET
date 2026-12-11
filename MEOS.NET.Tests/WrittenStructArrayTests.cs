@@ -25,15 +25,15 @@ namespace MEOS.NET.Tests
         {
             const uint pcid = 9101;
 
-            Assert.IsTrue(Pcschema.RegisterDims(pcid, 4326, "none", Dims()));
+            Assert.IsTrue(PCSchema.RegisterDims(pcid, 4326, "none", Dims()));
 
-            Assert.AreEqual(3, Pcschema.NDims(pcid));
-            Assert.AreEqual(4326, Pcschema.SRID(pcid));
-            Assert.AreEqual("none", Pcschema.Compression(pcid));
+            Assert.AreEqual(3, PCSchema.NDims(pcid));
+            Assert.AreEqual(4326, PCSchema.SRID(pcid));
+            Assert.AreEqual("none", PCSchema.Compression(pcid));
             // The names and interpretations are the copies MEOS keeps, read back
             // after the strings the call passed are freed; each field lands at
             // the offset MEOS reads it at.
-            string xml = Pcschema.Xml(pcid)!;
+            string xml = PCSchema.Xml(pcid)!;
             StringAssert.Contains(xml, "<pc:position>3</pc:position>");
             StringAssert.Contains(xml, "<pc:name>Z</pc:name>");
             StringAssert.Contains(xml, "<pc:interpretation>int32_t</pc:interpretation>");
@@ -44,7 +44,7 @@ namespace MEOS.NET.Tests
         [TestMethod]
         public void ASchemaIsBuiltFromItsDimensions()
         {
-            Assert.IsNotNull(Pcschema.FromDims(9102, 0, "none", Dims()));
+            Assert.IsNotNull(PCSchema.FromDims(9102, 0, "none", Dims()));
         }
 
         [TestMethod]
@@ -55,7 +55,7 @@ namespace MEOS.NET.Tests
             PCDimensionSpec[] dims = [new("X", "X coordinate", 1, "nonsense", 1, 0, true)];
 
             Assert.ThrowsException<MEOSInvalidArgValueException>(
-                () => Pcschema.FromDims(9103, 0, "none", dims));
+                () => PCSchema.FromDims(9103, 0, "none", dims));
         }
     }
 }

@@ -715,7 +715,7 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TneTgeoGeo(this.Ptr, gs.Ptr));
         }
 
-        public Temporal? TTouches(Geometry gs)
+        public Temporal? TTouches(Geo gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
@@ -778,7 +778,7 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TneTgeoGeo(this.Ptr, gs.Ptr));
         }
 
-        public Temporal? TemporalTouches(Geometry gs)
+        public Temporal? TemporalTouches(Geo gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 

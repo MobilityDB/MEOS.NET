@@ -137,21 +137,11 @@ namespace MEOS.NET.Types
         public bool Ne(Quadbin b)
             => Meos.QuadbinNe(this.value, b.value);
 
-        public STBox? TimestamptzToStbox(DateTime t)
-            => MEOSFactory.WrapSTBox(Meos.QuadbinTimestamptzToStbox(this.value, MEOSConvert.ToTimestampTz(t)));
-
         public Set? ToSet()
             => MEOSFactory.WrapSet(Meos.QuadbinToSet(this.value));
 
         public STBox? ToStbox()
             => MEOSFactory.WrapSTBox(Meos.QuadbinToStbox(this.value));
-
-        public STBox? TstzspanToStbox(Span s)
-        {
-            using var _held = MEOSHold.Of(s);
-
-            return MEOSFactory.WrapSTBox(Meos.QuadbinTstzspanToStbox(this.value, s.Ptr));
-        }
 
         public static Quadbin FromBinary(byte[] wkb)
         {

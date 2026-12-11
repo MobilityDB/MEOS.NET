@@ -414,13 +414,6 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TnePoseTpose(this.Ptr, temp.Ptr));
         }
 
-        public STBox? TimestamptzToStbox(DateTime t)
-        {
-            using var _held = MEOSHold.Of(this);
-
-            return MEOSFactory.WrapSTBox(Meos.PoseTimestamptzToStbox(this.Ptr, MEOSConvert.ToTimestampTz(t)));
-        }
-
         public Geo? ToGeog()
         {
             using var _held = MEOSHold.Of(this);
@@ -468,13 +461,6 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this);
 
             return MEOSFactory.WrapPose(Meos.PoseTransformPipeline(this.Ptr, pipelinestr, srid, is_forward));
-        }
-
-        public STBox? TstzspanToStbox(Span s)
-        {
-            using var _held = MEOSHold.Of(this, s);
-
-            return MEOSFactory.WrapSTBox(Meos.PoseTstzspanToStbox(this.Ptr, s.Ptr));
         }
 
         public Set? Union(PoseSet s)

@@ -541,6 +541,12 @@ namespace MEOS.NET.Functions
         public static ulong DistanceSetSet(IntPtr s1, IntPtr s2)
             => SafeExecution<ulong>(() => Native.DistanceSetSet(s1, s2));
 
+        public static ulong DistanceSetSpan(IntPtr set, IntPtr s)
+            => SafeExecution<ulong>(() => Native.DistanceSetSpan(set, s));
+
+        public static ulong DistanceSetSpanset(IntPtr set, IntPtr ss)
+            => SafeExecution<ulong>(() => Native.DistanceSetSpanset(set, ss));
+
         public static ulong DistanceSetValue(IntPtr s, ulong value)
             => SafeExecution<ulong>(() => Native.DistanceSetValue(s, value));
 
@@ -603,6 +609,9 @@ namespace MEOS.NET.Functions
 
         public static void TstzspanSetTbox(IntPtr s, IntPtr bbox)
             => SafeExecution(() => Native.TstzspanSetTbox(s, bbox));
+
+        public static void TstzspansetSetTbox(IntPtr ss, IntPtr bbox)
+            => SafeExecution(() => Native.TstzspansetSetTbox(ss, bbox));
 
         public static IntPtr TboxShiftScaleTimeIntl(IntPtr bbox, IntPtr shift, IntPtr duration)
             => SafeExecution<IntPtr>(() => Native.TboxShiftScaleTimeIntl(bbox, shift, duration));

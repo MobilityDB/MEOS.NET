@@ -107,21 +107,11 @@ namespace MEOS.NET.Types
         public bool Ne(H3Index b)
             => Meos.H3indexNe(this.value, b.value);
 
-        public STBox? TimestamptzToStbox(DateTime t)
-            => MEOSFactory.WrapSTBox(Meos.H3indexTimestamptzToStbox(this.value, MEOSConvert.ToTimestampTz(t)));
-
         public Set? ToSet()
             => MEOSFactory.WrapSet(Meos.H3indexToSet(this.value));
 
         public STBox? ToStbox()
             => MEOSFactory.WrapSTBox(Meos.H3indexToStbox(this.value));
-
-        public STBox? TstzspanToStbox(Span s)
-        {
-            using var _held = MEOSHold.Of(s);
-
-            return MEOSFactory.WrapSTBox(Meos.H3indexTstzspanToStbox(this.value, s.Ptr));
-        }
 
         public static H3Index FromBinary(byte[] wkb)
         {

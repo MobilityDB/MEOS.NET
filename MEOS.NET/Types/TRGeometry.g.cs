@@ -1218,6 +1218,13 @@ namespace MEOS.NET.Types
         public static Temporal? FromEWKT(string str)
             => TRGeometry.FromText(str);
 
+        public static Temporal? FromGeometryTpose(Geo gs, Temporal temp)
+        {
+            using var _held = MEOSHold.Of(gs, temp);
+
+            return MEOSFactory.WrapTemporal(Meos.GeometryTposeToTrgeometry(gs.Ptr, temp.Ptr));
+        }
+
         public static Temporal? FromHexEWKB(string hexwkb)
             => Temporal.FromHexWKB(hexwkb);
 

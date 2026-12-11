@@ -668,6 +668,13 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TneTgeoGeo(this.Ptr, gs.Ptr));
         }
 
+        public Temporal? TTouches(Geometry gs)
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return MEOSFactory.WrapTemporal(Meos.TtouchesTgeoGeo(this.Ptr, gs.Ptr));
+        }
+
         public Temporal? TemporalDisjoint(Geometry gs)
         {
             using var _held = MEOSHold.Of(this, gs);
@@ -736,6 +743,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, gs);
 
             return MEOSFactory.WrapTemporal(Meos.TneTgeoGeo(this.Ptr, gs.Ptr));
+        }
+
+        public Temporal? TemporalTouches(Geometry gs)
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return MEOSFactory.WrapTemporal(Meos.TtouchesTgeoGeo(this.Ptr, gs.Ptr));
         }
 
         public Temporal? ToTgeogpoint()
