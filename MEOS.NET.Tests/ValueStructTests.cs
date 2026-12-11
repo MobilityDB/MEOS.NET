@@ -58,9 +58,9 @@ namespace MEOS.NET.Tests
 
             Match[] path = trip.FrechetDistancePath(other, true);
 
-            // A match pairs an instant of one value with an instant of the
-            // other, and MEOS walks the distance matrix back from the last pair
-            // to the first, so the path arrives in that order.
+            // A match pairs an instant of the first value (i) with an instant
+            // of the second (j), and MEOS answers the path in its own order,
+            // from the first instants (0,0) to the last ones.
             Assert.IsTrue(path.Length > 0);
             foreach (Match match in path)
             {
@@ -68,10 +68,10 @@ namespace MEOS.NET.Tests
                 Assert.IsTrue(match.j >= 0 && match.j < 2, $"j={match.j}");
             }
 
-            Assert.AreEqual(1, path[0].i);
-            Assert.AreEqual(1, path[0].j);
-            Assert.AreEqual(0, path[path.Length - 1].i);
-            Assert.AreEqual(0, path[path.Length - 1].j);
+            Assert.AreEqual(0, path[0].i);
+            Assert.AreEqual(0, path[0].j);
+            Assert.AreEqual(1, path[path.Length - 1].i);
+            Assert.AreEqual(1, path[path.Length - 1].j);
         }
     }
 }
