@@ -27,6 +27,18 @@ namespace MEOS.NET.Functions
         /// <summary><c>LWFLAG_Z</c></summary>
         public const int LwflagZ = 1;
 
+        /// <summary><c>SRID_INVALID</c></summary>
+        public const int SridInvalid = 1000001;
+
+        /// <summary><c>SRID_MAXIMUM</c></summary>
+        public const int SridMaximum = 999999;
+
+        /// <summary><c>SRID_UNKNOWN</c></summary>
+        public const int SridUnknown = 0;
+
+        /// <summary><c>SRID_USER_MAXIMUM</c></summary>
+        public const int SridUserMaximum = 998999;
+
         /// <summary><c>WKB_EXTENDED</c></summary>
         public const int WkbExtended = 4;
 

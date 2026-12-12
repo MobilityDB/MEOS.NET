@@ -9,8 +9,8 @@ namespace MEOS.NET.Functions
     /// <summary>The MEOS functions and constants <c>meos_internal_geo.h</c> declares.</summary>
     public static partial class Meos
     {
-        /// <summary><c>LWFLAG_VERSBIT2</c></summary>
-        public const int LwflagVersbit2 = 128;
+        /// <summary><c>G2FLAG_EXTENDED</c></summary>
+        public const int G2flagExtended = 16;
 
         public static IntPtr MeosProjGetContext()
             => SafeExecution<IntPtr>(() => Native.MeosProjGetContext());

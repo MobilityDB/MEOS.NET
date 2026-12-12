@@ -3626,6 +3626,12 @@ namespace MEOS.NET.Functions
         public static int InterptypeFromString(string str)
             => SafeExecution<int>(() => Native.InterptypeFromString(str));
 
+        public static string? TempsubtypeName(int subtype)
+            => Marshal.PtrToStringUTF8(SafeExecution<IntPtr>(() => Native.TempsubtypeName(subtype)));
+
+        public static int TempsubtypeFromString(string str)
+            => SafeExecution<int>(() => Native.TempsubtypeFromString(str));
+
         public static IntPtr TemporalFromHexwkb(string hexwkb)
             => SafeExecution<IntPtr>(() => Native.TemporalFromHexwkb(hexwkb));
 
