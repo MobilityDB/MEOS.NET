@@ -18,18 +18,18 @@ namespace MEOS.NET.Types
         public override string ToString()
             => this.AsText(15);
 
-        public int AEqual(TQuadbin tqb)
+        public int? AEqual(TQuadbin tqb)
         {
             using var _held = MEOSHold.Of(this, tqb);
 
-            return Meos.AlwaysEqQuadbinsetTquadbin(this.Ptr, tqb.Ptr);
+            return Meos.AlwaysEqQuadbinsetTquadbin(this.Ptr, tqb.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AlwaysEqual(TQuadbin tqb)
+        public int? AlwaysEqual(TQuadbin tqb)
         {
             using var _held = MEOSHold.Of(this, tqb);
 
-            return Meos.AlwaysEqQuadbinsetTquadbin(this.Ptr, tqb.Ptr);
+            return Meos.AlwaysEqQuadbinsetTquadbin(this.Ptr, tqb.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public Set? CompactCells()
@@ -67,11 +67,11 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSet(Meos.QuadbinsetCoverCells(this.Ptr, resolution));
         }
 
-        public int EEqual(TQuadbin tqb)
+        public int? EEqual(TQuadbin tqb)
         {
             using var _held = MEOSHold.Of(this, tqb);
 
-            return Meos.EverEqQuadbinsetTquadbin(this.Ptr, tqb.Ptr);
+            return Meos.EverEqQuadbinsetTquadbin(this.Ptr, tqb.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public Quadbin EndValue()
@@ -81,11 +81,11 @@ namespace MEOS.NET.Types
             return new Quadbin(Meos.QuadbinsetEndValue(this.Ptr));
         }
 
-        public int EverEqual(TQuadbin tqb)
+        public int? EverEqual(TQuadbin tqb)
         {
             using var _held = MEOSHold.Of(this, tqb);
 
-            return Meos.EverEqQuadbinsetTquadbin(this.Ptr, tqb.Ptr);
+            return Meos.EverEqQuadbinsetTquadbin(this.Ptr, tqb.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public Set? GridDisk(int k)

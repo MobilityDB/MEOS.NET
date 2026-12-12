@@ -21,18 +21,18 @@ namespace MEOS.NET.Types
             return Meos.ContainsSetGeo(this.Ptr, gs.Ptr);
         }
 
-        public double Distance(GeoSet s2, bool spheroid)
+        public double? Distance(GeoSet s2, bool spheroid)
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return Meos.DistanceGeosetGeoset(this.Ptr, s2.Ptr, spheroid);
+            return Meos.DistanceGeosetGeoset(this.Ptr, s2.Ptr, spheroid) switch { < 0 => (double?) null, var _answered => _answered };
         }
 
-        public double Distance(Geo gs, bool spheroid)
+        public double? Distance(Geo gs, bool spheroid)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.DistanceSetGeo(this.Ptr, gs.Ptr, spheroid);
+            return Meos.DistanceSetGeo(this.Ptr, gs.Ptr, spheroid) switch { < 0 => (double?) null, var _answered => _answered };
         }
 
         public Geo? EndValue()

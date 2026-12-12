@@ -14,11 +14,11 @@ namespace MEOS.NET.Types
     {
         internal TNumber(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
 
-        public int AOverlaps(TBox bbox)
+        public int? AOverlaps(TBox bbox)
         {
             using var _held = MEOSHold.Of(this, bbox);
 
-            return Meos.AlwaysOverlapsTnumberTbox(this.Ptr, bbox.Ptr);
+            return Meos.AlwaysOverlapsTnumberTbox(this.Ptr, bbox.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public Temporal? Abs()
@@ -70,11 +70,11 @@ namespace MEOS.NET.Types
             return Meos.AfterTnumberTnumber(this.Ptr, temp2.Ptr);
         }
 
-        public int AlwaysOverlaps(TBox bbox)
+        public int? AlwaysOverlaps(TBox bbox)
         {
             using var _held = MEOSHold.Of(this, bbox);
 
-            return Meos.AlwaysOverlapsTnumberTbox(this.Ptr, bbox.Ptr);
+            return Meos.AlwaysOverlapsTnumberTbox(this.Ptr, bbox.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public Temporal? AngularDifference()
@@ -189,18 +189,18 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TnumberDeltaValue(this.Ptr));
         }
 
-        public int EOverlaps(TBox bbox)
+        public int? EOverlaps(TBox bbox)
         {
             using var _held = MEOSHold.Of(this, bbox);
 
-            return Meos.EverOverlapsTnumberTbox(this.Ptr, bbox.Ptr);
+            return Meos.EverOverlapsTnumberTbox(this.Ptr, bbox.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EverOverlaps(TBox bbox)
+        public int? EverOverlaps(TBox bbox)
         {
             using var _held = MEOSHold.Of(this, bbox);
 
-            return Meos.EverOverlapsTnumberTbox(this.Ptr, bbox.Ptr);
+            return Meos.EverOverlapsTnumberTbox(this.Ptr, bbox.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public double Integral()

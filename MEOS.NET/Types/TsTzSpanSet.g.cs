@@ -14,25 +14,25 @@ namespace MEOS.NET.Types
     {
         internal TsTzSpanSet(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
 
-        public int AOverlaps(TAlpha temp)
+        public int? AOverlaps(TAlpha temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.AlwaysOverlapsTstzspansetTemporal(this.Ptr, temp.Ptr);
+            return Meos.AlwaysOverlapsTstzspansetTemporal(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AOverlaps(TBool temp)
+        public int? AOverlaps(TBool temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.AlwaysOverlapsTstzspansetTemporal(this.Ptr, temp.Ptr);
+            return Meos.AlwaysOverlapsTstzspansetTemporal(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AOverlaps(TText temp)
+        public int? AOverlaps(TText temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.AlwaysOverlapsTstzspansetTemporal(this.Ptr, temp.Ptr);
+            return Meos.AlwaysOverlapsTstzspansetTemporal(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public bool Adjacent(DateTime t)
@@ -399,25 +399,25 @@ namespace MEOS.NET.Types
             return Meos.AfterTstzspansetTemporal(this.Ptr, temp.Ptr);
         }
 
-        public int AlwaysOverlaps(TAlpha temp)
+        public int? AlwaysOverlaps(TAlpha temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.AlwaysOverlapsTstzspansetTemporal(this.Ptr, temp.Ptr);
+            return Meos.AlwaysOverlapsTstzspansetTemporal(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AlwaysOverlaps(TBool temp)
+        public int? AlwaysOverlaps(TBool temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.AlwaysOverlapsTstzspansetTemporal(this.Ptr, temp.Ptr);
+            return Meos.AlwaysOverlapsTstzspansetTemporal(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AlwaysOverlaps(TText temp)
+        public int? AlwaysOverlaps(TText temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.AlwaysOverlapsTstzspansetTemporal(this.Ptr, temp.Ptr);
+            return Meos.AlwaysOverlapsTstzspansetTemporal(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public bool Before(DateTime t)
@@ -1164,25 +1164,25 @@ namespace MEOS.NET.Types
             return MEOSConvert.ToStruct<Interval>(Meos.TstzspansetDuration(this.Ptr, boundspan));
         }
 
-        public int EOverlaps(TAlpha temp)
+        public int? EOverlaps(TAlpha temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.EverOverlapsTstzspansetTemporal(this.Ptr, temp.Ptr);
+            return Meos.EverOverlapsTstzspansetTemporal(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EOverlaps(TBool temp)
+        public int? EOverlaps(TBool temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.EverOverlapsTstzspansetTemporal(this.Ptr, temp.Ptr);
+            return Meos.EverOverlapsTstzspansetTemporal(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EOverlaps(TText temp)
+        public int? EOverlaps(TText temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.EverOverlapsTstzspansetTemporal(this.Ptr, temp.Ptr);
+            return Meos.EverOverlapsTstzspansetTemporal(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public DateTime EndTimestamptz()
@@ -1192,25 +1192,25 @@ namespace MEOS.NET.Types
             return MEOSConvert.ToDateTime(Meos.TstzspansetEndTimestamptz(this.Ptr));
         }
 
-        public int EverOverlaps(TAlpha temp)
+        public int? EverOverlaps(TAlpha temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.EverOverlapsTstzspansetTemporal(this.Ptr, temp.Ptr);
+            return Meos.EverOverlapsTstzspansetTemporal(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EverOverlaps(TBool temp)
+        public int? EverOverlaps(TBool temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.EverOverlapsTstzspansetTemporal(this.Ptr, temp.Ptr);
+            return Meos.EverOverlapsTstzspansetTemporal(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EverOverlaps(TText temp)
+        public int? EverOverlaps(TText temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.EverOverlapsTstzspansetTemporal(this.Ptr, temp.Ptr);
+            return Meos.EverOverlapsTstzspansetTemporal(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public SpanSet? Intersection(DateTime t)

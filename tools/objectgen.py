@@ -1227,6 +1227,10 @@ class Generator:
             if reader:
                 result_outs.append((codegen.csharp_param_name(name), reader))
         answers_existence = clean(f["returnType"]["canonical"]) == "bool" and result_outs
+        no_answer = (f.get("shape") or {}).get("noAnswerTest")
+        if no_answer and no_answer.get("op") not in ("<", "=="):
+            raise ValueError(f"{fname}: shape.noAnswerTest states the operator "
+                             f"{no_answer.get('op')!r}, which the layer cannot read")
 
         if length_out and clean(f["returnType"]["canonical"]) == "uint8_t *":
             ret = ("byte[]?", "$")
@@ -1267,6 +1271,16 @@ class Generator:
             # beside it, in the order MEOS declares them.
             ret_type = ", ".join([ret_type] + [r[0] for _n, r in result_outs])
             ret_type = f"({ret_type})"
+        elif no_answer and is_scalar(wrapper_ret):
+            # The catalog states the scalar that answers nothing
+            # (`shape.noAnswerTest`): the -1 of a three-valued predicate, the 0
+            # of an invalid cell. That value is no answer, so the method answers
+            # null there, as it answers null for a `bool` saying MEOS wrote none.
+            test = (f"< {no_answer['value']}" if no_answer["op"] == "<"
+                    else f"{no_answer['value']}")
+            ret_type = f"{ret_type}?"
+            ret_expr = (f"$ switch {{ {test} => ({ret_type}) null, "
+                        f"var _answered => {ret_expr.replace('$', '_answered')} }}")
 
         sig: list[tuple[str, str]] = []
         arrays: list[tuple[str, str]] = []

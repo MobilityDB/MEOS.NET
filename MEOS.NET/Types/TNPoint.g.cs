@@ -25,11 +25,11 @@ namespace MEOS.NET.Types
             return Meos.AlwaysEqTnpointNpoint(this.Ptr, np.Ptr);
         }
 
-        public int AEqual(TNPoint temp2)
+        public int? AEqual(TNPoint temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.AlwaysEqTnpointTnpoint(this.Ptr, temp2.Ptr);
+            return Meos.AlwaysEqTnpointTnpoint(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public int ANotEqual(NPoint np)
@@ -39,25 +39,25 @@ namespace MEOS.NET.Types
             return Meos.AlwaysNeTnpointNpoint(this.Ptr, np.Ptr);
         }
 
-        public int ANotEqual(TNPoint temp2)
+        public int? ANotEqual(TNPoint temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.AlwaysNeTnpointTnpoint(this.Ptr, temp2.Ptr);
+            return Meos.AlwaysNeTnpointTnpoint(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AOverlaps(STBox bbox)
+        public int? AOverlaps(STBox bbox)
         {
             using var _held = MEOSHold.Of(this, bbox);
 
-            return Meos.AlwaysOverlapsTnpointStbox(this.Ptr, bbox.Ptr);
+            return Meos.AlwaysOverlapsTnpointStbox(this.Ptr, bbox.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AOverlaps(TNPoint temp2)
+        public int? AOverlaps(TNPoint temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.AlwaysOverlapsTnpointTnpoint(this.Ptr, temp2.Ptr);
+            return Meos.AlwaysOverlapsTnpointTnpoint(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public bool Above(TNPoint temp2)
@@ -88,11 +88,11 @@ namespace MEOS.NET.Types
             return Meos.AlwaysEqTnpointNpoint(this.Ptr, np.Ptr);
         }
 
-        public int AlwaysEqual(TNPoint temp2)
+        public int? AlwaysEqual(TNPoint temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.AlwaysEqTnpointTnpoint(this.Ptr, temp2.Ptr);
+            return Meos.AlwaysEqTnpointTnpoint(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public int AlwaysNotEqual(NPoint np)
@@ -102,25 +102,25 @@ namespace MEOS.NET.Types
             return Meos.AlwaysNeTnpointNpoint(this.Ptr, np.Ptr);
         }
 
-        public int AlwaysNotEqual(TNPoint temp2)
+        public int? AlwaysNotEqual(TNPoint temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.AlwaysNeTnpointTnpoint(this.Ptr, temp2.Ptr);
+            return Meos.AlwaysNeTnpointTnpoint(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AlwaysOverlaps(STBox bbox)
+        public int? AlwaysOverlaps(STBox bbox)
         {
             using var _held = MEOSHold.Of(this, bbox);
 
-            return Meos.AlwaysOverlapsTnpointStbox(this.Ptr, bbox.Ptr);
+            return Meos.AlwaysOverlapsTnpointStbox(this.Ptr, bbox.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AlwaysOverlaps(TNPoint temp2)
+        public int? AlwaysOverlaps(TNPoint temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.AlwaysOverlapsTnpointTnpoint(this.Ptr, temp2.Ptr);
+            return Meos.AlwaysOverlapsTnpointTnpoint(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public Temporal? AtGeom(Geo gs)
@@ -228,18 +228,18 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TnpointCumulativeLength(this.Ptr));
         }
 
-        public int EDwithin(Geometry gs, double dist, bool spheroid)
+        public int? EDwithin(Geometry gs, double dist, bool spheroid)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.EdwithinTgeoGeo(this.Ptr, gs.Ptr, dist, spheroid);
+            return Meos.EdwithinTgeoGeo(this.Ptr, gs.Ptr, dist, spheroid) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EDwithin(TNPoint temp2, double dist, bool spheroid)
+        public int? EDwithin(TNPoint temp2, double dist, bool spheroid)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.EdwithinTgeoTgeo(this.Ptr, temp2.Ptr, dist, spheroid);
+            return Meos.EdwithinTgeoTgeo(this.Ptr, temp2.Ptr, dist, spheroid) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public int EEqual(NPoint np)
@@ -249,25 +249,25 @@ namespace MEOS.NET.Types
             return Meos.EverEqTnpointNpoint(this.Ptr, np.Ptr);
         }
 
-        public int EEqual(TNPoint temp2)
+        public int? EEqual(TNPoint temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.EverEqTnpointTnpoint(this.Ptr, temp2.Ptr);
+            return Meos.EverEqTnpointTnpoint(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EIntersects(Geometry gs)
+        public int? EIntersects(Geometry gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.EintersectsTgeoGeo(this.Ptr, gs.Ptr);
+            return Meos.EintersectsTgeoGeo(this.Ptr, gs.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EIntersects(TNPoint temp2)
+        public int? EIntersects(TNPoint temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.EintersectsTgeoTgeo(this.Ptr, temp2.Ptr);
+            return Meos.EintersectsTgeoTgeo(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public int ENotEqual(NPoint np)
@@ -277,25 +277,25 @@ namespace MEOS.NET.Types
             return Meos.EverNeTnpointNpoint(this.Ptr, np.Ptr);
         }
 
-        public int ENotEqual(TNPoint temp2)
+        public int? ENotEqual(TNPoint temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.EverNeTnpointTnpoint(this.Ptr, temp2.Ptr);
+            return Meos.EverNeTnpointTnpoint(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EOverlaps(STBox bbox)
+        public int? EOverlaps(STBox bbox)
         {
             using var _held = MEOSHold.Of(this, bbox);
 
-            return Meos.EverOverlapsTnpointStbox(this.Ptr, bbox.Ptr);
+            return Meos.EverOverlapsTnpointStbox(this.Ptr, bbox.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EOverlaps(TNPoint temp2)
+        public int? EOverlaps(TNPoint temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.EverOverlapsTnpointTnpoint(this.Ptr, temp2.Ptr);
+            return Meos.EverOverlapsTnpointTnpoint(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public NPoint? EndValue()
@@ -305,18 +305,18 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapNPoint(Meos.TnpointEndValue(this.Ptr));
         }
 
-        public int EverDwithin(Geometry gs, double dist, bool spheroid)
+        public int? EverDwithin(Geometry gs, double dist, bool spheroid)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.EdwithinTgeoGeo(this.Ptr, gs.Ptr, dist, spheroid);
+            return Meos.EdwithinTgeoGeo(this.Ptr, gs.Ptr, dist, spheroid) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EverDwithin(TNPoint temp2, double dist, bool spheroid)
+        public int? EverDwithin(TNPoint temp2, double dist, bool spheroid)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.EdwithinTgeoTgeo(this.Ptr, temp2.Ptr, dist, spheroid);
+            return Meos.EdwithinTgeoTgeo(this.Ptr, temp2.Ptr, dist, spheroid) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public int EverEqual(NPoint np)
@@ -326,25 +326,25 @@ namespace MEOS.NET.Types
             return Meos.EverEqTnpointNpoint(this.Ptr, np.Ptr);
         }
 
-        public int EverEqual(TNPoint temp2)
+        public int? EverEqual(TNPoint temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.EverEqTnpointTnpoint(this.Ptr, temp2.Ptr);
+            return Meos.EverEqTnpointTnpoint(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EverIntersects(Geometry gs)
+        public int? EverIntersects(Geometry gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.EintersectsTgeoGeo(this.Ptr, gs.Ptr);
+            return Meos.EintersectsTgeoGeo(this.Ptr, gs.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EverIntersects(TNPoint temp2)
+        public int? EverIntersects(TNPoint temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.EintersectsTgeoTgeo(this.Ptr, temp2.Ptr);
+            return Meos.EintersectsTgeoTgeo(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public int EverNotEqual(NPoint np)
@@ -354,25 +354,25 @@ namespace MEOS.NET.Types
             return Meos.EverNeTnpointNpoint(this.Ptr, np.Ptr);
         }
 
-        public int EverNotEqual(TNPoint temp2)
+        public int? EverNotEqual(TNPoint temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.EverNeTnpointTnpoint(this.Ptr, temp2.Ptr);
+            return Meos.EverNeTnpointTnpoint(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EverOverlaps(STBox bbox)
+        public int? EverOverlaps(STBox bbox)
         {
             using var _held = MEOSHold.Of(this, bbox);
 
-            return Meos.EverOverlapsTnpointStbox(this.Ptr, bbox.Ptr);
+            return Meos.EverOverlapsTnpointStbox(this.Ptr, bbox.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EverOverlaps(TNPoint temp2)
+        public int? EverOverlaps(TNPoint temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.EverOverlapsTnpointTnpoint(this.Ptr, temp2.Ptr);
+            return Meos.EverOverlapsTnpointTnpoint(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public bool Left(TNPoint temp2)
@@ -382,11 +382,11 @@ namespace MEOS.NET.Types
             return Meos.LeftTspatialTspatial(this.Ptr, temp2.Ptr);
         }
 
-        public double Length()
+        public double? Length()
         {
             using var _held = MEOSHold.Of(this);
 
-            return Meos.TnpointLength(this.Ptr);
+            return Meos.TnpointLength(this.Ptr) switch { < 0 => (double?) null, var _answered => _answered };
         }
 
         public Temporal? MinusGeom(Geo gs)
@@ -417,32 +417,32 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TnpointMinusStbox(this.Ptr, bbox.Ptr, border_inc));
         }
 
-        public double Nad(Geometry gs)
+        public double? Nad(Geometry gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.NadTnpointGeo(this.Ptr, gs.Ptr);
+            return Meos.NadTnpointGeo(this.Ptr, gs.Ptr) switch { < 0 => (double?) null, var _answered => _answered };
         }
 
-        public double Nad(NPoint np)
+        public double? Nad(NPoint np)
         {
             using var _held = MEOSHold.Of(this, np);
 
-            return Meos.NadTnpointNpoint(this.Ptr, np.Ptr);
+            return Meos.NadTnpointNpoint(this.Ptr, np.Ptr) switch { < 0 => (double?) null, var _answered => _answered };
         }
 
-        public double Nad(STBox bbox)
+        public double? Nad(STBox bbox)
         {
             using var _held = MEOSHold.Of(this, bbox);
 
-            return Meos.NadTnpointStbox(this.Ptr, bbox.Ptr);
+            return Meos.NadTnpointStbox(this.Ptr, bbox.Ptr) switch { < 0 => (double?) null, var _answered => _answered };
         }
 
-        public double Nad(TNPoint temp2)
+        public double? Nad(TNPoint temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.NadTnpointTnpoint(this.Ptr, temp2.Ptr);
+            return Meos.NadTnpointTnpoint(this.Ptr, temp2.Ptr) switch { < 0 => (double?) null, var _answered => _answered };
         }
 
         public Temporal? Nai(Geometry gs)

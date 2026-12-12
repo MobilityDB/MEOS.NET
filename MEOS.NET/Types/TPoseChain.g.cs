@@ -18,39 +18,39 @@ namespace MEOS.NET.Types
         public override string ToString()
             => this.AsText(15);
 
-        public int AEqual(PoseChain posechain)
+        public int? AEqual(PoseChain posechain)
         {
             using var _held = MEOSHold.Of(this, posechain);
 
-            return Meos.AlwaysEqTposechainPosechain(this.Ptr, posechain.Ptr);
+            return Meos.AlwaysEqTposechainPosechain(this.Ptr, posechain.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AEqual(TPoseChain temp2)
+        public int? AEqual(TPoseChain temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.AlwaysEqTposechainTposechain(this.Ptr, temp2.Ptr);
+            return Meos.AlwaysEqTposechainTposechain(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int ANotEqual(PoseChain posechain)
+        public int? ANotEqual(PoseChain posechain)
         {
             using var _held = MEOSHold.Of(this, posechain);
 
-            return Meos.AlwaysNeTposechainPosechain(this.Ptr, posechain.Ptr);
+            return Meos.AlwaysNeTposechainPosechain(this.Ptr, posechain.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int ANotEqual(TPoseChain temp2)
+        public int? ANotEqual(TPoseChain temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.AlwaysNeTposechainTposechain(this.Ptr, temp2.Ptr);
+            return Meos.AlwaysNeTposechainTposechain(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AOverlaps(STBox bbox)
+        public int? AOverlaps(STBox bbox)
         {
             using var _held = MEOSHold.Of(this, bbox);
 
-            return Meos.AlwaysOverlapsTposechainStbox(this.Ptr, bbox.Ptr);
+            return Meos.AlwaysOverlapsTposechainStbox(this.Ptr, bbox.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public bool Above(TPoseChain temp2)
@@ -74,39 +74,39 @@ namespace MEOS.NET.Types
             return Meos.AfterTspatialTspatial(this.Ptr, temp2.Ptr);
         }
 
-        public int AlwaysEqual(PoseChain posechain)
+        public int? AlwaysEqual(PoseChain posechain)
         {
             using var _held = MEOSHold.Of(this, posechain);
 
-            return Meos.AlwaysEqTposechainPosechain(this.Ptr, posechain.Ptr);
+            return Meos.AlwaysEqTposechainPosechain(this.Ptr, posechain.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AlwaysEqual(TPoseChain temp2)
+        public int? AlwaysEqual(TPoseChain temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.AlwaysEqTposechainTposechain(this.Ptr, temp2.Ptr);
+            return Meos.AlwaysEqTposechainTposechain(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AlwaysNotEqual(PoseChain posechain)
+        public int? AlwaysNotEqual(PoseChain posechain)
         {
             using var _held = MEOSHold.Of(this, posechain);
 
-            return Meos.AlwaysNeTposechainPosechain(this.Ptr, posechain.Ptr);
+            return Meos.AlwaysNeTposechainPosechain(this.Ptr, posechain.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AlwaysNotEqual(TPoseChain temp2)
+        public int? AlwaysNotEqual(TPoseChain temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.AlwaysNeTposechainTposechain(this.Ptr, temp2.Ptr);
+            return Meos.AlwaysNeTposechainTposechain(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AlwaysOverlaps(STBox bbox)
+        public int? AlwaysOverlaps(STBox bbox)
         {
             using var _held = MEOSHold.Of(this, bbox);
 
-            return Meos.AlwaysOverlapsTposechainStbox(this.Ptr, bbox.Ptr);
+            return Meos.AlwaysOverlapsTposechainStbox(this.Ptr, bbox.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public string AsGeoPose(int maxdd)
@@ -165,81 +165,81 @@ namespace MEOS.NET.Types
             return Meos.ContainsTspatialTspatial(this.Ptr, temp2.Ptr);
         }
 
-        public int EDwithin(Geography gs, double dist, bool spheroid)
+        public int? EDwithin(Geography gs, double dist, bool spheroid)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.EdwithinTgeoGeo(this.Ptr, gs.Ptr, dist, spheroid);
+            return Meos.EdwithinTgeoGeo(this.Ptr, gs.Ptr, dist, spheroid) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EDwithin(Geometry gs, double dist, bool spheroid)
+        public int? EDwithin(Geometry gs, double dist, bool spheroid)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.EdwithinTgeoGeo(this.Ptr, gs.Ptr, dist, spheroid);
+            return Meos.EdwithinTgeoGeo(this.Ptr, gs.Ptr, dist, spheroid) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EDwithin(TPoseChain temp2, double dist, bool spheroid)
+        public int? EDwithin(TPoseChain temp2, double dist, bool spheroid)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.EdwithinTgeoTgeo(this.Ptr, temp2.Ptr, dist, spheroid);
+            return Meos.EdwithinTgeoTgeo(this.Ptr, temp2.Ptr, dist, spheroid) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EEqual(PoseChain posechain)
+        public int? EEqual(PoseChain posechain)
         {
             using var _held = MEOSHold.Of(this, posechain);
 
-            return Meos.EverEqTposechainPosechain(this.Ptr, posechain.Ptr);
+            return Meos.EverEqTposechainPosechain(this.Ptr, posechain.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EEqual(TPoseChain temp2)
+        public int? EEqual(TPoseChain temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.EverEqTposechainTposechain(this.Ptr, temp2.Ptr);
+            return Meos.EverEqTposechainTposechain(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EIntersects(Geography gs)
+        public int? EIntersects(Geography gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.EintersectsTgeoGeo(this.Ptr, gs.Ptr);
+            return Meos.EintersectsTgeoGeo(this.Ptr, gs.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EIntersects(Geometry gs)
+        public int? EIntersects(Geometry gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.EintersectsTgeoGeo(this.Ptr, gs.Ptr);
+            return Meos.EintersectsTgeoGeo(this.Ptr, gs.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EIntersects(TPoseChain temp2)
+        public int? EIntersects(TPoseChain temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.EintersectsTgeoTgeo(this.Ptr, temp2.Ptr);
+            return Meos.EintersectsTgeoTgeo(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int ENotEqual(PoseChain posechain)
+        public int? ENotEqual(PoseChain posechain)
         {
             using var _held = MEOSHold.Of(this, posechain);
 
-            return Meos.EverNeTposechainPosechain(this.Ptr, posechain.Ptr);
+            return Meos.EverNeTposechainPosechain(this.Ptr, posechain.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int ENotEqual(TPoseChain temp2)
+        public int? ENotEqual(TPoseChain temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.EverNeTposechainTposechain(this.Ptr, temp2.Ptr);
+            return Meos.EverNeTposechainTposechain(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EOverlaps(STBox bbox)
+        public int? EOverlaps(STBox bbox)
         {
             using var _held = MEOSHold.Of(this, bbox);
 
-            return Meos.EverOverlapsTposechainStbox(this.Ptr, bbox.Ptr);
+            return Meos.EverOverlapsTposechainStbox(this.Ptr, bbox.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public PoseChain? EndValue()
@@ -249,81 +249,81 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapPoseChain(Meos.TposechainEndValue(this.Ptr));
         }
 
-        public int EverDwithin(Geography gs, double dist, bool spheroid)
+        public int? EverDwithin(Geography gs, double dist, bool spheroid)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.EdwithinTgeoGeo(this.Ptr, gs.Ptr, dist, spheroid);
+            return Meos.EdwithinTgeoGeo(this.Ptr, gs.Ptr, dist, spheroid) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EverDwithin(Geometry gs, double dist, bool spheroid)
+        public int? EverDwithin(Geometry gs, double dist, bool spheroid)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.EdwithinTgeoGeo(this.Ptr, gs.Ptr, dist, spheroid);
+            return Meos.EdwithinTgeoGeo(this.Ptr, gs.Ptr, dist, spheroid) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EverDwithin(TPoseChain temp2, double dist, bool spheroid)
+        public int? EverDwithin(TPoseChain temp2, double dist, bool spheroid)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.EdwithinTgeoTgeo(this.Ptr, temp2.Ptr, dist, spheroid);
+            return Meos.EdwithinTgeoTgeo(this.Ptr, temp2.Ptr, dist, spheroid) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EverEqual(PoseChain posechain)
+        public int? EverEqual(PoseChain posechain)
         {
             using var _held = MEOSHold.Of(this, posechain);
 
-            return Meos.EverEqTposechainPosechain(this.Ptr, posechain.Ptr);
+            return Meos.EverEqTposechainPosechain(this.Ptr, posechain.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EverEqual(TPoseChain temp2)
+        public int? EverEqual(TPoseChain temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.EverEqTposechainTposechain(this.Ptr, temp2.Ptr);
+            return Meos.EverEqTposechainTposechain(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EverIntersects(Geography gs)
+        public int? EverIntersects(Geography gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.EintersectsTgeoGeo(this.Ptr, gs.Ptr);
+            return Meos.EintersectsTgeoGeo(this.Ptr, gs.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EverIntersects(Geometry gs)
+        public int? EverIntersects(Geometry gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.EintersectsTgeoGeo(this.Ptr, gs.Ptr);
+            return Meos.EintersectsTgeoGeo(this.Ptr, gs.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EverIntersects(TPoseChain temp2)
+        public int? EverIntersects(TPoseChain temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.EintersectsTgeoTgeo(this.Ptr, temp2.Ptr);
+            return Meos.EintersectsTgeoTgeo(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EverNotEqual(PoseChain posechain)
+        public int? EverNotEqual(PoseChain posechain)
         {
             using var _held = MEOSHold.Of(this, posechain);
 
-            return Meos.EverNeTposechainPosechain(this.Ptr, posechain.Ptr);
+            return Meos.EverNeTposechainPosechain(this.Ptr, posechain.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EverNotEqual(TPoseChain temp2)
+        public int? EverNotEqual(TPoseChain temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.EverNeTposechainTposechain(this.Ptr, temp2.Ptr);
+            return Meos.EverNeTposechainTposechain(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EverOverlaps(STBox bbox)
+        public int? EverOverlaps(STBox bbox)
         {
             using var _held = MEOSHold.Of(this, bbox);
 
-            return Meos.EverOverlapsTposechainStbox(this.Ptr, bbox.Ptr);
+            return Meos.EverOverlapsTposechainStbox(this.Ptr, bbox.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public bool Front(TPoseChain temp2)
@@ -354,46 +354,46 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TposechainMinusValue(this.Ptr, pc.Ptr));
         }
 
-        public double Nad(Geo gs)
+        public double? Nad(Geo gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.NadTposechainGeo(this.Ptr, gs.Ptr);
+            return Meos.NadTposechainGeo(this.Ptr, gs.Ptr) switch { < 0 => (double?) null, var _answered => _answered };
         }
 
-        public double Nad(PoseChain pc)
+        public double? Nad(PoseChain pc)
         {
             using var _held = MEOSHold.Of(this, pc);
 
-            return Meos.NadTposechainPosechain(this.Ptr, pc.Ptr);
+            return Meos.NadTposechainPosechain(this.Ptr, pc.Ptr) switch { < 0 => (double?) null, var _answered => _answered };
         }
 
-        public double Nad(STBox bbox)
+        public double? Nad(STBox bbox)
         {
             using var _held = MEOSHold.Of(this, bbox);
 
-            return Meos.NadTposechainStbox(this.Ptr, bbox.Ptr);
+            return Meos.NadTposechainStbox(this.Ptr, bbox.Ptr) switch { < 0 => (double?) null, var _answered => _answered };
         }
 
-        public double Nad(TPoseChain temp2)
+        public double? Nad(TPoseChain temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.NadTposechainTposechain(this.Ptr, temp2.Ptr);
+            return Meos.NadTposechainTposechain(this.Ptr, temp2.Ptr) switch { < 0 => (double?) null, var _answered => _answered };
         }
 
-        public double Nad(Geography gs)
+        public double? Nad(Geography gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.NadTposechainGeo(this.Ptr, gs.Ptr);
+            return Meos.NadTposechainGeo(this.Ptr, gs.Ptr) switch { < 0 => (double?) null, var _answered => _answered };
         }
 
-        public double Nad(Geometry gs)
+        public double? Nad(Geometry gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.NadTposechainGeo(this.Ptr, gs.Ptr);
+            return Meos.NadTposechainGeo(this.Ptr, gs.Ptr) switch { < 0 => (double?) null, var _answered => _answered };
         }
 
         public Temporal? Nai(Geo gs)

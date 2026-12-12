@@ -65,8 +65,8 @@ namespace MEOS.NET.Types
         public double CellArea()
             => Meos.QuadbinCellArea(this.value);
 
-        public Quadbin CellSibling(string direction)
-            => new Quadbin(Meos.QuadbinCellSibling(this.value, direction));
+        public Quadbin? CellSibling(string direction)
+            => Meos.QuadbinCellSibling(this.value, direction) switch { 0 => (Quadbin?) null, var _answered => new Quadbin(_answered) };
 
         public Quadbin[] CellToChildren(uint resolution)
             => Array.ConvertAll(Meos.QuadbinCellToChildren(this.value, resolution), v => new Quadbin(v));

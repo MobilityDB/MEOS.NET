@@ -14,18 +14,18 @@ namespace MEOS.NET.Types
     {
         internal TPoint(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
 
-        public int ATouches(Geo gs)
+        public int? ATouches(Geo gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.AtouchesTpointGeo(this.Ptr, gs.Ptr);
+            return Meos.AtouchesTpointGeo(this.Ptr, gs.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AlwaysTouches(Geo gs)
+        public int? AlwaysTouches(Geo gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.AtouchesTpointGeo(this.Ptr, gs.Ptr);
+            return Meos.AtouchesTpointGeo(this.Ptr, gs.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public Temporal? AngularDifference()
@@ -101,18 +101,18 @@ namespace MEOS.NET.Types
             }
         }
 
-        public int ETouches(Geo gs)
+        public int? ETouches(Geo gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.EtouchesTpointGeo(this.Ptr, gs.Ptr);
+            return Meos.EtouchesTpointGeo(this.Ptr, gs.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EverTouches(Geo gs)
+        public int? EverTouches(Geo gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.EtouchesTpointGeo(this.Ptr, gs.Ptr);
+            return Meos.EtouchesTpointGeo(this.Ptr, gs.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public Temporal? GetX()
@@ -143,11 +143,11 @@ namespace MEOS.NET.Types
             return Meos.TpointIsSimple(this.Ptr);
         }
 
-        public double Length(bool spheroid)
+        public double? Length(bool spheroid)
         {
             using var _held = MEOSHold.Of(this);
 
-            return Meos.TpointLength(this.Ptr, spheroid);
+            return Meos.TpointLength(this.Ptr, spheroid) switch { < 0 => (double?) null, var _answered => _answered };
         }
 
         public Temporal?[] MakeSimple()

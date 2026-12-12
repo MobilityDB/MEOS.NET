@@ -18,32 +18,32 @@ namespace MEOS.NET.Types
         public override string ToString()
             => this.AsText(15);
 
-        public int AEqual(Jsonb jb)
+        public int? AEqual(Jsonb jb)
         {
             using var _held = MEOSHold.Of(this, jb);
 
-            return Meos.AlwaysEqTjsonbJsonb(this.Ptr, jb.Ptr);
+            return Meos.AlwaysEqTjsonbJsonb(this.Ptr, jb.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AEqual(TJsonb temp2)
+        public int? AEqual(TJsonb temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.AlwaysEqTjsonbTjsonb(this.Ptr, temp2.Ptr);
+            return Meos.AlwaysEqTjsonbTjsonb(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int ANotEqual(Jsonb jb)
+        public int? ANotEqual(Jsonb jb)
         {
             using var _held = MEOSHold.Of(this, jb);
 
-            return Meos.AlwaysNeTjsonbJsonb(this.Ptr, jb.Ptr);
+            return Meos.AlwaysNeTjsonbJsonb(this.Ptr, jb.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int ANotEqual(TJsonb temp2)
+        public int? ANotEqual(TJsonb temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.AlwaysNeTjsonbTjsonb(this.Ptr, temp2.Ptr);
+            return Meos.AlwaysNeTjsonbTjsonb(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public bool Adjacent(TJsonb temp2)
@@ -60,32 +60,32 @@ namespace MEOS.NET.Types
             return Meos.AfterTemporalTemporal(this.Ptr, temp2.Ptr);
         }
 
-        public int AlwaysEqual(Jsonb jb)
+        public int? AlwaysEqual(Jsonb jb)
         {
             using var _held = MEOSHold.Of(this, jb);
 
-            return Meos.AlwaysEqTjsonbJsonb(this.Ptr, jb.Ptr);
+            return Meos.AlwaysEqTjsonbJsonb(this.Ptr, jb.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AlwaysEqual(TJsonb temp2)
+        public int? AlwaysEqual(TJsonb temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.AlwaysEqTjsonbTjsonb(this.Ptr, temp2.Ptr);
+            return Meos.AlwaysEqTjsonbTjsonb(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AlwaysNotEqual(Jsonb jb)
+        public int? AlwaysNotEqual(Jsonb jb)
         {
             using var _held = MEOSHold.Of(this, jb);
 
-            return Meos.AlwaysNeTjsonbJsonb(this.Ptr, jb.Ptr);
+            return Meos.AlwaysNeTjsonbJsonb(this.Ptr, jb.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AlwaysNotEqual(TJsonb temp2)
+        public int? AlwaysNotEqual(TJsonb temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.AlwaysNeTjsonbTjsonb(this.Ptr, temp2.Ptr);
+            return Meos.AlwaysNeTjsonbTjsonb(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public Temporal? ArrayElement(int idx, string null_handle)
@@ -193,32 +193,32 @@ namespace MEOS.NET.Types
             }
         }
 
-        public int EEqual(Jsonb jb)
+        public int? EEqual(Jsonb jb)
         {
             using var _held = MEOSHold.Of(this, jb);
 
-            return Meos.EverEqTjsonbJsonb(this.Ptr, jb.Ptr);
+            return Meos.EverEqTjsonbJsonb(this.Ptr, jb.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EEqual(TJsonb temp2)
+        public int? EEqual(TJsonb temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.EverEqTjsonbTjsonb(this.Ptr, temp2.Ptr);
+            return Meos.EverEqTjsonbTjsonb(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int ENotEqual(Jsonb jb)
+        public int? ENotEqual(Jsonb jb)
         {
             using var _held = MEOSHold.Of(this, jb);
 
-            return Meos.EverNeTjsonbJsonb(this.Ptr, jb.Ptr);
+            return Meos.EverNeTjsonbJsonb(this.Ptr, jb.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int ENotEqual(TJsonb temp2)
+        public int? ENotEqual(TJsonb temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.EverNeTjsonbTjsonb(this.Ptr, temp2.Ptr);
+            return Meos.EverNeTjsonbTjsonb(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public Jsonb? EndValue()
@@ -228,32 +228,32 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapJsonb(Meos.TjsonbEndValue(this.Ptr));
         }
 
-        public int EverEqual(Jsonb jb)
+        public int? EverEqual(Jsonb jb)
         {
             using var _held = MEOSHold.Of(this, jb);
 
-            return Meos.EverEqTjsonbJsonb(this.Ptr, jb.Ptr);
+            return Meos.EverEqTjsonbJsonb(this.Ptr, jb.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EverEqual(TJsonb temp2)
+        public int? EverEqual(TJsonb temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.EverEqTjsonbTjsonb(this.Ptr, temp2.Ptr);
+            return Meos.EverEqTjsonbTjsonb(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EverNotEqual(Jsonb jb)
+        public int? EverNotEqual(Jsonb jb)
         {
             using var _held = MEOSHold.Of(this, jb);
 
-            return Meos.EverNeTjsonbJsonb(this.Ptr, jb.Ptr);
+            return Meos.EverNeTjsonbJsonb(this.Ptr, jb.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EverNotEqual(TJsonb temp2)
+        public int? EverNotEqual(TJsonb temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.EverNeTjsonbTjsonb(this.Ptr, temp2.Ptr);
+            return Meos.EverNeTjsonbTjsonb(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public Temporal? Exists(Text key)

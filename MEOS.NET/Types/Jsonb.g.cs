@@ -18,32 +18,32 @@ namespace MEOS.NET.Types
         public override string ToString()
             => this.AsText();
 
-        public int AEqual(TJsonb temp)
+        public int? AEqual(TJsonb temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.AlwaysEqJsonbTjsonb(this.Ptr, temp.Ptr);
+            return Meos.AlwaysEqJsonbTjsonb(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int ANotEqual(TJsonb temp)
+        public int? ANotEqual(TJsonb temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.AlwaysNeJsonbTjsonb(this.Ptr, temp.Ptr);
+            return Meos.AlwaysNeJsonbTjsonb(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AlwaysEqual(TJsonb temp)
+        public int? AlwaysEqual(TJsonb temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.AlwaysEqJsonbTjsonb(this.Ptr, temp.Ptr);
+            return Meos.AlwaysEqJsonbTjsonb(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AlwaysNotEqual(TJsonb temp)
+        public int? AlwaysNotEqual(TJsonb temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.AlwaysNeJsonbTjsonb(this.Ptr, temp.Ptr);
+            return Meos.AlwaysNeJsonbTjsonb(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public Jsonb? ArrayElement(int element)
@@ -186,18 +186,18 @@ namespace MEOS.NET.Types
             }
         }
 
-        public int EEqual(TJsonb temp)
+        public int? EEqual(TJsonb temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.EverEqJsonbTjsonb(this.Ptr, temp.Ptr);
+            return Meos.EverEqJsonbTjsonb(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int ENotEqual(TJsonb temp)
+        public int? ENotEqual(TJsonb temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.EverNeJsonbTjsonb(this.Ptr, temp.Ptr);
+            return Meos.EverNeJsonbTjsonb(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public (Text?[], Jsonb?[]) Each()
@@ -225,18 +225,18 @@ namespace MEOS.NET.Types
             return Meos.JsonbEq(this.Ptr, jb2.Ptr);
         }
 
-        public int EverEqual(TJsonb temp)
+        public int? EverEqual(TJsonb temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.EverEqJsonbTjsonb(this.Ptr, temp.Ptr);
+            return Meos.EverEqJsonbTjsonb(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EverNotEqual(TJsonb temp)
+        public int? EverNotEqual(TJsonb temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.EverNeJsonbTjsonb(this.Ptr, temp.Ptr);
+            return Meos.EverNeJsonbTjsonb(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public bool Exists(Text key)
@@ -421,18 +421,18 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTextArray(Meos.JsonbObjectKeys(this.Ptr));
         }
 
-        public int PathExists(JsonPath jp, Jsonb vars, bool silent, bool tz)
+        public int? PathExists(JsonPath jp, Jsonb vars, bool silent, bool tz)
         {
             using var _held = MEOSHold.Of(this, jp, vars);
 
-            return Meos.JsonbPathExists(this.Ptr, jp.Ptr, vars.Ptr, silent, tz);
+            return Meos.JsonbPathExists(this.Ptr, jp.Ptr, vars.Ptr, silent, tz) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int PathMatch(JsonPath jp, Jsonb vars, bool silent, bool tz)
+        public int? PathMatch(JsonPath jp, Jsonb vars, bool silent, bool tz)
         {
             using var _held = MEOSHold.Of(this, jp, vars);
 
-            return Meos.JsonbPathMatch(this.Ptr, jp.Ptr, vars.Ptr, silent, tz);
+            return Meos.JsonbPathMatch(this.Ptr, jp.Ptr, vars.Ptr, silent, tz) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public Jsonb?[] PathQueryAll(JsonPath jp, Jsonb vars, bool silent, bool tz)
