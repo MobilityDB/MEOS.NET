@@ -14,18 +14,18 @@ namespace MEOS.NET.Types
     {
         internal TAlpha(IntPtr ptr, MEOSHandle? owner = null) : base(ptr, owner) { }
 
-        public int AOverlaps(TsTzSpan s)
+        public int? AOverlaps(TsTzSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.AlwaysOverlapsTemporalTstzspan(this.Ptr, s.Ptr);
+            return Meos.AlwaysOverlapsTemporalTstzspan(this.Ptr, s.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AOverlaps(TsTzSpanSet ss)
+        public int? AOverlaps(TsTzSpanSet ss)
         {
             using var _held = MEOSHold.Of(this, ss);
 
-            return Meos.AlwaysOverlapsTemporalTstzspanset(this.Ptr, ss.Ptr);
+            return Meos.AlwaysOverlapsTemporalTstzspanset(this.Ptr, ss.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public bool Adjacent(TAlpha temp2)
@@ -42,18 +42,18 @@ namespace MEOS.NET.Types
             return Meos.AfterTemporalTemporal(this.Ptr, temp2.Ptr);
         }
 
-        public int AlwaysOverlaps(TsTzSpan s)
+        public int? AlwaysOverlaps(TsTzSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.AlwaysOverlapsTemporalTstzspan(this.Ptr, s.Ptr);
+            return Meos.AlwaysOverlapsTemporalTstzspan(this.Ptr, s.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AlwaysOverlaps(TsTzSpanSet ss)
+        public int? AlwaysOverlaps(TsTzSpanSet ss)
         {
             using var _held = MEOSHold.Of(this, ss);
 
-            return Meos.AlwaysOverlapsTemporalTstzspanset(this.Ptr, ss.Ptr);
+            return Meos.AlwaysOverlapsTemporalTstzspanset(this.Ptr, ss.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public bool Before(TAlpha temp2)
@@ -77,32 +77,32 @@ namespace MEOS.NET.Types
             return Meos.ContainsTemporalTemporal(this.Ptr, temp2.Ptr);
         }
 
-        public int EOverlaps(TsTzSpan s)
+        public int? EOverlaps(TsTzSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.EverOverlapsTemporalTstzspan(this.Ptr, s.Ptr);
+            return Meos.EverOverlapsTemporalTstzspan(this.Ptr, s.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EOverlaps(TsTzSpanSet ss)
+        public int? EOverlaps(TsTzSpanSet ss)
         {
             using var _held = MEOSHold.Of(this, ss);
 
-            return Meos.EverOverlapsTemporalTstzspanset(this.Ptr, ss.Ptr);
+            return Meos.EverOverlapsTemporalTstzspanset(this.Ptr, ss.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EverOverlaps(TsTzSpan s)
+        public int? EverOverlaps(TsTzSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.EverOverlapsTemporalTstzspan(this.Ptr, s.Ptr);
+            return Meos.EverOverlapsTemporalTstzspan(this.Ptr, s.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EverOverlaps(TsTzSpanSet ss)
+        public int? EverOverlaps(TsTzSpanSet ss)
         {
             using var _held = MEOSHold.Of(this, ss);
 
-            return Meos.EverOverlapsTemporalTstzspanset(this.Ptr, ss.Ptr);
+            return Meos.EverOverlapsTemporalTstzspanset(this.Ptr, ss.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public bool Overafter(TAlpha temp2)

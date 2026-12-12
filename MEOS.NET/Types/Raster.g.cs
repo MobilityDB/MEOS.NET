@@ -592,14 +592,14 @@ namespace MEOS.NET.Types
             return Meos.RasterWidth(this.Ptr);
         }
 
-        public static int ATileValue(Temporal traj, RaQuet rq, Span vspan)
+        public static int? ATileValue(Temporal traj, RaQuet rq, Span vspan)
         {
             using var _held = MEOSHold.Of(traj, rq, vspan);
 
-            return Meos.ArasterTileValue(traj.Ptr, rq.Ptr, vspan.Ptr);
+            return Meos.ArasterTileValue(traj.Ptr, rq.Ptr, vspan.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public static int ATileValueArray(Temporal traj, RaQuet[] rqarr, Span vspan)
+        public static int? ATileValueArray(Temporal traj, RaQuet[] rqarr, Span vspan)
         {
             using var _held = MEOSHold.Of([traj, .. rqarr, vspan]);
 
@@ -612,7 +612,7 @@ namespace MEOS.NET.Types
             GCHandle _rqarr = GCHandle.Alloc(_rqarrValues, GCHandleType.Pinned);
             try
             {
-                return Meos.ArasterTileValueArray(traj.Ptr, _rqarr.AddrOfPinnedObject(), rqarr.Length, vspan.Ptr);
+                return Meos.ArasterTileValueArray(traj.Ptr, _rqarr.AddrOfPinnedObject(), rqarr.Length, vspan.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
             }
             finally
             {
@@ -620,7 +620,7 @@ namespace MEOS.NET.Types
             }
         }
 
-        public static int ATileValueSeries(Temporal traj, RaQuet[] rqarr, Span[] spans, Span vspan)
+        public static int? ATileValueSeries(Temporal traj, RaQuet[] rqarr, Span[] spans, Span vspan)
         {
             using var _held = MEOSHold.Of([traj, .. rqarr, .. spans, vspan]);
 
@@ -647,7 +647,7 @@ namespace MEOS.NET.Types
             GCHandle _rqarr = GCHandle.Alloc(_rqarrValues, GCHandleType.Pinned);
             try
             {
-                return Meos.ArasterTileValueSeries(traj.Ptr, _rqarr.AddrOfPinnedObject(), _spans, rqarr.Length, vspan.Ptr);
+                return Meos.ArasterTileValueSeries(traj.Ptr, _rqarr.AddrOfPinnedObject(), _spans, rqarr.Length, vspan.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
             }
             finally
             {
@@ -656,21 +656,21 @@ namespace MEOS.NET.Types
             }
         }
 
-        public static int AValue(Temporal traj, Raster rast, int band, Span vspan)
+        public static int? AValue(Temporal traj, Raster rast, int band, Span vspan)
         {
             using var _held = MEOSHold.Of(traj, rast, vspan);
 
-            return Meos.ArasterValue(traj.Ptr, rast.Ptr, band, vspan.Ptr);
+            return Meos.ArasterValue(traj.Ptr, rast.Ptr, band, vspan.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public static int AValueGdal(Temporal traj, string path, int band, Span vspan)
+        public static int? AValueGdal(Temporal traj, string path, int band, Span vspan)
         {
             using var _held = MEOSHold.Of(traj, vspan);
 
-            return Meos.ArasterValueGdal(traj.Ptr, path, band, vspan.Ptr);
+            return Meos.ArasterValueGdal(traj.Ptr, path, band, vspan.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public static int AValueSeries(Temporal traj, Raster[] rasts, Span[] spans, int band, Span vspan)
+        public static int? AValueSeries(Temporal traj, Raster[] rasts, Span[] spans, int band, Span vspan)
         {
             using var _held = MEOSHold.Of([traj, .. rasts, .. spans, vspan]);
 
@@ -697,7 +697,7 @@ namespace MEOS.NET.Types
             GCHandle _rasts = GCHandle.Alloc(_rastsValues, GCHandleType.Pinned);
             try
             {
-                return Meos.ArasterValueSeries(traj.Ptr, _rasts.AddrOfPinnedObject(), _spans, rasts.Length, band, vspan.Ptr);
+                return Meos.ArasterValueSeries(traj.Ptr, _rasts.AddrOfPinnedObject(), _spans, rasts.Length, band, vspan.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
             }
             finally
             {
@@ -706,14 +706,14 @@ namespace MEOS.NET.Types
             }
         }
 
-        public static int AlwaysTileValue(Temporal traj, RaQuet rq, Span vspan)
+        public static int? AlwaysTileValue(Temporal traj, RaQuet rq, Span vspan)
         {
             using var _held = MEOSHold.Of(traj, rq, vspan);
 
-            return Meos.ArasterTileValue(traj.Ptr, rq.Ptr, vspan.Ptr);
+            return Meos.ArasterTileValue(traj.Ptr, rq.Ptr, vspan.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public static int AlwaysTileValueArray(Temporal traj, RaQuet[] rqarr, Span vspan)
+        public static int? AlwaysTileValueArray(Temporal traj, RaQuet[] rqarr, Span vspan)
         {
             using var _held = MEOSHold.Of([traj, .. rqarr, vspan]);
 
@@ -726,7 +726,7 @@ namespace MEOS.NET.Types
             GCHandle _rqarr = GCHandle.Alloc(_rqarrValues, GCHandleType.Pinned);
             try
             {
-                return Meos.ArasterTileValueArray(traj.Ptr, _rqarr.AddrOfPinnedObject(), rqarr.Length, vspan.Ptr);
+                return Meos.ArasterTileValueArray(traj.Ptr, _rqarr.AddrOfPinnedObject(), rqarr.Length, vspan.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
             }
             finally
             {
@@ -734,7 +734,7 @@ namespace MEOS.NET.Types
             }
         }
 
-        public static int AlwaysTileValueSeries(Temporal traj, RaQuet[] rqarr, Span[] spans, Span vspan)
+        public static int? AlwaysTileValueSeries(Temporal traj, RaQuet[] rqarr, Span[] spans, Span vspan)
         {
             using var _held = MEOSHold.Of([traj, .. rqarr, .. spans, vspan]);
 
@@ -761,7 +761,7 @@ namespace MEOS.NET.Types
             GCHandle _rqarr = GCHandle.Alloc(_rqarrValues, GCHandleType.Pinned);
             try
             {
-                return Meos.ArasterTileValueSeries(traj.Ptr, _rqarr.AddrOfPinnedObject(), _spans, rqarr.Length, vspan.Ptr);
+                return Meos.ArasterTileValueSeries(traj.Ptr, _rqarr.AddrOfPinnedObject(), _spans, rqarr.Length, vspan.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
             }
             finally
             {
@@ -770,21 +770,21 @@ namespace MEOS.NET.Types
             }
         }
 
-        public static int AlwaysValue(Temporal traj, Raster rast, int band, Span vspan)
+        public static int? AlwaysValue(Temporal traj, Raster rast, int band, Span vspan)
         {
             using var _held = MEOSHold.Of(traj, rast, vspan);
 
-            return Meos.ArasterValue(traj.Ptr, rast.Ptr, band, vspan.Ptr);
+            return Meos.ArasterValue(traj.Ptr, rast.Ptr, band, vspan.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public static int AlwaysValueGdal(Temporal traj, string path, int band, Span vspan)
+        public static int? AlwaysValueGdal(Temporal traj, string path, int band, Span vspan)
         {
             using var _held = MEOSHold.Of(traj, vspan);
 
-            return Meos.ArasterValueGdal(traj.Ptr, path, band, vspan.Ptr);
+            return Meos.ArasterValueGdal(traj.Ptr, path, band, vspan.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public static int AlwaysValueSeries(Temporal traj, Raster[] rasts, Span[] spans, int band, Span vspan)
+        public static int? AlwaysValueSeries(Temporal traj, Raster[] rasts, Span[] spans, int band, Span vspan)
         {
             using var _held = MEOSHold.Of([traj, .. rasts, .. spans, vspan]);
 
@@ -811,7 +811,7 @@ namespace MEOS.NET.Types
             GCHandle _rasts = GCHandle.Alloc(_rastsValues, GCHandleType.Pinned);
             try
             {
-                return Meos.ArasterValueSeries(traj.Ptr, _rasts.AddrOfPinnedObject(), _spans, rasts.Length, band, vspan.Ptr);
+                return Meos.ArasterValueSeries(traj.Ptr, _rasts.AddrOfPinnedObject(), _spans, rasts.Length, band, vspan.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
             }
             finally
             {
@@ -877,14 +877,14 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapRaster(Meos.DivFloatRaster(d, rast.Ptr));
         }
 
-        public static int ETileValue(Temporal traj, RaQuet rq, Span vspan)
+        public static int? ETileValue(Temporal traj, RaQuet rq, Span vspan)
         {
             using var _held = MEOSHold.Of(traj, rq, vspan);
 
-            return Meos.ErasterTileValue(traj.Ptr, rq.Ptr, vspan.Ptr);
+            return Meos.ErasterTileValue(traj.Ptr, rq.Ptr, vspan.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public static int ETileValueArray(Temporal traj, RaQuet[] rqarr, Span vspan)
+        public static int? ETileValueArray(Temporal traj, RaQuet[] rqarr, Span vspan)
         {
             using var _held = MEOSHold.Of([traj, .. rqarr, vspan]);
 
@@ -897,7 +897,7 @@ namespace MEOS.NET.Types
             GCHandle _rqarr = GCHandle.Alloc(_rqarrValues, GCHandleType.Pinned);
             try
             {
-                return Meos.ErasterTileValueArray(traj.Ptr, _rqarr.AddrOfPinnedObject(), rqarr.Length, vspan.Ptr);
+                return Meos.ErasterTileValueArray(traj.Ptr, _rqarr.AddrOfPinnedObject(), rqarr.Length, vspan.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
             }
             finally
             {
@@ -905,7 +905,7 @@ namespace MEOS.NET.Types
             }
         }
 
-        public static int ETileValueSeries(Temporal traj, RaQuet[] rqarr, Span[] spans, Span vspan)
+        public static int? ETileValueSeries(Temporal traj, RaQuet[] rqarr, Span[] spans, Span vspan)
         {
             using var _held = MEOSHold.Of([traj, .. rqarr, .. spans, vspan]);
 
@@ -932,7 +932,7 @@ namespace MEOS.NET.Types
             GCHandle _rqarr = GCHandle.Alloc(_rqarrValues, GCHandleType.Pinned);
             try
             {
-                return Meos.ErasterTileValueSeries(traj.Ptr, _rqarr.AddrOfPinnedObject(), _spans, rqarr.Length, vspan.Ptr);
+                return Meos.ErasterTileValueSeries(traj.Ptr, _rqarr.AddrOfPinnedObject(), _spans, rqarr.Length, vspan.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
             }
             finally
             {
@@ -941,21 +941,21 @@ namespace MEOS.NET.Types
             }
         }
 
-        public static int EValue(Temporal traj, Raster rast, int band, Span vspan)
+        public static int? EValue(Temporal traj, Raster rast, int band, Span vspan)
         {
             using var _held = MEOSHold.Of(traj, rast, vspan);
 
-            return Meos.ErasterValue(traj.Ptr, rast.Ptr, band, vspan.Ptr);
+            return Meos.ErasterValue(traj.Ptr, rast.Ptr, band, vspan.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public static int EValueGdal(Temporal traj, string path, int band, Span vspan)
+        public static int? EValueGdal(Temporal traj, string path, int band, Span vspan)
         {
             using var _held = MEOSHold.Of(traj, vspan);
 
-            return Meos.ErasterValueGdal(traj.Ptr, path, band, vspan.Ptr);
+            return Meos.ErasterValueGdal(traj.Ptr, path, band, vspan.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public static int EValueSeries(Temporal traj, Raster[] rasts, Span[] spans, int band, Span vspan)
+        public static int? EValueSeries(Temporal traj, Raster[] rasts, Span[] spans, int band, Span vspan)
         {
             using var _held = MEOSHold.Of([traj, .. rasts, .. spans, vspan]);
 
@@ -982,7 +982,7 @@ namespace MEOS.NET.Types
             GCHandle _rasts = GCHandle.Alloc(_rastsValues, GCHandleType.Pinned);
             try
             {
-                return Meos.ErasterValueSeries(traj.Ptr, _rasts.AddrOfPinnedObject(), _spans, rasts.Length, band, vspan.Ptr);
+                return Meos.ErasterValueSeries(traj.Ptr, _rasts.AddrOfPinnedObject(), _spans, rasts.Length, band, vspan.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
             }
             finally
             {
@@ -991,14 +991,14 @@ namespace MEOS.NET.Types
             }
         }
 
-        public static int EverTileValue(Temporal traj, RaQuet rq, Span vspan)
+        public static int? EverTileValue(Temporal traj, RaQuet rq, Span vspan)
         {
             using var _held = MEOSHold.Of(traj, rq, vspan);
 
-            return Meos.ErasterTileValue(traj.Ptr, rq.Ptr, vspan.Ptr);
+            return Meos.ErasterTileValue(traj.Ptr, rq.Ptr, vspan.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public static int EverTileValueArray(Temporal traj, RaQuet[] rqarr, Span vspan)
+        public static int? EverTileValueArray(Temporal traj, RaQuet[] rqarr, Span vspan)
         {
             using var _held = MEOSHold.Of([traj, .. rqarr, vspan]);
 
@@ -1011,7 +1011,7 @@ namespace MEOS.NET.Types
             GCHandle _rqarr = GCHandle.Alloc(_rqarrValues, GCHandleType.Pinned);
             try
             {
-                return Meos.ErasterTileValueArray(traj.Ptr, _rqarr.AddrOfPinnedObject(), rqarr.Length, vspan.Ptr);
+                return Meos.ErasterTileValueArray(traj.Ptr, _rqarr.AddrOfPinnedObject(), rqarr.Length, vspan.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
             }
             finally
             {
@@ -1019,7 +1019,7 @@ namespace MEOS.NET.Types
             }
         }
 
-        public static int EverTileValueSeries(Temporal traj, RaQuet[] rqarr, Span[] spans, Span vspan)
+        public static int? EverTileValueSeries(Temporal traj, RaQuet[] rqarr, Span[] spans, Span vspan)
         {
             using var _held = MEOSHold.Of([traj, .. rqarr, .. spans, vspan]);
 
@@ -1046,7 +1046,7 @@ namespace MEOS.NET.Types
             GCHandle _rqarr = GCHandle.Alloc(_rqarrValues, GCHandleType.Pinned);
             try
             {
-                return Meos.ErasterTileValueSeries(traj.Ptr, _rqarr.AddrOfPinnedObject(), _spans, rqarr.Length, vspan.Ptr);
+                return Meos.ErasterTileValueSeries(traj.Ptr, _rqarr.AddrOfPinnedObject(), _spans, rqarr.Length, vspan.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
             }
             finally
             {
@@ -1055,21 +1055,21 @@ namespace MEOS.NET.Types
             }
         }
 
-        public static int EverValue(Temporal traj, Raster rast, int band, Span vspan)
+        public static int? EverValue(Temporal traj, Raster rast, int band, Span vspan)
         {
             using var _held = MEOSHold.Of(traj, rast, vspan);
 
-            return Meos.ErasterValue(traj.Ptr, rast.Ptr, band, vspan.Ptr);
+            return Meos.ErasterValue(traj.Ptr, rast.Ptr, band, vspan.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public static int EverValueGdal(Temporal traj, string path, int band, Span vspan)
+        public static int? EverValueGdal(Temporal traj, string path, int band, Span vspan)
         {
             using var _held = MEOSHold.Of(traj, vspan);
 
-            return Meos.ErasterValueGdal(traj.Ptr, path, band, vspan.Ptr);
+            return Meos.ErasterValueGdal(traj.Ptr, path, band, vspan.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public static int EverValueSeries(Temporal traj, Raster[] rasts, Span[] spans, int band, Span vspan)
+        public static int? EverValueSeries(Temporal traj, Raster[] rasts, Span[] spans, int band, Span vspan)
         {
             using var _held = MEOSHold.Of([traj, .. rasts, .. spans, vspan]);
 
@@ -1096,7 +1096,7 @@ namespace MEOS.NET.Types
             GCHandle _rasts = GCHandle.Alloc(_rastsValues, GCHandleType.Pinned);
             try
             {
-                return Meos.ErasterValueSeries(traj.Ptr, _rasts.AddrOfPinnedObject(), _spans, rasts.Length, band, vspan.Ptr);
+                return Meos.ErasterValueSeries(traj.Ptr, _rasts.AddrOfPinnedObject(), _spans, rasts.Length, band, vspan.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
             }
             finally
             {

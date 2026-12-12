@@ -18,18 +18,18 @@ namespace MEOS.NET.Types
         public override string ToString()
             => this.AsText(15);
 
-        public int AEqual(TS2Cell temp)
+        public int? AEqual(TS2Cell temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.AlwaysEqS2cellsetTs2cell(this.Ptr, temp.Ptr);
+            return Meos.AlwaysEqS2cellsetTs2cell(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AlwaysEqual(TS2Cell temp)
+        public int? AlwaysEqual(TS2Cell temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.AlwaysEqS2cellsetTs2cell(this.Ptr, temp.Ptr);
+            return Meos.AlwaysEqS2cellsetTs2cell(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public Set? CompactCells()
@@ -67,11 +67,11 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSet(Meos.S2cellsetCoverCells(this.Ptr, resolution));
         }
 
-        public int EEqual(TS2Cell temp)
+        public int? EEqual(TS2Cell temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.EverEqS2cellsetTs2cell(this.Ptr, temp.Ptr);
+            return Meos.EverEqS2cellsetTs2cell(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public S2Cell EndValue()
@@ -81,11 +81,11 @@ namespace MEOS.NET.Types
             return new S2Cell(Meos.S2cellsetEndValue(this.Ptr));
         }
 
-        public int EverEqual(TS2Cell temp)
+        public int? EverEqual(TS2Cell temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.EverEqS2cellsetTs2cell(this.Ptr, temp.Ptr);
+            return Meos.EverEqS2cellsetTs2cell(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public Set? Intersection(S2Cell cell)

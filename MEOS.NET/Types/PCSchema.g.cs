@@ -46,8 +46,8 @@ namespace MEOS.NET.Types
         public static PCSchema? Get(uint pcid)
             => MEOSFactory.WrapPCSchema(Meos.MeosPcSchema(pcid));
 
-        public static int NDims(uint pcid)
-            => Meos.MeosPcSchemaNdims(pcid);
+        public static int? NDims(uint pcid)
+            => Meos.MeosPcSchemaNdims(pcid) switch { < 0 => (int?) null, var _answered => _answered };
 
         public static void Register(uint pcid, PCSchema schema)
         {
@@ -82,8 +82,8 @@ namespace MEOS.NET.Types
             Meos.MeosPcSchemaRegisterXml(pcid, schema.Ptr, xml_text);
         }
 
-        public static int SRID(uint pcid)
-            => Meos.MeosPcSchemaSrid(pcid);
+        public static int? SRID(uint pcid)
+            => Meos.MeosPcSchemaSrid(pcid) switch { 1000001 => (int?) null, var _answered => _answered };
 
         public static string? Xml(uint pcid)
             => Meos.MeosPcSchemaXml(pcid);

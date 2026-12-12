@@ -18,18 +18,18 @@ namespace MEOS.NET.Types
         public override string ToString()
             => this.AsText(15);
 
-        public int AOverlaps(TPCPoint temp)
+        public int? AOverlaps(TPCPoint temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.AlwaysOverlapsTpcboxTpcpoint(this.Ptr, temp.Ptr);
+            return Meos.AlwaysOverlapsTpcboxTpcpoint(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AOverlaps(TPCPatch temp)
+        public int? AOverlaps(TPCPatch temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.AlwaysOverlapsTpcboxTpcpatch(this.Ptr, temp.Ptr);
+            return Meos.AlwaysOverlapsTpcboxTpcpatch(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public bool Above(TPCBox box2)
@@ -116,18 +116,18 @@ namespace MEOS.NET.Types
             return Meos.AfterTpcboxTpointcloud(this.Ptr, temp.Ptr);
         }
 
-        public int AlwaysOverlaps(TPCPoint temp)
+        public int? AlwaysOverlaps(TPCPoint temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.AlwaysOverlapsTpcboxTpcpoint(this.Ptr, temp.Ptr);
+            return Meos.AlwaysOverlapsTpcboxTpcpoint(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AlwaysOverlaps(TPCPatch temp)
+        public int? AlwaysOverlaps(TPCPatch temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.AlwaysOverlapsTpcboxTpcpatch(this.Ptr, temp.Ptr);
+            return Meos.AlwaysOverlapsTpcboxTpcpatch(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public byte[]? AsBinary(byte variant)
@@ -372,18 +372,18 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTPCBox(Meos.TpcboxCopy(this.Ptr));
         }
 
-        public int EOverlaps(TPCPoint temp)
+        public int? EOverlaps(TPCPoint temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.EverOverlapsTpcboxTpcpoint(this.Ptr, temp.Ptr);
+            return Meos.EverOverlapsTpcboxTpcpoint(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EOverlaps(TPCPatch temp)
+        public int? EOverlaps(TPCPatch temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.EverOverlapsTpcboxTpcpatch(this.Ptr, temp.Ptr);
+            return Meos.EverOverlapsTpcboxTpcpatch(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public bool Eq(TPCBox box2)
@@ -393,18 +393,18 @@ namespace MEOS.NET.Types
             return Meos.TpcboxEq(this.Ptr, box2.Ptr);
         }
 
-        public int EverOverlaps(TPCPoint temp)
+        public int? EverOverlaps(TPCPoint temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.EverOverlapsTpcboxTpcpoint(this.Ptr, temp.Ptr);
+            return Meos.EverOverlapsTpcboxTpcpoint(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EverOverlaps(TPCPatch temp)
+        public int? EverOverlaps(TPCPatch temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.EverOverlapsTpcboxTpcpatch(this.Ptr, temp.Ptr);
+            return Meos.EverOverlapsTpcboxTpcpatch(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public bool Front(TPCBox box2)
@@ -526,11 +526,11 @@ namespace MEOS.NET.Types
             return Meos.TpcboxLt(this.Ptr, box2.Ptr);
         }
 
-        public double Nad(TPCBox box2)
+        public double? Nad(TPCBox box2)
         {
             using var _held = MEOSHold.Of(this, box2);
 
-            return Meos.NadTpcboxTpcbox(this.Ptr, box2.Ptr);
+            return Meos.NadTpcboxTpcbox(this.Ptr, box2.Ptr) switch { < 0 => (double?) null, var _answered => _answered };
         }
 
         public bool Ne(TPCBox box2)

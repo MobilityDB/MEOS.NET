@@ -35,7 +35,7 @@ namespace MEOS.NET.Tests
             {
                 Assert.IsNotNull(polygon.Geom);
                 // A pixel of one degree by one degree covers an area of 1.
-                Assert.AreEqual(1.0, polygon.Geom!.Area(false), 0.001);
+                Assert.AreEqual(1.0, polygon.Geom!.Area(false)!.Value, 0.001);
                 Assert.AreEqual(4326, polygon.Geom.SRID());
                 StringAssert.StartsWith(polygon.Geom.ToString(), "POLYGON");
             }

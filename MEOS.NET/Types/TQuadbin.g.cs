@@ -18,11 +18,11 @@ namespace MEOS.NET.Types
         public override string ToString()
             => this.AsText(15);
 
-        public int AEqual(QuadbinSet cells)
+        public int? AEqual(QuadbinSet cells)
         {
             using var _held = MEOSHold.Of(this, cells);
 
-            return Meos.AlwaysEqTquadbinQuadbinset(this.Ptr, cells.Ptr);
+            return Meos.AlwaysEqTquadbinQuadbinset(this.Ptr, cells.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public int AEqual(Quadbin cell)
@@ -53,11 +53,11 @@ namespace MEOS.NET.Types
             return Meos.AlwaysNeTquadbinTquadbin(this.Ptr, temp2.Ptr);
         }
 
-        public int AOverlaps(STBox bbox)
+        public int? AOverlaps(STBox bbox)
         {
             using var _held = MEOSHold.Of(this, bbox);
 
-            return Meos.AlwaysOverlapsTcellindexStbox(this.Ptr, bbox.Ptr);
+            return Meos.AlwaysOverlapsTcellindexStbox(this.Ptr, bbox.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public bool Above(TQuadbin temp2)
@@ -81,11 +81,11 @@ namespace MEOS.NET.Types
             return Meos.AfterTspatialTspatial(this.Ptr, temp2.Ptr);
         }
 
-        public int AlwaysEqual(QuadbinSet cells)
+        public int? AlwaysEqual(QuadbinSet cells)
         {
             using var _held = MEOSHold.Of(this, cells);
 
-            return Meos.AlwaysEqTquadbinQuadbinset(this.Ptr, cells.Ptr);
+            return Meos.AlwaysEqTquadbinQuadbinset(this.Ptr, cells.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public int AlwaysEqual(Quadbin cell)
@@ -116,11 +116,11 @@ namespace MEOS.NET.Types
             return Meos.AlwaysNeTquadbinTquadbin(this.Ptr, temp2.Ptr);
         }
 
-        public int AlwaysOverlaps(STBox bbox)
+        public int? AlwaysOverlaps(STBox bbox)
         {
             using var _held = MEOSHold.Of(this, bbox);
 
-            return Meos.AlwaysOverlapsTcellindexStbox(this.Ptr, bbox.Ptr);
+            return Meos.AlwaysOverlapsTcellindexStbox(this.Ptr, bbox.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public Temporal? AtValue(Quadbin cell)
@@ -165,25 +165,25 @@ namespace MEOS.NET.Types
             return Meos.ContainsTspatialTspatial(this.Ptr, temp2.Ptr);
         }
 
-        public int EDwithin(Geometry gs, double dist, bool spheroid)
+        public int? EDwithin(Geometry gs, double dist, bool spheroid)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.EdwithinTgeoGeo(this.Ptr, gs.Ptr, dist, spheroid);
+            return Meos.EdwithinTgeoGeo(this.Ptr, gs.Ptr, dist, spheroid) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EDwithin(TQuadbin temp2, double dist, bool spheroid)
+        public int? EDwithin(TQuadbin temp2, double dist, bool spheroid)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.EdwithinTgeoTgeo(this.Ptr, temp2.Ptr, dist, spheroid);
+            return Meos.EdwithinTgeoTgeo(this.Ptr, temp2.Ptr, dist, spheroid) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EEqual(QuadbinSet cells)
+        public int? EEqual(QuadbinSet cells)
         {
             using var _held = MEOSHold.Of(this, cells);
 
-            return Meos.EverEqTquadbinQuadbinset(this.Ptr, cells.Ptr);
+            return Meos.EverEqTquadbinQuadbinset(this.Ptr, cells.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public int EEqual(Quadbin cell)
@@ -200,18 +200,18 @@ namespace MEOS.NET.Types
             return Meos.EverEqTquadbinTquadbin(this.Ptr, temp2.Ptr);
         }
 
-        public int EIntersects(Geometry gs)
+        public int? EIntersects(Geometry gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.EintersectsTgeoGeo(this.Ptr, gs.Ptr);
+            return Meos.EintersectsTgeoGeo(this.Ptr, gs.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EIntersects(TQuadbin temp2)
+        public int? EIntersects(TQuadbin temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.EintersectsTgeoTgeo(this.Ptr, temp2.Ptr);
+            return Meos.EintersectsTgeoTgeo(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public int ENotEqual(Quadbin cell)
@@ -228,11 +228,11 @@ namespace MEOS.NET.Types
             return Meos.EverNeTquadbinTquadbin(this.Ptr, temp2.Ptr);
         }
 
-        public int EOverlaps(STBox bbox)
+        public int? EOverlaps(STBox bbox)
         {
             using var _held = MEOSHold.Of(this, bbox);
 
-            return Meos.EverOverlapsTcellindexStbox(this.Ptr, bbox.Ptr);
+            return Meos.EverOverlapsTcellindexStbox(this.Ptr, bbox.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public Quadbin EndValue()
@@ -242,25 +242,25 @@ namespace MEOS.NET.Types
             return new Quadbin(Meos.TquadbinEndValue(this.Ptr));
         }
 
-        public int EverDwithin(Geometry gs, double dist, bool spheroid)
+        public int? EverDwithin(Geometry gs, double dist, bool spheroid)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.EdwithinTgeoGeo(this.Ptr, gs.Ptr, dist, spheroid);
+            return Meos.EdwithinTgeoGeo(this.Ptr, gs.Ptr, dist, spheroid) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EverDwithin(TQuadbin temp2, double dist, bool spheroid)
+        public int? EverDwithin(TQuadbin temp2, double dist, bool spheroid)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.EdwithinTgeoTgeo(this.Ptr, temp2.Ptr, dist, spheroid);
+            return Meos.EdwithinTgeoTgeo(this.Ptr, temp2.Ptr, dist, spheroid) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EverEqual(QuadbinSet cells)
+        public int? EverEqual(QuadbinSet cells)
         {
             using var _held = MEOSHold.Of(this, cells);
 
-            return Meos.EverEqTquadbinQuadbinset(this.Ptr, cells.Ptr);
+            return Meos.EverEqTquadbinQuadbinset(this.Ptr, cells.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public int EverEqual(Quadbin cell)
@@ -277,18 +277,18 @@ namespace MEOS.NET.Types
             return Meos.EverEqTquadbinTquadbin(this.Ptr, temp2.Ptr);
         }
 
-        public int EverIntersects(Geometry gs)
+        public int? EverIntersects(Geometry gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.EintersectsTgeoGeo(this.Ptr, gs.Ptr);
+            return Meos.EintersectsTgeoGeo(this.Ptr, gs.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EverIntersects(TQuadbin temp2)
+        public int? EverIntersects(TQuadbin temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.EintersectsTgeoTgeo(this.Ptr, temp2.Ptr);
+            return Meos.EintersectsTgeoTgeo(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public int EverNotEqual(Quadbin cell)
@@ -305,11 +305,11 @@ namespace MEOS.NET.Types
             return Meos.EverNeTquadbinTquadbin(this.Ptr, temp2.Ptr);
         }
 
-        public int EverOverlaps(STBox bbox)
+        public int? EverOverlaps(STBox bbox)
         {
             using var _held = MEOSHold.Of(this, bbox);
 
-            return Meos.EverOverlapsTcellindexStbox(this.Ptr, bbox.Ptr);
+            return Meos.EverOverlapsTcellindexStbox(this.Ptr, bbox.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public Temporal? GridDistance(Temporal dest)

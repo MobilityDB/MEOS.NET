@@ -18,116 +18,116 @@ namespace MEOS.NET.Types
         public override string ToString()
             => this.AsText(15);
 
-        public int AContains(TCBuffer temp)
+        public int? AContains(TCBuffer temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.AcontainsCbufferTcbuffer(this.Ptr, temp.Ptr);
+            return Meos.AcontainsCbufferTcbuffer(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int ACovers(TCBuffer temp)
+        public int? ACovers(TCBuffer temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.AcoversCbufferTcbuffer(this.Ptr, temp.Ptr);
+            return Meos.AcoversCbufferTcbuffer(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int ADisjoint(TCBuffer temp)
+        public int? ADisjoint(TCBuffer temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.AdisjointCbufferTcbuffer(this.Ptr, temp.Ptr);
+            return Meos.AdisjointCbufferTcbuffer(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int ADwithin(TCBuffer temp, double dist)
+        public int? ADwithin(TCBuffer temp, double dist)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.AdwithinCbufferTcbuffer(this.Ptr, temp.Ptr, dist);
+            return Meos.AdwithinCbufferTcbuffer(this.Ptr, temp.Ptr, dist) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AEqual(TCBuffer temp)
+        public int? AEqual(TCBuffer temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.AlwaysEqCbufferTcbuffer(this.Ptr, temp.Ptr);
+            return Meos.AlwaysEqCbufferTcbuffer(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AIntersects(TCBuffer temp)
+        public int? AIntersects(TCBuffer temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.AintersectsCbufferTcbuffer(this.Ptr, temp.Ptr);
+            return Meos.AintersectsCbufferTcbuffer(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int ANotEqual(TCBuffer temp)
+        public int? ANotEqual(TCBuffer temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.AlwaysNeCbufferTcbuffer(this.Ptr, temp.Ptr);
+            return Meos.AlwaysNeCbufferTcbuffer(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int ATouches(TCBuffer temp)
+        public int? ATouches(TCBuffer temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.AtouchesCbufferTcbuffer(this.Ptr, temp.Ptr);
+            return Meos.AtouchesCbufferTcbuffer(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AlwaysContains(TCBuffer temp)
+        public int? AlwaysContains(TCBuffer temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.AcontainsCbufferTcbuffer(this.Ptr, temp.Ptr);
+            return Meos.AcontainsCbufferTcbuffer(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AlwaysCovers(TCBuffer temp)
+        public int? AlwaysCovers(TCBuffer temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.AcoversCbufferTcbuffer(this.Ptr, temp.Ptr);
+            return Meos.AcoversCbufferTcbuffer(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AlwaysDisjoint(TCBuffer temp)
+        public int? AlwaysDisjoint(TCBuffer temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.AdisjointCbufferTcbuffer(this.Ptr, temp.Ptr);
+            return Meos.AdisjointCbufferTcbuffer(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AlwaysDwithin(TCBuffer temp, double dist)
+        public int? AlwaysDwithin(TCBuffer temp, double dist)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.AdwithinCbufferTcbuffer(this.Ptr, temp.Ptr, dist);
+            return Meos.AdwithinCbufferTcbuffer(this.Ptr, temp.Ptr, dist) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AlwaysEqual(TCBuffer temp)
+        public int? AlwaysEqual(TCBuffer temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.AlwaysEqCbufferTcbuffer(this.Ptr, temp.Ptr);
+            return Meos.AlwaysEqCbufferTcbuffer(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AlwaysIntersects(TCBuffer temp)
+        public int? AlwaysIntersects(TCBuffer temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.AintersectsCbufferTcbuffer(this.Ptr, temp.Ptr);
+            return Meos.AintersectsCbufferTcbuffer(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AlwaysNotEqual(TCBuffer temp)
+        public int? AlwaysNotEqual(TCBuffer temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.AlwaysNeCbufferTcbuffer(this.Ptr, temp.Ptr);
+            return Meos.AlwaysNeCbufferTcbuffer(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AlwaysTouches(TCBuffer temp)
+        public int? AlwaysTouches(TCBuffer temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.AtouchesCbufferTcbuffer(this.Ptr, temp.Ptr);
+            return Meos.AtouchesCbufferTcbuffer(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public byte[]? AsBinary(byte variant)
@@ -232,11 +232,11 @@ namespace MEOS.NET.Types
             return Meos.ContainedCbufferSet(this.Ptr, s.Ptr);
         }
 
-        public int Contains(CBuffer cb2)
+        public int? Contains(CBuffer cb2)
         {
             using var _held = MEOSHold.Of(this, cb2);
 
-            return Meos.ContainsCbufferCbuffer(this.Ptr, cb2.Ptr);
+            return Meos.ContainsCbufferCbuffer(this.Ptr, cb2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public CBuffer? Copy()
@@ -246,32 +246,32 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapCBuffer(Meos.CbufferCopy(this.Ptr));
         }
 
-        public int Covers(CBuffer cb2)
+        public int? Covers(CBuffer cb2)
         {
             using var _held = MEOSHold.Of(this, cb2);
 
-            return Meos.CoversCbufferCbuffer(this.Ptr, cb2.Ptr);
+            return Meos.CoversCbufferCbuffer(this.Ptr, cb2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int Disjoint(CBuffer cb2)
+        public int? Disjoint(CBuffer cb2)
         {
             using var _held = MEOSHold.Of(this, cb2);
 
-            return Meos.DisjointCbufferCbuffer(this.Ptr, cb2.Ptr);
+            return Meos.DisjointCbufferCbuffer(this.Ptr, cb2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public double Distance(CBuffer cb2)
+        public double? Distance(CBuffer cb2)
         {
             using var _held = MEOSHold.Of(this, cb2);
 
-            return Meos.DistanceCbufferCbuffer(this.Ptr, cb2.Ptr);
+            return Meos.DistanceCbufferCbuffer(this.Ptr, cb2.Ptr) switch { < 0 => (double?) null, var _answered => _answered };
         }
 
-        public double Distance(Geometry gs)
+        public double? Distance(Geometry gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.DistanceCbufferGeo(this.Ptr, gs.Ptr);
+            return Meos.DistanceCbufferGeo(this.Ptr, gs.Ptr) switch { < 0 => (double?) null, var _answered => _answered };
         }
 
         public double Distance(STBox bbox)
@@ -281,67 +281,67 @@ namespace MEOS.NET.Types
             return Meos.DistanceCbufferStbox(this.Ptr, bbox.Ptr);
         }
 
-        public int Dwithin(CBuffer cb2, double dist)
+        public int? Dwithin(CBuffer cb2, double dist)
         {
             using var _held = MEOSHold.Of(this, cb2);
 
-            return Meos.DwithinCbufferCbuffer(this.Ptr, cb2.Ptr, dist);
+            return Meos.DwithinCbufferCbuffer(this.Ptr, cb2.Ptr, dist) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EContains(TCBuffer temp)
+        public int? EContains(TCBuffer temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.EcontainsCbufferTcbuffer(this.Ptr, temp.Ptr);
+            return Meos.EcontainsCbufferTcbuffer(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int ECovers(TCBuffer temp)
+        public int? ECovers(TCBuffer temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.EcoversCbufferTcbuffer(this.Ptr, temp.Ptr);
+            return Meos.EcoversCbufferTcbuffer(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EDisjoint(TCBuffer temp)
+        public int? EDisjoint(TCBuffer temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.EdisjointCbufferTcbuffer(this.Ptr, temp.Ptr);
+            return Meos.EdisjointCbufferTcbuffer(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EDwithin(TCBuffer temp, double dist)
+        public int? EDwithin(TCBuffer temp, double dist)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.EdwithinCbufferTcbuffer(this.Ptr, temp.Ptr, dist);
+            return Meos.EdwithinCbufferTcbuffer(this.Ptr, temp.Ptr, dist) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EEqual(TCBuffer temp)
+        public int? EEqual(TCBuffer temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.EverEqCbufferTcbuffer(this.Ptr, temp.Ptr);
+            return Meos.EverEqCbufferTcbuffer(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EIntersects(TCBuffer temp)
+        public int? EIntersects(TCBuffer temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.EintersectsCbufferTcbuffer(this.Ptr, temp.Ptr);
+            return Meos.EintersectsCbufferTcbuffer(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int ENotEqual(TCBuffer temp)
+        public int? ENotEqual(TCBuffer temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.EverNeCbufferTcbuffer(this.Ptr, temp.Ptr);
+            return Meos.EverNeCbufferTcbuffer(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int ETouches(TCBuffer temp)
+        public int? ETouches(TCBuffer temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.EtouchesCbufferTcbuffer(this.Ptr, temp.Ptr);
+            return Meos.EtouchesCbufferTcbuffer(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public bool Eq(CBuffer cb2)
@@ -351,60 +351,60 @@ namespace MEOS.NET.Types
             return Meos.CbufferEq(this.Ptr, cb2.Ptr);
         }
 
-        public int EverContains(TCBuffer temp)
+        public int? EverContains(TCBuffer temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.EcontainsCbufferTcbuffer(this.Ptr, temp.Ptr);
+            return Meos.EcontainsCbufferTcbuffer(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EverCovers(TCBuffer temp)
+        public int? EverCovers(TCBuffer temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.EcoversCbufferTcbuffer(this.Ptr, temp.Ptr);
+            return Meos.EcoversCbufferTcbuffer(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EverDisjoint(TCBuffer temp)
+        public int? EverDisjoint(TCBuffer temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.EdisjointCbufferTcbuffer(this.Ptr, temp.Ptr);
+            return Meos.EdisjointCbufferTcbuffer(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EverDwithin(TCBuffer temp, double dist)
+        public int? EverDwithin(TCBuffer temp, double dist)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.EdwithinCbufferTcbuffer(this.Ptr, temp.Ptr, dist);
+            return Meos.EdwithinCbufferTcbuffer(this.Ptr, temp.Ptr, dist) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EverEqual(TCBuffer temp)
+        public int? EverEqual(TCBuffer temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.EverEqCbufferTcbuffer(this.Ptr, temp.Ptr);
+            return Meos.EverEqCbufferTcbuffer(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EverIntersects(TCBuffer temp)
+        public int? EverIntersects(TCBuffer temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.EintersectsCbufferTcbuffer(this.Ptr, temp.Ptr);
+            return Meos.EintersectsCbufferTcbuffer(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EverNotEqual(TCBuffer temp)
+        public int? EverNotEqual(TCBuffer temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.EverNeCbufferTcbuffer(this.Ptr, temp.Ptr);
+            return Meos.EverNeCbufferTcbuffer(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EverTouches(TCBuffer temp)
+        public int? EverTouches(TCBuffer temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.EtouchesCbufferTcbuffer(this.Ptr, temp.Ptr);
+            return Meos.EtouchesCbufferTcbuffer(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public bool Ge(CBuffer cb2)
@@ -442,11 +442,11 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSet(Meos.IntersectionCbufferSet(this.Ptr, s.Ptr));
         }
 
-        public int Intersects(CBuffer cb2)
+        public int? Intersects(CBuffer cb2)
         {
             using var _held = MEOSHold.Of(this, cb2);
 
-            return Meos.IntersectsCbufferCbuffer(this.Ptr, cb2.Ptr);
+            return Meos.IntersectsCbufferCbuffer(this.Ptr, cb2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public bool Le(CBuffer cb2)
@@ -477,11 +477,11 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSet(Meos.MinusCbufferSet(this.Ptr, s.Ptr));
         }
 
-        public double Nad(STBox bbox)
+        public double? Nad(STBox bbox)
         {
             using var _held = MEOSHold.Of(this, bbox);
 
-            return Meos.NadCbufferStbox(this.Ptr, bbox.Ptr);
+            return Meos.NadCbufferStbox(this.Ptr, bbox.Ptr) switch { < 0 => (double?) null, var _answered => _answered };
         }
 
         public bool Ne(CBuffer cb2)
@@ -498,11 +498,11 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapGeo(Meos.CbufferPoint(this.Ptr));
         }
 
-        public double Radius()
+        public double? Radius()
         {
             using var _held = MEOSHold.Of(this);
 
-            return Meos.CbufferRadius(this.Ptr);
+            return Meos.CbufferRadius(this.Ptr) switch { < 0 => (double?) null, var _answered => _answered };
         }
 
         public CBuffer? Round(int maxdd)
@@ -666,11 +666,11 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSTBox(Meos.CbufferToStbox(this.Ptr));
         }
 
-        public int Touches(CBuffer cb2)
+        public int? Touches(CBuffer cb2)
         {
             using var _held = MEOSHold.Of(this, cb2);
 
-            return Meos.TouchesCbufferCbuffer(this.Ptr, cb2.Ptr);
+            return Meos.TouchesCbufferCbuffer(this.Ptr, cb2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public CBuffer? Transform(int srid)

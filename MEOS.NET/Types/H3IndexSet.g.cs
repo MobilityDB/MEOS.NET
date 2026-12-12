@@ -18,18 +18,18 @@ namespace MEOS.NET.Types
         public override string ToString()
             => this.AsText(15);
 
-        public int AEqual(TH3Index th3idx)
+        public int? AEqual(TH3Index th3idx)
         {
             using var _held = MEOSHold.Of(this, th3idx);
 
-            return Meos.AlwaysEqH3indexsetTh3index(this.Ptr, th3idx.Ptr);
+            return Meos.AlwaysEqH3indexsetTh3index(this.Ptr, th3idx.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AlwaysEqual(TH3Index th3idx)
+        public int? AlwaysEqual(TH3Index th3idx)
         {
             using var _held = MEOSHold.Of(this, th3idx);
 
-            return Meos.AlwaysEqH3indexsetTh3index(this.Ptr, th3idx.Ptr);
+            return Meos.AlwaysEqH3indexsetTh3index(this.Ptr, th3idx.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public bool Contained(H3IndexSet s2)
@@ -60,11 +60,11 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSet(Meos.H3indexsetCoverCells(this.Ptr, resolution));
         }
 
-        public int EEqual(TH3Index th3idx)
+        public int? EEqual(TH3Index th3idx)
         {
             using var _held = MEOSHold.Of(this, th3idx);
 
-            return Meos.EverEqH3indexsetTh3index(this.Ptr, th3idx.Ptr);
+            return Meos.EverEqH3indexsetTh3index(this.Ptr, th3idx.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public H3Index EndValue()
@@ -74,11 +74,11 @@ namespace MEOS.NET.Types
             return new H3Index(Meos.H3indexsetEndValue(this.Ptr));
         }
 
-        public int EverEqual(TH3Index th3idx)
+        public int? EverEqual(TH3Index th3idx)
         {
             using var _held = MEOSHold.Of(this, th3idx);
 
-            return Meos.EverEqH3indexsetTh3index(this.Ptr, th3idx.Ptr);
+            return Meos.EverEqH3indexsetTh3index(this.Ptr, th3idx.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public Set? GridDisk(int k)

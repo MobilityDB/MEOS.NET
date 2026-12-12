@@ -18,88 +18,88 @@ namespace MEOS.NET.Types
         public override string ToString()
             => this.AsText(15);
 
-        public int ADisjoint(Geography gs)
+        public int? ADisjoint(Geography gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.AdisjointTgeoGeo(this.Ptr, gs.Ptr);
+            return Meos.AdisjointTgeoGeo(this.Ptr, gs.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int ADisjoint(TGeogPoint temp2)
+        public int? ADisjoint(TGeogPoint temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.AdisjointTgeoTgeo(this.Ptr, temp2.Ptr);
+            return Meos.AdisjointTgeoTgeo(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int ADwithin(Geography gs, double dist, bool spheroid)
+        public int? ADwithin(Geography gs, double dist, bool spheroid)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.AdwithinTgeoGeo(this.Ptr, gs.Ptr, dist, spheroid);
+            return Meos.AdwithinTgeoGeo(this.Ptr, gs.Ptr, dist, spheroid) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int ADwithin(TGeogPoint temp2, double dist, bool spheroid)
+        public int? ADwithin(TGeogPoint temp2, double dist, bool spheroid)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.AdwithinTgeoTgeo(this.Ptr, temp2.Ptr, dist, spheroid);
+            return Meos.AdwithinTgeoTgeo(this.Ptr, temp2.Ptr, dist, spheroid) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AEqual(Geography gs)
+        public int? AEqual(Geography gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.AlwaysEqTgeoGeo(this.Ptr, gs.Ptr);
+            return Meos.AlwaysEqTgeoGeo(this.Ptr, gs.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AEqual(TGeogPoint temp2)
+        public int? AEqual(TGeogPoint temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.AlwaysEqTgeoTgeo(this.Ptr, temp2.Ptr);
+            return Meos.AlwaysEqTgeoTgeo(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AIntersects(Geography gs)
+        public int? AIntersects(Geography gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.AintersectsTgeoGeo(this.Ptr, gs.Ptr);
+            return Meos.AintersectsTgeoGeo(this.Ptr, gs.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AIntersects(TGeogPoint temp2)
+        public int? AIntersects(TGeogPoint temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.AintersectsTgeoTgeo(this.Ptr, temp2.Ptr);
+            return Meos.AintersectsTgeoTgeo(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int ANotEqual(Geography gs)
+        public int? ANotEqual(Geography gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.AlwaysNeTgeoGeo(this.Ptr, gs.Ptr);
+            return Meos.AlwaysNeTgeoGeo(this.Ptr, gs.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int ANotEqual(TGeogPoint temp2)
+        public int? ANotEqual(TGeogPoint temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.AlwaysNeTgeoTgeo(this.Ptr, temp2.Ptr);
+            return Meos.AlwaysNeTgeoTgeo(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AOverlaps(TGeogPoint temp2)
+        public int? AOverlaps(TGeogPoint temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.AlwaysOverlapsTgeoTgeo(this.Ptr, temp2.Ptr);
+            return Meos.AlwaysOverlapsTgeoTgeo(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int ATouches(Geography gs)
+        public int? ATouches(Geography gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.AtouchesTpointGeo(this.Ptr, gs.Ptr);
+            return Meos.AtouchesTpointGeo(this.Ptr, gs.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public bool Adjacent(TGeogPoint temp2)
@@ -116,88 +116,88 @@ namespace MEOS.NET.Types
             return Meos.AfterTspatialTspatial(this.Ptr, temp2.Ptr);
         }
 
-        public int AlwaysDisjoint(Geography gs)
+        public int? AlwaysDisjoint(Geography gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.AdisjointTgeoGeo(this.Ptr, gs.Ptr);
+            return Meos.AdisjointTgeoGeo(this.Ptr, gs.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AlwaysDisjoint(TGeogPoint temp2)
+        public int? AlwaysDisjoint(TGeogPoint temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.AdisjointTgeoTgeo(this.Ptr, temp2.Ptr);
+            return Meos.AdisjointTgeoTgeo(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AlwaysDwithin(Geography gs, double dist, bool spheroid)
+        public int? AlwaysDwithin(Geography gs, double dist, bool spheroid)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.AdwithinTgeoGeo(this.Ptr, gs.Ptr, dist, spheroid);
+            return Meos.AdwithinTgeoGeo(this.Ptr, gs.Ptr, dist, spheroid) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AlwaysDwithin(TGeogPoint temp2, double dist, bool spheroid)
+        public int? AlwaysDwithin(TGeogPoint temp2, double dist, bool spheroid)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.AdwithinTgeoTgeo(this.Ptr, temp2.Ptr, dist, spheroid);
+            return Meos.AdwithinTgeoTgeo(this.Ptr, temp2.Ptr, dist, spheroid) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AlwaysEqual(Geography gs)
+        public int? AlwaysEqual(Geography gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.AlwaysEqTgeoGeo(this.Ptr, gs.Ptr);
+            return Meos.AlwaysEqTgeoGeo(this.Ptr, gs.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AlwaysEqual(TGeogPoint temp2)
+        public int? AlwaysEqual(TGeogPoint temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.AlwaysEqTgeoTgeo(this.Ptr, temp2.Ptr);
+            return Meos.AlwaysEqTgeoTgeo(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AlwaysIntersects(Geography gs)
+        public int? AlwaysIntersects(Geography gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.AintersectsTgeoGeo(this.Ptr, gs.Ptr);
+            return Meos.AintersectsTgeoGeo(this.Ptr, gs.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AlwaysIntersects(TGeogPoint temp2)
+        public int? AlwaysIntersects(TGeogPoint temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.AintersectsTgeoTgeo(this.Ptr, temp2.Ptr);
+            return Meos.AintersectsTgeoTgeo(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AlwaysNotEqual(Geography gs)
+        public int? AlwaysNotEqual(Geography gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.AlwaysNeTgeoGeo(this.Ptr, gs.Ptr);
+            return Meos.AlwaysNeTgeoGeo(this.Ptr, gs.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AlwaysNotEqual(TGeogPoint temp2)
+        public int? AlwaysNotEqual(TGeogPoint temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.AlwaysNeTgeoTgeo(this.Ptr, temp2.Ptr);
+            return Meos.AlwaysNeTgeoTgeo(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AlwaysOverlaps(TGeogPoint temp2)
+        public int? AlwaysOverlaps(TGeogPoint temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.AlwaysOverlapsTgeoTgeo(this.Ptr, temp2.Ptr);
+            return Meos.AlwaysOverlapsTgeoTgeo(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int AlwaysTouches(Geography gs)
+        public int? AlwaysTouches(Geography gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.AtouchesTpointGeo(this.Ptr, gs.Ptr);
+            return Meos.AtouchesTpointGeo(this.Ptr, gs.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public Temporal? Bearing(Geography gs)
@@ -228,172 +228,172 @@ namespace MEOS.NET.Types
             return Meos.ContainsTspatialTspatial(this.Ptr, temp2.Ptr);
         }
 
-        public int EDisjoint(Geography gs)
+        public int? EDisjoint(Geography gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.EdisjointTgeoGeo(this.Ptr, gs.Ptr);
+            return Meos.EdisjointTgeoGeo(this.Ptr, gs.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EDisjoint(TGeogPoint temp2)
+        public int? EDisjoint(TGeogPoint temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.EdisjointTgeoTgeo(this.Ptr, temp2.Ptr);
+            return Meos.EdisjointTgeoTgeo(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EDwithin(Geography gs, double dist, bool spheroid)
+        public int? EDwithin(Geography gs, double dist, bool spheroid)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.EdwithinTgeoGeo(this.Ptr, gs.Ptr, dist, spheroid);
+            return Meos.EdwithinTgeoGeo(this.Ptr, gs.Ptr, dist, spheroid) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EDwithin(TGeogPoint temp2, double dist, bool spheroid)
+        public int? EDwithin(TGeogPoint temp2, double dist, bool spheroid)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.EdwithinTgeoTgeo(this.Ptr, temp2.Ptr, dist, spheroid);
+            return Meos.EdwithinTgeoTgeo(this.Ptr, temp2.Ptr, dist, spheroid) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EEqual(Geography gs)
+        public int? EEqual(Geography gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.EverEqTgeoGeo(this.Ptr, gs.Ptr);
+            return Meos.EverEqTgeoGeo(this.Ptr, gs.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EEqual(TGeogPoint temp2)
+        public int? EEqual(TGeogPoint temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.EverEqTgeoTgeo(this.Ptr, temp2.Ptr);
+            return Meos.EverEqTgeoTgeo(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EIntersects(Geography gs)
+        public int? EIntersects(Geography gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.EintersectsTgeoGeo(this.Ptr, gs.Ptr);
+            return Meos.EintersectsTgeoGeo(this.Ptr, gs.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EIntersects(TGeogPoint temp2)
+        public int? EIntersects(TGeogPoint temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.EintersectsTgeoTgeo(this.Ptr, temp2.Ptr);
+            return Meos.EintersectsTgeoTgeo(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int ENotEqual(Geography gs)
+        public int? ENotEqual(Geography gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.EverNeTgeoGeo(this.Ptr, gs.Ptr);
+            return Meos.EverNeTgeoGeo(this.Ptr, gs.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int ENotEqual(TGeogPoint temp2)
+        public int? ENotEqual(TGeogPoint temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.EverNeTgeoTgeo(this.Ptr, temp2.Ptr);
+            return Meos.EverNeTgeoTgeo(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EOverlaps(TGeogPoint temp2)
+        public int? EOverlaps(TGeogPoint temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.EverOverlapsTgeoTgeo(this.Ptr, temp2.Ptr);
+            return Meos.EverOverlapsTgeoTgeo(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int ETouches(Geography gs)
+        public int? ETouches(Geography gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.EtouchesTpointGeo(this.Ptr, gs.Ptr);
+            return Meos.EtouchesTpointGeo(this.Ptr, gs.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EverDisjoint(Geography gs)
+        public int? EverDisjoint(Geography gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.EdisjointTgeoGeo(this.Ptr, gs.Ptr);
+            return Meos.EdisjointTgeoGeo(this.Ptr, gs.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EverDisjoint(TGeogPoint temp2)
+        public int? EverDisjoint(TGeogPoint temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.EdisjointTgeoTgeo(this.Ptr, temp2.Ptr);
+            return Meos.EdisjointTgeoTgeo(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EverDwithin(Geography gs, double dist, bool spheroid)
+        public int? EverDwithin(Geography gs, double dist, bool spheroid)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.EdwithinTgeoGeo(this.Ptr, gs.Ptr, dist, spheroid);
+            return Meos.EdwithinTgeoGeo(this.Ptr, gs.Ptr, dist, spheroid) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EverDwithin(TGeogPoint temp2, double dist, bool spheroid)
+        public int? EverDwithin(TGeogPoint temp2, double dist, bool spheroid)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.EdwithinTgeoTgeo(this.Ptr, temp2.Ptr, dist, spheroid);
+            return Meos.EdwithinTgeoTgeo(this.Ptr, temp2.Ptr, dist, spheroid) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EverEqual(Geography gs)
+        public int? EverEqual(Geography gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.EverEqTgeoGeo(this.Ptr, gs.Ptr);
+            return Meos.EverEqTgeoGeo(this.Ptr, gs.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EverEqual(TGeogPoint temp2)
+        public int? EverEqual(TGeogPoint temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.EverEqTgeoTgeo(this.Ptr, temp2.Ptr);
+            return Meos.EverEqTgeoTgeo(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EverIntersects(Geography gs)
+        public int? EverIntersects(Geography gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.EintersectsTgeoGeo(this.Ptr, gs.Ptr);
+            return Meos.EintersectsTgeoGeo(this.Ptr, gs.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EverIntersects(TGeogPoint temp2)
+        public int? EverIntersects(TGeogPoint temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.EintersectsTgeoTgeo(this.Ptr, temp2.Ptr);
+            return Meos.EintersectsTgeoTgeo(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EverNotEqual(Geography gs)
+        public int? EverNotEqual(Geography gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.EverNeTgeoGeo(this.Ptr, gs.Ptr);
+            return Meos.EverNeTgeoGeo(this.Ptr, gs.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EverNotEqual(TGeogPoint temp2)
+        public int? EverNotEqual(TGeogPoint temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.EverNeTgeoTgeo(this.Ptr, temp2.Ptr);
+            return Meos.EverNeTgeoTgeo(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EverOverlaps(TGeogPoint temp2)
+        public int? EverOverlaps(TGeogPoint temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.EverOverlapsTgeoTgeo(this.Ptr, temp2.Ptr);
+            return Meos.EverOverlapsTgeoTgeo(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int EverTouches(Geography gs)
+        public int? EverTouches(Geography gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.EtouchesTpointGeo(this.Ptr, gs.Ptr);
+            return Meos.EtouchesTpointGeo(this.Ptr, gs.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public Temporal? GreatCircleDistance(Temporal b)
@@ -412,18 +412,18 @@ namespace MEOS.NET.Types
             return (MEOSFactory.WrapTemporalArray(_answered.Item1), Array.ConvertAll(_answered.Item2, v => new H3Index(v)));
         }
 
-        public double Nad(Geography gs, bool spheroid)
+        public double? Nad(Geography gs, bool spheroid)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.NadTgeoGeo(this.Ptr, gs.Ptr, spheroid);
+            return Meos.NadTgeoGeo(this.Ptr, gs.Ptr, spheroid) switch { < 0 => (double?) null, var _answered => _answered };
         }
 
-        public double Nad(TGeogPoint temp2, bool spheroid)
+        public double? Nad(TGeogPoint temp2, bool spheroid)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.NadTgeoTgeo(this.Ptr, temp2.Ptr, spheroid);
+            return Meos.NadTgeoTgeo(this.Ptr, temp2.Ptr, spheroid) switch { < 0 => (double?) null, var _answered => _answered };
         }
 
         public Temporal? Nai(Geography gs, bool spheroid)
