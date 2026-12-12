@@ -3290,6 +3290,12 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "interptype_from_string", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial int InterptypeFromString(string str);
 
+            [LibraryImport(DllPath, EntryPoint = "tempsubtype_name", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr TempsubtypeName(int subtype);
+
+            [LibraryImport(DllPath, EntryPoint = "tempsubtype_from_string", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial int TempsubtypeFromString(string str);
+
             [LibraryImport(DllPath, EntryPoint = "temporal_from_hexwkb", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TemporalFromHexwkb(string hexwkb);
 
@@ -5517,12 +5523,9 @@ namespace MEOS.NET.Functions
             [return: MarshalAs(UnmanagedType.U1)]
             internal static partial bool TemptypeSubtypeAll(int subtype);
 
-            [LibraryImport(DllPath, EntryPoint = "tempsubtype_name", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TempsubtypeName(int subtype);
-
-            [LibraryImport(DllPath, EntryPoint = "tempsubtype_from_string", StringMarshalling = StringMarshalling.Utf8)]
+            [LibraryImport(DllPath, EntryPoint = "tempsubtype_parse", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool TempsubtypeFromString(string str, IntPtr subtype);
+            internal static partial bool TempsubtypeParse(string str, IntPtr subtype);
 
             [LibraryImport(DllPath, EntryPoint = "meosoper_name", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr MeosoperName(int oper);
