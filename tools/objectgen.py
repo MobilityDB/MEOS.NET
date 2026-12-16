@@ -1,4 +1,27 @@
 #!/usr/bin/env python3
+#
+# This MobilityDB code is provided under The PostgreSQL License.
+# Copyright (c) 2020-2026, Université libre de Bruxelles and MobilityDB
+# contributors
+#
+# Permission to use, copy, modify, and distribute this software and its
+# documentation for any purpose, without fee, and without a written
+# agreement is hereby granted, provided that the above copyright notice and
+# this paragraph and the following two paragraphs appear in all copies.
+#
+# IN NO EVENT SHALL UNIVERSITE LIBRE DE BRUXELLES BE LIABLE TO ANY PARTY FOR
+# DIRECT, INDIRECT, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, INCLUDING
+# LOST PROFITS, ARISING OUT OF THE USE OF THIS SOFTWARE AND ITS DOCUMENTATION,
+# EVEN IF UNIVERSITE LIBRE DE BRUXELLES HAS BEEN ADVISED OF THE POSSIBILITY
+# OF SUCH DAMAGE.
+#
+# UNIVERSITE LIBRE DE BRUXELLES SPECIFICALLY DISCLAIMS ANY WARRANTIES,
+# INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY
+# AND FITNESS FOR A PARTICULAR PURPOSE. THE SOFTWARE PROVIDED HEREUNDER IS ON
+# AN "AS IS" BASIS, AND UNIVERSITE LIBRE DE BRUXELLES HAS NO OBLIGATIONS TO
+# PROVIDE MAINTENANCE, SUPPORT, UPDATES, ENHANCEMENTS, OR MODIFICATIONS.
+#
+
 # BINDING-HEADER-PARSE-OK: this generator reads only the meos-idl.json catalog,
 # never a C header; the catalog is the binding's single source of truth.
 """Generate the MEOS.NET object layer from MEOS-API's meos-idl.json.
@@ -3266,19 +3289,19 @@ namespace {EXCEPTION_NAMESPACE}
         if out_dir.exists():
             shutil.rmtree(out_dir)
         out_dir.mkdir(parents=True)
-        (out_dir / "MEOSObject.g.cs").write_text(self.base_file())
-        (out_dir / "MEOSHandle.g.cs").write_text(self.handle_file())
-        (out_dir / "MEOSConvert.g.cs").write_text(self.convert_file())
+        codegen.write_source(out_dir / "MEOSObject.g.cs", self.base_file())
+        codegen.write_source(out_dir / "MEOSHandle.g.cs", self.handle_file())
+        codegen.write_source(out_dir / "MEOSConvert.g.cs", self.convert_file())
         for cls in self.m.classes():
-            (out_dir / f"{cls}.g.cs").write_text(self.emit_class(cls))
+            codegen.write_source(out_dir / f"{cls}.g.cs", self.emit_class(cls))
         for subtype in SUBTYPE_SUFFIX:
-            (out_dir / f"I{subtype}.g.cs").write_text(self.subtype_interface(subtype))
+            codegen.write_source(out_dir / f"I{subtype}.g.cs", self.subtype_interface(subtype))
         for struct, fields in sorted(self.held_structs.items()):
-            (out_dir / f"{struct}.g.cs").write_text(self.held_struct_file(struct, fields))
+            codegen.write_source(out_dir / f"{struct}.g.cs", self.held_struct_file(struct, fields))
         for struct, (size, fields) in sorted(self.written_structs.items()):
-            (out_dir / f"{struct}.g.cs").write_text(
+            codegen.write_source(out_dir / f"{struct}.g.cs", 
                 self.written_struct_file(struct, size, fields))
-        (out_dir / "MEOSFactory.g.cs").write_text(self.factory_file())
+        codegen.write_source(out_dir / "MEOSFactory.g.cs", self.factory_file())
 
     def run_enums(self, enums_dir: Path) -> int:
         """One C# enum per catalog enum, so a caller names a MEOS constant rather
@@ -3290,7 +3313,7 @@ namespace {EXCEPTION_NAMESPACE}
         for enum in self.m.idl.get("enums", []):
             if not enum.get("name") or enum["name"] in self.ENUM_EXCLUDE:
                 continue
-            (enums_dir / f"{enum_type_name(enum['name'])}.g.cs").write_text(
+            codegen.write_source(enums_dir / f"{enum_type_name(enum['name'])}.g.cs", 
                 self.enum_file(enum))
             emitted += 1
         return emitted
@@ -3300,14 +3323,14 @@ namespace {EXCEPTION_NAMESPACE}
             if directory.exists():
                 shutil.rmtree(directory)
             directory.mkdir(parents=True)
-        (errors_dir / "MEOSErrorCodes.g.cs").write_text(self.error_codes_file())
-        (errors_dir / "MEOSErrorHandling.g.cs").write_text(self.error_handling_file())
-        (exceptions_dir / "MEOSException.g.cs").write_text(self.exception_base_file())
+        codegen.write_source(errors_dir / "MEOSErrorCodes.g.cs", self.error_codes_file())
+        codegen.write_source(errors_dir / "MEOSErrorHandling.g.cs", self.error_handling_file())
+        codegen.write_source(exceptions_dir / "MEOSException.g.cs", self.exception_base_file())
         for code in self.error_codes():
             if code["value"] == 0:
                 continue
             member = error_member(code["name"])
-            (exceptions_dir / f"MEOS{member}Exception.g.cs").write_text(
+            codegen.write_source(exceptions_dir / f"MEOS{member}Exception.g.cs", 
                 self.exception_file(code))
 
 

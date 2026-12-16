@@ -1,4 +1,27 @@
 #!/usr/bin/env python3
+#
+# This MobilityDB code is provided under The PostgreSQL License.
+# Copyright (c) 2020-2026, Université libre de Bruxelles and MobilityDB
+# contributors
+#
+# Permission to use, copy, modify, and distribute this software and its
+# documentation for any purpose, without fee, and without a written
+# agreement is hereby granted, provided that the above copyright notice and
+# this paragraph and the following two paragraphs appear in all copies.
+#
+# IN NO EVENT SHALL UNIVERSITE LIBRE DE BRUXELLES BE LIABLE TO ANY PARTY FOR
+# DIRECT, INDIRECT, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, INCLUDING
+# LOST PROFITS, ARISING OUT OF THE USE OF THIS SOFTWARE AND ITS DOCUMENTATION,
+# EVEN IF UNIVERSITE LIBRE DE BRUXELLES HAS BEEN ADVISED OF THE POSSIBILITY
+# OF SUCH DAMAGE.
+#
+# UNIVERSITE LIBRE DE BRUXELLES SPECIFICALLY DISCLAIMS ANY WARRANTIES,
+# INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY
+# AND FITNESS FOR A PARTICULAR PURPOSE. THE SOFTWARE PROVIDED HEREUNDER IS ON
+# AN "AS IS" BASIS, AND UNIVERSITE LIBRE DE BRUXELLES HAS NO OBLIGATIONS TO
+# PROVIDE MAINTENANCE, SUPPORT, UPDATES, ENHANCEMENTS, OR MODIFICATIONS.
+#
+
 """Generate MEOSExternalFunctions.cs and MEOSExposedFunctions.cs from MEOS-API's meos-idl.json.
 
 Consumes the unified MEOS API catalog (https://github.com/MobilityDB/MEOS-API) and produces
@@ -23,6 +46,16 @@ import gapledger
 # The catalog of the MEOS the binding is generated from, where tools/refresh.conf's
 # CATALOG_DEST stages it, as every binding reads its catalog at its own.
 CATALOG = Path(__file__).resolve().parent / "meos-idl.json"
+# The licence banner every source file of the repository opens with, kept once,
+# as MobilityDB keeps it in its tools/license/banner.txt
+LICENSE_BANNER = (Path(__file__).resolve().parent / "license" / "banner.txt").read_text(encoding="utf-8")
+
+
+def write_source(path: Path, text: str) -> None:
+    """Write a generated C# file, as #gen_exposed_functions renders one, under the
+    licence banner, one empty line between. The repository has no other writer of a
+    banner: MobilityDB's inherited/generate.py places its banner the same way."""
+    path.write_text(LICENSE_BANNER + "\n" + text, encoding="utf-8")
 
 
 def require_catalog(path: str) -> None:
@@ -1242,7 +1275,7 @@ def main(idl_path: str, dll_path: str = DLL_PATH) -> None:
                 stale.unlink()
         directory.mkdir(parents=True, exist_ok=True)
     for path, text in rendered.items():
-        path.write_text(text)
+        write_source(path, text)
 
     # The ledger comes last: it takes the emission's own fall-throughs, which
     # are only known once every wrapper and every struct has been written.
