@@ -543,6 +543,19 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TemporalAppendFinalfn(_state));
         }
 
+        public static STBox? Extent(TS2Cell[] values)
+        {
+            using var _held = MEOSHold.Of([.. values]);
+
+            IntPtr _state = IntPtr.Zero;
+            foreach (var _v in values)
+            {
+                _state = Meos.TspatialExtentTransfn(_state, _v.Ptr);
+            }
+
+            return MEOSFactory.WrapSTBox(_state);
+        }
+
         public static Temporal? FromBaseTemp(S2Cell value, Temporal temp)
         {
             using var _held = MEOSHold.Of(temp);

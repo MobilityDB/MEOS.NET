@@ -802,6 +802,19 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TemporalAppendFinalfn(_state));
         }
 
+        public static STBox? Extent(TPoseChain[] values)
+        {
+            using var _held = MEOSHold.Of([.. values]);
+
+            IntPtr _state = IntPtr.Zero;
+            foreach (var _v in values)
+            {
+                _state = Meos.TspatialExtentTransfn(_state, _v.Ptr);
+            }
+
+            return MEOSFactory.WrapSTBox(_state);
+        }
+
         public static Temporal? FromBaseTemp(PoseChain pc, Temporal temp)
         {
             using var _held = MEOSHold.Of(pc, temp);

@@ -2899,6 +2899,19 @@ namespace MEOS.NET.Types
             }
         }
 
+        public static STBox? Extent(STBox[] values)
+        {
+            using var _held = MEOSHold.Of([.. values]);
+
+            IntPtr _state = IntPtr.Zero;
+            foreach (var _v in values)
+            {
+                _state = Meos.StboxExtentTransfn(_state, _v.Ptr);
+            }
+
+            return MEOSFactory.WrapSTBox(_state);
+        }
+
         public static STBox? FromBinary(byte[] wkb)
         {
             GCHandle _wkb = GCHandle.Alloc(wkb, GCHandleType.Pinned);

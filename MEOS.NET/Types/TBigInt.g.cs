@@ -1064,6 +1064,19 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TemporalAppendFinalfn(_state));
         }
 
+        public static TBox? Extent(TBigInt[] values)
+        {
+            using var _held = MEOSHold.Of([.. values]);
+
+            IntPtr _state = IntPtr.Zero;
+            foreach (var _v in values)
+            {
+                _state = Meos.TnumberExtentTransfn(_state, _v.Ptr);
+            }
+
+            return MEOSFactory.WrapTBox(_state);
+        }
+
         public static Temporal? FromBaseTemp(long i, Temporal temp)
         {
             using var _held = MEOSHold.Of(temp);

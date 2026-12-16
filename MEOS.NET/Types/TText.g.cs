@@ -795,6 +795,19 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TemporalAppendFinalfn(_state));
         }
 
+        public static Span? Extent(TText[] values)
+        {
+            using var _held = MEOSHold.Of([.. values]);
+
+            IntPtr _state = IntPtr.Zero;
+            foreach (var _v in values)
+            {
+                _state = Meos.TemporalExtentTransfn(_state, _v.Ptr);
+            }
+
+            return MEOSFactory.WrapSpan(_state);
+        }
+
         public static Temporal? FromBaseTemp(Text txt, Temporal temp)
         {
             using var _held = MEOSHold.Of(txt, temp);

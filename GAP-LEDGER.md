@@ -10,14 +10,14 @@ A kind with no rows is a site the generators watch and that nothing reached in
 this run.  It prints so that an empty class reads as a measurement rather than
 as a class nobody looked at.
 
-Generated from `meos-idl.json` at MobilityDB `d464399bb8867001b65af4f3b2cf4f293f808ab8` by `tools/codegen.py`
+Generated from `meos-idl.json` at MobilityDB `1fa34b3f24a0d6d52810a436426196e7b9b49dfb` by `tools/codegen.py`
 and `tools/objectgen.py`.  Do not edit.
 
 <!-- gap-ledger:begin flat surface -->
 
 ## The flat surface — `tools/codegen.py`
 
-### parameter nullability — 4660
+### parameter nullability — 4661
 
 `shape.nullable` names the parameters a function accepts NULL for, and the catalog carries no field saying a parameter is required. A pointer parameter named in neither reaches the surface with its contract unstated: the wrapper takes it, and nothing says whether zero is an argument or a fault.
 
@@ -3311,7 +3311,8 @@ and `tools/objectgen.py`.  Do not edit.
 | temporal_values_p | temp, count |
 | temporal_valueset | temp |
 | temporal_wcount_transfn | interv |
-| tempsubtype_from_string | str, subtype |
+| tempsubtype_from_string | str |
+| tempsubtype_parse | str, subtype |
 | teq_base_temporal | temp |
 | teq_bigint_tbigint | temp |
 | teq_bool_tbool | temp |

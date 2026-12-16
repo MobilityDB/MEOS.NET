@@ -50,6 +50,36 @@ namespace MEOS.NET.Tests
         {
             Assert.IsNull(Raster.RasterUnion(Array.Empty<Raster>(), 1, "MEAN"));
             Assert.IsNull(Raster.SummaryStatsAgg(Array.Empty<Raster>(), 1, true));
+            Assert.IsNull(TFloat.Extent(Array.Empty<TFloat>()));
+            Assert.IsNull(TBool.Extent(Array.Empty<TBool>()));
+        }
+
+        // An aggregate the catalog states without a final function answers its
+        // state, as #TheStatisticsOfABandSpanTheTiles answers its final
+        // function's result; each answer the one PyMEOS's
+        // tests/aggregators/aggregators_test.py states for the same values.
+        [TestMethod]
+        public void TheExtentOfTemporalNumbersIsTheirBox()
+        {
+            var floats = new[]
+            {
+                (TFloat)TFloat.FromText("[1@2000-01-01, 3@2000-01-03]")!,
+                (TFloat)TFloat.FromText("[2@2000-01-02, 2@2000-01-04]")!,
+            };
+            Assert.AreEqual(TBox.FromText("TBOXFLOAT XT([1, 3],[2000-01-01, 2000-01-04])")!.ToString(),
+                TFloat.Extent(floats)!.ToString());
+        }
+
+        [TestMethod]
+        public void TheExtentOfTemporalBooleansIsTheirPeriod()
+        {
+            var bools = new[]
+            {
+                (TBool)TBool.FromText("[t@2000-01-01, f@2000-01-03]")!,
+                (TBool)TBool.FromText("[t@2000-01-02, t@2000-01-04]")!,
+            };
+            Assert.AreEqual(TsTzSpan.FromText("[2000-01-01, 2000-01-04]")!.ToString(),
+                TBool.Extent(bools)!.ToString());
         }
     }
 }

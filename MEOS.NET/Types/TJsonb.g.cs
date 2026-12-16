@@ -795,6 +795,19 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TemporalAppendFinalfn(_state));
         }
 
+        public static Span? Extent(TJsonb[] values)
+        {
+            using var _held = MEOSHold.Of([.. values]);
+
+            IntPtr _state = IntPtr.Zero;
+            foreach (var _v in values)
+            {
+                _state = Meos.TemporalExtentTransfn(_state, _v.Ptr);
+            }
+
+            return MEOSFactory.WrapSpan(_state);
+        }
+
         public static Temporal? FromBaseTemp(Jsonb jsonb, Temporal temp)
         {
             using var _held = MEOSHold.Of(jsonb, temp);
