@@ -984,7 +984,7 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTBoxBlock(Meos.TbigintValueBoxes(this.Ptr, vsize, vorigin, border_inc));
         }
 
-        public long? ValueN(long n)
+        public long? ValueN(int n)
         {
             using var _held = MEOSHold.Of(this);
 

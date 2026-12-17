@@ -3675,7 +3675,7 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "tbigint_value_n", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool TbigintValueN(IntPtr temp, long n, IntPtr result);
+            internal static partial bool TbigintValueN(IntPtr temp, int n, IntPtr result);
 
             [LibraryImport(DllPath, EntryPoint = "tint_values", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TintValues(IntPtr temp, IntPtr count);
