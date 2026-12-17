@@ -4129,7 +4129,7 @@ namespace MEOS.NET.Functions
         public static bool TintValueN(IntPtr temp, int n, IntPtr result)
             => SafeExecution<bool>(() => Native.TintValueN(temp, n, result));
 
-        public static bool TbigintValueN(IntPtr temp, long n, IntPtr result)
+        public static bool TbigintValueN(IntPtr temp, int n, IntPtr result)
             => SafeExecution<bool>(() => Native.TbigintValueN(temp, n, result));
 
         public static int[] TintValues(IntPtr temp)
