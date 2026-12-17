@@ -379,6 +379,19 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSpanSet(Meos.UnionSetSpanset(this.Ptr, ss.Ptr));
         }
 
+        public static Span? Extent(Set[] values)
+        {
+            using var _held = MEOSHold.Of([.. values]);
+
+            IntPtr _state = IntPtr.Zero;
+            foreach (var _v in values)
+            {
+                _state = Meos.SetExtentTransfn(_state, _v.Ptr);
+            }
+
+            return MEOSFactory.WrapSpan(_state);
+        }
+
         public static Set? FromBinary(byte[] wkb)
         {
             GCHandle _wkb = GCHandle.Alloc(wkb, GCHandleType.Pinned);

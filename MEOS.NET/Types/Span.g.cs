@@ -397,6 +397,19 @@ namespace MEOS.NET.Types
             return Meos.SpanUpperInc(this.Ptr);
         }
 
+        public static Span? Extent(Span[] values)
+        {
+            using var _held = MEOSHold.Of([.. values]);
+
+            IntPtr _state = IntPtr.Zero;
+            foreach (var _v in values)
+            {
+                _state = Meos.SpanExtentTransfn(_state, _v.Ptr);
+            }
+
+            return MEOSFactory.WrapSpan(_state);
+        }
+
         public static Span? FromBinary(byte[] wkb)
         {
             GCHandle _wkb = GCHandle.Alloc(wkb, GCHandleType.Pinned);

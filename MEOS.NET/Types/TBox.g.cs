@@ -1653,6 +1653,19 @@ namespace MEOS.NET.Types
             }
         }
 
+        public static TBox? Extent(TBox[] values)
+        {
+            using var _held = MEOSHold.Of([.. values]);
+
+            IntPtr _state = IntPtr.Zero;
+            foreach (var _v in values)
+            {
+                _state = Meos.TboxExtentTransfn(_state, _v.Ptr);
+            }
+
+            return MEOSFactory.WrapTBox(_state);
+        }
+
         public static TBox? FromBigint(long i)
             => MEOSFactory.WrapTBox(Meos.BigintToTbox(i));
 

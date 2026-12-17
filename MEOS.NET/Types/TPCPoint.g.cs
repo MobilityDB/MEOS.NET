@@ -449,6 +449,19 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TemporalAppendFinalfn(_state));
         }
 
+        public static TPCBox? Extent(TPCPoint[] values)
+        {
+            using var _held = MEOSHold.Of([.. values]);
+
+            IntPtr _state = IntPtr.Zero;
+            foreach (var _v in values)
+            {
+                _state = Meos.TpcExtentTransfn(_state, _v.Ptr);
+            }
+
+            return MEOSFactory.WrapTPCBox(_state);
+        }
+
         public static Temporal? FromBaseTemp(PCPoint pt, Temporal temp)
         {
             using var _held = MEOSHold.Of(pt, temp);

@@ -1145,6 +1145,19 @@ namespace MEOS.NET.Types
             }
         }
 
+        public static TPCBox? Extent(TPCBox[] values)
+        {
+            using var _held = MEOSHold.Of([.. values]);
+
+            IntPtr _state = IntPtr.Zero;
+            foreach (var _v in values)
+            {
+                _state = Meos.TpcboxExtentTransfn(_state, _v.Ptr);
+            }
+
+            return MEOSFactory.WrapTPCBox(_state);
+        }
+
         public static TPCBox? FromBinary(byte[] wkb)
         {
             GCHandle _wkb = GCHandle.Alloc(wkb, GCHandleType.Pinned);

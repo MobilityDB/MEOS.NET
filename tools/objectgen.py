@@ -1682,7 +1682,11 @@ class Generator:
         them, the aggregate's `altSqlName` or else its `sqlName`, as MobilityDuck
         registers one. The method threads the transition over the values from a
         NULL state, as MEOS's C callers do, and answers the final function's
-        result; the final function frees the state. An aggregate two transitions
+        result; the final function frees the state. An aggregate the catalog
+        states without a final function (extent) answers its state, as
+        PostgreSQL answers an aggregate with no FINALFUNC and as the aggregates
+        of PyMEOS's tools/oo_codegen/classgen.py do: the value the transition
+        returns. An aggregate two transitions
         serve under one name over this class has no method of its own: its
         overloads take the same values and nothing tells them apart."""
         by_name: dict[str, list[tuple[str, str]]] = {}
@@ -1690,7 +1694,7 @@ class Generator:
             transition = (agg.get("transition") or {}).get("meos")
             final = (agg.get("final") or {}).get("meos")
             f = transition and self.m.functions.get(transition)
-            if not f or not final or len(f.get("params", [])) < 2:
+            if not f or len(f.get("params", [])) < 2:
                 continue
             if self.aggregate_class(agg, f["params"][1]["canonical"]) != cls:
                 continue
@@ -1706,8 +1710,10 @@ class Generator:
                 continue
             transition, final = overloads[0]
             tsig = codegen.SIGNATURES.get(transition)
-            fsig = codegen.SIGNATURES.get(final)
-            ff = self.m.functions.get(final)
+            # With no final function the state is the answer, typed by the
+            # transition that returns it
+            fsig = codegen.SIGNATURES.get(final) if final else (tsig[0], tsig[1][:1]) if tsig else None
+            ff = self.m.functions.get(final or transition)
             if (not tsig or not fsig or not ff or tsig[0] != "IntPtr"
                     or len(tsig[1]) < 2 or tsig[1][0][0] != "IntPtr"
                     or len(fsig[1]) != 1):
@@ -1749,7 +1755,7 @@ class Generator:
                 (t, pname) for (t, _a), pname in mapped[1:]]
             args = ", ".join(["_state", item_arg] + [a for (_t, a), _p in mapped[1:]])
             call = f"Meos.{codegen.public_name(transition)}({args})"
-            answer = ret[1].replace("$", f"Meos.{codegen.public_name(final)}(_state)")
+            answer = ret[1].replace("$", f"Meos.{codegen.public_name(final)}(_state)" if final else "_state")
             method = Method(pascal(name), ret[0], params, answer, True)
             method.held = [".. values"] + [
                 ident(pname) for (_t, a), pname in mapped[1:] if a == f"{ident(pname)}.Ptr"]
