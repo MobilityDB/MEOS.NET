@@ -420,6 +420,12 @@ namespace MEOS.NET.Functions
         public static int GeoSrid(IntPtr gs)
             => SafeExecution<int>(() => Native.GeoSrid(gs));
 
+        public static string? SridSrs(int srid, bool short_crs)
+            => Marshal.PtrToStringUTF8(SafeExecution<IntPtr>(() => Native.SridSrs(srid, short_crs)));
+
+        public static int SrsSrid(string srs)
+            => SafeExecution<int>(() => Native.SrsSrid(srs));
+
         public static IntPtr GeoTransform(IntPtr geom, int srid_to)
             => SafeExecution<IntPtr>(() => Native.GeoTransform(geom, srid_to));
 
