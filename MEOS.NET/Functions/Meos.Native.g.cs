@@ -6055,6 +6055,12 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "geo_srid", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial int GeoSrid(IntPtr gs);
 
+            [LibraryImport(DllPath, EntryPoint = "srid_srs", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr SridSrs(int srid, [MarshalAs(UnmanagedType.U1)] bool short_crs);
+
+            [LibraryImport(DllPath, EntryPoint = "srs_srid", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial int SrsSrid(string srs);
+
             [LibraryImport(DllPath, EntryPoint = "geo_transform", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr GeoTransform(IntPtr geom, int srid_to);
 
