@@ -79,7 +79,7 @@ namespace MEOS.NET.Tests
             // schema rather than storing a dimension it cannot read.
             PCDimensionSpec[] dims = [new("X", "X coordinate", 1, "nonsense", 1, 0, true)];
 
-            Assert.ThrowsException<MEOSInvalidArgValueException>(
+            Assert.ThrowsException<MeosInvalidArgValueException>(
                 () => PCSchema.FromDims(9103, 0, "none", dims));
         }
     }

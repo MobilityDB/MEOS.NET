@@ -73,7 +73,7 @@ try
     Console.WriteLine("Reading a temporal float instant from \"e25.0@2024-12-06\"");
     TFloat.FromText("e25.0@2024-12-06");
 }
-catch (MEOSException e)
+catch (MeosException e)
 {
     Console.WriteLine($"  MEOS reports {e.Code}: {e.Message}");
 }

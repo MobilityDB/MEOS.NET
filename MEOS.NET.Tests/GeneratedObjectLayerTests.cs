@@ -204,7 +204,7 @@ namespace MEOS.NET.Tests
         [TestMethod]
         public void MalformedTextRaisesTheMeosError()
         {
-            MEOSException raised = Assert.ThrowsException<MEOSTextInputException>(
+            MeosException raised = Assert.ThrowsException<MeosTextInputException>(
                 () => TFloat.FromText("e" + Instant));
 
             StringAssert.Contains(raised.Message, "e25.0");

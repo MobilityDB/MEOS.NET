@@ -107,7 +107,7 @@ namespace MEOS.NET.Tests
         [TestMethod]
         public void AnEmptyArrayIsARequestMeosRefuses()
         {
-            Assert.ThrowsException<MEOS.NET.Exceptions.MEOSInvalidArgValueException>(
+            Assert.ThrowsException<MEOS.NET.Exceptions.MeosInvalidArgValueException>(
                 () => TSequence.Make([], true, true, "linear", true));
         }
     }

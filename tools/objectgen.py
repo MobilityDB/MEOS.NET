@@ -3002,8 +3002,22 @@ namespace {NAMESPACE}
         return "\n".join(lines)
 
     def error_codes(self) -> list[dict]:
-        """The error taxonomy the model carries, verbatim from MEOS's own enum."""
-        return self.m.om["errors"]["codes"]
+        """The error taxonomy the model carries, verbatim from MEOS's own enum, each code but
+        success with the name the catalog gives its error (`exception`), the name every
+        binding gives it. A code without its exception stops the generation."""
+        codes = self.m.om["errors"]["codes"]
+        unnamed = [c["name"] for c in codes if c["value"] != 0 and not c.get("exception")]
+        if unnamed:
+            raise SystemExit(f"objectgen: the catalog names no exception for {unnamed}")
+        return codes
+
+    def error_base(self) -> str:
+        """The exception every error MEOS raises is an instance of, as the catalog's error
+        contract names it (`base`)."""
+        base = self.m.om["errors"].get("base")
+        if not base:
+            raise SystemExit("objectgen: the catalog names no error base")
+        return base
 
     def error_codes_file(self) -> str:
         lines = [
@@ -3026,7 +3040,7 @@ namespace {NAMESPACE}
         return "\n".join(lines)
 
     def exception_file(self, code: dict) -> str:
-        member = error_member(code["name"])
+        cls, base = code["exception"], self.error_base()
         return f'''#nullable enable
 
 using {ERROR_NAMESPACE};
@@ -3035,9 +3049,9 @@ namespace {EXCEPTION_NAMESPACE}
 {{
     /// <summary>{code['meaning']} (<c>{code['name']}</c>).</summary>
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "{GENERATOR_VERSION}")]
-    public class MEOS{member}Exception : MEOSException
+    public class {cls} : {base}
     {{
-        internal MEOS{member}Exception(int level, MEOSErrorCodes code, string message)
+        internal {cls}(int level, MEOSErrorCodes code, string message)
             : base(level, code, message)
         {{ }}
     }}
@@ -3045,6 +3059,7 @@ namespace {EXCEPTION_NAMESPACE}
 '''
 
     def exception_base_file(self) -> str:
+        base = self.error_base()
         return f'''#nullable enable
 
 using {ERROR_NAMESPACE};
@@ -3053,13 +3068,13 @@ namespace {EXCEPTION_NAMESPACE}
 {{
     /// <summary>An error MEOS raised, with the code and level it raised it at.</summary>
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "{GENERATOR_VERSION}")]
-    public abstract class MEOSException : Exception
+    public abstract class {base} : Exception
     {{
         public int Level {{ get; init; }}
 
         public MEOSErrorCodes Code {{ get; init; }}
 
-        internal MEOSException(int level, MEOSErrorCodes code, string message)
+        internal {base}(int level, MEOSErrorCodes code, string message)
             : base(message)
         {{
             this.Level = level;
@@ -3074,8 +3089,7 @@ namespace {EXCEPTION_NAMESPACE}
 
         MEOS reports an error through the handler and returns; the value it returns
         then means nothing, so the wrapper raises what the handler recorded."""
-        unknown = error_member(next(
-            c["name"] for c in self.error_codes() if c["value"] == 1))
+        unknown = next(c for c in self.error_codes() if c["value"] == 1)
         lines = [
             "#nullable enable",
             "",
@@ -3087,7 +3101,7 @@ namespace {EXCEPTION_NAMESPACE}
             f'    [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "{GENERATOR_VERSION}")]',
             "    internal static class MEOSErrorHandling",
             "    {",
-            "        private static MEOSException? pending;",
+            f"        private static {self.error_base()}? pending;",
             "",
             "        /// <summary>Raise what MEOS reported since the last check, if anything.</summary>",
             "        internal static void CheckError()",
@@ -3113,13 +3127,13 @@ namespace {EXCEPTION_NAMESPACE}
                 lines.append(f"                {code['value']} => null,  // {code['name']}")
             else:
                 lines.append(
-                    f"                {code['value']} => new MEOS{member}Exception("
+                    f"                {code['value']} => new {code['exception']}("
                     f"level, MEOSErrorCodes.{member}, message),")
         lines += [
             "                // A code this binding does not name is still an error MEOS",
             "                // raised, so it reaches the caller rather than being dropped.",
-            f"                _ => new MEOS{unknown}Exception(",
-            f"                    level, MEOSErrorCodes.{unknown}, message),",
+            f"                _ => new {unknown['exception']}(",
+            f"                    level, MEOSErrorCodes.{error_member(unknown['name'])}, message),",
             "            };",
             "    }",
             "}",
@@ -3331,12 +3345,11 @@ namespace {EXCEPTION_NAMESPACE}
             directory.mkdir(parents=True)
         codegen.write_source(errors_dir / "MEOSErrorCodes.g.cs", self.error_codes_file())
         codegen.write_source(errors_dir / "MEOSErrorHandling.g.cs", self.error_handling_file())
-        codegen.write_source(exceptions_dir / "MEOSException.g.cs", self.exception_base_file())
+        codegen.write_source(exceptions_dir / f"{self.error_base()}.g.cs", self.exception_base_file())
         for code in self.error_codes():
             if code["value"] == 0:
                 continue
-            member = error_member(code["name"])
-            codegen.write_source(exceptions_dir / f"MEOS{member}Exception.g.cs", 
+            codegen.write_source(exceptions_dir / f"{code['exception']}.g.cs",
                 self.exception_file(code))
 
 
