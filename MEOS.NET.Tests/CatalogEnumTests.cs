@@ -39,32 +39,32 @@ namespace MEOS.NET.Tests
         [TestMethod]
         public void MeosNamesTheTypeTheEnumMemberDoes()
         {
-            Assert.AreEqual("tfloat", Meos.MeostypeName((int)MeosType.TTfloat));
-            Assert.AreEqual("tgeompoint", Meos.MeostypeName((int)MeosType.TTgeompoint));
-            Assert.AreEqual("floatspan", Meos.MeostypeName((int)MeosType.TFloatspan));
+            Assert.AreEqual("tfloat", Meos.MeostypeName((int)MeosType.T_TFLOAT));
+            Assert.AreEqual("tgeompoint", Meos.MeostypeName((int)MeosType.T_TGEOMPOINT));
+            Assert.AreEqual("floatspan", Meos.MeostypeName((int)MeosType.T_FLOATSPAN));
         }
 
         [TestMethod]
         public void MeosNamesTheInterpolationTheEnumMemberDoes()
         {
-            Assert.AreEqual("Discrete", Meos.InterptypeName((int)InterpType.Discrete));
-            Assert.AreEqual("Step", Meos.InterptypeName((int)InterpType.Step));
-            Assert.AreEqual("Linear", Meos.InterptypeName((int)InterpType.Linear));
+            Assert.AreEqual("Discrete", Meos.InterptypeName((int)interpType.DISCRETE));
+            Assert.AreEqual("Step", Meos.InterptypeName((int)interpType.STEP));
+            Assert.AreEqual("Linear", Meos.InterptypeName((int)interpType.LINEAR));
         }
 
         [TestMethod]
         public void MeosNamesTheSubtypeTheEnumMemberDoes()
         {
-            Assert.AreEqual("Instant", Meos.TempsubtypeName((int)TempSubtype.Tinstant));
-            Assert.AreEqual("Sequence", Meos.TempsubtypeName((int)TempSubtype.Tsequence));
-            Assert.AreEqual("SequenceSet", Meos.TempsubtypeName((int)TempSubtype.Tsequenceset));
+            Assert.AreEqual("Instant", Meos.TempsubtypeName((int)tempSubtype.TINSTANT));
+            Assert.AreEqual("Sequence", Meos.TempsubtypeName((int)tempSubtype.TSEQUENCE));
+            Assert.AreEqual("SequenceSet", Meos.TempsubtypeName((int)tempSubtype.TSEQUENCESET));
         }
 
         [TestMethod]
         public void TheInterpolationNameReadsBackAsItsMember()
         {
-            Assert.AreEqual((int)InterpType.Linear, Meos.InterptypeFromString("Linear"));
-            Assert.AreEqual((int)InterpType.Step, Meos.InterptypeFromString("Step"));
+            Assert.AreEqual((int)interpType.LINEAR, Meos.InterptypeFromString("Linear"));
+            Assert.AreEqual((int)interpType.STEP, Meos.InterptypeFromString("Step"));
         }
     }
 }

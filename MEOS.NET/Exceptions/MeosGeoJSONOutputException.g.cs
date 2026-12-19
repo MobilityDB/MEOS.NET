@@ -33,7 +33,7 @@ namespace MEOS.NET.Exceptions
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class MeosGeoJSONOutputException : MeosException
     {
-        internal MeosGeoJSONOutputException(int level, MEOSErrorCodes code, string message)
+        internal MeosGeoJSONOutputException(int level, errorCode code, string message)
             : base(level, code, message)
         { }
     }

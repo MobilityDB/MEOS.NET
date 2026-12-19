@@ -32,10 +32,10 @@ namespace MEOS.NET.Enums
     public enum SkipListType
     {
         /// <summary><c>SKIPLIST_TEMPORAL</c></summary>
-        SkiplistTemporal = 0,
+        SKIPLIST_TEMPORAL = 0,
 
         /// <summary><c>SKIPLIST_KEYVALUE</c></summary>
-        SkiplistKeyvalue = 1,
+        SKIPLIST_KEYVALUE = 1,
 
     }
 }

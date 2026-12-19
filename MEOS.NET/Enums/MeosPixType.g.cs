@@ -32,37 +32,37 @@ namespace MEOS.NET.Enums
     public enum MeosPixType
     {
         /// <summary><c>MEOS_PT_UINT8</c></summary>
-        MeosPtUint8 = 0,
+        MEOS_PT_UINT8 = 0,
 
         /// <summary><c>MEOS_PT_INT16</c></summary>
-        MeosPtInt16 = 1,
+        MEOS_PT_INT16 = 1,
 
         /// <summary><c>MEOS_PT_INT32</c></summary>
-        MeosPtInt32 = 2,
+        MEOS_PT_INT32 = 2,
 
         /// <summary><c>MEOS_PT_FLOAT32</c></summary>
-        MeosPtFloat32 = 3,
+        MEOS_PT_FLOAT32 = 3,
 
         /// <summary><c>MEOS_PT_FLOAT64</c></summary>
-        MeosPtFloat64 = 4,
+        MEOS_PT_FLOAT64 = 4,
 
         /// <summary><c>MEOS_PT_INT8</c></summary>
-        MeosPtInt8 = 5,
+        MEOS_PT_INT8 = 5,
 
         /// <summary><c>MEOS_PT_UINT16</c></summary>
-        MeosPtUint16 = 6,
+        MEOS_PT_UINT16 = 6,
 
         /// <summary><c>MEOS_PT_UINT32</c></summary>
-        MeosPtUint32 = 7,
+        MEOS_PT_UINT32 = 7,
 
         /// <summary><c>MEOS_PT_INT64</c></summary>
-        MeosPtInt64 = 8,
+        MEOS_PT_INT64 = 8,
 
         /// <summary><c>MEOS_PT_UINT64</c></summary>
-        MeosPtUint64 = 9,
+        MEOS_PT_UINT64 = 9,
 
         /// <summary><c>MEOS_PT_FLOAT16</c></summary>
-        MeosPtFloat16 = 10,
+        MEOS_PT_FLOAT16 = 10,
 
     }
 }

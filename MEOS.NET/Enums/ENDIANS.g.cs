@@ -32,10 +32,10 @@ namespace MEOS.NET.Enums
     public enum ENDIANS
     {
         /// <summary><c>PC_XDR</c></summary>
-        PcXdr = 0,
+        PC_XDR = 0,
 
         /// <summary><c>PC_NDR</c></summary>
-        PcNdr = 1,
+        PC_NDR = 1,
 
     }
 }

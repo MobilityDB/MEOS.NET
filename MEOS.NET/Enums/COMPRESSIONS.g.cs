@@ -32,13 +32,13 @@ namespace MEOS.NET.Enums
     public enum COMPRESSIONS
     {
         /// <summary><c>PC_NONE</c></summary>
-        PcNone = 0,
+        PC_NONE = 0,
 
         /// <summary><c>PC_DIMENSIONAL</c></summary>
-        PcDimensional = 1,
+        PC_DIMENSIONAL = 1,
 
         /// <summary><c>PC_LAZPERF</c></summary>
-        PcLazperf = 2,
+        PC_LAZPERF = 2,
 
     }
 }

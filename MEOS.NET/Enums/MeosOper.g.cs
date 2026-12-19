@@ -32,145 +32,145 @@ namespace MEOS.NET.Enums
     public enum MeosOper
     {
         /// <summary><c>UNKNOWN_OP</c></summary>
-        UnknownOp = 0,
+        UNKNOWN_OP = 0,
 
         /// <summary><c>EQ_OP</c></summary>
-        EqOp = 1,
+        EQ_OP = 1,
 
         /// <summary><c>NE_OP</c></summary>
-        NeOp = 2,
+        NE_OP = 2,
 
         /// <summary><c>LT_OP</c></summary>
-        LtOp = 3,
+        LT_OP = 3,
 
         /// <summary><c>LE_OP</c></summary>
-        LeOp = 4,
+        LE_OP = 4,
 
         /// <summary><c>GT_OP</c></summary>
-        GtOp = 5,
+        GT_OP = 5,
 
         /// <summary><c>GE_OP</c></summary>
-        GeOp = 6,
+        GE_OP = 6,
 
         /// <summary><c>ADJACENT_OP</c></summary>
-        AdjacentOp = 7,
+        ADJACENT_OP = 7,
 
         /// <summary><c>UNION_OP</c></summary>
-        UnionOp = 8,
+        UNION_OP = 8,
 
         /// <summary><c>MINUS_OP</c></summary>
-        MinusOp = 9,
+        MINUS_OP = 9,
 
         /// <summary><c>INTERSECT_OP</c></summary>
-        IntersectOp = 10,
+        INTERSECT_OP = 10,
 
         /// <summary><c>OVERLAPS_OP</c></summary>
-        OverlapsOp = 11,
+        OVERLAPS_OP = 11,
 
         /// <summary><c>CONTAINS_OP</c></summary>
-        ContainsOp = 12,
+        CONTAINS_OP = 12,
 
         /// <summary><c>CONTAINED_OP</c></summary>
-        ContainedOp = 13,
+        CONTAINED_OP = 13,
 
         /// <summary><c>SAME_OP</c></summary>
-        SameOp = 14,
+        SAME_OP = 14,
 
         /// <summary><c>LEFT_OP</c></summary>
-        LeftOp = 15,
+        LEFT_OP = 15,
 
         /// <summary><c>OVERLEFT_OP</c></summary>
-        OverleftOp = 16,
+        OVERLEFT_OP = 16,
 
         /// <summary><c>RIGHT_OP</c></summary>
-        RightOp = 17,
+        RIGHT_OP = 17,
 
         /// <summary><c>OVERRIGHT_OP</c></summary>
-        OverrightOp = 18,
+        OVERRIGHT_OP = 18,
 
         /// <summary><c>BELOW_OP</c></summary>
-        BelowOp = 19,
+        BELOW_OP = 19,
 
         /// <summary><c>OVERBELOW_OP</c></summary>
-        OverbelowOp = 20,
+        OVERBELOW_OP = 20,
 
         /// <summary><c>ABOVE_OP</c></summary>
-        AboveOp = 21,
+        ABOVE_OP = 21,
 
         /// <summary><c>OVERABOVE_OP</c></summary>
-        OveraboveOp = 22,
+        OVERABOVE_OP = 22,
 
         /// <summary><c>FRONT_OP</c></summary>
-        FrontOp = 23,
+        FRONT_OP = 23,
 
         /// <summary><c>OVERFRONT_OP</c></summary>
-        OverfrontOp = 24,
+        OVERFRONT_OP = 24,
 
         /// <summary><c>BACK_OP</c></summary>
-        BackOp = 25,
+        BACK_OP = 25,
 
         /// <summary><c>OVERBACK_OP</c></summary>
-        OverbackOp = 26,
+        OVERBACK_OP = 26,
 
         /// <summary><c>BEFORE_OP</c></summary>
-        BeforeOp = 27,
+        BEFORE_OP = 27,
 
         /// <summary><c>OVERBEFORE_OP</c></summary>
-        OverbeforeOp = 28,
+        OVERBEFORE_OP = 28,
 
         /// <summary><c>AFTER_OP</c></summary>
-        AfterOp = 29,
+        AFTER_OP = 29,
 
         /// <summary><c>OVERAFTER_OP</c></summary>
-        OverafterOp = 30,
+        OVERAFTER_OP = 30,
 
         /// <summary><c>EVEREQ_OP</c></summary>
-        EvereqOp = 31,
+        EVEREQ_OP = 31,
 
         /// <summary><c>EVERNE_OP</c></summary>
-        EverneOp = 32,
+        EVERNE_OP = 32,
 
         /// <summary><c>EVERLT_OP</c></summary>
-        EverltOp = 33,
+        EVERLT_OP = 33,
 
         /// <summary><c>EVERLE_OP</c></summary>
-        EverleOp = 34,
+        EVERLE_OP = 34,
 
         /// <summary><c>EVERGT_OP</c></summary>
-        EvergtOp = 35,
+        EVERGT_OP = 35,
 
         /// <summary><c>EVERGE_OP</c></summary>
-        EvergeOp = 36,
+        EVERGE_OP = 36,
 
         /// <summary><c>ALWAYSEQ_OP</c></summary>
-        AlwayseqOp = 37,
+        ALWAYSEQ_OP = 37,
 
         /// <summary><c>ALWAYSNE_OP</c></summary>
-        AlwaysneOp = 38,
+        ALWAYSNE_OP = 38,
 
         /// <summary><c>ALWAYSLT_OP</c></summary>
-        AlwaysltOp = 39,
+        ALWAYSLT_OP = 39,
 
         /// <summary><c>ALWAYSLE_OP</c></summary>
-        AlwaysleOp = 40,
+        ALWAYSLE_OP = 40,
 
         /// <summary><c>ALWAYSGT_OP</c></summary>
-        AlwaysgtOp = 41,
+        ALWAYSGT_OP = 41,
 
         /// <summary><c>ALWAYSGE_OP</c></summary>
-        AlwaysgeOp = 42,
+        ALWAYSGE_OP = 42,
 
         /// <summary><c>TEMPCONTAINS_OP</c></summary>
-        TempcontainsOp = 43,
+        TEMPCONTAINS_OP = 43,
 
         /// <summary><c>TEMPCONTAINED_OP</c></summary>
-        TempcontainedOp = 44,
+        TEMPCONTAINED_OP = 44,
 
         /// <summary><c>EVEROVERLAPS_OP</c></summary>
-        EveroverlapsOp = 45,
+        EVEROVERLAPS_OP = 45,
 
         /// <summary><c>ALWAYSOVERLAPS_OP</c></summary>
-        AlwaysoverlapsOp = 46,
+        ALWAYSOVERLAPS_OP = 46,
 
     }
 }

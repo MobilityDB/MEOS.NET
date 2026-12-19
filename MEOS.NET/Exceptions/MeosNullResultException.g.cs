@@ -33,7 +33,7 @@ namespace MEOS.NET.Exceptions
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class MeosNullResultException : MeosException
     {
-        internal MeosNullResultException(int level, MEOSErrorCodes code, string message)
+        internal MeosNullResultException(int level, errorCode code, string message)
             : base(level, code, message)
         { }
     }

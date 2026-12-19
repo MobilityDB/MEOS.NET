@@ -35,9 +35,9 @@ namespace MEOS.NET.Exceptions
     {
         public int Level { get; init; }
 
-        public MEOSErrorCodes Code { get; init; }
+        public errorCode Code { get; init; }
 
-        internal MeosException(int level, MEOSErrorCodes code, string message)
+        internal MeosException(int level, errorCode code, string message)
             : base(message)
         {
             this.Level = level;
