@@ -8,7 +8,10 @@ This document states the rule every MobilityDB binding follows, as MobilityDB's
 
 - `tools/codegen.py` writes the flat layer, `MEOS.NET/Functions/`: the P/Invoke declarations of
   `Meos.Native.g.cs` and the public `Meos` class, one file per header the catalog's `file` names,
-  which also holds a constant for each macro of that header the catalog states a value for.
+  which also holds a constant for each macro of that header the catalog states a value for, and
+  `MeosNetVersion.g.cs`, the version pair of MEOS.NET under its own name, `MeosNetVersion` and
+  `MeosNetFullVersion`, each name derived from the binding's name, `MEOS.NET`, as MobilityDuck writes
+  `mobilityduckVersion`.
 - `tools/objectgen.py` writes the object layer, `MEOS.NET/Types/`, the error taxonomy and one C# enum
   per catalog enum under `MEOS.NET/Enums/`, from the catalog's `objectModel` and `enums`.
 - `tools/refresh-from-master.sh` derives the catalog and libmeos from MobilityDB master through
@@ -39,7 +42,6 @@ This document states the rule every MobilityDB binding follows, as MobilityDB's
 
 ## What is written by hand
 
-`Functions/MeosNetVersion.cs` (MEOS.NET's own version, which the catalog does not state),
 `Functions/MeosSafeExecution.cs`, `Lifecycle/MEOSLifecycle.cs` and `ExampleApp/`.
 
 ## Who releases a value

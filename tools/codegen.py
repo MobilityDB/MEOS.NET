@@ -293,6 +293,65 @@ def csharp_field_type(c_type: str, where: str) -> str:
     return C_TYPES[t][0]
 
 
+BINDING = "MEOS.NET"
+
+
+def binding_name() -> str:
+    """The PascalCase form of #BINDING, each dot-separated word capitalized as
+    #public_name capitalizes each underscore-separated part: `MEOS.NET` reads
+    `MeosNet`."""
+    return "".join(word[:1].upper() + word[1:].lower() for word in BINDING.split(".") if word)
+
+
+def gen_binding_version(funcs: list) -> str:
+    """The version pair of this binding under its own name, beside the version
+    pair of the MEOS it links (`MeosVersion`, `MeosFullVersion`, generated from the
+    catalog), as `binding_version` of MobilityDuck's tools/codegen_duck_udfs.py
+    writes `mobilityduckVersion` and JMEOS's FunctionsGenerator writes
+    `JmeosVersion`. From #BINDING come the names, `MeosNetVersion` and
+    `MeosNetFullVersion` (#binding_name), and the version is the assembly's
+    informational version without the build metadata after a `+` (the commit the
+    SDK appends), the `Version` MEOS.NET.csproj states. A catalog that binds no
+    `meos_full_version` stops the run."""
+    if not any(f["name"] == "meos_full_version" for f in funcs):
+        raise SystemExit("codegen: the catalog binds no meos_full_version, which "
+                         f"{binding_name()}FullVersion answers after the version of {BINDING}")
+    name = binding_name()
+    full = public_name("meos_full_version")
+    return f'''using System.Reflection;
+
+namespace {NAMESPACE}
+{{
+    /// <summary>
+    /// The version of {BINDING}, under its own name, beside the version of the MEOS
+    /// it links (<c>MeosVersion</c>, <c>{full}</c>, generated from the catalog).
+    /// </summary>
+    public static partial class Meos
+    {{
+        /// <summary>
+        /// The version of {BINDING}, "{BINDING} &lt;package version&gt;".
+        /// </summary>
+        public static string {name}Version()
+        {{
+            var assembly = typeof(Meos).Assembly;
+            var version = assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion
+                ?? assembly.GetName().Version?.ToString()
+                ?? "(unknown)";
+            var plus = version.IndexOf('+');
+            return "{BINDING} " + (plus < 0 ? version : version[..plus]);
+        }}
+
+        /// <summary>
+        /// The version of {BINDING} followed by the full version of the MEOS it
+        /// links, as <c>{full}</c> states it.
+        /// </summary>
+        public static string {name}FullVersion()
+            => {name}Version() + ", " + {full}();
+    }}
+}}
+'''
+
+
 def gen_structs() -> str:
     """The C# form of each struct the binding carries as a value.
 
@@ -1258,6 +1317,7 @@ def main(idl_path: str, dll_path: str = DLL_PATH) -> None:
         stem = header.removesuffix(".h")
         rendered[out_dir / f"Meos.{stem}.g.cs"] = gen_exposed_functions(
             grouped.get(header, []), header, grouped_macros.get(header, []))
+    rendered[out_dir / f"{binding_name()}Version.g.cs"] = gen_binding_version(funcs)
     # The structs come last: a value struct reads and writes itself through the
     # wrappers above, so the signature registry has to hold them first.
     rendered[struct_dir / "MeosStructs.g.cs"] = gen_structs()

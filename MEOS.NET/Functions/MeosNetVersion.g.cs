@@ -29,19 +29,8 @@ namespace MEOS.NET.Functions
 {
     /// <summary>
     /// The version of MEOS.NET, under its own name, beside the version of the MEOS
-    /// it links (<c>MeosVersion</c>, <c>MeosFullVersion</c>, generated from the
-    /// catalog), as every binding of MEOS answers both: PyMEOS
-    /// <c>pymeos_version</c>, JMEOS <c>jmeos_version</c>, GoMEOS
-    /// <c>GomeosVersion</c>.
+    /// it links (<c>MeosVersion</c>, <c>MeosFullVersion</c>, generated from the catalog).
     /// </summary>
-    /// <remarks>
-    /// The version is the one the assembly states, its informational version,
-    /// without the build metadata after a <c>+</c> (the commit the SDK appends):
-    /// the <c>Version</c> MEOS.NET.csproj states, the MEOS line this binding
-    /// implements. The file
-    /// sits beside <c>MeosSafeExecution.cs</c>, the other hand-written part of
-    /// this class, which the generator leaves in place.
-    /// </remarks>
     public static partial class Meos
     {
         /// <summary>
