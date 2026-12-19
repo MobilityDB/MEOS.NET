@@ -27,21 +27,21 @@
 
 namespace MEOS.NET.Enums
 {
-    /// <summary>The MEOS <c>tempSubtype</c> enum, from <c>meos.h</c>.</summary>
+    /// <summary>The MEOS <c>interpType</c> enum, from <c>meos.h</c>.</summary>
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
-    public enum TempSubtype
+    public enum interpType
     {
-        /// <summary><c>ANYTEMPSUBTYPE</c></summary>
-        Anytempsubtype = 0,
+        /// <summary><c>INTERP_NONE</c></summary>
+        INTERP_NONE = 0,
 
-        /// <summary><c>TINSTANT</c></summary>
-        Tinstant = 1,
+        /// <summary><c>DISCRETE</c></summary>
+        DISCRETE = 1,
 
-        /// <summary><c>TSEQUENCE</c></summary>
-        Tsequence = 2,
+        /// <summary><c>STEP</c></summary>
+        STEP = 2,
 
-        /// <summary><c>TSEQUENCESET</c></summary>
-        Tsequenceset = 3,
+        /// <summary><c>LINEAR</c></summary>
+        LINEAR = 3,
 
     }
 }

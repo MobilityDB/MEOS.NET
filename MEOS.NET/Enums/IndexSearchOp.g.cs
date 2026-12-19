@@ -32,67 +32,67 @@ namespace MEOS.NET.Enums
     public enum IndexSearchOp
     {
         /// <summary><c>INDEX_OVERLAPS</c></summary>
-        IndexOverlaps = 0,
+        INDEX_OVERLAPS = 0,
 
         /// <summary><c>INDEX_CONTAINS</c></summary>
-        IndexContains = 1,
+        INDEX_CONTAINS = 1,
 
         /// <summary><c>INDEX_CONTAINED_BY</c></summary>
-        IndexContainedBy = 2,
+        INDEX_CONTAINED_BY = 2,
 
         /// <summary><c>INDEX_LEFT</c></summary>
-        IndexLeft = 3,
+        INDEX_LEFT = 3,
 
         /// <summary><c>INDEX_OVERLEFT</c></summary>
-        IndexOverleft = 4,
+        INDEX_OVERLEFT = 4,
 
         /// <summary><c>INDEX_RIGHT</c></summary>
-        IndexRight = 5,
+        INDEX_RIGHT = 5,
 
         /// <summary><c>INDEX_OVERRIGHT</c></summary>
-        IndexOverright = 6,
+        INDEX_OVERRIGHT = 6,
 
         /// <summary><c>INDEX_BELOW</c></summary>
-        IndexBelow = 7,
+        INDEX_BELOW = 7,
 
         /// <summary><c>INDEX_OVERBELOW</c></summary>
-        IndexOverbelow = 8,
+        INDEX_OVERBELOW = 8,
 
         /// <summary><c>INDEX_ABOVE</c></summary>
-        IndexAbove = 9,
+        INDEX_ABOVE = 9,
 
         /// <summary><c>INDEX_OVERABOVE</c></summary>
-        IndexOverabove = 10,
+        INDEX_OVERABOVE = 10,
 
         /// <summary><c>INDEX_FRONT</c></summary>
-        IndexFront = 11,
+        INDEX_FRONT = 11,
 
         /// <summary><c>INDEX_OVERFRONT</c></summary>
-        IndexOverfront = 12,
+        INDEX_OVERFRONT = 12,
 
         /// <summary><c>INDEX_BACK</c></summary>
-        IndexBack = 13,
+        INDEX_BACK = 13,
 
         /// <summary><c>INDEX_OVERBACK</c></summary>
-        IndexOverback = 14,
+        INDEX_OVERBACK = 14,
 
         /// <summary><c>INDEX_BEFORE</c></summary>
-        IndexBefore = 15,
+        INDEX_BEFORE = 15,
 
         /// <summary><c>INDEX_OVERBEFORE</c></summary>
-        IndexOverbefore = 16,
+        INDEX_OVERBEFORE = 16,
 
         /// <summary><c>INDEX_AFTER</c></summary>
-        IndexAfter = 17,
+        INDEX_AFTER = 17,
 
         /// <summary><c>INDEX_OVERAFTER</c></summary>
-        IndexOverafter = 18,
+        INDEX_OVERAFTER = 18,
 
         /// <summary><c>INDEX_SAME</c></summary>
-        IndexSame = 19,
+        INDEX_SAME = 19,
 
         /// <summary><c>INDEX_ADJACENT</c></summary>
-        IndexAdjacent = 20,
+        INDEX_ADJACENT = 20,
 
     }
 }

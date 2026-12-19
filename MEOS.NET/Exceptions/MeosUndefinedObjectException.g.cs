@@ -33,7 +33,7 @@ namespace MEOS.NET.Exceptions
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class MeosUndefinedObjectException : MeosException
     {
-        internal MeosUndefinedObjectException(int level, MEOSErrorCodes code, string message)
+        internal MeosUndefinedObjectException(int level, errorCode code, string message)
             : base(level, code, message)
         { }
     }

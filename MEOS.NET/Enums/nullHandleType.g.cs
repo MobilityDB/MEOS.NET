@@ -27,21 +27,24 @@
 
 namespace MEOS.NET.Enums
 {
-    /// <summary>The MEOS <c>interpType</c> enum, from <c>meos.h</c>.</summary>
+    /// <summary>The MEOS <c>nullHandleType</c> enum, from <c>meos_json.h</c>.</summary>
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
-    public enum InterpType
+    public enum nullHandleType
     {
-        /// <summary><c>INTERP_NONE</c></summary>
-        InterpNone = 0,
+        /// <summary><c>NULL_INVALID</c></summary>
+        NULL_INVALID = 0,
 
-        /// <summary><c>DISCRETE</c></summary>
-        Discrete = 1,
+        /// <summary><c>NULL_ERROR</c></summary>
+        NULL_ERROR = 1,
 
-        /// <summary><c>STEP</c></summary>
-        Step = 2,
+        /// <summary><c>NULL_JSON_NULL</c></summary>
+        NULL_JSON_NULL = 2,
 
-        /// <summary><c>LINEAR</c></summary>
-        Linear = 3,
+        /// <summary><c>NULL_DELETE</c></summary>
+        NULL_DELETE = 3,
+
+        /// <summary><c>NULL_RETURN</c></summary>
+        NULL_RETURN = 4,
 
     }
 }

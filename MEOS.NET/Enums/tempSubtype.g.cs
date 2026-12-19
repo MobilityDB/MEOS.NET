@@ -27,24 +27,21 @@
 
 namespace MEOS.NET.Enums
 {
-    /// <summary>The MEOS <c>nullHandleType</c> enum, from <c>meos_json.h</c>.</summary>
+    /// <summary>The MEOS <c>tempSubtype</c> enum, from <c>meos.h</c>.</summary>
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
-    public enum NullHandleType
+    public enum tempSubtype
     {
-        /// <summary><c>NULL_INVALID</c></summary>
-        NullInvalid = 0,
+        /// <summary><c>ANYTEMPSUBTYPE</c></summary>
+        ANYTEMPSUBTYPE = 0,
 
-        /// <summary><c>NULL_ERROR</c></summary>
-        NullError = 1,
+        /// <summary><c>TINSTANT</c></summary>
+        TINSTANT = 1,
 
-        /// <summary><c>NULL_JSON_NULL</c></summary>
-        NullJsonNull = 2,
+        /// <summary><c>TSEQUENCE</c></summary>
+        TSEQUENCE = 2,
 
-        /// <summary><c>NULL_DELETE</c></summary>
-        NullDelete = 3,
-
-        /// <summary><c>NULL_RETURN</c></summary>
-        NullReturn = 4,
+        /// <summary><c>TSEQUENCESET</c></summary>
+        TSEQUENCESET = 3,
 
     }
 }

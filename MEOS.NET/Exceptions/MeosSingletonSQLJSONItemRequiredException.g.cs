@@ -33,7 +33,7 @@ namespace MEOS.NET.Exceptions
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     public class MeosSingletonSQLJSONItemRequiredException : MeosException
     {
-        internal MeosSingletonSQLJSONItemRequiredException(int level, MEOSErrorCodes code, string message)
+        internal MeosSingletonSQLJSONItemRequiredException(int level, errorCode code, string message)
             : base(level, code, message)
         { }
     }

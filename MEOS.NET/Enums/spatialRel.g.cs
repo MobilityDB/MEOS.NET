@@ -27,21 +27,21 @@
 
 namespace MEOS.NET.Enums
 {
-    /// <summary>The MEOS <c>errorLevel</c> enum, from <c>meos.h</c>.</summary>
+    /// <summary>The MEOS <c>spatialRel</c> enum, from <c>meos_internal_geo.h</c>.</summary>
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
-    public enum ErrorLevel
+    public enum spatialRel
     {
-        /// <summary><c>MEOS_INFO</c></summary>
-        MeosInfo = 17,
+        /// <summary><c>INTERSECTS</c></summary>
+        INTERSECTS = 0,
 
-        /// <summary><c>MEOS_NOTICE</c></summary>
-        MeosNotice = 18,
+        /// <summary><c>CONTAINS</c></summary>
+        CONTAINS = 1,
 
-        /// <summary><c>MEOS_WARNING</c></summary>
-        MeosWarning = 19,
+        /// <summary><c>TOUCHES</c></summary>
+        TOUCHES = 2,
 
-        /// <summary><c>MEOS_ERROR</c></summary>
-        MeosError = 21,
+        /// <summary><c>COVERS</c></summary>
+        COVERS = 3,
 
     }
 }

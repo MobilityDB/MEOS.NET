@@ -32,10 +32,10 @@ namespace MEOS.NET.Enums
     public enum SPTreeKind
     {
         /// <summary><c>SPTREE_QUADTREE</c></summary>
-        SptreeQuadtree = 0,
+        SPTREE_QUADTREE = 0,
 
         /// <summary><c>SPTREE_KDTREE</c></summary>
-        SptreeKdtree = 1,
+        SPTREE_KDTREE = 1,
 
     }
 }

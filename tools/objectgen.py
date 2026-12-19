@@ -165,10 +165,6 @@ def is_scalar(cs_type: str) -> bool:
 
 _SCALAR_CS = codegen.SCALAR_CS | {"void", "bool", "string", "string?"}
 
-# Acronym runs the error names carry, kept upper-case so the C# spelling reads
-# the way the catalog's own camelCase names do (`asMFJSON`).
-ERROR_ACRONYMS = {"wkb", "mfjson", "geojson", "sql", "json"}
-
 RESERVED = {
     "abstract", "as", "base", "bool", "break", "byte", "case", "catch", "char",
     "checked", "class", "const", "continue", "decimal", "default", "delegate",
@@ -210,28 +206,6 @@ def scratch(name: str) -> str:
 
 def pascal(oo_name: str) -> str:
     return oo_name[:1].upper() + oo_name[1:]
-
-
-def enum_type_name(name: str) -> str:
-    """The C# name of a catalog enum: `interpType` reads `InterpType`, and a name
-    that already starts upper — `MeosType`, `SPTreeKind`, `ENDIANS` — stands."""
-    return name[:1].upper() + name[1:]
-
-
-def enum_member(value_name: str) -> str:
-    """The C# name of an enum constant: `INTERP_NONE` reads `InterpNone`,
-    `TSEQUENCE` reads `Tsequence` — each underscore-separated part capitalized,
-    the same rule the function names carry."""
-    return "".join(part.capitalize() for part in value_name.lower().split("_") if part)
-
-
-def error_member(code_name: str) -> str:
-    """The C# name of an errorCode constant: `MEOS_ERR_INVALID_ARG_VALUE` reads
-    `InvalidArgValue`, `MEOS_ERR_MFJSON_INPUT` reads `MFJSONInput`."""
-    bare = code_name.removeprefix("MEOS_ERR_").removeprefix("MEOS_")
-    return "".join(part.upper() if part.lower() in ERROR_ACRONYMS
-                   else part.capitalize()
-                   for part in bare.lower().split("_"))
 
 
 def ident(name: str) -> str:
@@ -650,7 +624,7 @@ class Generator:
         if text:
             return ("string", f"Meos.{codegen.public_name(text['name'])}($)!")
         if c in codegen.ENUM_TYPES:
-            return (enum_type_name(c), f"({enum_type_name(c)}) $")
+            return (c, f"({c}) $")
         if is_scalar(wrapper_ret):
             return (wrapper_ret, "$")
         cls = self.m.class_for_ctype(c)
@@ -1004,7 +978,7 @@ class Generator:
             # already names every enum the surface uses — so a method takes the
             # C# enum whichever one it is, rather than the one enum the layer
             # was told about.
-            return (enum_type_name(c), f"(int) {name}")
+            return (c, f"(int) {name}")
         if is_scalar(cs_type):
             return (cs_type, name)
         if cs_type == "string":
@@ -2975,7 +2949,7 @@ namespace {NAMESPACE}
     ENUM_EXCLUDE = ("errorCode",)
 
     def enum_file(self, enum: dict) -> str:
-        name = enum_type_name(enum["name"])
+        name = enum["name"]
         lines = [
             "#nullable enable",
             "",
@@ -2986,13 +2960,8 @@ namespace {NAMESPACE}
             f"    public enum {name}",
             "    {",
         ]
-        seen: set[str] = set()
         for value in enum.get("values", []):
-            member = enum_member(value["name"])
-            if member in seen:
-                raise SystemExit(
-                    f"objectgen: {enum['name']} has two values reading {member} in C#")
-            seen.add(member)
+            member = value["name"]
             lines += [
                 f"        /// <summary><c>{value['name']}</c></summary>",
                 f"        {member} = {value['value']},",
@@ -3027,13 +2996,13 @@ namespace {NAMESPACE}
             "{",
             "    /// <summary>Every code MEOS raises with, and what each one means.</summary>",
             f'    [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "{GENERATOR_VERSION}")]',
-            "    public enum MEOSErrorCodes",
+            "    public enum errorCode",
             "    {",
         ]
         for code in self.error_codes():
             lines += [
                 f"        /// <summary>{code['meaning']} (<c>{code['name']}</c>).</summary>",
-                f"        {error_member(code['name'])} = {code['value']},",
+                f"        {code['name']} = {code['value']},",
                 "",
             ]
         lines += ["    }", "}", ""]
@@ -3051,7 +3020,7 @@ namespace {EXCEPTION_NAMESPACE}
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "{GENERATOR_VERSION}")]
     public class {cls} : {base}
     {{
-        internal {cls}(int level, MEOSErrorCodes code, string message)
+        internal {cls}(int level, errorCode code, string message)
             : base(level, code, message)
         {{ }}
     }}
@@ -3072,9 +3041,9 @@ namespace {EXCEPTION_NAMESPACE}
     {{
         public int Level {{ get; init; }}
 
-        public MEOSErrorCodes Code {{ get; init; }}
+        public errorCode Code {{ get; init; }}
 
-        internal {base}(int level, MEOSErrorCodes code, string message)
+        internal {base}(int level, errorCode code, string message)
             : base(message)
         {{
             this.Level = level;
@@ -3117,23 +3086,23 @@ namespace {EXCEPTION_NAMESPACE}
             "        }",
             "",
             "        /// <summary>The handler MEOS calls; it records, and CheckError raises.</summary>",
-            "        internal static void InternalErrorHandler(int level, int errorCode, string message)",
-            "            => pending = errorCode switch",
+            "        internal static void InternalErrorHandler(int level, int code, string message)",
+            "            => pending = code switch",
             "            {",
         ]
         for code in self.error_codes():
-            member = error_member(code["name"])
+            member = code["name"]
             if code["value"] == 0:
                 lines.append(f"                {code['value']} => null,  // {code['name']}")
             else:
                 lines.append(
                     f"                {code['value']} => new {code['exception']}("
-                    f"level, MEOSErrorCodes.{member}, message),")
+                    f"level, errorCode.{member}, message),")
         lines += [
             "                // A code this binding does not name is still an error MEOS",
             "                // raised, so it reaches the caller rather than being dropped.",
             f"                _ => new {unknown['exception']}(",
-            f"                    level, MEOSErrorCodes.{error_member(unknown['name'])}, message),",
+            f"                    level, errorCode.{unknown['name']}, message),",
             "            };",
             "    }",
             "}",
@@ -3333,7 +3302,7 @@ namespace {EXCEPTION_NAMESPACE}
         for enum in self.m.idl.get("enums", []):
             if not enum.get("name") or enum["name"] in self.ENUM_EXCLUDE:
                 continue
-            codegen.write_source(enums_dir / f"{enum_type_name(enum['name'])}.g.cs", 
+            codegen.write_source(enums_dir / f"{enum['name']}.g.cs", 
                 self.enum_file(enum))
             emitted += 1
         return emitted
@@ -3343,7 +3312,7 @@ namespace {EXCEPTION_NAMESPACE}
             if directory.exists():
                 shutil.rmtree(directory)
             directory.mkdir(parents=True)
-        codegen.write_source(errors_dir / "MEOSErrorCodes.g.cs", self.error_codes_file())
+        codegen.write_source(errors_dir / "errorCode.g.cs", self.error_codes_file())
         codegen.write_source(errors_dir / "MEOSErrorHandling.g.cs", self.error_handling_file())
         codegen.write_source(exceptions_dir / f"{self.error_base()}.g.cs", self.exception_base_file())
         for code in self.error_codes():

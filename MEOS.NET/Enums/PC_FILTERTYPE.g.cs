@@ -32,16 +32,16 @@ namespace MEOS.NET.Enums
     public enum PC_FILTERTYPE
     {
         /// <summary><c>PC_GT</c></summary>
-        PcGt = 0,
+        PC_GT = 0,
 
         /// <summary><c>PC_LT</c></summary>
-        PcLt = 1,
+        PC_LT = 1,
 
         /// <summary><c>PC_EQUAL</c></summary>
-        PcEqual = 2,
+        PC_EQUAL = 2,
 
         /// <summary><c>PC_BETWEEN</c></summary>
-        PcBetween = 3,
+        PC_BETWEEN = 3,
 
     }
 }

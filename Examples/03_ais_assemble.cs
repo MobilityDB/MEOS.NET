@@ -100,8 +100,8 @@ namespace MEOS.NET.Examples
             var sogs = new IntPtr[mmsis.Count];
             for (int i = 0; i < mmsis.Count; i++)
             {
-                trips[i] = Sequences.Make(tripInstants[i], InterpType.Linear);
-                sogs[i] = Sequences.Make(sogInstants[i], InterpType.Linear);
+                trips[i] = Sequences.Make(tripInstants[i], interpType.LINEAR);
+                sogs[i] = Sequences.Make(sogInstants[i], interpType.LINEAR);
                 Console.WriteLine($"MMSI: {mmsis[i]}, Number of input instants: {tripInstants[i].Count}");
                 Console.WriteLine($"  Trip -> Number of instants: {Meos.TemporalNumInstants(trips[i])}, " +
                     $"Distance travelled {Meos.TpointLength(trips[i], true):F6}");

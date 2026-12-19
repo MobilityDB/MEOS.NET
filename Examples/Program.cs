@@ -65,7 +65,7 @@ namespace MEOS.NET.Examples
         /// inclusive and normalized, as the C programs make their trips; the
         /// array is pinned for the call as PCPointSet's #Make pins its points.
         /// </summary>
-        public static IntPtr Make(List<IntPtr> instants, InterpType interp)
+        public static IntPtr Make(List<IntPtr> instants, interpType interp)
         {
             IntPtr[] array = [.. instants];
             GCHandle pinned = GCHandle.Alloc(array, GCHandleType.Pinned);

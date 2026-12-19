@@ -518,9 +518,7 @@ def public_name(c_name: str) -> str:
 
 
 def constant_name(c_name: str) -> str:
-    """The C# name of a MEOS macro: `WKB_XDR` reads `WkbXdr`, the rule
-    objectgen.py's #enum_member gives an enum constant, so a value MEOS names
-    reads the same whether a macro or an enum states it."""
+    """The C# name of a MEOS macro: `WKB_XDR` reads `WkbXdr`."""
     return "".join(part.capitalize() for part in c_name.lower().split("_") if part)
 
 
