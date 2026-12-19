@@ -35,43 +35,43 @@ namespace MEOS.NET.Functions
     public static partial class Meos
     {
         /// <summary><c>MEOS_ARRAY_INITIAL_SIZE</c></summary>
-        public const int MeosArrayInitialSize = 16;
+        public const int MEOS_ARRAY_INITIAL_SIZE = 16;
 
         /// <summary><c>MEOS_FLAGS_INTERP</c></summary>
-        public const int MeosFlagsInterp = 12;
+        public const int MEOS_FLAGS_INTERP = 12;
 
         /// <summary><c>MEOS_FLAG_BYVAL</c></summary>
-        public const int MeosFlagByval = 1;
+        public const int MEOS_FLAG_BYVAL = 1;
 
         /// <summary><c>MEOS_FLAG_CONTINUOUS</c></summary>
-        public const int MeosFlagContinuous = 2;
+        public const int MEOS_FLAG_CONTINUOUS = 2;
 
         /// <summary><c>MEOS_FLAG_GEODETIC</c></summary>
-        public const int MeosFlagGeodetic = 128;
+        public const int MEOS_FLAG_GEODETIC = 128;
 
         /// <summary><c>MEOS_FLAG_GEOM</c></summary>
-        public const int MeosFlagGeom = 256;
+        public const int MEOS_FLAG_GEOM = 256;
 
         /// <summary><c>MEOS_FLAG_ORDERED</c></summary>
-        public const int MeosFlagOrdered = 2;
+        public const int MEOS_FLAG_ORDERED = 2;
 
         /// <summary><c>MEOS_FLAG_PARTS</c></summary>
-        public const int MeosFlagParts = 512;
+        public const int MEOS_FLAG_PARTS = 512;
 
         /// <summary><c>MEOS_FLAG_T</c></summary>
-        public const int MeosFlagT = 64;
+        public const int MEOS_FLAG_T = 64;
 
         /// <summary><c>MEOS_FLAG_WHOLE</c></summary>
-        public const int MeosFlagWhole = 1024;
+        public const int MEOS_FLAG_WHOLE = 1024;
 
         /// <summary><c>MEOS_FLAG_X</c></summary>
-        public const int MeosFlagX = 16;
+        public const int MEOS_FLAG_X = 16;
 
         /// <summary><c>MEOS_FLAG_Z</c></summary>
-        public const int MeosFlagZ = 32;
+        public const int MEOS_FLAG_Z = 32;
 
         /// <summary><c>SKIPLIST_MAXLEVEL</c></summary>
-        public const int SkiplistMaxlevel = 32;
+        public const int SKIPLIST_MAXLEVEL = 32;
 
         public static void MeosArrayAddIntl(IntPtr array, IntPtr value)
             => SafeExecution(() => Native.MeosArrayAddIntl(array, value));

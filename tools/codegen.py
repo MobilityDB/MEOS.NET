@@ -517,11 +517,6 @@ def public_name(c_name: str) -> str:
     return "".join(part[:1].upper() + part[1:] for part in c_name.split("_") if part)
 
 
-def constant_name(c_name: str) -> str:
-    """The C# name of a MEOS macro: `WKB_XDR` reads `WkbXdr`."""
-    return "".join(part.capitalize() for part in c_name.lower().split("_") if part)
-
-
 def macro_constant(m: dict) -> list[str]:
     """The declaration of a macro the catalog states a value for: a bool value
     a `bool`, an integer an `int`, or a `long` where it does not fit one. A
@@ -536,7 +531,7 @@ def macro_constant(m: dict) -> list[str]:
         raise SystemExit(f"codegen: macro {m['name']} has a value of type "
                          f"{type(value).__name__}, which maps to no C# constant")
     return [f"        /// <summary><c>{m['name']}</c></summary>",
-            f"        public const {cs_type} {constant_name(m['name'])} = {text};"]
+            f"        public const {cs_type} {m['name']} = {text};"]
 
 
 def csharp_param_name(name: str) -> str:
@@ -1249,7 +1244,7 @@ def main(idl_path: str, dll_path: str = DLL_PATH) -> None:
     for f in funcs:
         collisions.setdefault(public_name(f["name"]), []).append(f["name"])
     for m in macros:
-        collisions.setdefault(constant_name(m["name"]), []).append(m["name"])
+        collisions.setdefault(m["name"], []).append(m["name"])
     clashing = {k: v for k, v in collisions.items() if len(v) > 1}
     if clashing:
         raise SystemExit(f"codegen: C names sharing one C# name: {clashing}")

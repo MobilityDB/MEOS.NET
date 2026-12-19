@@ -35,7 +35,7 @@ namespace MEOS.NET.Functions
     public static partial class Meos
     {
         /// <summary><c>OUT_DEFAULT_DECIMAL_DIGITS</c></summary>
-        public const int OutDefaultDecimalDigits = 15;
+        public const int OUT_DEFAULT_DECIMAL_DIGITS = 15;
 
     }
 }

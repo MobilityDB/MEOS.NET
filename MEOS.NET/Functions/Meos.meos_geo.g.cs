@@ -35,67 +35,67 @@ namespace MEOS.NET.Functions
     public static partial class Meos
     {
         /// <summary><c>LWFLAG_BBOX</c></summary>
-        public const int LwflagBbox = 4;
+        public const int LWFLAG_BBOX = 4;
 
         /// <summary><c>LWFLAG_GEODETIC</c></summary>
-        public const int LwflagGeodetic = 8;
+        public const int LWFLAG_GEODETIC = 8;
 
         /// <summary><c>LWFLAG_M</c></summary>
-        public const int LwflagM = 2;
+        public const int LWFLAG_M = 2;
 
         /// <summary><c>LWFLAG_READONLY</c></summary>
-        public const int LwflagReadonly = 16;
+        public const int LWFLAG_READONLY = 16;
 
         /// <summary><c>LWFLAG_SOLID</c></summary>
-        public const int LwflagSolid = 32;
+        public const int LWFLAG_SOLID = 32;
 
         /// <summary><c>LWFLAG_Z</c></summary>
-        public const int LwflagZ = 1;
+        public const int LWFLAG_Z = 1;
 
         /// <summary><c>SRID_INVALID</c></summary>
-        public const int SridInvalid = 1000001;
+        public const int SRID_INVALID = 1000001;
 
         /// <summary><c>SRID_MAXIMUM</c></summary>
-        public const int SridMaximum = 999999;
+        public const int SRID_MAXIMUM = 999999;
 
         /// <summary><c>SRID_UNKNOWN</c></summary>
-        public const int SridUnknown = 0;
+        public const int SRID_UNKNOWN = 0;
 
         /// <summary><c>SRID_USER_MAXIMUM</c></summary>
-        public const int SridUserMaximum = 998999;
+        public const int SRID_USER_MAXIMUM = 998999;
 
         /// <summary><c>WKB_EXTENDED</c></summary>
-        public const int WkbExtended = 4;
+        public const int WKB_EXTENDED = 4;
 
         /// <summary><c>WKB_HEX</c></summary>
-        public const int WkbHex = 32;
+        public const int WKB_HEX = 32;
 
         /// <summary><c>WKB_ISO</c></summary>
-        public const int WkbIso = 1;
+        public const int WKB_ISO = 1;
 
         /// <summary><c>WKB_NDR</c></summary>
-        public const int WkbNdr = 8;
+        public const int WKB_NDR = 8;
 
         /// <summary><c>WKB_NO_NPOINTS</c></summary>
-        public const int WkbNoNpoints = 64;
+        public const int WKB_NO_NPOINTS = 64;
 
         /// <summary><c>WKB_NO_SRID</c></summary>
-        public const int WkbNoSrid = 128;
+        public const int WKB_NO_SRID = 128;
 
         /// <summary><c>WKB_SFSQL</c></summary>
-        public const int WkbSfsql = 2;
+        public const int WKB_SFSQL = 2;
 
         /// <summary><c>WKB_XDR</c></summary>
-        public const int WkbXdr = 16;
+        public const int WKB_XDR = 16;
 
         /// <summary><c>WKT_EXTENDED</c></summary>
-        public const int WktExtended = 4;
+        public const int WKT_EXTENDED = 4;
 
         /// <summary><c>WKT_ISO</c></summary>
-        public const int WktIso = 1;
+        public const int WKT_ISO = 1;
 
         /// <summary><c>WKT_SFSQL</c></summary>
-        public const int WktSfsql = 2;
+        public const int WKT_SFSQL = 2;
 
         public static IntPtr Box3dMake(double xmin, double xmax, double ymin, double ymax, double zmin, double zmax, int srid)
             => SafeExecution<IntPtr>(() => Native.Box3dMake(xmin, xmax, ymin, ymax, zmin, zmax, srid));

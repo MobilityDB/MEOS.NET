@@ -41,15 +41,15 @@ namespace MEOS.NET.Tests
         {
             IntPtr point = Meos.GeoFromText("POINT(1 1)", 4326);
             // HexEWKB opens with the byte order: 00 big-endian, 01 little-endian
-            StringAssert.StartsWith(Meos.GeoAsHexewkb(point, Meos.WkbXdr), "00");
-            StringAssert.StartsWith(Meos.GeoAsHexewkb(point, Meos.WkbNdr), "01");
+            StringAssert.StartsWith(Meos.GeoAsHexewkb(point, Meos.WKB_XDR), "00");
+            StringAssert.StartsWith(Meos.GeoAsHexewkb(point, Meos.WKB_NDR), "01");
         }
 
         [TestMethod]
         public void TheBigEndianHexEwkbReadsBackAsTheSameGeometry()
         {
             IntPtr point = Meos.GeoFromText("POINT(1 1)", 4326);
-            IntPtr back = Meos.GeomFromHexewkb(Meos.GeoAsHexewkb(point, Meos.WkbXdr));
+            IntPtr back = Meos.GeomFromHexewkb(Meos.GeoAsHexewkb(point, Meos.WKB_XDR));
             Assert.IsTrue(Meos.GeoSame(point, back));
         }
     }
