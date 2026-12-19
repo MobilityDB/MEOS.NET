@@ -68,7 +68,7 @@ namespace MEOS.NET.Tests
             // raising rather than by answering null.
             PCSchema.Clear();
 
-            Assert.ThrowsException<MEOS.NET.Exceptions.MEOSInternalErrorException>(
+            Assert.ThrowsException<MEOS.NET.Exceptions.MeosInternalErrorException>(
                 () => PCSchema.Get(1));
         }
     }

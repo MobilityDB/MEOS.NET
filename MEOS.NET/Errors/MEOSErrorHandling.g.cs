@@ -33,7 +33,7 @@ namespace MEOS.NET.Errors
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     internal static class MEOSErrorHandling
     {
-        private static MEOSException? pending;
+        private static MeosException? pending;
 
         /// <summary>Raise what MEOS reported since the last check, if anything.</summary>
         internal static void CheckError()
@@ -53,46 +53,46 @@ namespace MEOS.NET.Errors
             => pending = errorCode switch
             {
                 0 => null,  // MEOS_SUCCESS
-                1 => new MEOSInternalErrorException(level, MEOSErrorCodes.InternalError, message),
-                2 => new MEOSInternalTypeErrorException(level, MEOSErrorCodes.InternalTypeError, message),
-                3 => new MEOSValueOutOfRangeException(level, MEOSErrorCodes.ValueOutOfRange, message),
-                4 => new MEOSDivisionByZeroException(level, MEOSErrorCodes.DivisionByZero, message),
-                5 => new MEOSMemoryAllocErrorException(level, MEOSErrorCodes.MemoryAllocError, message),
-                6 => new MEOSAggregationErrorException(level, MEOSErrorCodes.AggregationError, message),
-                7 => new MEOSDirectoryErrorException(level, MEOSErrorCodes.DirectoryError, message),
-                8 => new MEOSFileErrorException(level, MEOSErrorCodes.FileError, message),
-                9 => new MEOSOutOfMemoryException(level, MEOSErrorCodes.OutOfMemory, message),
-                10 => new MEOSInvalidArgException(level, MEOSErrorCodes.InvalidArg, message),
-                11 => new MEOSInvalidArgTypeException(level, MEOSErrorCodes.InvalidArgType, message),
-                12 => new MEOSInvalidArgValueException(level, MEOSErrorCodes.InvalidArgValue, message),
-                13 => new MEOSFeatureNotSupportedException(level, MEOSErrorCodes.FeatureNotSupported, message),
-                14 => new MEOSIndeterminateCollationException(level, MEOSErrorCodes.IndeterminateCollation, message),
-                15 => new MEOSSyntaxErrorException(level, MEOSErrorCodes.SyntaxError, message),
-                16 => new MEOSNullResultException(level, MEOSErrorCodes.NullResult, message),
-                20 => new MEOSMFJSONInputException(level, MEOSErrorCodes.MFJSONInput, message),
-                21 => new MEOSMFJSONOutputException(level, MEOSErrorCodes.MFJSONOutput, message),
-                22 => new MEOSTextInputException(level, MEOSErrorCodes.TextInput, message),
-                23 => new MEOSTextOutputException(level, MEOSErrorCodes.TextOutput, message),
-                24 => new MEOSWKBInputException(level, MEOSErrorCodes.WKBInput, message),
-                25 => new MEOSWKBOutputException(level, MEOSErrorCodes.WKBOutput, message),
-                26 => new MEOSGEOJSONInputException(level, MEOSErrorCodes.GEOJSONInput, message),
-                27 => new MEOSGEOJSONOutputException(level, MEOSErrorCodes.GEOJSONOutput, message),
-                29 => new MEOSInvalidRegularExpressionException(level, MEOSErrorCodes.InvalidRegularExpression, message),
-                30 => new MEOSDatetimeOutOfRangeException(level, MEOSErrorCodes.DatetimeOutOfRange, message),
-                31 => new MEOSNonNumericSQLJSONItemException(level, MEOSErrorCodes.NonNumericSQLJSONItem, message),
-                32 => new MEOSInvalidArgumentForSQLJSONDatetimeFunctionException(level, MEOSErrorCodes.InvalidArgumentForSQLJSONDatetimeFunction, message),
-                33 => new MEOSMoreThanOneSQLJSONItemException(level, MEOSErrorCodes.MoreThanOneSQLJSONItem, message),
-                34 => new MEOSSingletonSQLJSONItemRequiredException(level, MEOSErrorCodes.SingletonSQLJSONItemRequired, message),
-                35 => new MEOSSQLJSONArrayNotFoundException(level, MEOSErrorCodes.SQLJSONArrayNotFound, message),
-                36 => new MEOSInvalidSQLJSONSubscriptException(level, MEOSErrorCodes.InvalidSQLJSONSubscript, message),
-                37 => new MEOSSQLJSONObjectNotFoundException(level, MEOSErrorCodes.SQLJSONObjectNotFound, message),
-                38 => new MEOSSQLJSONMemberNotFoundException(level, MEOSErrorCodes.SQLJSONMemberNotFound, message),
-                39 => new MEOSSQLJSONNumberNotFoundException(level, MEOSErrorCodes.SQLJSONNumberNotFound, message),
-                40 => new MEOSDuplicateJSONObjectKeyValueException(level, MEOSErrorCodes.DuplicateJSONObjectKeyValue, message),
-                41 => new MEOSUndefinedObjectException(level, MEOSErrorCodes.UndefinedObject, message),
+                1 => new MeosInternalErrorException(level, MEOSErrorCodes.InternalError, message),
+                2 => new MeosInternalTypeErrorException(level, MEOSErrorCodes.InternalTypeError, message),
+                3 => new MeosValueOutOfRangeException(level, MEOSErrorCodes.ValueOutOfRange, message),
+                4 => new MeosDivisionByZeroException(level, MEOSErrorCodes.DivisionByZero, message),
+                5 => new MeosMemoryAllocErrorException(level, MEOSErrorCodes.MemoryAllocError, message),
+                6 => new MeosAggregationErrorException(level, MEOSErrorCodes.AggregationError, message),
+                7 => new MeosDirectoryErrorException(level, MEOSErrorCodes.DirectoryError, message),
+                8 => new MeosFileErrorException(level, MEOSErrorCodes.FileError, message),
+                9 => new MeosOutOfMemoryException(level, MEOSErrorCodes.OutOfMemory, message),
+                10 => new MeosInvalidArgException(level, MEOSErrorCodes.InvalidArg, message),
+                11 => new MeosInvalidArgTypeException(level, MEOSErrorCodes.InvalidArgType, message),
+                12 => new MeosInvalidArgValueException(level, MEOSErrorCodes.InvalidArgValue, message),
+                13 => new MeosFeatureNotSupportedException(level, MEOSErrorCodes.FeatureNotSupported, message),
+                14 => new MeosIndeterminateCollationException(level, MEOSErrorCodes.IndeterminateCollation, message),
+                15 => new MeosSyntaxErrorException(level, MEOSErrorCodes.SyntaxError, message),
+                16 => new MeosNullResultException(level, MEOSErrorCodes.NullResult, message),
+                20 => new MeosMFJSONInputException(level, MEOSErrorCodes.MFJSONInput, message),
+                21 => new MeosMFJSONOutputException(level, MEOSErrorCodes.MFJSONOutput, message),
+                22 => new MeosTextInputException(level, MEOSErrorCodes.TextInput, message),
+                23 => new MeosTextOutputException(level, MEOSErrorCodes.TextOutput, message),
+                24 => new MeosWKBInputException(level, MEOSErrorCodes.WKBInput, message),
+                25 => new MeosWKBOutputException(level, MEOSErrorCodes.WKBOutput, message),
+                26 => new MeosGeoJSONInputException(level, MEOSErrorCodes.GEOJSONInput, message),
+                27 => new MeosGeoJSONOutputException(level, MEOSErrorCodes.GEOJSONOutput, message),
+                29 => new MeosInvalidRegularExpressionException(level, MEOSErrorCodes.InvalidRegularExpression, message),
+                30 => new MeosDatetimeOutOfRangeException(level, MEOSErrorCodes.DatetimeOutOfRange, message),
+                31 => new MeosNonNumericSQLJSONItemException(level, MEOSErrorCodes.NonNumericSQLJSONItem, message),
+                32 => new MeosInvalidArgumentForSQLJSONDatetimeFunctionException(level, MEOSErrorCodes.InvalidArgumentForSQLJSONDatetimeFunction, message),
+                33 => new MeosMoreThanOneSQLJSONItemException(level, MEOSErrorCodes.MoreThanOneSQLJSONItem, message),
+                34 => new MeosSingletonSQLJSONItemRequiredException(level, MEOSErrorCodes.SingletonSQLJSONItemRequired, message),
+                35 => new MeosSQLJSONArrayNotFoundException(level, MEOSErrorCodes.SQLJSONArrayNotFound, message),
+                36 => new MeosInvalidSQLJSONSubscriptException(level, MEOSErrorCodes.InvalidSQLJSONSubscript, message),
+                37 => new MeosSQLJSONObjectNotFoundException(level, MEOSErrorCodes.SQLJSONObjectNotFound, message),
+                38 => new MeosSQLJSONMemberNotFoundException(level, MEOSErrorCodes.SQLJSONMemberNotFound, message),
+                39 => new MeosSQLJSONNumberNotFoundException(level, MEOSErrorCodes.SQLJSONNumberNotFound, message),
+                40 => new MeosDuplicateJSONObjectKeyValueException(level, MEOSErrorCodes.DuplicateJSONObjectKeyValue, message),
+                41 => new MeosUndefinedObjectException(level, MEOSErrorCodes.UndefinedObject, message),
                 // A code this binding does not name is still an error MEOS
                 // raised, so it reaches the caller rather than being dropped.
-                _ => new MEOSInternalErrorException(
+                _ => new MeosInternalErrorException(
                     level, MEOSErrorCodes.InternalError, message),
             };
     }
