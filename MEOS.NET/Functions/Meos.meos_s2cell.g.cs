@@ -35,16 +35,16 @@ namespace MEOS.NET.Functions
     public static partial class Meos
     {
         /// <summary><c>S2_MAX_LEVEL</c></summary>
-        public const int S2MaxLevel = 30;
+        public const int S2_MAX_LEVEL = 30;
 
         /// <summary><c>S2_MIN_LEVEL</c></summary>
-        public const int S2MinLevel = 0;
+        public const int S2_MIN_LEVEL = 0;
 
         /// <summary><c>S2_NUM_FACES</c></summary>
-        public const int S2NumFaces = 6;
+        public const int S2_NUM_FACES = 6;
 
         /// <summary><c>S2_TOKEN_MAXLEN</c></summary>
-        public const int S2TokenMaxlen = 16;
+        public const int S2_TOKEN_MAXLEN = 16;
 
         public static string S2cellAsHexwkb(ulong cell, byte variant)
         {

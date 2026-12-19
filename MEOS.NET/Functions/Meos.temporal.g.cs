@@ -35,19 +35,19 @@ namespace MEOS.NET.Functions
     public static partial class Meos
     {
         /// <summary><c>GET_MAX</c></summary>
-        public const bool GetMax = false;
+        public const bool GET_MAX = false;
 
         /// <summary><c>GET_MIN</c></summary>
-        public const bool GetMin = true;
+        public const bool GET_MIN = true;
 
         /// <summary><c>NORMALIZE</c></summary>
-        public const bool Normalize = true;
+        public const bool NORMALIZE = true;
 
         /// <summary><c>REST_AT</c></summary>
-        public const bool RestAt = true;
+        public const bool REST_AT = true;
 
         /// <summary><c>REST_MINUS</c></summary>
-        public const bool RestMinus = false;
+        public const bool REST_MINUS = false;
 
     }
 }

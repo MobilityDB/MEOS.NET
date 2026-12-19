@@ -35,7 +35,7 @@ namespace MEOS.NET.Functions
     public static partial class Meos
     {
         /// <summary><c>G2FLAG_EXTENDED</c></summary>
-        public const int G2flagExtended = 16;
+        public const int G2FLAG_EXTENDED = 16;
 
         public static IntPtr MeosProjGetContext()
             => SafeExecution<IntPtr>(() => Native.MeosProjGetContext());

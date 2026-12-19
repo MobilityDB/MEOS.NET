@@ -51,7 +51,7 @@ namespace MEOS.NET.Examples
             {
                 IntPtr gs = Meos.GeoFromText(wkt, 4326);
                 geos.Add(new Geo(name, wkt, gs, Meos.GeoAsText(gs, 6), Meos.GeoAsGeojson(gs, 1, 6, null!),
-                    Meos.GeoAsHexewkb(gs, Meos.WkbXdr)));
+                    Meos.GeoAsHexewkb(gs, Meos.WKB_XDR)));
             }
 
             // Read the WKT back in the SRID WKT does not state
