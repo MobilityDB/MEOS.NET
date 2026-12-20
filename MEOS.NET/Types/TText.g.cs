@@ -738,7 +738,7 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapText(Meos.TtextValue(this.Ptr));
         }
 
-        public Text? ValueAtTimestamptz(DateTime t, bool strict)
+        public Text? ValueAtTimestamp(DateTime t, bool strict)
         {
             using var _held = MEOSHold.Of(this);
 

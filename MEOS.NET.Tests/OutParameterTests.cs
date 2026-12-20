@@ -58,7 +58,7 @@ namespace MEOS.NET.Tests
             Assert.AreEqual<H3Index?>(new H3Index(0x831c00fffffffffUL), cells.ValueN(2));
             Assert.IsNull(cells.ValueN(3));
             Assert.AreEqual<H3Index?>(new H3Index(0x831c00fffffffffUL),
-                cells.ValueAtTimestamptz(second, true));
+                cells.ValueAtTimestamp(second, true));
         }
 
         [TestMethod]
@@ -97,9 +97,9 @@ namespace MEOS.NET.Tests
             TFloat temp = (TFloat)TFloat.FromText("[25.0@2024-12-06, 27.0@2024-12-08]")!;
 
             Assert.AreEqual(25.0,
-                temp.ValueAtTimestamptz(new DateTime(2024, 12, 6, 0, 0, 0, DateTimeKind.Utc), true));
+                temp.ValueAtTimestamp(new DateTime(2024, 12, 6, 0, 0, 0, DateTimeKind.Utc), true));
             Assert.IsNull(
-                temp.ValueAtTimestamptz(new DateTime(2024, 12, 9, 0, 0, 0, DateTimeKind.Utc), true));
+                temp.ValueAtTimestamp(new DateTime(2024, 12, 9, 0, 0, 0, DateTimeKind.Utc), true));
         }
 
         [TestMethod]

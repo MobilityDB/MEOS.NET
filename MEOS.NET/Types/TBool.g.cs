@@ -388,7 +388,7 @@ namespace MEOS.NET.Types
             return Meos.TboolValue(this.Ptr);
         }
 
-        public bool? ValueAtTimestamptz(DateTime t, bool strict)
+        public bool? ValueAtTimestamp(DateTime t, bool strict)
         {
             using var _held = MEOSHold.Of(this);
 

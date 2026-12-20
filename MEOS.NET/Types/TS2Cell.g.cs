@@ -486,7 +486,7 @@ namespace MEOS.NET.Types
             return new S2Cell(Meos.Ts2cellValue(this.Ptr));
         }
 
-        public S2Cell? ValueAtTimestamptz(DateTime t, bool strict)
+        public S2Cell? ValueAtTimestamp(DateTime t, bool strict)
         {
             using var _held = MEOSHold.Of(this);
 

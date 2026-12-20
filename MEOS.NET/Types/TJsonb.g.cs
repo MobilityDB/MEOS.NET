@@ -738,7 +738,7 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapJsonb(Meos.TjsonbValue(this.Ptr));
         }
 
-        public Jsonb? ValueAtTimestamptz(DateTime t, bool strict)
+        public Jsonb? ValueAtTimestamp(DateTime t, bool strict)
         {
             using var _held = MEOSHold.Of(this);
 

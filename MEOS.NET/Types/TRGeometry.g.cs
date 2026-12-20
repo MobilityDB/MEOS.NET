@@ -288,7 +288,7 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TrgeometryAsTsequenceset(this.Ptr, Meos.InterptypeFromString(interp)));
         }
 
-        public Temporal? AtGeom(Geo gs)
+        public Temporal? AtGeometry(Geo gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
@@ -617,7 +617,7 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSTBoxBlock(Meos.TrgeometryMergeQueryStboxes(this.Ptr, query.Ptr));
         }
 
-        public Temporal? MinusGeom(Geo gs)
+        public Temporal? MinusGeometry(Geo gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
@@ -1148,7 +1148,7 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapPose(Meos.TrgeometryValue(this.Ptr));
         }
 
-        public Geo? ValueAtTimestamptz(DateTime t, bool strict)
+        public Geo? ValueAtTimestamp(DateTime t, bool strict)
         {
             using var _held = MEOSHold.Of(this);
 

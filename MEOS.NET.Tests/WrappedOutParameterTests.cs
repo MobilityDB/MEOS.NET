@@ -52,12 +52,12 @@ namespace MEOS.NET.Tests
         {
             TText temp = (TText)TText.FromText("[AA@2024-12-06, AA@2024-12-08]")!;
 
-            Text? inside = temp.ValueAtTimestamptz(
+            Text? inside = temp.ValueAtTimestamp(
                 new DateTime(2024, 12, 7, 0, 0, 0, DateTimeKind.Utc), true);
 
             Assert.IsNotNull(inside);
             Assert.AreEqual("AA", inside!.ToString());
-            Assert.IsNull(temp.ValueAtTimestamptz(
+            Assert.IsNull(temp.ValueAtTimestamp(
                 new DateTime(2024, 12, 9, 0, 0, 0, DateTimeKind.Utc), true));
         }
     }

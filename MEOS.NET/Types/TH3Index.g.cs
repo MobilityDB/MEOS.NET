@@ -619,7 +619,7 @@ namespace MEOS.NET.Types
             return new H3Index(Meos.Th3indexValue(this.Ptr));
         }
 
-        public H3Index? ValueAtTimestamptz(DateTime t, bool strict)
+        public H3Index? ValueAtTimestamp(DateTime t, bool strict)
         {
             using var _held = MEOSHold.Of(this);
 

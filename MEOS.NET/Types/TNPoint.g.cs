@@ -148,25 +148,11 @@ namespace MEOS.NET.Types
             return Meos.AlwaysOverlapsTnpointTnpoint(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public Temporal? AtGeom(Geo gs)
+        public Temporal? AtGeometry(Geo gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
             return MEOSFactory.WrapTemporal(Meos.TnpointAtGeom(this.Ptr, gs.Ptr));
-        }
-
-        public Temporal? AtNpoint(NPoint np)
-        {
-            using var _held = MEOSHold.Of(this, np);
-
-            return MEOSFactory.WrapTemporal(Meos.TnpointAtNpoint(this.Ptr, np.Ptr));
-        }
-
-        public Temporal? AtNpointset(Set s)
-        {
-            using var _held = MEOSHold.Of(this, s);
-
-            return MEOSFactory.WrapTemporal(Meos.TnpointAtNpointset(this.Ptr, s.Ptr));
         }
 
         public Temporal? AtStbox(STBox bbox, bool border_inc)
@@ -174,6 +160,20 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, bbox);
 
             return MEOSFactory.WrapTemporal(Meos.TnpointAtStbox(this.Ptr, bbox.Ptr, border_inc));
+        }
+
+        public Temporal? AtValue(NPoint np)
+        {
+            using var _held = MEOSHold.Of(this, np);
+
+            return MEOSFactory.WrapTemporal(Meos.TnpointAtNpoint(this.Ptr, np.Ptr));
+        }
+
+        public new Temporal? AtValues(Set s)
+        {
+            using var _held = MEOSHold.Of(this, s);
+
+            return MEOSFactory.WrapTemporal(Meos.TnpointAtNpointset(this.Ptr, s.Ptr));
         }
 
         public bool Before(TNPoint temp2)
@@ -414,25 +414,11 @@ namespace MEOS.NET.Types
             return Meos.TnpointLength(this.Ptr) switch { < 0 => (double?) null, var _answered => _answered };
         }
 
-        public Temporal? MinusGeom(Geo gs)
+        public Temporal? MinusGeometry(Geo gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
             return MEOSFactory.WrapTemporal(Meos.TnpointMinusGeom(this.Ptr, gs.Ptr));
-        }
-
-        public Temporal? MinusNpoint(NPoint np)
-        {
-            using var _held = MEOSHold.Of(this, np);
-
-            return MEOSFactory.WrapTemporal(Meos.TnpointMinusNpoint(this.Ptr, np.Ptr));
-        }
-
-        public Temporal? MinusNpointset(Set s)
-        {
-            using var _held = MEOSHold.Of(this, s);
-
-            return MEOSFactory.WrapTemporal(Meos.TnpointMinusNpointset(this.Ptr, s.Ptr));
         }
 
         public Temporal? MinusStbox(STBox bbox, bool border_inc)
@@ -440,6 +426,20 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, bbox);
 
             return MEOSFactory.WrapTemporal(Meos.TnpointMinusStbox(this.Ptr, bbox.Ptr, border_inc));
+        }
+
+        public Temporal? MinusValue(NPoint np)
+        {
+            using var _held = MEOSHold.Of(this, np);
+
+            return MEOSFactory.WrapTemporal(Meos.TnpointMinusNpoint(this.Ptr, np.Ptr));
+        }
+
+        public new Temporal? MinusValues(Set s)
+        {
+            using var _held = MEOSHold.Of(this, s);
+
+            return MEOSFactory.WrapTemporal(Meos.TnpointMinusNpointset(this.Ptr, s.Ptr));
         }
 
         public double? Nad(Geometry gs)
@@ -773,7 +773,7 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapNPoint(Meos.TnpointValue(this.Ptr));
         }
 
-        public NPoint? ValueAtTimestamptz(DateTime t, bool strict)
+        public NPoint? ValueAtTimestamp(DateTime t, bool strict)
         {
             using var _held = MEOSHold.Of(this);
 

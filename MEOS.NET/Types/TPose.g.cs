@@ -197,18 +197,11 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TposeAtElevation(this.Ptr, s.Ptr));
         }
 
-        public Temporal? AtGeom(Geo gs)
+        public Temporal? AtGeometry(Geo gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
             return MEOSFactory.WrapTemporal(Meos.TposeAtGeom(this.Ptr, gs.Ptr));
-        }
-
-        public Temporal? AtPose(Pose pose)
-        {
-            using var _held = MEOSHold.Of(this, pose);
-
-            return MEOSFactory.WrapTemporal(Meos.TposeAtPose(this.Ptr, pose.Ptr));
         }
 
         public Temporal? AtStbox(STBox bbox, bool border_inc)
@@ -216,6 +209,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, bbox);
 
             return MEOSFactory.WrapTemporal(Meos.TposeAtStbox(this.Ptr, bbox.Ptr, border_inc));
+        }
+
+        public Temporal? AtValue(Pose pose)
+        {
+            using var _held = MEOSHold.Of(this, pose);
+
+            return MEOSFactory.WrapTemporal(Meos.TposeAtPose(this.Ptr, pose.Ptr));
         }
 
         public bool Back(TPose temp2)
@@ -484,18 +484,11 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TposeMinusElevation(this.Ptr, s.Ptr));
         }
 
-        public Temporal? MinusGeom(Geo gs)
+        public Temporal? MinusGeometry(Geo gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
             return MEOSFactory.WrapTemporal(Meos.TposeMinusGeom(this.Ptr, gs.Ptr));
-        }
-
-        public Temporal? MinusPose(Pose pose)
-        {
-            using var _held = MEOSHold.Of(this, pose);
-
-            return MEOSFactory.WrapTemporal(Meos.TposeMinusPose(this.Ptr, pose.Ptr));
         }
 
         public Temporal? MinusStbox(STBox bbox, bool border_inc)
@@ -503,6 +496,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, bbox);
 
             return MEOSFactory.WrapTemporal(Meos.TposeMinusStbox(this.Ptr, bbox.Ptr, border_inc));
+        }
+
+        public Temporal? MinusValue(Pose pose)
+        {
+            using var _held = MEOSHold.Of(this, pose);
+
+            return MEOSFactory.WrapTemporal(Meos.TposeMinusPose(this.Ptr, pose.Ptr));
         }
 
         public double? Nad(Geo gs)
@@ -899,7 +899,7 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapPose(Meos.TposeValue(this.Ptr));
         }
 
-        public Pose? ValueAtTimestamptz(DateTime t, bool strict)
+        public Pose? ValueAtTimestamp(DateTime t, bool strict)
         {
             using var _held = MEOSHold.Of(this);
 

@@ -1013,7 +1013,7 @@ namespace MEOS.NET.Types
             return Meos.TfloatValue(this.Ptr);
         }
 
-        public double? ValueAtTimestamptz(DateTime t, bool strict)
+        public double? ValueAtTimestamp(DateTime t, bool strict)
         {
             using var _held = MEOSHold.Of(this);
 
