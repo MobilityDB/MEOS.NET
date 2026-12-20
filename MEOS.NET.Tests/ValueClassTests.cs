@@ -75,7 +75,7 @@ namespace MEOS.NET.Tests
                 "[POINT(0 0)@2024-12-06, POINT(4 4)@2024-12-08]")!;
             Geo half = Geo.FromText("POLYGON((0 0,0 2,2 2,2 0,0 0))", 0)!;
 
-            Temporal? inside = ((TGeo)trip).AtGeom(half);
+            Temporal? inside = ((TGeo)trip).AtGeometry(half);
 
             // The trip leaves the square at (2,2), halfway along, so what the
             // restriction answers ends there rather than at the trip's own end.
