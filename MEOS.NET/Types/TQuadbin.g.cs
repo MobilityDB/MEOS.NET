@@ -514,7 +514,7 @@ namespace MEOS.NET.Types
             return new Quadbin(Meos.TquadbinValue(this.Ptr));
         }
 
-        public Quadbin? ValueAtTimestamptz(DateTime t, bool strict)
+        public Quadbin? ValueAtTimestamp(DateTime t, bool strict)
         {
             using var _held = MEOSHold.Of(this);
 

@@ -950,7 +950,7 @@ namespace MEOS.NET.Types
             return Meos.TbigintValue(this.Ptr);
         }
 
-        public long? ValueAtTimestamptz(DateTime t, bool strict)
+        public long? ValueAtTimestamp(DateTime t, bool strict)
         {
             using var _held = MEOSHold.Of(this);
 

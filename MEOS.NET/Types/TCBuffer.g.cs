@@ -400,14 +400,7 @@ namespace MEOS.NET.Types
             return Meos.AtouchesTcbufferTcbuffer(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public Temporal? AtCbuffer(CBuffer cb)
-        {
-            using var _held = MEOSHold.Of(this, cb);
-
-            return MEOSFactory.WrapTemporal(Meos.TcbufferAtCbuffer(this.Ptr, cb.Ptr));
-        }
-
-        public Temporal? AtGeom(Geo gs)
+        public Temporal? AtGeometry(Geo gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
@@ -419,6 +412,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, bbox);
 
             return MEOSFactory.WrapTemporal(Meos.TcbufferAtStbox(this.Ptr, bbox.Ptr, border_inc));
+        }
+
+        public Temporal? AtValue(CBuffer cb)
+        {
+            using var _held = MEOSHold.Of(this, cb);
+
+            return MEOSFactory.WrapTemporal(Meos.TcbufferAtCbuffer(this.Ptr, cb.Ptr));
         }
 
         public bool Before(TCBuffer temp2)
@@ -827,14 +827,7 @@ namespace MEOS.NET.Types
             return Meos.MindistanceTcbufferTcbuffer(this.Ptr, temp2.Ptr, threshold);
         }
 
-        public Temporal? MinusCbuffer(CBuffer cb)
-        {
-            using var _held = MEOSHold.Of(this, cb);
-
-            return MEOSFactory.WrapTemporal(Meos.TcbufferMinusCbuffer(this.Ptr, cb.Ptr));
-        }
-
-        public Temporal? MinusGeom(Geo gs)
+        public Temporal? MinusGeometry(Geo gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
@@ -846,6 +839,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, bbox);
 
             return MEOSFactory.WrapTemporal(Meos.TcbufferMinusStbox(this.Ptr, bbox.Ptr, border_inc));
+        }
+
+        public Temporal? MinusValue(CBuffer cb)
+        {
+            using var _held = MEOSHold.Of(this, cb);
+
+            return MEOSFactory.WrapTemporal(Meos.TcbufferMinusCbuffer(this.Ptr, cb.Ptr));
         }
 
         public double? Nad(CBuffer cb)
@@ -1403,7 +1403,7 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapCBuffer(Meos.TcbufferValue(this.Ptr));
         }
 
-        public CBuffer? ValueAtTimestamptz(DateTime t, bool strict)
+        public CBuffer? ValueAtTimestamp(DateTime t, bool strict)
         {
             using var _held = MEOSHold.Of(this);
 

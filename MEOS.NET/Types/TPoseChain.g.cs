@@ -745,7 +745,7 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapPoseChain(Meos.TposechainValue(this.Ptr));
         }
 
-        public PoseChain? ValueAtTimestamptz(DateTime t, bool strict)
+        public PoseChain? ValueAtTimestamp(DateTime t, bool strict)
         {
             using var _held = MEOSHold.Of(this);
 

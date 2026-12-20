@@ -369,7 +369,7 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapPCPatch(Meos.TpcpatchValue(this.Ptr));
         }
 
-        public PCPatch? ValueAtTimestamptz(DateTime t, bool strict)
+        public PCPatch? ValueAtTimestamp(DateTime t, bool strict)
         {
             using var _held = MEOSHold.Of(this);
 

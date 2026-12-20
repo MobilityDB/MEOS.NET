@@ -367,7 +367,7 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapPCPoint(Meos.TpcpointValue(this.Ptr));
         }
 
-        public PCPoint? ValueAtTimestamptz(DateTime t, bool strict)
+        public PCPoint? ValueAtTimestamp(DateTime t, bool strict)
         {
             using var _held = MEOSHold.Of(this);
 

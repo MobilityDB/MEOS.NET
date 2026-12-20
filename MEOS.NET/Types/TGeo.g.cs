@@ -214,7 +214,7 @@ namespace MEOS.NET.Types
             return Meos.AlwaysOverlapsTgeoTgeo(this.Ptr, temp2.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public Temporal? AtGeom(Geo gs)
+        public Temporal? AtGeometry(Geo gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
@@ -459,7 +459,7 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSTBoxBlock(Meos.TgeoMergeQueryStboxes(this.Ptr, query.Ptr));
         }
 
-        public Temporal? MinusGeom(Geo gs)
+        public Temporal? MinusGeometry(Geo gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
@@ -863,7 +863,7 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapGeo(Meos.TgeoValue(this.Ptr));
         }
 
-        public Geo? ValueAtTimestamptz(DateTime t, bool strict)
+        public Geo? ValueAtTimestamp(DateTime t, bool strict)
         {
             using var _held = MEOSHold.Of(this);
 

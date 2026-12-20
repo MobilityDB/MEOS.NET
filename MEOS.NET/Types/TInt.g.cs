@@ -936,7 +936,7 @@ namespace MEOS.NET.Types
             return Meos.TintValue(this.Ptr);
         }
 
-        public int? ValueAtTimestamptz(DateTime t, bool strict)
+        public int? ValueAtTimestamp(DateTime t, bool strict)
         {
             using var _held = MEOSHold.Of(this);
 
