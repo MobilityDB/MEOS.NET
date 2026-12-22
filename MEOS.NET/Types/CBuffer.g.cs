@@ -299,11 +299,11 @@ namespace MEOS.NET.Types
             return Meos.DistanceCbufferGeo(this.Ptr, gs.Ptr) switch { < 0 => (double?) null, var _answered => _answered };
         }
 
-        public double Distance(STBox bbox)
+        public double? Distance(STBox bbox)
         {
             using var _held = MEOSHold.Of(this, bbox);
 
-            return Meos.DistanceCbufferStbox(this.Ptr, bbox.Ptr);
+            return Meos.DistanceCbufferStbox(this.Ptr, bbox.Ptr) switch { < 0 => (double?) null, var _answered => _answered };
         }
 
         public int? Dwithin(CBuffer cb2, double dist)
@@ -500,13 +500,6 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, s);
 
             return MEOSFactory.WrapSet(Meos.MinusCbufferSet(this.Ptr, s.Ptr));
-        }
-
-        public double? Nad(STBox bbox)
-        {
-            using var _held = MEOSHold.Of(this, bbox);
-
-            return Meos.NadCbufferStbox(this.Ptr, bbox.Ptr) switch { < 0 => (double?) null, var _answered => _answered };
         }
 
         public bool Ne(CBuffer cb2)

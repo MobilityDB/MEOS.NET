@@ -197,6 +197,22 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSet(Meos.DatesetOrigins(this.Ptr, zone.Ptr));
         }
 
+        public Set? OriginsInterval(Text zone, Interval local)
+        {
+            using var _held = MEOSHold.Of(this, zone);
+
+            IntPtr _local = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
+            try
+            {
+                Marshal.StructureToPtr(local, _local, false);
+                return MEOSFactory.WrapSet(Meos.DatesetOriginsInterval(this.Ptr, zone.Ptr, _local));
+            }
+            finally
+            {
+                Marshal.FreeHGlobal(_local);
+            }
+        }
+
         public bool Overafter(DateOnly d)
         {
             using var _held = MEOSHold.Of(this);

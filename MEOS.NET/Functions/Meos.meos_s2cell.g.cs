@@ -526,17 +526,11 @@ namespace MEOS.NET.Functions
         public static IntPtr TeqTs2cellS2cell(IntPtr temp, ulong cell)
             => SafeExecution<IntPtr>(() => Native.TeqTs2cellS2cell(temp, cell));
 
-        public static IntPtr TeqTs2cellTs2cell(IntPtr temp1, IntPtr temp2)
-            => SafeExecution<IntPtr>(() => Native.TeqTs2cellTs2cell(temp1, temp2));
-
         public static IntPtr TneS2cellTs2cell(ulong cell, IntPtr temp)
             => SafeExecution<IntPtr>(() => Native.TneS2cellTs2cell(cell, temp));
 
         public static IntPtr TneTs2cellS2cell(IntPtr temp, ulong cell)
             => SafeExecution<IntPtr>(() => Native.TneTs2cellS2cell(temp, cell));
-
-        public static IntPtr TneTs2cellTs2cell(IntPtr temp1, IntPtr temp2)
-            => SafeExecution<IntPtr>(() => Native.TneTs2cellTs2cell(temp1, temp2));
 
         public static IntPtr Ts2cellCellToToken(IntPtr temp)
             => SafeExecution<IntPtr>(() => Native.Ts2cellCellToToken(temp));
