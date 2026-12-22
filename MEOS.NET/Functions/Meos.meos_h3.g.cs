@@ -309,17 +309,11 @@ namespace MEOS.NET.Functions
         public static IntPtr TeqTh3indexH3index(IntPtr temp, ulong cell)
             => SafeExecution<IntPtr>(() => Native.TeqTh3indexH3index(temp, cell));
 
-        public static IntPtr TeqTh3indexTh3index(IntPtr temp1, IntPtr temp2)
-            => SafeExecution<IntPtr>(() => Native.TeqTh3indexTh3index(temp1, temp2));
-
         public static IntPtr TneH3indexTh3index(ulong cell, IntPtr temp)
             => SafeExecution<IntPtr>(() => Native.TneH3indexTh3index(cell, temp));
 
         public static IntPtr TneTh3indexH3index(IntPtr temp, ulong cell)
             => SafeExecution<IntPtr>(() => Native.TneTh3indexH3index(temp, cell));
-
-        public static IntPtr TneTh3indexTh3index(IntPtr temp1, IntPtr temp2)
-            => SafeExecution<IntPtr>(() => Native.TneTh3indexTh3index(temp1, temp2));
 
         public static IntPtr Th3indexGetBaseCellNumber(IntPtr temp)
             => SafeExecution<IntPtr>(() => Native.Th3indexGetBaseCellNumber(temp));

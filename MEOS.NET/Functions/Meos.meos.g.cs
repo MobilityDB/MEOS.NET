@@ -817,6 +817,9 @@ namespace MEOS.NET.Functions
         public static IntPtr DatesetOrigins(IntPtr s, IntPtr zone)
             => SafeExecution<IntPtr>(() => Native.DatesetOrigins(s, zone));
 
+        public static IntPtr DatesetOriginsInterval(IntPtr s, IntPtr zone, IntPtr local)
+            => SafeExecution<IntPtr>(() => Native.DatesetOriginsInterval(s, zone, local));
+
         public static IntPtr DatesetToTstzset(IntPtr s)
             => SafeExecution<IntPtr>(() => Native.DatesetToTstzset(s));
 

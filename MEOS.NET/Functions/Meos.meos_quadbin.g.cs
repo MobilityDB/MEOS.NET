@@ -484,17 +484,11 @@ namespace MEOS.NET.Functions
         public static IntPtr TeqTquadbinQuadbin(IntPtr temp, ulong cell)
             => SafeExecution<IntPtr>(() => Native.TeqTquadbinQuadbin(temp, cell));
 
-        public static IntPtr TeqTquadbinTquadbin(IntPtr temp1, IntPtr temp2)
-            => SafeExecution<IntPtr>(() => Native.TeqTquadbinTquadbin(temp1, temp2));
-
         public static IntPtr TneQuadbinTquadbin(ulong cell, IntPtr temp)
             => SafeExecution<IntPtr>(() => Native.TneQuadbinTquadbin(cell, temp));
 
         public static IntPtr TneTquadbinQuadbin(IntPtr temp, ulong cell)
             => SafeExecution<IntPtr>(() => Native.TneTquadbinQuadbin(temp, cell));
-
-        public static IntPtr TneTquadbinTquadbin(IntPtr temp1, IntPtr temp2)
-            => SafeExecution<IntPtr>(() => Native.TneTquadbinTquadbin(temp1, temp2));
 
         public static IntPtr TgeogpointToTquadbin(IntPtr temp, int resolution, bool border_inc)
             => SafeExecution<IntPtr>(() => Native.TgeogpointToTquadbin(temp, resolution, border_inc));

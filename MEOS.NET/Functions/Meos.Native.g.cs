@@ -548,6 +548,9 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "dateset_origins", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr DatesetOrigins(IntPtr s, IntPtr zone);
 
+            [LibraryImport(DllPath, EntryPoint = "dateset_origins_interval", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr DatesetOriginsInterval(IntPtr s, IntPtr zone, IntPtr local);
+
             [LibraryImport(DllPath, EntryPoint = "dateset_to_tstzset", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr DatesetToTstzset(IntPtr s);
 
@@ -7827,9 +7830,6 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "distance_cbuffer_stbox", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial double DistanceCbufferStbox(IntPtr cb, IntPtr bbox);
 
-            [LibraryImport(DllPath, EntryPoint = "nad_cbuffer_stbox", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial double NadCbufferStbox(IntPtr cb, IntPtr bbox);
-
             [LibraryImport(DllPath, EntryPoint = "cbuffer_cmp", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial int CbufferCmp(IntPtr cb1, IntPtr cb2);
 
@@ -8653,17 +8653,11 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "teq_th3index_h3index", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TeqTh3indexH3index(IntPtr temp, ulong cell);
 
-            [LibraryImport(DllPath, EntryPoint = "teq_th3index_th3index", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TeqTh3indexTh3index(IntPtr temp1, IntPtr temp2);
-
             [LibraryImport(DllPath, EntryPoint = "tne_h3index_th3index", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TneH3indexTh3index(ulong cell, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "tne_th3index_h3index", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TneTh3indexH3index(IntPtr temp, ulong cell);
-
-            [LibraryImport(DllPath, EntryPoint = "tne_th3index_th3index", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TneTh3indexTh3index(IntPtr temp1, IntPtr temp2);
 
             [LibraryImport(DllPath, EntryPoint = "th3index_get_base_cell_number", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr Th3indexGetBaseCellNumber(IntPtr temp);
@@ -14737,17 +14731,11 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "teq_tquadbin_quadbin", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TeqTquadbinQuadbin(IntPtr temp, ulong cell);
 
-            [LibraryImport(DllPath, EntryPoint = "teq_tquadbin_tquadbin", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TeqTquadbinTquadbin(IntPtr temp1, IntPtr temp2);
-
             [LibraryImport(DllPath, EntryPoint = "tne_quadbin_tquadbin", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TneQuadbinTquadbin(ulong cell, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "tne_tquadbin_quadbin", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TneTquadbinQuadbin(IntPtr temp, ulong cell);
-
-            [LibraryImport(DllPath, EntryPoint = "tne_tquadbin_tquadbin", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TneTquadbinTquadbin(IntPtr temp1, IntPtr temp2);
 
             [LibraryImport(DllPath, EntryPoint = "tgeogpoint_to_tquadbin", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TgeogpointToTquadbin(IntPtr temp, int resolution, [MarshalAs(UnmanagedType.U1)] bool border_inc);
@@ -15965,17 +15953,11 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "teq_ts2cell_s2cell", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TeqTs2cellS2cell(IntPtr temp, ulong cell);
 
-            [LibraryImport(DllPath, EntryPoint = "teq_ts2cell_ts2cell", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TeqTs2cellTs2cell(IntPtr temp1, IntPtr temp2);
-
             [LibraryImport(DllPath, EntryPoint = "tne_s2cell_ts2cell", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TneS2cellTs2cell(ulong cell, IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "tne_ts2cell_s2cell", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TneTs2cellS2cell(IntPtr temp, ulong cell);
-
-            [LibraryImport(DllPath, EntryPoint = "tne_ts2cell_ts2cell", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TneTs2cellTs2cell(IntPtr temp1, IntPtr temp2);
 
             [LibraryImport(DllPath, EntryPoint = "ts2cell_cell_to_token", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr Ts2cellCellToToken(IntPtr temp);
