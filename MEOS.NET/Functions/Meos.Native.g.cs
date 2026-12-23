@@ -115,30 +115,6 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "meos_initialize_allocator", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial void MeosInitializeAllocator(IntPtr malloc_fn, IntPtr realloc_fn, IntPtr free_fn);
 
-            [LibraryImport(DllPath, EntryPoint = "meos_error", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial void MeosError(int errlevel, int errcode, string format);
-
-            [LibraryImport(DllPath, EntryPoint = "meos_errno", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial int MeosErrno();
-
-            [LibraryImport(DllPath, EntryPoint = "meos_errno_set", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial int MeosErrnoSet(int err);
-
-            [LibraryImport(DllPath, EntryPoint = "meos_errno_restore", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial int MeosErrnoRestore(int err);
-
-            [LibraryImport(DllPath, EntryPoint = "meos_errno_reset", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial int MeosErrnoReset();
-
-            [LibraryImport(DllPath, EntryPoint = "meos_initialize_error_handler", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial void MeosInitializeErrorHandler(IntPtr err_handler);
-
-            [LibraryImport(DllPath, EntryPoint = "meos_initialize_noexit_error_handler", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial void MeosInitializeNoexitErrorHandler();
-
-            [LibraryImport(DllPath, EntryPoint = "meos_initialize_interrupt_handler", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial void MeosInitializeInterruptHandler(IntPtr handler);
-
             [LibraryImport(DllPath, EntryPoint = "meos_array_create", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr MeosArrayCreate(int elem_size);
 
@@ -162,6 +138,30 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "meos_array_destroy_free", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial void MeosArrayDestroyFree(IntPtr array);
+
+            [LibraryImport(DllPath, EntryPoint = "meos_error", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial void MeosError(int errlevel, int errcode, string format);
+
+            [LibraryImport(DllPath, EntryPoint = "meos_errno", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial int MeosErrno();
+
+            [LibraryImport(DllPath, EntryPoint = "meos_errno_set", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial int MeosErrnoSet(int err);
+
+            [LibraryImport(DllPath, EntryPoint = "meos_errno_restore", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial int MeosErrnoRestore(int err);
+
+            [LibraryImport(DllPath, EntryPoint = "meos_errno_reset", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial int MeosErrnoReset();
+
+            [LibraryImport(DllPath, EntryPoint = "meos_initialize_error_handler", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial void MeosInitializeErrorHandler(IntPtr err_handler);
+
+            [LibraryImport(DllPath, EntryPoint = "meos_initialize_noexit_error_handler", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial void MeosInitializeNoexitErrorHandler();
+
+            [LibraryImport(DllPath, EntryPoint = "meos_initialize_interrupt_handler", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial void MeosInitializeInterruptHandler(IntPtr handler);
 
             [LibraryImport(DllPath, EntryPoint = "indexsearchop_name", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr IndexsearchopName(int op);

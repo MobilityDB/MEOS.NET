@@ -316,13 +316,6 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.Ts2cellGridDistance(this.Ptr, dest.Ptr));
         }
 
-        public bool Left(TS2Cell temp2)
-        {
-            using var _held = MEOSHold.Of(this, temp2);
-
-            return Meos.LeftTspatialTspatial(this.Ptr, temp2.Ptr);
-        }
-
         public Temporal? MinusValue(S2Cell cell)
         {
             using var _held = MEOSHold.Of(this);
@@ -363,27 +356,6 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, temp2);
 
             return Meos.OverlapsTspatialTspatial(this.Ptr, temp2.Ptr);
-        }
-
-        public bool Overleft(TS2Cell temp2)
-        {
-            using var _held = MEOSHold.Of(this, temp2);
-
-            return Meos.OverleftTspatialTspatial(this.Ptr, temp2.Ptr);
-        }
-
-        public bool Overright(TS2Cell temp2)
-        {
-            using var _held = MEOSHold.Of(this, temp2);
-
-            return Meos.OverrightTspatialTspatial(this.Ptr, temp2.Ptr);
-        }
-
-        public bool Right(TS2Cell temp2)
-        {
-            using var _held = MEOSHold.Of(this, temp2);
-
-            return Meos.RightTspatialTspatial(this.Ptr, temp2.Ptr);
         }
 
         public bool Same(TS2Cell temp2)
