@@ -234,6 +234,9 @@ namespace MEOS.NET.Functions
         public static IntPtr TextcatTextText(IntPtr txt1, IntPtr txt2)
             => SafeExecution<IntPtr>(() => Native.TextcatTextText(txt1, txt2));
 
+        public static void MeosInitializeAllocator(IntPtr malloc_fn, IntPtr realloc_fn, IntPtr free_fn)
+            => SafeExecution(() => Native.MeosInitializeAllocator(malloc_fn, realloc_fn, free_fn));
+
         public static void MeosError(int errlevel, int errcode, string format)
             => SafeExecution(() => Native.MeosError(errlevel, errcode, format));
 
@@ -248,6 +251,15 @@ namespace MEOS.NET.Functions
 
         public static int MeosErrnoReset()
             => SafeExecution<int>(() => Native.MeosErrnoReset());
+
+        public static void MeosInitializeErrorHandler(IntPtr err_handler)
+            => SafeExecution(() => Native.MeosInitializeErrorHandler(err_handler));
+
+        public static void MeosInitializeNoexitErrorHandler()
+            => SafeExecution(() => Native.MeosInitializeNoexitErrorHandler());
+
+        public static void MeosInitializeInterruptHandler(IntPtr handler)
+            => SafeExecution(() => Native.MeosInitializeInterruptHandler(handler));
 
         public static IntPtr MeosArrayCreate(int elem_size)
             => SafeExecution<IntPtr>(() => Native.MeosArrayCreate(elem_size));
@@ -422,18 +434,6 @@ namespace MEOS.NET.Functions
 
         public static void SptreeNnCursorClose(IntPtr cursor)
             => SafeExecution(() => Native.SptreeNnCursorClose(cursor));
-
-        public static void MeosInitializeErrorHandler(IntPtr err_handler)
-            => SafeExecution(() => Native.MeosInitializeErrorHandler(err_handler));
-
-        public static void MeosInitializeInterruptHandler(IntPtr handler)
-            => SafeExecution(() => Native.MeosInitializeInterruptHandler(handler));
-
-        public static void MeosInitializeAllocator(IntPtr malloc_fn, IntPtr realloc_fn, IntPtr free_fn)
-            => SafeExecution(() => Native.MeosInitializeAllocator(malloc_fn, realloc_fn, free_fn));
-
-        public static void MeosInitializeNoexitErrorHandler()
-            => SafeExecution(() => Native.MeosInitializeNoexitErrorHandler());
 
         public static void MeosInitializeTimezone(string name)
             => SafeExecution(() => Native.MeosInitializeTimezone(name));
