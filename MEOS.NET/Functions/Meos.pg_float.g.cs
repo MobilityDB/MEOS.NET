@@ -89,7 +89,22 @@ namespace MEOS.NET.Functions
             => SafeExecution<float>(() => Native.Float4Larger(num1, num2));
 
         public static string Float4Out(float num)
-            => SafeExecution<string>(() => Native.Float4Out(num));
+        {
+            IntPtr _p = SafeExecution<IntPtr>(() => Native.Float4Out(num));
+            if (_p == IntPtr.Zero)
+            {
+                return null!;
+            }
+
+            try
+            {
+                return Marshal.PtrToStringUTF8(_p)!;
+            }
+            finally
+            {
+                Native.MeosFree(_p);
+            }
+        }
 
         public static float Float4Smaller(float num1, float num2)
             => SafeExecution<float>(() => Native.Float4Smaller(num1, num2));

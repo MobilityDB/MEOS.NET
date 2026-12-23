@@ -636,7 +636,9 @@ def gen_external_functions(funcs: list[dict]) -> str:
         name = f["name"]
         rt = csharp_return_type(f)
         size_out = string_size_out(f)
-        if size_out:
+        if size_out or rt == "string":
+            # A string MEOS answers for the caller is read and released by its
+            # wrapper (#_emit_sized_string), never by the marshaller.
             rt = "IntPtr"
         params: list[str] = []
         for p in f.get("params", []):
@@ -1026,22 +1028,29 @@ def _emit_array_return_wrapper(f: dict, ext_params: str, ext_args: str) -> list[
     return lines
 
 
-def _emit_sized_string(f: dict, size_out: str) -> list[str]:
-    """A ``char *`` return read for the size MEOS writes (#string_size_out) and freed.
+def _emit_sized_string(f: dict, size_out: str | None) -> list[str]:
+    """A ``char *`` return read for the size MEOS writes (#string_size_out), or to
+    its terminator where MEOS writes none, and released by the function the
+    catalog's ``release`` names, meos_free, which frees through the allocator
+    meos_initialize_allocator installs.
 
     A null pointer, for which MEOS wrote no size, answers null, as the Utf8 string
     marshaller of #csharp_return_type answers it."""
     name = f["name"]
-    size_name = csharp_param_name(size_out)
+    release = f.get("release")
+    if not release:
+        raise SystemExit(f"{name}: the catalog states no release of the string it answers")
+    size_name = csharp_param_name(size_out) if size_out else None
     typed = _typed_params(f)
     public = [t for t in typed if t[1] != size_name]
     SIGNATURES[name] = ("string", public)
     pub = ", ".join(f"{t} {n}" for t, n in public)
     args = ", ".join("out _size" if n == size_name else n for _t, n in typed)
+    read = "Marshal.PtrToStringUTF8(_p, (int)_size - 1)" if size_out else "Marshal.PtrToStringUTF8(_p)!"
     return [
         f"        public static string {public_name(name)}({pub})",
         "        {",
-        "            nuint _size = 0;",
+        *(["            nuint _size = 0;"] if size_out else []),
         f"            IntPtr _p = SafeExecution<IntPtr>(() => Native.{public_name(name)}({args}));",
         "            if (_p == IntPtr.Zero)",
         "            {",
@@ -1050,11 +1059,11 @@ def _emit_sized_string(f: dict, size_out: str) -> list[str]:
         "",
         "            try",
         "            {",
-        "                return Marshal.PtrToStringUTF8(_p, (int)_size - 1);",
+        f"                return {read};",
         "            }",
         "            finally",
         "            {",
-        "                Marshal.FreeCoTaskMem(_p);",
+        f"                Native.{public_name(release)}(_p);",
         "            }",
         "        }",
     ]
@@ -1145,7 +1154,7 @@ def gen_exposed_functions(funcs: list[dict], header: str | None = None,
 
         emitted: list[str] = []
         size_out = string_size_out(f)
-        if size_out:
+        if size_out or csharp_return_type(f) == "string":
             emitted = _emit_sized_string(f, size_out)
         if not emitted and "outputArrays" in shape:
             emitted = _emit_outputs_wrapper(f)

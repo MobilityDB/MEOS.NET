@@ -35,8 +35,8 @@ namespace MEOS.NET.Types
     /// them is disposed, or when the collector finalizes the owner. It releases
     /// it with the function the catalog states as its <c>release</c>
     /// (<c>rtree_free</c>, <c>skiplist_free</c>, <c>rtree_nn_cursor_close</c>),
-    /// else with the C allocator's free (<see cref="FreeWithC"/>) where the
-    /// catalog states <c>free</c>; an owner of a value the catalog states no
+    /// <c>meos_free</c> for a value MEOS answers in one block
+    /// (<see cref="FreeWithMeos"/>); an owner of a value the catalog states no
     /// release of releases nothing (<see cref="Unreleased"/>).
     /// </summary>
     /// <remarks>
@@ -76,9 +76,10 @@ namespace MEOS.NET.Types
         /// <inheritdoc/>
         public override bool IsInvalid => this.handle == IntPtr.Zero;
 
-        /// <summary>Frees memory MEOS allocated with the C allocator, as the
-        /// string marshaller frees a string MEOS answers.</summary>
-        internal static void FreeWithC(IntPtr ptr) => Marshal.FreeCoTaskMem(ptr);
+        /// <summary>Frees memory MEOS answers, with meos_free, which frees it
+        /// through the allocator meos_initialize_allocator installs, as the
+        /// wrapper of a string MEOS answers frees it.</summary>
+        internal static void FreeWithMeos(IntPtr ptr) => MEOS.NET.Functions.Meos.MeosFree(ptr);
 
         /// <summary>An owner of the value at <paramref name="ptr"/> that
         /// releases nothing: the catalog states no release of the value, or

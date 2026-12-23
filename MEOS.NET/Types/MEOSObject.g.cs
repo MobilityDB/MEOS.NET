@@ -32,7 +32,7 @@ namespace MEOS.NET.Types
     /// and the owner releasing the memory behind it (<see cref="MEOSHandle"/>).
     /// </summary>
     /// <remarks>
-    /// MEOS allocates every value it answers with the C allocator, which the .NET
+    /// MEOS allocates every value it answers with its allocator, which the .NET
     /// collector cannot see. The owner releases the value when <see cref="Dispose"/>
     /// is called or, failing that, once no object holds the owner any more. A value
     /// read as another class is the same object, by a C# cast, and values MEOS
@@ -53,13 +53,13 @@ namespace MEOS.NET.Types
         internal MEOSHandle Handle { get; }
 
         /// <summary>The value at <paramref name="ptr"/>, owned by
-        /// <paramref name="owner"/>, or by a new owner releasing it with the C
-        /// allocator's free (<see cref="MEOSHandle.FreeWithC"/>) where none is
-        /// given: a class stating its own release passes the owner it makes.</summary>
+        /// <paramref name="owner"/>, or by a new owner releasing it with meos_free
+        /// (<see cref="MEOSHandle.FreeWithMeos"/>) where none is given: a class
+        /// stating its own release passes the owner it makes.</summary>
         internal MEOSObject(IntPtr ptr, MEOSHandle? owner)
         {
             this.Ptr = ptr;
-            this.Handle = owner ?? new MEOSHandle(ptr, MEOSHandle.FreeWithC);
+            this.Handle = owner ?? new MEOSHandle(ptr, MEOSHandle.FreeWithMeos);
         }
 
         /// <summary>Releases the MEOS value now rather than once no object holds

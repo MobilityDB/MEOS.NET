@@ -78,13 +78,13 @@ namespace MEOS.NET.Types
 
         /// <summary>Every element of a C array of BandStats values MEOS answers
         /// one after another in one block, wrapped: each element is an address
-        /// inside the block, which is released once, with the C allocator's
-        /// free, when no element holds it any more, so the elements share
+        /// inside the block, which is released once, with meos_free, when
+        /// no element holds it any more, so the elements share
         /// one owner of it.</summary>
         internal static BandStats?[] WrapBandStatsBlock(IntPtr[] ptrs)
         {
             MEOSHandle? owner = ptrs.Length > 0 && ptrs[0] != IntPtr.Zero
-                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithC) : null;
+                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithMeos) : null;
             BandStats?[] wrapped = new BandStats?[ptrs.Length];
             for (int i = 0; i < ptrs.Length; i++)
             {
@@ -130,13 +130,13 @@ namespace MEOS.NET.Types
 
         /// <summary>Every element of a C array of CBuffer values MEOS answers
         /// one after another in one block, wrapped: each element is an address
-        /// inside the block, which is released once, with the C allocator's
-        /// free, when no element holds it any more, so the elements share
+        /// inside the block, which is released once, with meos_free, when
+        /// no element holds it any more, so the elements share
         /// one owner of it.</summary>
         internal static CBuffer?[] WrapCBufferBlock(IntPtr[] ptrs)
         {
             MEOSHandle? owner = ptrs.Length > 0 && ptrs[0] != IntPtr.Zero
-                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithC) : null;
+                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithMeos) : null;
             CBuffer?[] wrapped = new CBuffer?[ptrs.Length];
             for (int i = 0; i < ptrs.Length; i++)
             {
@@ -182,13 +182,13 @@ namespace MEOS.NET.Types
 
         /// <summary>Every element of a C array of Geo values MEOS answers
         /// one after another in one block, wrapped: each element is an address
-        /// inside the block, which is released once, with the C allocator's
-        /// free, when no element holds it any more, so the elements share
+        /// inside the block, which is released once, with meos_free, when
+        /// no element holds it any more, so the elements share
         /// one owner of it.</summary>
         internal static Geo?[] WrapGeoBlock(IntPtr[] ptrs)
         {
             MEOSHandle? owner = ptrs.Length > 0 && ptrs[0] != IntPtr.Zero
-                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithC) : null;
+                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithMeos) : null;
             Geo?[] wrapped = new Geo?[ptrs.Length];
             for (int i = 0; i < ptrs.Length; i++)
             {
@@ -234,13 +234,13 @@ namespace MEOS.NET.Types
 
         /// <summary>Every element of a C array of JsonPath values MEOS answers
         /// one after another in one block, wrapped: each element is an address
-        /// inside the block, which is released once, with the C allocator's
-        /// free, when no element holds it any more, so the elements share
+        /// inside the block, which is released once, with meos_free, when
+        /// no element holds it any more, so the elements share
         /// one owner of it.</summary>
         internal static JsonPath?[] WrapJsonPathBlock(IntPtr[] ptrs)
         {
             MEOSHandle? owner = ptrs.Length > 0 && ptrs[0] != IntPtr.Zero
-                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithC) : null;
+                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithMeos) : null;
             JsonPath?[] wrapped = new JsonPath?[ptrs.Length];
             for (int i = 0; i < ptrs.Length; i++)
             {
@@ -286,13 +286,13 @@ namespace MEOS.NET.Types
 
         /// <summary>Every element of a C array of Jsonb values MEOS answers
         /// one after another in one block, wrapped: each element is an address
-        /// inside the block, which is released once, with the C allocator's
-        /// free, when no element holds it any more, so the elements share
+        /// inside the block, which is released once, with meos_free, when
+        /// no element holds it any more, so the elements share
         /// one owner of it.</summary>
         internal static Jsonb?[] WrapJsonbBlock(IntPtr[] ptrs)
         {
             MEOSHandle? owner = ptrs.Length > 0 && ptrs[0] != IntPtr.Zero
-                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithC) : null;
+                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithMeos) : null;
             Jsonb?[] wrapped = new Jsonb?[ptrs.Length];
             for (int i = 0; i < ptrs.Length; i++)
             {
@@ -338,13 +338,13 @@ namespace MEOS.NET.Types
 
         /// <summary>Every element of a C array of MeosArray values MEOS answers
         /// one after another in one block, wrapped: each element is an address
-        /// inside the block, which is released once, with the C allocator's
-        /// free, when no element holds it any more, so the elements share
+        /// inside the block, which is released once, with meos_free, when
+        /// no element holds it any more, so the elements share
         /// one owner of it.</summary>
         internal static MeosArray?[] WrapMeosArrayBlock(IntPtr[] ptrs)
         {
             MEOSHandle? owner = ptrs.Length > 0 && ptrs[0] != IntPtr.Zero
-                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithC) : null;
+                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithMeos) : null;
             MeosArray?[] wrapped = new MeosArray?[ptrs.Length];
             for (int i = 0; i < ptrs.Length; i++)
             {
@@ -390,13 +390,13 @@ namespace MEOS.NET.Types
 
         /// <summary>Every element of a C array of NPoint values MEOS answers
         /// one after another in one block, wrapped: each element is an address
-        /// inside the block, which is released once, with the C allocator's
-        /// free, when no element holds it any more, so the elements share
+        /// inside the block, which is released once, with meos_free, when
+        /// no element holds it any more, so the elements share
         /// one owner of it.</summary>
         internal static NPoint?[] WrapNPointBlock(IntPtr[] ptrs)
         {
             MEOSHandle? owner = ptrs.Length > 0 && ptrs[0] != IntPtr.Zero
-                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithC) : null;
+                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithMeos) : null;
             NPoint?[] wrapped = new NPoint?[ptrs.Length];
             for (int i = 0; i < ptrs.Length; i++)
             {
@@ -442,13 +442,13 @@ namespace MEOS.NET.Types
 
         /// <summary>Every element of a C array of NSegment values MEOS answers
         /// one after another in one block, wrapped: each element is an address
-        /// inside the block, which is released once, with the C allocator's
-        /// free, when no element holds it any more, so the elements share
+        /// inside the block, which is released once, with meos_free, when
+        /// no element holds it any more, so the elements share
         /// one owner of it.</summary>
         internal static NSegment?[] WrapNSegmentBlock(IntPtr[] ptrs)
         {
             MEOSHandle? owner = ptrs.Length > 0 && ptrs[0] != IntPtr.Zero
-                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithC) : null;
+                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithMeos) : null;
             NSegment?[] wrapped = new NSegment?[ptrs.Length];
             for (int i = 0; i < ptrs.Length; i++)
             {
@@ -494,13 +494,13 @@ namespace MEOS.NET.Types
 
         /// <summary>Every element of a C array of PCSchema values MEOS answers
         /// one after another in one block, wrapped: each element is an address
-        /// inside the block, which is released once, with the C allocator's
-        /// free, when no element holds it any more, so the elements share
+        /// inside the block, which is released once, with meos_free, when
+        /// no element holds it any more, so the elements share
         /// one owner of it.</summary>
         internal static PCSchema?[] WrapPCSchemaBlock(IntPtr[] ptrs)
         {
             MEOSHandle? owner = ptrs.Length > 0 && ptrs[0] != IntPtr.Zero
-                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithC) : null;
+                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithMeos) : null;
             PCSchema?[] wrapped = new PCSchema?[ptrs.Length];
             for (int i = 0; i < ptrs.Length; i++)
             {
@@ -546,13 +546,13 @@ namespace MEOS.NET.Types
 
         /// <summary>Every element of a C array of PCPatch values MEOS answers
         /// one after another in one block, wrapped: each element is an address
-        /// inside the block, which is released once, with the C allocator's
-        /// free, when no element holds it any more, so the elements share
+        /// inside the block, which is released once, with meos_free, when
+        /// no element holds it any more, so the elements share
         /// one owner of it.</summary>
         internal static PCPatch?[] WrapPCPatchBlock(IntPtr[] ptrs)
         {
             MEOSHandle? owner = ptrs.Length > 0 && ptrs[0] != IntPtr.Zero
-                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithC) : null;
+                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithMeos) : null;
             PCPatch?[] wrapped = new PCPatch?[ptrs.Length];
             for (int i = 0; i < ptrs.Length; i++)
             {
@@ -598,13 +598,13 @@ namespace MEOS.NET.Types
 
         /// <summary>Every element of a C array of PCPoint values MEOS answers
         /// one after another in one block, wrapped: each element is an address
-        /// inside the block, which is released once, with the C allocator's
-        /// free, when no element holds it any more, so the elements share
+        /// inside the block, which is released once, with meos_free, when
+        /// no element holds it any more, so the elements share
         /// one owner of it.</summary>
         internal static PCPoint?[] WrapPCPointBlock(IntPtr[] ptrs)
         {
             MEOSHandle? owner = ptrs.Length > 0 && ptrs[0] != IntPtr.Zero
-                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithC) : null;
+                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithMeos) : null;
             PCPoint?[] wrapped = new PCPoint?[ptrs.Length];
             for (int i = 0; i < ptrs.Length; i++)
             {
@@ -650,13 +650,13 @@ namespace MEOS.NET.Types
 
         /// <summary>Every element of a C array of Pose values MEOS answers
         /// one after another in one block, wrapped: each element is an address
-        /// inside the block, which is released once, with the C allocator's
-        /// free, when no element holds it any more, so the elements share
+        /// inside the block, which is released once, with meos_free, when
+        /// no element holds it any more, so the elements share
         /// one owner of it.</summary>
         internal static Pose?[] WrapPoseBlock(IntPtr[] ptrs)
         {
             MEOSHandle? owner = ptrs.Length > 0 && ptrs[0] != IntPtr.Zero
-                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithC) : null;
+                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithMeos) : null;
             Pose?[] wrapped = new Pose?[ptrs.Length];
             for (int i = 0; i < ptrs.Length; i++)
             {
@@ -702,13 +702,13 @@ namespace MEOS.NET.Types
 
         /// <summary>Every element of a C array of PoseChain values MEOS answers
         /// one after another in one block, wrapped: each element is an address
-        /// inside the block, which is released once, with the C allocator's
-        /// free, when no element holds it any more, so the elements share
+        /// inside the block, which is released once, with meos_free, when
+        /// no element holds it any more, so the elements share
         /// one owner of it.</summary>
         internal static PoseChain?[] WrapPoseChainBlock(IntPtr[] ptrs)
         {
             MEOSHandle? owner = ptrs.Length > 0 && ptrs[0] != IntPtr.Zero
-                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithC) : null;
+                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithMeos) : null;
             PoseChain?[] wrapped = new PoseChain?[ptrs.Length];
             for (int i = 0; i < ptrs.Length; i++)
             {
@@ -754,13 +754,13 @@ namespace MEOS.NET.Types
 
         /// <summary>Every element of a C array of RTree values MEOS answers
         /// one after another in one block, wrapped: each element is an address
-        /// inside the block, which is released once, with the C allocator's
-        /// free, when no element holds it any more, so the elements share
+        /// inside the block, which is released once, with meos_free, when
+        /// no element holds it any more, so the elements share
         /// one owner of it.</summary>
         internal static RTree?[] WrapRTreeBlock(IntPtr[] ptrs)
         {
             MEOSHandle? owner = ptrs.Length > 0 && ptrs[0] != IntPtr.Zero
-                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithC) : null;
+                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithMeos) : null;
             RTree?[] wrapped = new RTree?[ptrs.Length];
             for (int i = 0; i < ptrs.Length; i++)
             {
@@ -806,13 +806,13 @@ namespace MEOS.NET.Types
 
         /// <summary>Every element of a C array of RTreeNNCursor values MEOS answers
         /// one after another in one block, wrapped: each element is an address
-        /// inside the block, which is released once, with the C allocator's
-        /// free, when no element holds it any more, so the elements share
+        /// inside the block, which is released once, with meos_free, when
+        /// no element holds it any more, so the elements share
         /// one owner of it.</summary>
         internal static RTreeNNCursor?[] WrapRTreeNNCursorBlock(IntPtr[] ptrs)
         {
             MEOSHandle? owner = ptrs.Length > 0 && ptrs[0] != IntPtr.Zero
-                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithC) : null;
+                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithMeos) : null;
             RTreeNNCursor?[] wrapped = new RTreeNNCursor?[ptrs.Length];
             for (int i = 0; i < ptrs.Length; i++)
             {
@@ -858,13 +858,13 @@ namespace MEOS.NET.Types
 
         /// <summary>Every element of a C array of RaQuet values MEOS answers
         /// one after another in one block, wrapped: each element is an address
-        /// inside the block, which is released once, with the C allocator's
-        /// free, when no element holds it any more, so the elements share
+        /// inside the block, which is released once, with meos_free, when
+        /// no element holds it any more, so the elements share
         /// one owner of it.</summary>
         internal static RaQuet?[] WrapRaQuetBlock(IntPtr[] ptrs)
         {
             MEOSHandle? owner = ptrs.Length > 0 && ptrs[0] != IntPtr.Zero
-                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithC) : null;
+                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithMeos) : null;
             RaQuet?[] wrapped = new RaQuet?[ptrs.Length];
             for (int i = 0; i < ptrs.Length; i++)
             {
@@ -910,13 +910,13 @@ namespace MEOS.NET.Types
 
         /// <summary>Every element of a C array of Raster values MEOS answers
         /// one after another in one block, wrapped: each element is an address
-        /// inside the block, which is released once, with the C allocator's
-        /// free, when no element holds it any more, so the elements share
+        /// inside the block, which is released once, with meos_free, when
+        /// no element holds it any more, so the elements share
         /// one owner of it.</summary>
         internal static Raster?[] WrapRasterBlock(IntPtr[] ptrs)
         {
             MEOSHandle? owner = ptrs.Length > 0 && ptrs[0] != IntPtr.Zero
-                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithC) : null;
+                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithMeos) : null;
             Raster?[] wrapped = new Raster?[ptrs.Length];
             for (int i = 0; i < ptrs.Length; i++)
             {
@@ -962,13 +962,13 @@ namespace MEOS.NET.Types
 
         /// <summary>Every element of a C array of SPNNCursor values MEOS answers
         /// one after another in one block, wrapped: each element is an address
-        /// inside the block, which is released once, with the C allocator's
-        /// free, when no element holds it any more, so the elements share
+        /// inside the block, which is released once, with meos_free, when
+        /// no element holds it any more, so the elements share
         /// one owner of it.</summary>
         internal static SPNNCursor?[] WrapSPNNCursorBlock(IntPtr[] ptrs)
         {
             MEOSHandle? owner = ptrs.Length > 0 && ptrs[0] != IntPtr.Zero
-                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithC) : null;
+                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithMeos) : null;
             SPNNCursor?[] wrapped = new SPNNCursor?[ptrs.Length];
             for (int i = 0; i < ptrs.Length; i++)
             {
@@ -1014,13 +1014,13 @@ namespace MEOS.NET.Types
 
         /// <summary>Every element of a C array of SPTree values MEOS answers
         /// one after another in one block, wrapped: each element is an address
-        /// inside the block, which is released once, with the C allocator's
-        /// free, when no element holds it any more, so the elements share
+        /// inside the block, which is released once, with meos_free, when
+        /// no element holds it any more, so the elements share
         /// one owner of it.</summary>
         internal static SPTree?[] WrapSPTreeBlock(IntPtr[] ptrs)
         {
             MEOSHandle? owner = ptrs.Length > 0 && ptrs[0] != IntPtr.Zero
-                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithC) : null;
+                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithMeos) : null;
             SPTree?[] wrapped = new SPTree?[ptrs.Length];
             for (int i = 0; i < ptrs.Length; i++)
             {
@@ -1066,13 +1066,13 @@ namespace MEOS.NET.Types
 
         /// <summary>Every element of a C array of STBox values MEOS answers
         /// one after another in one block, wrapped: each element is an address
-        /// inside the block, which is released once, with the C allocator's
-        /// free, when no element holds it any more, so the elements share
+        /// inside the block, which is released once, with meos_free, when
+        /// no element holds it any more, so the elements share
         /// one owner of it.</summary>
         internal static STBox?[] WrapSTBoxBlock(IntPtr[] ptrs)
         {
             MEOSHandle? owner = ptrs.Length > 0 && ptrs[0] != IntPtr.Zero
-                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithC) : null;
+                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithMeos) : null;
             STBox?[] wrapped = new STBox?[ptrs.Length];
             for (int i = 0; i < ptrs.Length; i++)
             {
@@ -1140,13 +1140,13 @@ namespace MEOS.NET.Types
 
         /// <summary>Every element of a C array of Set values MEOS answers
         /// one after another in one block, wrapped: each element is an address
-        /// inside the block, which is released once, with the C allocator's
-        /// free, when no element holds it any more, so the elements share
+        /// inside the block, which is released once, with meos_free, when
+        /// no element holds it any more, so the elements share
         /// one owner of it.</summary>
         internal static Set?[] WrapSetBlock(IntPtr[] ptrs)
         {
             MEOSHandle? owner = ptrs.Length > 0 && ptrs[0] != IntPtr.Zero
-                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithC) : null;
+                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithMeos) : null;
             Set?[] wrapped = new Set?[ptrs.Length];
             for (int i = 0; i < ptrs.Length; i++)
             {
@@ -1192,13 +1192,13 @@ namespace MEOS.NET.Types
 
         /// <summary>Every element of a C array of SkipList values MEOS answers
         /// one after another in one block, wrapped: each element is an address
-        /// inside the block, which is released once, with the C allocator's
-        /// free, when no element holds it any more, so the elements share
+        /// inside the block, which is released once, with meos_free, when
+        /// no element holds it any more, so the elements share
         /// one owner of it.</summary>
         internal static SkipList?[] WrapSkipListBlock(IntPtr[] ptrs)
         {
             MEOSHandle? owner = ptrs.Length > 0 && ptrs[0] != IntPtr.Zero
-                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithC) : null;
+                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithMeos) : null;
             SkipList?[] wrapped = new SkipList?[ptrs.Length];
             for (int i = 0; i < ptrs.Length; i++)
             {
@@ -1253,13 +1253,13 @@ namespace MEOS.NET.Types
 
         /// <summary>Every element of a C array of Span values MEOS answers
         /// one after another in one block, wrapped: each element is an address
-        /// inside the block, which is released once, with the C allocator's
-        /// free, when no element holds it any more, so the elements share
+        /// inside the block, which is released once, with meos_free, when
+        /// no element holds it any more, so the elements share
         /// one owner of it.</summary>
         internal static Span?[] WrapSpanBlock(IntPtr[] ptrs)
         {
             MEOSHandle? owner = ptrs.Length > 0 && ptrs[0] != IntPtr.Zero
-                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithC) : null;
+                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithMeos) : null;
             Span?[] wrapped = new Span?[ptrs.Length];
             for (int i = 0; i < ptrs.Length; i++)
             {
@@ -1314,13 +1314,13 @@ namespace MEOS.NET.Types
 
         /// <summary>Every element of a C array of SpanSet values MEOS answers
         /// one after another in one block, wrapped: each element is an address
-        /// inside the block, which is released once, with the C allocator's
-        /// free, when no element holds it any more, so the elements share
+        /// inside the block, which is released once, with meos_free, when
+        /// no element holds it any more, so the elements share
         /// one owner of it.</summary>
         internal static SpanSet?[] WrapSpanSetBlock(IntPtr[] ptrs)
         {
             MEOSHandle? owner = ptrs.Length > 0 && ptrs[0] != IntPtr.Zero
-                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithC) : null;
+                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithMeos) : null;
             SpanSet?[] wrapped = new SpanSet?[ptrs.Length];
             for (int i = 0; i < ptrs.Length; i++)
             {
@@ -1366,13 +1366,13 @@ namespace MEOS.NET.Types
 
         /// <summary>Every element of a C array of TBox values MEOS answers
         /// one after another in one block, wrapped: each element is an address
-        /// inside the block, which is released once, with the C allocator's
-        /// free, when no element holds it any more, so the elements share
+        /// inside the block, which is released once, with meos_free, when
+        /// no element holds it any more, so the elements share
         /// one owner of it.</summary>
         internal static TBox?[] WrapTBoxBlock(IntPtr[] ptrs)
         {
             MEOSHandle? owner = ptrs.Length > 0 && ptrs[0] != IntPtr.Zero
-                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithC) : null;
+                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithMeos) : null;
             TBox?[] wrapped = new TBox?[ptrs.Length];
             for (int i = 0; i < ptrs.Length; i++)
             {
@@ -1418,13 +1418,13 @@ namespace MEOS.NET.Types
 
         /// <summary>Every element of a C array of TPCBox values MEOS answers
         /// one after another in one block, wrapped: each element is an address
-        /// inside the block, which is released once, with the C allocator's
-        /// free, when no element holds it any more, so the elements share
+        /// inside the block, which is released once, with meos_free, when
+        /// no element holds it any more, so the elements share
         /// one owner of it.</summary>
         internal static TPCBox?[] WrapTPCBoxBlock(IntPtr[] ptrs)
         {
             MEOSHandle? owner = ptrs.Length > 0 && ptrs[0] != IntPtr.Zero
-                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithC) : null;
+                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithMeos) : null;
             TPCBox?[] wrapped = new TPCBox?[ptrs.Length];
             for (int i = 0; i < ptrs.Length; i++)
             {
@@ -1494,13 +1494,13 @@ namespace MEOS.NET.Types
 
         /// <summary>Every element of a C array of Temporal values MEOS answers
         /// one after another in one block, wrapped: each element is an address
-        /// inside the block, which is released once, with the C allocator's
-        /// free, when no element holds it any more, so the elements share
+        /// inside the block, which is released once, with meos_free, when
+        /// no element holds it any more, so the elements share
         /// one owner of it.</summary>
         internal static Temporal?[] WrapTemporalBlock(IntPtr[] ptrs)
         {
             MEOSHandle? owner = ptrs.Length > 0 && ptrs[0] != IntPtr.Zero
-                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithC) : null;
+                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithMeos) : null;
             Temporal?[] wrapped = new Temporal?[ptrs.Length];
             for (int i = 0; i < ptrs.Length; i++)
             {
@@ -1766,13 +1766,13 @@ namespace MEOS.NET.Types
 
         /// <summary>Every element of a C array of Text values MEOS answers
         /// one after another in one block, wrapped: each element is an address
-        /// inside the block, which is released once, with the C allocator's
-        /// free, when no element holds it any more, so the elements share
+        /// inside the block, which is released once, with meos_free, when
+        /// no element holds it any more, so the elements share
         /// one owner of it.</summary>
         internal static Text?[] WrapTextBlock(IntPtr[] ptrs)
         {
             MEOSHandle? owner = ptrs.Length > 0 && ptrs[0] != IntPtr.Zero
-                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithC) : null;
+                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithMeos) : null;
             Text?[] wrapped = new Text?[ptrs.Length];
             for (int i = 0; i < ptrs.Length; i++)
             {

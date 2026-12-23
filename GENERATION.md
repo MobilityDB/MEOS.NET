@@ -46,12 +46,13 @@ This document states the rule every MobilityDB binding follows, as MobilityDB's
 
 ## Who releases a value
 
-MEOS allocates every value it answers with the C allocator, which the .NET collector cannot see,
+MEOS allocates every value it answers with its allocator, which the .NET collector cannot see,
 so each value of the object layer has one owner, a `MEOSHandle` (a `SafeHandle`), that releases it
 once: when `Dispose` is called on any object standing for it, or else when the collector finalizes
 the owner. What releases it is the catalog's to say (MEOS-API's `parser/ownership.py`): the
-`release` every function answering one value of the class's C type states, `free` (the C
-allocator's, `MEOSHandle.FreeWithC`) or the releaser taking the pointer alone (`RTree` is released
+`release` every function answering one value of the class's C type states, the releaser taking
+the pointer alone: `meos_free` for a value MEOS answers in one block (`MEOSHandle.FreeWithMeos`,
+which also frees the strings, byte buffers and arrays MEOS answers), `RTree` is released
 with `rtree_free`, `SkipList` with `skiplist_free`, `RTreeNNCursor` with `rtree_nn_cursor_close`);
 that releaser's method disposes the value through the owner. A class whose values the catalog
 states no release of (`MeosArray`, `PCSchema`, `Raster`) gets an owner releasing nothing

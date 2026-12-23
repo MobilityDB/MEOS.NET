@@ -194,7 +194,7 @@ namespace MEOS.NET.Types
                 }
                 finally
                 {
-                    MEOSHandle.FreeWithC(_bytes);
+                    MEOSHandle.FreeWithMeos(_bytes);
                 }
             }
             finally
@@ -224,7 +224,7 @@ namespace MEOS.NET.Types
                 }
                 finally
                 {
-                    MEOSHandle.FreeWithC(_bytes);
+                    MEOSHandle.FreeWithMeos(_bytes);
                 }
             }
             finally
