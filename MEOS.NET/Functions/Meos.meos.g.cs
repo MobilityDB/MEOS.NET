@@ -52,7 +52,7 @@ namespace MEOS.NET.Functions
             }
             finally
             {
-                Marshal.FreeCoTaskMem(_p);
+                Native.MeosFree(_p);
             }
         }
 
@@ -71,7 +71,7 @@ namespace MEOS.NET.Functions
             }
             finally
             {
-                Marshal.FreeCoTaskMem(_p);
+                Native.MeosFree(_p);
             }
         }
 
@@ -93,7 +93,7 @@ namespace MEOS.NET.Functions
             }
             finally
             {
-                Marshal.FreeCoTaskMem(_p);
+                Native.MeosFree(_p);
             }
         }
 
@@ -118,7 +118,7 @@ namespace MEOS.NET.Functions
             }
             finally
             {
-                Marshal.FreeCoTaskMem(_p);
+                Native.MeosFree(_p);
             }
         }
 
@@ -140,7 +140,7 @@ namespace MEOS.NET.Functions
             }
             finally
             {
-                Marshal.FreeCoTaskMem(_p);
+                Native.MeosFree(_p);
             }
         }
 
@@ -162,7 +162,7 @@ namespace MEOS.NET.Functions
             }
             finally
             {
-                Marshal.FreeCoTaskMem(_p);
+                Native.MeosFree(_p);
             }
         }
 
@@ -184,7 +184,7 @@ namespace MEOS.NET.Functions
             }
             finally
             {
-                Marshal.FreeCoTaskMem(_p);
+                Native.MeosFree(_p);
             }
         }
 
@@ -192,7 +192,22 @@ namespace MEOS.NET.Functions
             => SafeExecution<IntPtr>(() => Native.CstringToText(str));
 
         public static string TextToCstring(IntPtr txt)
-            => SafeExecution<string>(() => Native.TextToCstring(txt));
+        {
+            IntPtr _p = SafeExecution<IntPtr>(() => Native.TextToCstring(txt));
+            if (_p == IntPtr.Zero)
+            {
+                return null!;
+            }
+
+            try
+            {
+                return Marshal.PtrToStringUTF8(_p)!;
+            }
+            finally
+            {
+                Native.MeosFree(_p);
+            }
+        }
 
         public static IntPtr TextIn(string str)
             => SafeExecution<IntPtr>(() => Native.TextIn(str));
@@ -212,7 +227,7 @@ namespace MEOS.NET.Functions
             }
             finally
             {
-                Marshal.FreeCoTaskMem(_p);
+                Native.MeosFree(_p);
             }
         }
 
@@ -480,7 +495,7 @@ namespace MEOS.NET.Functions
             }
             finally
             {
-                Marshal.FreeCoTaskMem(_p);
+                Native.MeosFree(_p);
             }
         }
 
@@ -499,7 +514,7 @@ namespace MEOS.NET.Functions
             }
             finally
             {
-                Marshal.FreeCoTaskMem(_p);
+                Native.MeosFree(_p);
             }
         }
 
@@ -530,7 +545,7 @@ namespace MEOS.NET.Functions
             }
             finally
             {
-                Marshal.FreeCoTaskMem(_p);
+                Native.MeosFree(_p);
             }
         }
 
@@ -549,7 +564,7 @@ namespace MEOS.NET.Functions
             }
             finally
             {
-                Marshal.FreeCoTaskMem(_p);
+                Native.MeosFree(_p);
             }
         }
 
@@ -613,7 +628,7 @@ namespace MEOS.NET.Functions
             }
             finally
             {
-                Marshal.FreeCoTaskMem(_p);
+                Native.MeosFree(_p);
             }
         }
 
@@ -641,7 +656,7 @@ namespace MEOS.NET.Functions
             }
             finally
             {
-                Marshal.FreeCoTaskMem(_p);
+                Native.MeosFree(_p);
             }
         }
 
@@ -660,7 +675,7 @@ namespace MEOS.NET.Functions
             }
             finally
             {
-                Marshal.FreeCoTaskMem(_p);
+                Native.MeosFree(_p);
             }
         }
 
@@ -688,7 +703,7 @@ namespace MEOS.NET.Functions
             }
             finally
             {
-                Marshal.FreeCoTaskMem(_p);
+                Native.MeosFree(_p);
             }
         }
 
@@ -707,7 +722,7 @@ namespace MEOS.NET.Functions
             }
             finally
             {
-                Marshal.FreeCoTaskMem(_p);
+                Native.MeosFree(_p);
             }
         }
 
@@ -735,7 +750,7 @@ namespace MEOS.NET.Functions
             }
             finally
             {
-                Marshal.FreeCoTaskMem(_p);
+                Native.MeosFree(_p);
             }
         }
 
@@ -3164,7 +3179,7 @@ namespace MEOS.NET.Functions
             }
             finally
             {
-                Marshal.FreeCoTaskMem(_p);
+                Native.MeosFree(_p);
             }
         }
 
@@ -3195,7 +3210,7 @@ namespace MEOS.NET.Functions
             }
             finally
             {
-                Marshal.FreeCoTaskMem(_p);
+                Native.MeosFree(_p);
             }
         }
 
@@ -3622,7 +3637,7 @@ namespace MEOS.NET.Functions
             }
             finally
             {
-                Marshal.FreeCoTaskMem(_p);
+                Native.MeosFree(_p);
             }
         }
 
@@ -3641,7 +3656,7 @@ namespace MEOS.NET.Functions
             }
             finally
             {
-                Marshal.FreeCoTaskMem(_p);
+                Native.MeosFree(_p);
             }
         }
 
@@ -3684,7 +3699,7 @@ namespace MEOS.NET.Functions
             }
             finally
             {
-                Marshal.FreeCoTaskMem(_p);
+                Native.MeosFree(_p);
             }
         }
 

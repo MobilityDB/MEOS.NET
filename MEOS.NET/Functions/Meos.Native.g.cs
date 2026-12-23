@@ -86,7 +86,7 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr CstringToText(string str);
 
             [LibraryImport(DllPath, EntryPoint = "text_to_cstring", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial string TextToCstring(IntPtr txt);
+            internal static partial IntPtr TextToCstring(IntPtr txt);
 
             [LibraryImport(DllPath, EntryPoint = "text_in", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TextIn(string str);
@@ -16247,7 +16247,7 @@ namespace MEOS.NET.Functions
             internal static partial float Float4Larger(float num1, float num2);
 
             [LibraryImport(DllPath, EntryPoint = "float4_out", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial string Float4Out(float num);
+            internal static partial IntPtr Float4Out(float num);
 
             [LibraryImport(DllPath, EntryPoint = "float4_smaller", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial float Float4Smaller(float num1, float num2);
@@ -16738,7 +16738,7 @@ namespace MEOS.NET.Functions
             internal static partial short Int16Or(short num1, short num2);
 
             [LibraryImport(DllPath, EntryPoint = "int16_out", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial string Int16Out(short num);
+            internal static partial IntPtr Int16Out(short num);
 
             [LibraryImport(DllPath, EntryPoint = "int16_shl", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial short Int16Shl(short num1, int num2);

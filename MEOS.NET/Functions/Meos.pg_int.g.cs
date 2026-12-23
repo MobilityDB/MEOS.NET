@@ -206,7 +206,22 @@ namespace MEOS.NET.Functions
             => SafeExecution<short>(() => Native.Int16Or(num1, num2));
 
         public static string Int16Out(short num)
-            => SafeExecution<string>(() => Native.Int16Out(num));
+        {
+            IntPtr _p = SafeExecution<IntPtr>(() => Native.Int16Out(num));
+            if (_p == IntPtr.Zero)
+            {
+                return null!;
+            }
+
+            try
+            {
+                return Marshal.PtrToStringUTF8(_p)!;
+            }
+            finally
+            {
+                Native.MeosFree(_p);
+            }
+        }
 
         public static short Int16Shl(short num1, int num2)
             => SafeExecution<short>(() => Native.Int16Shl(num1, num2));
@@ -286,7 +301,7 @@ namespace MEOS.NET.Functions
             }
             finally
             {
-                Marshal.FreeCoTaskMem(_p);
+                Native.MeosFree(_p);
             }
         }
 
@@ -374,7 +389,7 @@ namespace MEOS.NET.Functions
             }
             finally
             {
-                Marshal.FreeCoTaskMem(_p);
+                Native.MeosFree(_p);
             }
         }
 

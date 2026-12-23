@@ -61,7 +61,7 @@ namespace MEOS.NET.Functions
             }
             finally
             {
-                Marshal.FreeCoTaskMem(_p);
+                Native.MeosFree(_p);
             }
         }
 
@@ -95,7 +95,7 @@ namespace MEOS.NET.Functions
             }
             finally
             {
-                Marshal.FreeCoTaskMem(_p);
+                Native.MeosFree(_p);
             }
         }
 
@@ -144,7 +144,7 @@ namespace MEOS.NET.Functions
             }
             finally
             {
-                Marshal.FreeCoTaskMem(_p);
+                Native.MeosFree(_p);
             }
         }
 

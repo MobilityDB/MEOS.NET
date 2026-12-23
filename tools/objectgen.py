@@ -365,8 +365,8 @@ class Model:
         # (`release`, MEOS-API's parser/ownership.py): each function answering
         # one value of it the caller owns (`ownership` `caller`, no
         # `shape.arrayReturn`, whose values are views into one block) states
-        # `free`, the name of the releaser taking the pointer alone
-        # (`rtree_free`, `skiplist_free`), or nothing where no rule frees the
+        # the name of the releaser taking the pointer alone (`meos_free`,
+        # `rtree_free`, `skiplist_free`), or nothing where no rule frees the
         # value whole (a struct without a body, a `void *`). The temporal
         # structs share the Temporal header, as #class_for_ctype reads them.
         self.release_by_ctype: dict[str, set[str | None]] = {}
@@ -383,7 +383,7 @@ class Model:
     def release_of(self, cls: str) -> str | None:
         """The release the catalog states for a value of the class: the one
         `release` every function answering one value of its C type states
-        (#release_by_ctype), `free` or a releaser's name, or None where it
+        (#release_by_ctype), a releaser's name, or None where it
         states none or no single one."""
         ct = self.ctype.get(cls)
         if ct is None:
@@ -1004,13 +1004,11 @@ class Generator:
 
     def class_release(self, cls: str) -> str | None:
         """The function releasing a value of the class, where the catalog states
-        one other than the C allocator's free (#Model.release_of): rtree_free,
-        sptree_free, skiplist_free, a cursor's close; the generated wrapper takes
-        the value alone and answers nothing. None for a value released with free
-        (#MEOSHandle.FreeWithC, which the base constructor installs) and for one
-        the catalog states no release of (#unreleased)."""
+        (#Model.release_of): meos_free, rtree_free, sptree_free, skiplist_free, a
+        cursor's close; the generated wrapper takes the value alone and answers
+        nothing. None for one the catalog states no release of (#unreleased)."""
         release = self.m.release_of(cls)
-        if release in (None, "free"):
+        if release is None:
             return None
         signature = codegen.SIGNATURES.get(release)
         if signature and signature[0] == "void" and [t for t, _ in signature[1]] == ["IntPtr"]:
@@ -2085,7 +2083,7 @@ class Generator:
             # into the length buffer says how much of it to copy.
             length = scratch(method.length_out)
             # The buffer is MEOS's answer, allocated for the caller, so it is
-            # released once copied (#MEOSHandle.FreeWithC).
+            # released once copied (#MEOSHandle.FreeWithMeos).
             return [
                 f"            IntPtr _bytes = {method.body};",
                 "            if (_bytes == IntPtr.Zero)",
@@ -2101,7 +2099,7 @@ class Generator:
                 "            }",
                 "            finally",
                 "            {",
-                "                MEOSHandle.FreeWithC(_bytes);",
+                "                MEOSHandle.FreeWithMeos(_bytes);",
                 "            }",
             ]
         if "|>" in method.body:
@@ -2352,7 +2350,7 @@ namespace {NAMESPACE}
     /// and the owner releasing the memory behind it (<see cref="MEOSHandle"/>).
     /// </summary>
     /// <remarks>
-    /// MEOS allocates every value it answers with the C allocator, which the .NET
+    /// MEOS allocates every value it answers with its allocator, which the .NET
     /// collector cannot see. The owner releases the value when <see cref="Dispose"/>
     /// is called or, failing that, once no object holds the owner any more. A value
     /// read as another class is the same object, by a C# cast, and values MEOS
@@ -2373,13 +2371,13 @@ namespace {NAMESPACE}
         internal MEOSHandle Handle {{ get; }}
 
         /// <summary>The value at <paramref name="ptr"/>, owned by
-        /// <paramref name="owner"/>, or by a new owner releasing it with the C
-        /// allocator's free (<see cref="MEOSHandle.FreeWithC"/>) where none is
-        /// given: a class stating its own release passes the owner it makes.</summary>
+        /// <paramref name="owner"/>, or by a new owner releasing it with meos_free
+        /// (<see cref="MEOSHandle.FreeWithMeos"/>) where none is given: a class
+        /// stating its own release passes the owner it makes.</summary>
         internal MEOSObject(IntPtr ptr, MEOSHandle? owner)
         {{
             this.Ptr = ptr;
-            this.Handle = owner ?? new MEOSHandle(ptr, MEOSHandle.FreeWithC);
+            this.Handle = owner ?? new MEOSHandle(ptr, MEOSHandle.FreeWithMeos);
         }}
 
         /// <summary>Releases the MEOS value now rather than once no object holds
@@ -2437,8 +2435,8 @@ namespace {NAMESPACE}
     /// them is disposed, or when the collector finalizes the owner. It releases
     /// it with the function the catalog states as its <c>release</c>
     /// (<c>rtree_free</c>, <c>skiplist_free</c>, <c>rtree_nn_cursor_close</c>),
-    /// else with the C allocator's free (<see cref="FreeWithC"/>) where the
-    /// catalog states <c>free</c>; an owner of a value the catalog states no
+    /// <c>meos_free</c> for a value MEOS answers in one block
+    /// (<see cref="FreeWithMeos"/>); an owner of a value the catalog states no
     /// release of releases nothing (<see cref="Unreleased"/>).
     /// </summary>
     /// <remarks>
@@ -2478,9 +2476,10 @@ namespace {NAMESPACE}
         /// <inheritdoc/>
         public override bool IsInvalid => this.handle == IntPtr.Zero;
 
-        /// <summary>Frees memory MEOS allocated with the C allocator, as the
-        /// string marshaller frees a string MEOS answers.</summary>
-        internal static void FreeWithC(IntPtr ptr) => Marshal.FreeCoTaskMem(ptr);
+        /// <summary>Frees memory MEOS answers, with meos_free, which frees it
+        /// through the allocator meos_initialize_allocator installs, as the
+        /// wrapper of a string MEOS answers frees it.</summary>
+        internal static void FreeWithMeos(IntPtr ptr) => MEOS.NET.Functions.Meos.MeosFree(ptr);
 
         /// <summary>An owner of the value at <paramref name="ptr"/> that
         /// releases nothing: the catalog states no release of the value, or
@@ -2893,7 +2892,7 @@ namespace {NAMESPACE}
 
         /// <summary>The struct MEOS answers through a pointer, as a value. MEOS
         /// allocates it for the caller, so it is released once read
-        /// (<see cref="MEOSHandle.FreeWithC"/>).</summary>
+        /// (<see cref="MEOSHandle.FreeWithMeos"/>).</summary>
         internal static T? ToStruct<T>(IntPtr ptr) where T : struct
         {{
             if (ptr == IntPtr.Zero)
@@ -2907,7 +2906,7 @@ namespace {NAMESPACE}
             }}
             finally
             {{
-                MEOSHandle.FreeWithC(ptr);
+                MEOSHandle.FreeWithMeos(ptr);
             }}
         }}
 
@@ -2927,14 +2926,14 @@ namespace {NAMESPACE}
             {{
                 if (ptrs.Length > 0)
                 {{
-                    MEOSHandle.FreeWithC(ptrs[0]);
+                    MEOSHandle.FreeWithMeos(ptrs[0]);
                 }}
             }}
             else
             {{
                 foreach (IntPtr ptr in ptrs)
                 {{
-                    MEOSHandle.FreeWithC(ptr);
+                    MEOSHandle.FreeWithMeos(ptr);
                 }}
             }}
 
@@ -3236,13 +3235,13 @@ namespace {EXCEPTION_NAMESPACE}
             "",
             f"        /// <summary>Every element of a C array of {root} values MEOS answers",
             "        /// one after another in one block, wrapped: each element is an address",
-            "        /// inside the block, which is released once, with the C allocator's",
-            "        /// free, when no element holds it any more, so the elements share",
+            "        /// inside the block, which is released once, with meos_free, when",
+            "        /// no element holds it any more, so the elements share",
             "        /// one owner of it.</summary>",
             f"        internal static {root}?[] Wrap{root}Block(IntPtr[] ptrs)",
             "        {",
             "            MEOSHandle? owner = ptrs.Length > 0 && ptrs[0] != IntPtr.Zero",
-            "                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithC) : null;",
+            "                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithMeos) : null;",
             f"            {root}?[] wrapped = new {root}?[ptrs.Length];",
             "            for (int i = 0; i < ptrs.Length; i++)",
             "            {",

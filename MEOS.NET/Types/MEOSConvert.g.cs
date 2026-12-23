@@ -259,7 +259,7 @@ namespace MEOS.NET.Types
 
         /// <summary>The struct MEOS answers through a pointer, as a value. MEOS
         /// allocates it for the caller, so it is released once read
-        /// (<see cref="MEOSHandle.FreeWithC"/>).</summary>
+        /// (<see cref="MEOSHandle.FreeWithMeos"/>).</summary>
         internal static T? ToStruct<T>(IntPtr ptr) where T : struct
         {
             if (ptr == IntPtr.Zero)
@@ -273,7 +273,7 @@ namespace MEOS.NET.Types
             }
             finally
             {
-                MEOSHandle.FreeWithC(ptr);
+                MEOSHandle.FreeWithMeos(ptr);
             }
         }
 
@@ -293,14 +293,14 @@ namespace MEOS.NET.Types
             {
                 if (ptrs.Length > 0)
                 {
-                    MEOSHandle.FreeWithC(ptrs[0]);
+                    MEOSHandle.FreeWithMeos(ptrs[0]);
                 }
             }
             else
             {
                 foreach (IntPtr ptr in ptrs)
                 {
-                    MEOSHandle.FreeWithC(ptr);
+                    MEOSHandle.FreeWithMeos(ptr);
                 }
             }
 
