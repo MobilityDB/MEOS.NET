@@ -115,6 +115,9 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "meos_initialize_allocator", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial void MeosInitializeAllocator(IntPtr malloc_fn, IntPtr realloc_fn, IntPtr free_fn);
 
+            [LibraryImport(DllPath, EntryPoint = "meos_free", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial void MeosFree(IntPtr ptr);
+
             [LibraryImport(DllPath, EntryPoint = "meos_array_create", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr MeosArrayCreate(int elem_size);
 

@@ -237,6 +237,9 @@ namespace MEOS.NET.Functions
         public static void MeosInitializeAllocator(IntPtr malloc_fn, IntPtr realloc_fn, IntPtr free_fn)
             => SafeExecution(() => Native.MeosInitializeAllocator(malloc_fn, realloc_fn, free_fn));
 
+        public static void MeosFree(IntPtr ptr)
+            => SafeExecution(() => Native.MeosFree(ptr));
+
         public static IntPtr MeosArrayCreate(int elem_size)
             => SafeExecution<IntPtr>(() => Native.MeosArrayCreate(elem_size));
 
