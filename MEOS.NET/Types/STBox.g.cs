@@ -141,6 +141,20 @@ namespace MEOS.NET.Types
             return Meos.AboveStboxTspatial(this.Ptr, temp.Ptr);
         }
 
+        public bool Above(TGeogPoint temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AboveStboxTspatial(this.Ptr, temp.Ptr);
+        }
+
+        public bool Above(TGeography temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AboveStboxTspatial(this.Ptr, temp.Ptr);
+        }
+
         public bool Above(TGeomPoint temp)
         {
             using var _held = MEOSHold.Of(this, temp);
@@ -776,6 +790,20 @@ namespace MEOS.NET.Types
         }
 
         public bool Below(TCBuffer temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.BelowStboxTspatial(this.Ptr, temp.Ptr);
+        }
+
+        public bool Below(TGeogPoint temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.BelowStboxTspatial(this.Ptr, temp.Ptr);
+        }
+
+        public bool Below(TGeography temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
@@ -1428,13 +1456,6 @@ namespace MEOS.NET.Types
             return Meos.LeftStboxTspatial(this.Ptr, temp.Ptr);
         }
 
-        public bool Left(TH3Index temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return Meos.LeftStboxTspatial(this.Ptr, temp.Ptr);
-        }
-
         public bool Left(TNPoint temp)
         {
             using var _held = MEOSHold.Of(this, temp);
@@ -1464,13 +1485,6 @@ namespace MEOS.NET.Types
         }
 
         public bool Left(TRGeometry temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return Meos.LeftStboxTspatial(this.Ptr, temp.Ptr);
-        }
-
-        public bool Left(TS2Cell temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
@@ -1541,6 +1555,20 @@ namespace MEOS.NET.Types
         }
 
         public bool Overabove(TCBuffer temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.OveraboveStboxTspatial(this.Ptr, temp.Ptr);
+        }
+
+        public bool Overabove(TGeogPoint temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.OveraboveStboxTspatial(this.Ptr, temp.Ptr);
+        }
+
+        public bool Overabove(TGeography temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
@@ -1904,6 +1932,20 @@ namespace MEOS.NET.Types
             return Meos.OverbelowStboxTspatial(this.Ptr, temp.Ptr);
         }
 
+        public bool Overbelow(TGeogPoint temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.OverbelowStboxTspatial(this.Ptr, temp.Ptr);
+        }
+
+        public bool Overbelow(TGeography temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.OverbelowStboxTspatial(this.Ptr, temp.Ptr);
+        }
+
         public bool Overbelow(TGeomPoint temp)
         {
             using var _held = MEOSHold.Of(this, temp);
@@ -2163,13 +2205,6 @@ namespace MEOS.NET.Types
             return Meos.OverleftStboxTspatial(this.Ptr, temp.Ptr);
         }
 
-        public bool Overleft(TH3Index temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return Meos.OverleftStboxTspatial(this.Ptr, temp.Ptr);
-        }
-
         public bool Overleft(TNPoint temp)
         {
             using var _held = MEOSHold.Of(this, temp);
@@ -2199,13 +2234,6 @@ namespace MEOS.NET.Types
         }
 
         public bool Overleft(TRGeometry temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return Meos.OverleftStboxTspatial(this.Ptr, temp.Ptr);
-        }
-
-        public bool Overleft(TS2Cell temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
@@ -2247,13 +2275,6 @@ namespace MEOS.NET.Types
             return Meos.OverrightStboxTspatial(this.Ptr, temp.Ptr);
         }
 
-        public bool Overright(TH3Index temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return Meos.OverrightStboxTspatial(this.Ptr, temp.Ptr);
-        }
-
         public bool Overright(TNPoint temp)
         {
             using var _held = MEOSHold.Of(this, temp);
@@ -2283,13 +2304,6 @@ namespace MEOS.NET.Types
         }
 
         public bool Overright(TRGeometry temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return Meos.OverrightStboxTspatial(this.Ptr, temp.Ptr);
-        }
-
-        public bool Overright(TS2Cell temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
@@ -2345,13 +2359,6 @@ namespace MEOS.NET.Types
             return Meos.RightStboxTspatial(this.Ptr, temp.Ptr);
         }
 
-        public bool Right(TH3Index temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return Meos.RightStboxTspatial(this.Ptr, temp.Ptr);
-        }
-
         public bool Right(TNPoint temp)
         {
             using var _held = MEOSHold.Of(this, temp);
@@ -2381,13 +2388,6 @@ namespace MEOS.NET.Types
         }
 
         public bool Right(TRGeometry temp)
-        {
-            using var _held = MEOSHold.Of(this, temp);
-
-            return Meos.RightStboxTspatial(this.Ptr, temp.Ptr);
-        }
-
-        public bool Right(TS2Cell temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 

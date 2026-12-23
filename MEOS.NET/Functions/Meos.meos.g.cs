@@ -237,30 +237,6 @@ namespace MEOS.NET.Functions
         public static void MeosInitializeAllocator(IntPtr malloc_fn, IntPtr realloc_fn, IntPtr free_fn)
             => SafeExecution(() => Native.MeosInitializeAllocator(malloc_fn, realloc_fn, free_fn));
 
-        public static void MeosError(int errlevel, int errcode, string format)
-            => SafeExecution(() => Native.MeosError(errlevel, errcode, format));
-
-        public static int MeosErrno()
-            => SafeExecution<int>(() => Native.MeosErrno());
-
-        public static int MeosErrnoSet(int err)
-            => SafeExecution<int>(() => Native.MeosErrnoSet(err));
-
-        public static int MeosErrnoRestore(int err)
-            => SafeExecution<int>(() => Native.MeosErrnoRestore(err));
-
-        public static int MeosErrnoReset()
-            => SafeExecution<int>(() => Native.MeosErrnoReset());
-
-        public static void MeosInitializeErrorHandler(IntPtr err_handler)
-            => SafeExecution(() => Native.MeosInitializeErrorHandler(err_handler));
-
-        public static void MeosInitializeNoexitErrorHandler()
-            => SafeExecution(() => Native.MeosInitializeNoexitErrorHandler());
-
-        public static void MeosInitializeInterruptHandler(IntPtr handler)
-            => SafeExecution(() => Native.MeosInitializeInterruptHandler(handler));
-
         public static IntPtr MeosArrayCreate(int elem_size)
             => SafeExecution<IntPtr>(() => Native.MeosArrayCreate(elem_size));
 
@@ -284,6 +260,30 @@ namespace MEOS.NET.Functions
 
         public static void MeosArrayDestroyFree(IntPtr array)
             => SafeExecution(() => Native.MeosArrayDestroyFree(array));
+
+        public static void MeosError(int errlevel, int errcode, string format)
+            => SafeExecution(() => Native.MeosError(errlevel, errcode, format));
+
+        public static int MeosErrno()
+            => SafeExecution<int>(() => Native.MeosErrno());
+
+        public static int MeosErrnoSet(int err)
+            => SafeExecution<int>(() => Native.MeosErrnoSet(err));
+
+        public static int MeosErrnoRestore(int err)
+            => SafeExecution<int>(() => Native.MeosErrnoRestore(err));
+
+        public static int MeosErrnoReset()
+            => SafeExecution<int>(() => Native.MeosErrnoReset());
+
+        public static void MeosInitializeErrorHandler(IntPtr err_handler)
+            => SafeExecution(() => Native.MeosInitializeErrorHandler(err_handler));
+
+        public static void MeosInitializeNoexitErrorHandler()
+            => SafeExecution(() => Native.MeosInitializeNoexitErrorHandler());
+
+        public static void MeosInitializeInterruptHandler(IntPtr handler)
+            => SafeExecution(() => Native.MeosInitializeInterruptHandler(handler));
 
         public static string? IndexsearchopName(int op)
             => Marshal.PtrToStringUTF8(SafeExecution<IntPtr>(() => Native.IndexsearchopName(op)));

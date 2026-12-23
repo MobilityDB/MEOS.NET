@@ -435,13 +435,6 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.Th3indexIsValidVertex(this.Ptr));
         }
 
-        public bool Left(TH3Index temp2)
-        {
-            using var _held = MEOSHold.Of(this, temp2);
-
-            return Meos.LeftTspatialTspatial(this.Ptr, temp2.Ptr);
-        }
-
         public Temporal? LocalIjToCell(Temporal coord)
         {
             using var _held = MEOSHold.Of(this, coord);
@@ -489,27 +482,6 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, temp2);
 
             return Meos.OverlapsTspatialTspatial(this.Ptr, temp2.Ptr);
-        }
-
-        public bool Overleft(TH3Index temp2)
-        {
-            using var _held = MEOSHold.Of(this, temp2);
-
-            return Meos.OverleftTspatialTspatial(this.Ptr, temp2.Ptr);
-        }
-
-        public bool Overright(TH3Index temp2)
-        {
-            using var _held = MEOSHold.Of(this, temp2);
-
-            return Meos.OverrightTspatialTspatial(this.Ptr, temp2.Ptr);
-        }
-
-        public bool Right(TH3Index temp2)
-        {
-            using var _held = MEOSHold.Of(this, temp2);
-
-            return Meos.RightTspatialTspatial(this.Ptr, temp2.Ptr);
         }
 
         public bool Same(TH3Index temp2)

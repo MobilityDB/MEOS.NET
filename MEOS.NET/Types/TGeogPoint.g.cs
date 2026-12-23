@@ -127,6 +127,13 @@ namespace MEOS.NET.Types
             return Meos.AtouchesTpointGeo(this.Ptr, gs.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
+        public bool Above(TGeogPoint temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.AboveTspatialTspatial(this.Ptr, temp2.Ptr);
+        }
+
         public bool Adjacent(TGeogPoint temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
@@ -237,6 +244,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, temp2);
 
             return Meos.BeforeTspatialTspatial(this.Ptr, temp2.Ptr);
+        }
+
+        public bool Below(TGeogPoint temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.BelowTspatialTspatial(this.Ptr, temp2.Ptr);
         }
 
         public bool Contained(TGeogPoint temp2)
@@ -465,6 +479,13 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.NaiTgeoTgeo(this.Ptr, temp2.Ptr, spheroid));
         }
 
+        public bool Overabove(TGeogPoint temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.OveraboveTspatialTspatial(this.Ptr, temp2.Ptr);
+        }
+
         public bool Overafter(TGeogPoint temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
@@ -477,6 +498,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, temp2);
 
             return Meos.OverbeforeTspatialTspatial(this.Ptr, temp2.Ptr);
+        }
+
+        public bool Overbelow(TGeogPoint temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.OverbelowTspatialTspatial(this.Ptr, temp2.Ptr);
         }
 
         public bool Overlaps(TGeogPoint temp2)
