@@ -245,6 +245,9 @@ namespace MEOS.NET.Functions
         public static bool StboxAdjacent(IntPtr box1, IntPtr box2)
             => SafeExecution<bool>(() => Native.StboxAdjacent(box1, box2));
 
+        public static bool StboxContiguous(IntPtr box1, IntPtr box2)
+            => SafeExecution<bool>(() => Native.StboxContiguous(box1, box2));
+
         public static bool StboxLeft(IntPtr box1, IntPtr box2)
             => SafeExecution<bool>(() => Native.StboxLeft(box1, box2));
 
