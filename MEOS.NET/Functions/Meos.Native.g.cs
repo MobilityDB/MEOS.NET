@@ -5150,6 +5150,9 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "ttext_lower", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TtextLower(IntPtr temp);
 
+            [LibraryImport(DllPath, EntryPoint = "tdistance_tbigint_bigint", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr TdistanceTbigintBigint(IntPtr temp, long i);
+
             [LibraryImport(DllPath, EntryPoint = "tdistance_tfloat_float", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TdistanceTfloatFloat(IntPtr temp, double d);
 
@@ -9078,10 +9081,6 @@ namespace MEOS.NET.Functions
             [return: MarshalAs(UnmanagedType.U1)]
             internal static partial bool ContainsSpansetValue(IntPtr ss, ulong value);
 
-            [LibraryImport(DllPath, EntryPoint = "ovadj_span_span", StringMarshalling = StringMarshalling.Utf8)]
-            [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool OvadjSpanSpan(IntPtr s1, IntPtr s2);
-
             [LibraryImport(DllPath, EntryPoint = "left_set_value", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
             internal static partial bool LeftSetValue(IntPtr s, ulong value);
@@ -9105,10 +9104,6 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "left_value_spanset", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
             internal static partial bool LeftValueSpanset(ulong value, IntPtr ss);
-
-            [LibraryImport(DllPath, EntryPoint = "lfnadj_span_span", StringMarshalling = StringMarshalling.Utf8)]
-            [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool LfnadjSpanSpan(IntPtr s1, IntPtr s2);
 
             [LibraryImport(DllPath, EntryPoint = "overleft_set_value", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -9276,9 +9271,17 @@ namespace MEOS.NET.Functions
             [return: MarshalAs(UnmanagedType.U1)]
             internal static partial bool SpanAdjacent(IntPtr s1, IntPtr s2);
 
+            [LibraryImport(DllPath, EntryPoint = "span_contiguous", StringMarshalling = StringMarshalling.Utf8)]
+            [return: MarshalAs(UnmanagedType.U1)]
+            internal static partial bool SpanContiguous(IntPtr s1, IntPtr s2);
+
             [LibraryImport(DllPath, EntryPoint = "span_left", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
             internal static partial bool SpanLeft(IntPtr s1, IntPtr s2);
+
+            [LibraryImport(DllPath, EntryPoint = "span_left_gap", StringMarshalling = StringMarshalling.Utf8)]
+            [return: MarshalAs(UnmanagedType.U1)]
+            internal static partial bool SpanLeftGap(IntPtr s1, IntPtr s2);
 
             [LibraryImport(DllPath, EntryPoint = "span_right", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -9459,6 +9462,10 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "tbox_adjacent", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
             internal static partial bool TboxAdjacent(IntPtr box1, IntPtr box2);
+
+            [LibraryImport(DllPath, EntryPoint = "tbox_contiguous", StringMarshalling = StringMarshalling.Utf8)]
+            [return: MarshalAs(UnmanagedType.U1)]
+            internal static partial bool TboxContiguous(IntPtr box1, IntPtr box2);
 
             [LibraryImport(DllPath, EntryPoint = "tbox_left", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -10754,6 +10761,10 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "stbox_adjacent", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
             internal static partial bool StboxAdjacent(IntPtr box1, IntPtr box2);
+
+            [LibraryImport(DllPath, EntryPoint = "stbox_contiguous", StringMarshalling = StringMarshalling.Utf8)]
+            [return: MarshalAs(UnmanagedType.U1)]
+            internal static partial bool StboxContiguous(IntPtr box1, IntPtr box2);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_left", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]

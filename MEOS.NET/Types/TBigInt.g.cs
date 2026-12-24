@@ -670,6 +670,13 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.AddTnumberTnumber(this.Ptr, tnumber2.Ptr));
         }
 
+        public Temporal? TDistance(long i)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.TdistanceTbigintBigint(this.Ptr, i));
+        }
+
         public Temporal? TDistance(TBigInt temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);

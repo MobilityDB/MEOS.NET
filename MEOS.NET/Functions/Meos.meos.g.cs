@@ -5775,6 +5775,9 @@ namespace MEOS.NET.Functions
         public static IntPtr TtextLower(IntPtr temp)
             => SafeExecution<IntPtr>(() => Native.TtextLower(temp));
 
+        public static IntPtr TdistanceTbigintBigint(IntPtr temp, long i)
+            => SafeExecution<IntPtr>(() => Native.TdistanceTbigintBigint(temp, i));
+
         public static IntPtr TdistanceTfloatFloat(IntPtr temp, double d)
             => SafeExecution<IntPtr>(() => Native.TdistanceTfloatFloat(temp, d));
 

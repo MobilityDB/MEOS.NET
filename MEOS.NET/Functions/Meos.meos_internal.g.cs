@@ -331,9 +331,6 @@ namespace MEOS.NET.Functions
         public static bool ContainsSpansetValue(IntPtr ss, ulong value)
             => SafeExecution<bool>(() => Native.ContainsSpansetValue(ss, value));
 
-        public static bool OvadjSpanSpan(IntPtr s1, IntPtr s2)
-            => SafeExecution<bool>(() => Native.OvadjSpanSpan(s1, s2));
-
         public static bool LeftSetValue(IntPtr s, ulong value)
             => SafeExecution<bool>(() => Native.LeftSetValue(s, value));
 
@@ -351,9 +348,6 @@ namespace MEOS.NET.Functions
 
         public static bool LeftValueSpanset(ulong value, IntPtr ss)
             => SafeExecution<bool>(() => Native.LeftValueSpanset(value, ss));
-
-        public static bool LfnadjSpanSpan(IntPtr s1, IntPtr s2)
-            => SafeExecution<bool>(() => Native.LfnadjSpanSpan(s1, s2));
 
         public static bool OverleftSetValue(IntPtr s, ulong value)
             => SafeExecution<bool>(() => Native.OverleftSetValue(s, value));
@@ -488,8 +482,14 @@ namespace MEOS.NET.Functions
         public static bool SpanAdjacent(IntPtr s1, IntPtr s2)
             => SafeExecution<bool>(() => Native.SpanAdjacent(s1, s2));
 
+        public static bool SpanContiguous(IntPtr s1, IntPtr s2)
+            => SafeExecution<bool>(() => Native.SpanContiguous(s1, s2));
+
         public static bool SpanLeft(IntPtr s1, IntPtr s2)
             => SafeExecution<bool>(() => Native.SpanLeft(s1, s2));
+
+        public static bool SpanLeftGap(IntPtr s1, IntPtr s2)
+            => SafeExecution<bool>(() => Native.SpanLeftGap(s1, s2));
 
         public static bool SpanRight(IntPtr s1, IntPtr s2)
             => SafeExecution<bool>(() => Native.SpanRight(s1, s2));
@@ -661,6 +661,9 @@ namespace MEOS.NET.Functions
 
         public static bool TboxAdjacent(IntPtr box1, IntPtr box2)
             => SafeExecution<bool>(() => Native.TboxAdjacent(box1, box2));
+
+        public static bool TboxContiguous(IntPtr box1, IntPtr box2)
+            => SafeExecution<bool>(() => Native.TboxContiguous(box1, box2));
 
         public static bool TboxLeft(IntPtr box1, IntPtr box2)
             => SafeExecution<bool>(() => Native.TboxLeft(box1, box2));
