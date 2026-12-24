@@ -372,6 +372,9 @@ namespace MEOS.NET.Functions
         public static IntPtr PoseToStbox(IntPtr pose)
             => SafeExecution<IntPtr>(() => Native.PoseToStbox(pose));
 
+        public static IntPtr PosearrPoints(IntPtr posearr, int count)
+            => SafeExecution<IntPtr>(() => Native.PosearrPoints(posearr, count));
+
         public static uint PoseHash(IntPtr pose)
             => SafeExecution<uint>(() => Native.PoseHash(pose));
 

@@ -13681,6 +13681,9 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "pose_to_stbox", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr PoseToStbox(IntPtr pose);
 
+            [LibraryImport(DllPath, EntryPoint = "posearr_points", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr PosearrPoints(IntPtr posearr, int count);
+
             [LibraryImport(DllPath, EntryPoint = "pose_hash", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial uint PoseHash(IntPtr pose);
 
