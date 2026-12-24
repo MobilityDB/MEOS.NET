@@ -73,6 +73,30 @@ namespace MEOS.NET.Functions
         /// <summary><c>SKIPLIST_MAXLEVEL</c></summary>
         public const int SKIPLIST_MAXLEVEL = 32;
 
+        public static IntPtr MeosAlloc(ulong size)
+            => SafeExecution<IntPtr>(() => Native.MeosAlloc(size));
+
+        public static IntPtr MeosAlloc0(ulong size)
+            => SafeExecution<IntPtr>(() => Native.MeosAlloc0(size));
+
+        public static IntPtr MeosAllocNoexit(ulong size)
+            => SafeExecution<IntPtr>(() => Native.MeosAllocNoexit(size));
+
+        public static IntPtr MeosRealloc(IntPtr ptr, ulong size)
+            => SafeExecution<IntPtr>(() => Native.MeosRealloc(ptr, size));
+
+        public static void MeosInitializeMemory(IntPtr create_fn, IntPtr aggregate_fn, IntPtr switch_fn)
+            => SafeExecution(() => Native.MeosInitializeMemory(create_fn, aggregate_fn, switch_fn));
+
+        public static IntPtr MeosMemoryCreate(string name)
+            => SafeExecution<IntPtr>(() => Native.MeosMemoryCreate(name));
+
+        public static IntPtr MeosMemoryAggregate()
+            => SafeExecution<IntPtr>(() => Native.MeosMemoryAggregate());
+
+        public static IntPtr MeosMemorySwitch(IntPtr memory)
+            => SafeExecution<IntPtr>(() => Native.MeosMemorySwitch(memory));
+
         public static void MeosArrayAddIntl(IntPtr array, IntPtr value)
             => SafeExecution(() => Native.MeosArrayAddIntl(array, value));
 

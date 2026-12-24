@@ -8836,6 +8836,30 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "tgeogpoint_great_circle_distance", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TgeogpointGreatCircleDistance(IntPtr a, IntPtr b);
 
+            [LibraryImport(DllPath, EntryPoint = "meos_alloc", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr MeosAlloc(ulong size);
+
+            [LibraryImport(DllPath, EntryPoint = "meos_alloc0", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr MeosAlloc0(ulong size);
+
+            [LibraryImport(DllPath, EntryPoint = "meos_alloc_noexit", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr MeosAllocNoexit(ulong size);
+
+            [LibraryImport(DllPath, EntryPoint = "meos_realloc", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr MeosRealloc(IntPtr ptr, ulong size);
+
+            [LibraryImport(DllPath, EntryPoint = "meos_initialize_memory", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial void MeosInitializeMemory(IntPtr create_fn, IntPtr aggregate_fn, IntPtr switch_fn);
+
+            [LibraryImport(DllPath, EntryPoint = "meos_memory_create", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr MeosMemoryCreate(string name);
+
+            [LibraryImport(DllPath, EntryPoint = "meos_memory_aggregate", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr MeosMemoryAggregate();
+
+            [LibraryImport(DllPath, EntryPoint = "meos_memory_switch", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr MeosMemorySwitch(IntPtr memory);
+
             [LibraryImport(DllPath, EntryPoint = "meos_array_add_intl", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial void MeosArrayAddIntl(IntPtr array, IntPtr value);
 
