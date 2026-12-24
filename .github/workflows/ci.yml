@@ -74,8 +74,14 @@ jobs:
       # No --filter here: this run is the one the floor below is read from, so it
       # collects the whole suite. The snapshot step above narrows deliberately and
       # its result is not what any count is taken from.
+      # `pipefail` is what makes the tee honest: without it the step's status is
+      # tee's, so a suite that FAILED would report success and the guard below
+      # would read a log nobody was failing on.
       - name: Run tests
-        run: dotnet test MEOS.NET.sln -c Release --no-build 2>&1 | tee test.log
+        shell: bash
+        run: |
+          set -o pipefail
+          dotnet test MEOS.NET.sln -c Release --no-build 2>&1 | tee test.log
         env:
           LD_LIBRARY_PATH: ${{ steps.provision.outputs.libmeos-prefix }}/lib
 
