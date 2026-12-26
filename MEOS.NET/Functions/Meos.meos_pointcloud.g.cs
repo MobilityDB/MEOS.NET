@@ -162,6 +162,30 @@ namespace MEOS.NET.Functions
         public static IntPtr SptreeCreateTpcbox(int kind)
             => SafeExecution<IntPtr>(() => Native.SptreeCreateTpcbox(kind));
 
+        public static bool RtreeInsertTpcbox(IntPtr rtree, IntPtr bbox, long id)
+            => SafeExecution<bool>(() => Native.RtreeInsertTpcbox(rtree, bbox, id));
+
+        public static bool RtreeLoadTpcbox(IntPtr rtree, IntPtr boxes, IntPtr ids, int count)
+            => SafeExecution<bool>(() => Native.RtreeLoadTpcbox(rtree, boxes, ids, count));
+
+        public static int RtreeSearchTpcbox(IntPtr rtree, int op, IntPtr query, IntPtr result)
+            => SafeExecution<int>(() => Native.RtreeSearchTpcbox(rtree, op, query, result));
+
+        public static IntPtr RtreeNnCursorOpenTpcbox(IntPtr rtree, IntPtr query)
+            => SafeExecution<IntPtr>(() => Native.RtreeNnCursorOpenTpcbox(rtree, query));
+
+        public static bool SptreeInsertTpcbox(IntPtr sptree, IntPtr bbox, long id)
+            => SafeExecution<bool>(() => Native.SptreeInsertTpcbox(sptree, bbox, id));
+
+        public static bool SptreeLoadTpcbox(IntPtr sptree, IntPtr boxes, IntPtr ids, int count)
+            => SafeExecution<bool>(() => Native.SptreeLoadTpcbox(sptree, boxes, ids, count));
+
+        public static int SptreeSearchTpcbox(IntPtr sptree, int op, IntPtr query, IntPtr result)
+            => SafeExecution<int>(() => Native.SptreeSearchTpcbox(sptree, op, query, result));
+
+        public static IntPtr SptreeNnCursorOpenTpcbox(IntPtr sptree, IntPtr query)
+            => SafeExecution<IntPtr>(() => Native.SptreeNnCursorOpenTpcbox(sptree, query));
+
         public static int PcpointCmp(IntPtr pt1, IntPtr pt2)
             => SafeExecution<int>(() => Native.PcpointCmp(pt1, pt2));
 

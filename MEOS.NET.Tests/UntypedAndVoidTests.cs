@@ -23,6 +23,8 @@
  *
  *****************************************************************************/
 
+using System.Runtime.InteropServices;
+using MEOS.NET.Functions;
 using MEOS.NET.Types;
 
 namespace MEOS.NET.Tests
@@ -36,28 +38,27 @@ namespace MEOS.NET.Tests
     public class UntypedAndVoidTests : MeosTest
     {
         [TestMethod]
-        public void AnIndexTakesTheSpansItIsGivenAsPointers()
+        public void AnArrayTakesTheValuesItIsGivenAsPointers()
         {
-            RTree? tree = RTree.CreateFloatspan();
+            // `meos_array_add` states nothing about the pointee: an array of
+            // fixed-size elements copies its element size from the pointer.
+            MeosArray? array = MeosArray.Create(sizeof(long));
 
-            Assert.IsNotNull(tree);
+            Assert.IsNotNull(array);
 
-            Span first = FloatSpan.FromText("[1, 3]")!;
-            Span second = FloatSpan.FromText("[8, 10]")!;
+            IntPtr value = Marshal.AllocHGlobal(sizeof(long));
+            try
+            {
+                Marshal.WriteInt64(value, 42);
+                array!.Add(value);
+            }
+            finally
+            {
+                Marshal.FreeHGlobal(value);
+            }
 
-            Assert.IsTrue(tree!.Insert(first.Ptr, 1));
-            Assert.IsTrue(tree.Insert(second.Ptr, 2));
-
-            MeosArray? found = MeosArray.Create(8);
-
-            Assert.IsNotNull(found);
-            // The operator is passed by the name of its SQL function, which
-            // indexsearchop_from_string reads.
-            Assert.AreEqual(1, tree.Search("overlaps", second.Ptr, found!));
-            // An untyped pointer is handed over as it stands, so the test keeps
-            // the values it points at alive across the calls.
-            GC.KeepAlive(first);
-            GC.KeepAlive(second);
+            Assert.AreEqual(1, array.Count());
+            Assert.AreEqual(42L, Marshal.ReadInt64(array.Get(0)));
         }
 
         [TestMethod]
@@ -65,11 +66,12 @@ namespace MEOS.NET.Tests
         {
             // `meos_pc_schema_clear()` answers nothing and is called for what
             // it does; a cleared cache holds no schema, and MEOS says so by
-            // raising rather than by answering null.
+            // raising rather than by answering null. MEOS keeps the schema it
+            // answers, so the flat layer answers it.
             PCSchema.Clear();
 
             Assert.ThrowsException<MEOS.NET.Exceptions.MeosInternalErrorException>(
-                () => PCSchema.Get(1));
+                () => Meos.MeosPcSchema(1));
         }
     }
 }
