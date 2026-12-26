@@ -68,9 +68,6 @@ namespace MEOS.NET.Types
             }
         }
 
-        public static PCSchema? Get(uint pcid)
-            => MEOSFactory.WrapPCSchema(Meos.MeosPcSchema(pcid));
-
         public static int? NDims(uint pcid)
             => Meos.MeosPcSchemaNdims(pcid) switch { < 0 => (int?) null, var _answered => _answered };
 

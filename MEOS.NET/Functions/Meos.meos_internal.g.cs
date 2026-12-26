@@ -448,6 +448,9 @@ namespace MEOS.NET.Functions
         public static bool EnsureSameIndexBboxtype(int bboxtype1, int bboxtype2)
             => SafeExecution<bool>(() => Native.EnsureSameIndexBboxtype(bboxtype1, bboxtype2));
 
+        public static bool EnsureIndexSpansType(int bboxtype, IntPtr spans, int count)
+            => SafeExecution<bool>(() => Native.EnsureIndexSpansType(bboxtype, spans, count));
+
         public static bool EnsureIndexJoinOp(int op)
             => SafeExecution<bool>(() => Native.EnsureIndexJoinOp(op));
 
@@ -486,6 +489,30 @@ namespace MEOS.NET.Functions
 
         public static int SptreeSearchIntl(IntPtr sptree, int op, IntPtr query, IntPtr result)
             => SafeExecution<int>(() => Native.SptreeSearchIntl(sptree, op, query, result));
+
+        public static bool RtreeInsert(IntPtr rtree, IntPtr bbox, long id)
+            => SafeExecution<bool>(() => Native.RtreeInsert(rtree, bbox, id));
+
+        public static bool RtreeLoad(IntPtr rtree, IntPtr boxes, IntPtr ids, int count)
+            => SafeExecution<bool>(() => Native.RtreeLoad(rtree, boxes, ids, count));
+
+        public static int RtreeSearch(IntPtr rtree, int op, IntPtr query, IntPtr result)
+            => SafeExecution<int>(() => Native.RtreeSearch(rtree, op, query, result));
+
+        public static IntPtr RtreeNnCursorOpen(IntPtr rtree, IntPtr query)
+            => SafeExecution<IntPtr>(() => Native.RtreeNnCursorOpen(rtree, query));
+
+        public static bool SptreeInsert(IntPtr sptree, IntPtr bbox, long id)
+            => SafeExecution<bool>(() => Native.SptreeInsert(sptree, bbox, id));
+
+        public static bool SptreeLoad(IntPtr sptree, IntPtr boxes, IntPtr ids, int count)
+            => SafeExecution<bool>(() => Native.SptreeLoad(sptree, boxes, ids, count));
+
+        public static int SptreeSearch(IntPtr sptree, int op, IntPtr query, IntPtr result)
+            => SafeExecution<int>(() => Native.SptreeSearch(sptree, op, query, result));
+
+        public static IntPtr SptreeNnCursorOpen(IntPtr sptree, IntPtr query)
+            => SafeExecution<IntPtr>(() => Native.SptreeNnCursorOpen(sptree, query));
 
         // GAP bbox_temporal_split_boxes: the catalog states this answers an array and
         //     states no element type for it — `void *` names neither the type to read an

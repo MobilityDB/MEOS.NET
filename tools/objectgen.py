@@ -1411,7 +1411,7 @@ class Generator:
     def borrowed_args(self, f: dict, static: bool, at: int) -> list[str]:
         """The arguments the answer reads until it is released, as the catalog
         states them (`params[].ownership` "borrowed", the `@borrowed` tag of a
-        @param entry): `rtree_nn_cursor_open` stores its `rtree` in the cursor,
+        @param entry): `rtree_nn_cursor_open_span` stores its `rtree` in the cursor,
         so the cursor's owner holds the tree's until it closes
         (#MEOSObject.Keeping). `this` for the receiver, else the parameter."""
         out = []
@@ -1593,7 +1593,7 @@ class Generator:
             out_params = []
 
         # And a pointer to a MEOS value is the value itself, handed over for the
-        # call to fill — `rtree_search(..., MeosArray *result)` takes the array
+        # call to fill — `rtree_search_span(..., MeosArray *result)` takes the array
         # it appends to.  What MEOS WRITES THROUGH the pointer is a scalar, or a
         # value whose address it states (`T **`); those are its answers, and the
         # rest stay ordinary arguments.

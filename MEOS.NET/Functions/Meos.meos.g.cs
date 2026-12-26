@@ -348,20 +348,11 @@ namespace MEOS.NET.Functions
         public static int RtreeHeight(IntPtr rtree)
             => SafeExecution<int>(() => Native.RtreeHeight(rtree));
 
-        public static bool RtreeInsert(IntPtr rtree, IntPtr bbox, long id)
-            => SafeExecution<bool>(() => Native.RtreeInsert(rtree, bbox, id));
-
-        public static bool RtreeLoad(IntPtr rtree, IntPtr boxes, IntPtr ids, int count)
-            => SafeExecution<bool>(() => Native.RtreeLoad(rtree, boxes, ids, count));
-
         public static bool RtreeInsertTemporal(IntPtr rtree, IntPtr temp, long id)
             => SafeExecution<bool>(() => Native.RtreeInsertTemporal(rtree, temp, id));
 
         public static bool RtreeInsertTemporalSplit(IntPtr rtree, IntPtr temp, long id, int maxboxes)
             => SafeExecution<bool>(() => Native.RtreeInsertTemporalSplit(rtree, temp, id, maxboxes));
-
-        public static int RtreeSearch(IntPtr rtree, int op, IntPtr query, IntPtr result)
-            => SafeExecution<int>(() => Native.RtreeSearch(rtree, op, query, result));
 
         public static int RtreeJoin(IntPtr rtree1, IntPtr rtree2, int op, IntPtr result)
             => SafeExecution<int>(() => Native.RtreeJoin(rtree1, rtree2, op, result));
@@ -372,14 +363,47 @@ namespace MEOS.NET.Functions
         public static int RtreeSearchTemporalDedup(IntPtr rtree, int op, IntPtr temp, int maxboxes, IntPtr result)
             => SafeExecution<int>(() => Native.RtreeSearchTemporalDedup(rtree, op, temp, maxboxes, result));
 
-        public static IntPtr RtreeNnCursorOpen(IntPtr rtree, IntPtr query)
-            => SafeExecution<IntPtr>(() => Native.RtreeNnCursorOpen(rtree, query));
-
         public static bool RtreeNnCursorNext(IntPtr cursor, IntPtr id_out, IntPtr dist_out)
             => SafeExecution<bool>(() => Native.RtreeNnCursorNext(cursor, id_out, dist_out));
 
         public static void RtreeNnCursorClose(IntPtr cursor)
             => SafeExecution(() => Native.RtreeNnCursorClose(cursor));
+
+        public static bool RtreeInsertSpan(IntPtr rtree, IntPtr bbox, long id)
+            => SafeExecution<bool>(() => Native.RtreeInsertSpan(rtree, bbox, id));
+
+        public static bool RtreeLoadSpan(IntPtr rtree, IntPtr boxes, IntPtr ids, int count)
+            => SafeExecution<bool>(() => Native.RtreeLoadSpan(rtree, boxes, ids, count));
+
+        public static int RtreeSearchSpan(IntPtr rtree, int op, IntPtr query, IntPtr result)
+            => SafeExecution<int>(() => Native.RtreeSearchSpan(rtree, op, query, result));
+
+        public static IntPtr RtreeNnCursorOpenSpan(IntPtr rtree, IntPtr query)
+            => SafeExecution<IntPtr>(() => Native.RtreeNnCursorOpenSpan(rtree, query));
+
+        public static bool RtreeInsertTbox(IntPtr rtree, IntPtr bbox, long id)
+            => SafeExecution<bool>(() => Native.RtreeInsertTbox(rtree, bbox, id));
+
+        public static bool RtreeLoadTbox(IntPtr rtree, IntPtr boxes, IntPtr ids, int count)
+            => SafeExecution<bool>(() => Native.RtreeLoadTbox(rtree, boxes, ids, count));
+
+        public static int RtreeSearchTbox(IntPtr rtree, int op, IntPtr query, IntPtr result)
+            => SafeExecution<int>(() => Native.RtreeSearchTbox(rtree, op, query, result));
+
+        public static IntPtr RtreeNnCursorOpenTbox(IntPtr rtree, IntPtr query)
+            => SafeExecution<IntPtr>(() => Native.RtreeNnCursorOpenTbox(rtree, query));
+
+        public static bool RtreeInsertStbox(IntPtr rtree, IntPtr bbox, long id)
+            => SafeExecution<bool>(() => Native.RtreeInsertStbox(rtree, bbox, id));
+
+        public static bool RtreeLoadStbox(IntPtr rtree, IntPtr boxes, IntPtr ids, int count)
+            => SafeExecution<bool>(() => Native.RtreeLoadStbox(rtree, boxes, ids, count));
+
+        public static int RtreeSearchStbox(IntPtr rtree, int op, IntPtr query, IntPtr result)
+            => SafeExecution<int>(() => Native.RtreeSearchStbox(rtree, op, query, result));
+
+        public static IntPtr RtreeNnCursorOpenStbox(IntPtr rtree, IntPtr query)
+            => SafeExecution<IntPtr>(() => Native.RtreeNnCursorOpenStbox(rtree, query));
 
         public static string? SptreekindName(int kind)
             => Marshal.PtrToStringUTF8(SafeExecution<IntPtr>(() => Native.SptreekindName(kind)));
@@ -420,20 +444,11 @@ namespace MEOS.NET.Functions
         public static int SptreeHeight(IntPtr sptree)
             => SafeExecution<int>(() => Native.SptreeHeight(sptree));
 
-        public static bool SptreeInsert(IntPtr sptree, IntPtr bbox, long id)
-            => SafeExecution<bool>(() => Native.SptreeInsert(sptree, bbox, id));
-
-        public static bool SptreeLoad(IntPtr sptree, IntPtr boxes, IntPtr ids, int count)
-            => SafeExecution<bool>(() => Native.SptreeLoad(sptree, boxes, ids, count));
-
         public static bool SptreeInsertTemporal(IntPtr sptree, IntPtr temp, long id)
             => SafeExecution<bool>(() => Native.SptreeInsertTemporal(sptree, temp, id));
 
         public static bool SptreeInsertTemporalSplit(IntPtr sptree, IntPtr temp, long id, int maxboxes)
             => SafeExecution<bool>(() => Native.SptreeInsertTemporalSplit(sptree, temp, id, maxboxes));
-
-        public static int SptreeSearch(IntPtr sptree, int op, IntPtr query, IntPtr result)
-            => SafeExecution<int>(() => Native.SptreeSearch(sptree, op, query, result));
 
         public static int SptreeJoin(IntPtr sptree1, IntPtr sptree2, int op, IntPtr result)
             => SafeExecution<int>(() => Native.SptreeJoin(sptree1, sptree2, op, result));
@@ -444,14 +459,47 @@ namespace MEOS.NET.Functions
         public static int SptreeSearchTemporalDedup(IntPtr sptree, int op, IntPtr temp, int maxboxes, IntPtr result)
             => SafeExecution<int>(() => Native.SptreeSearchTemporalDedup(sptree, op, temp, maxboxes, result));
 
-        public static IntPtr SptreeNnCursorOpen(IntPtr sptree, IntPtr query)
-            => SafeExecution<IntPtr>(() => Native.SptreeNnCursorOpen(sptree, query));
-
         public static bool SptreeNnCursorNext(IntPtr cursor, IntPtr id_out, IntPtr dist_out)
             => SafeExecution<bool>(() => Native.SptreeNnCursorNext(cursor, id_out, dist_out));
 
         public static void SptreeNnCursorClose(IntPtr cursor)
             => SafeExecution(() => Native.SptreeNnCursorClose(cursor));
+
+        public static bool SptreeInsertSpan(IntPtr sptree, IntPtr bbox, long id)
+            => SafeExecution<bool>(() => Native.SptreeInsertSpan(sptree, bbox, id));
+
+        public static bool SptreeLoadSpan(IntPtr sptree, IntPtr boxes, IntPtr ids, int count)
+            => SafeExecution<bool>(() => Native.SptreeLoadSpan(sptree, boxes, ids, count));
+
+        public static int SptreeSearchSpan(IntPtr sptree, int op, IntPtr query, IntPtr result)
+            => SafeExecution<int>(() => Native.SptreeSearchSpan(sptree, op, query, result));
+
+        public static IntPtr SptreeNnCursorOpenSpan(IntPtr sptree, IntPtr query)
+            => SafeExecution<IntPtr>(() => Native.SptreeNnCursorOpenSpan(sptree, query));
+
+        public static bool SptreeInsertTbox(IntPtr sptree, IntPtr bbox, long id)
+            => SafeExecution<bool>(() => Native.SptreeInsertTbox(sptree, bbox, id));
+
+        public static bool SptreeLoadTbox(IntPtr sptree, IntPtr boxes, IntPtr ids, int count)
+            => SafeExecution<bool>(() => Native.SptreeLoadTbox(sptree, boxes, ids, count));
+
+        public static int SptreeSearchTbox(IntPtr sptree, int op, IntPtr query, IntPtr result)
+            => SafeExecution<int>(() => Native.SptreeSearchTbox(sptree, op, query, result));
+
+        public static IntPtr SptreeNnCursorOpenTbox(IntPtr sptree, IntPtr query)
+            => SafeExecution<IntPtr>(() => Native.SptreeNnCursorOpenTbox(sptree, query));
+
+        public static bool SptreeInsertStbox(IntPtr sptree, IntPtr bbox, long id)
+            => SafeExecution<bool>(() => Native.SptreeInsertStbox(sptree, bbox, id));
+
+        public static bool SptreeLoadStbox(IntPtr sptree, IntPtr boxes, IntPtr ids, int count)
+            => SafeExecution<bool>(() => Native.SptreeLoadStbox(sptree, boxes, ids, count));
+
+        public static int SptreeSearchStbox(IntPtr sptree, int op, IntPtr query, IntPtr result)
+            => SafeExecution<int>(() => Native.SptreeSearchStbox(sptree, op, query, result));
+
+        public static IntPtr SptreeNnCursorOpenStbox(IntPtr sptree, IntPtr query)
+            => SafeExecution<IntPtr>(() => Native.SptreeNnCursorOpenStbox(sptree, query));
 
         public static void MeosInitializeTimezone(string name)
             => SafeExecution(() => Native.MeosInitializeTimezone(name));

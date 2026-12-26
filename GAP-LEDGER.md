@@ -10,14 +10,14 @@ A kind with no rows is a site the generators watch and that nothing reached in
 this run.  It prints so that an empty class reads as a measurement rather than
 as a class nobody looked at.
 
-Generated from `meos-idl.json` at MobilityDB `8285428169800247e9ea9e3b994dea620f090b9c` by `tools/codegen.py`
+Generated from `meos-idl.json` at MobilityDB `166624ddeba06d5fa1a82d86f5fdcaa00b7338ba` by `tools/codegen.py`
 and `tools/objectgen.py`.  Do not edit.
 
 <!-- gap-ledger:begin flat surface -->
 
 ## The flat surface — `tools/codegen.py`
 
-### parameter nullability — 4662
+### parameter nullability — 4695
 
 `shape.nullable` names the parameters a function accepts NULL for, and the catalog carries no field saying a parameter is required. A pointer parameter named in neither reaches the surface with its contract unstated: the wrapper takes it, and nothing says whether zero is an argument or a fault.
 
@@ -882,6 +882,7 @@ and `tools/objectgen.py`.  Do not edit.
 | eintersects_trgeometry_trgeometry | temp1, temp2 |
 | ensure_bbox_temporal_compatible | temp |
 | ensure_index_result | result |
+| ensure_index_spans_type | spans |
 | eraster_tile_value | traj, rq, vspan |
 | eraster_tile_value_array | traj, rqarr, vspan |
 | eraster_tile_value_series | traj, rqarr, spans, vspan |
@@ -2546,18 +2547,34 @@ and `tools/objectgen.py`.  Do not edit.
 | rtree_free | rtree |
 | rtree_height | rtree |
 | rtree_insert | rtree, bbox |
+| rtree_insert_span | rtree, bbox |
+| rtree_insert_stbox | rtree, bbox |
+| rtree_insert_tbox | rtree, bbox |
 | rtree_insert_temporal | rtree, temp |
 | rtree_insert_temporal_split | rtree, temp |
+| rtree_insert_tpcbox | rtree, bbox |
 | rtree_join | rtree1, rtree2, result |
 | rtree_load | rtree, boxes, ids |
+| rtree_load_span | rtree, boxes, ids |
+| rtree_load_stbox | rtree, boxes, ids |
+| rtree_load_tbox | rtree, boxes, ids |
+| rtree_load_tpcbox | rtree, boxes, ids |
 | rtree_mem_size | rtree |
 | rtree_nn_cursor_next | cursor |
 | rtree_nn_cursor_open | rtree, query |
+| rtree_nn_cursor_open_span | rtree, query |
+| rtree_nn_cursor_open_stbox | rtree, query |
+| rtree_nn_cursor_open_tbox | rtree, query |
+| rtree_nn_cursor_open_tpcbox | rtree, query |
 | rtree_num_entries | rtree |
 | rtree_search | rtree, query, result |
 | rtree_search_intl | rtree, query, result |
+| rtree_search_span | rtree, query, result |
+| rtree_search_stbox | rtree, query, result |
+| rtree_search_tbox | rtree, query, result |
 | rtree_search_temporal | rtree, temp, result |
 | rtree_search_temporal_dedup | rtree, temp, result |
+| rtree_search_tpcbox | rtree, query, result |
 | s2cell_as_hexwkb | size_out |
 | s2cell_as_wkb | size_out |
 | s2cell_cell_to_children | count |
@@ -2776,18 +2793,34 @@ and `tools/objectgen.py`.  Do not edit.
 | sptree_free | sptree |
 | sptree_height | sptree |
 | sptree_insert | sptree, bbox |
+| sptree_insert_span | sptree, bbox |
+| sptree_insert_stbox | sptree, bbox |
+| sptree_insert_tbox | sptree, bbox |
 | sptree_insert_temporal | sptree, temp |
 | sptree_insert_temporal_split | sptree, temp |
+| sptree_insert_tpcbox | sptree, bbox |
 | sptree_join | sptree1, sptree2, result |
 | sptree_load | sptree, boxes, ids |
+| sptree_load_span | sptree, boxes, ids |
+| sptree_load_stbox | sptree, boxes, ids |
+| sptree_load_tbox | sptree, boxes, ids |
+| sptree_load_tpcbox | sptree, boxes, ids |
 | sptree_mem_size | sptree |
 | sptree_nn_cursor_next | cursor |
 | sptree_nn_cursor_open | sptree, query |
+| sptree_nn_cursor_open_span | sptree, query |
+| sptree_nn_cursor_open_stbox | sptree, query |
+| sptree_nn_cursor_open_tbox | sptree, query |
+| sptree_nn_cursor_open_tpcbox | sptree, query |
 | sptree_num_entries | sptree |
 | sptree_search | sptree, query, result |
 | sptree_search_intl | sptree, query, result |
+| sptree_search_span | sptree, query, result |
+| sptree_search_stbox | sptree, query, result |
+| sptree_search_tbox | sptree, query, result |
 | sptree_search_temporal | sptree, temp, result |
 | sptree_search_temporal_dedup | sptree, temp, result |
+| sptree_search_tpcbox | sptree, query, result |
 | sptreekind_from_string | str |
 | srs_srid | srs |
 | stbox_above | box1, box2 |
@@ -4818,10 +4851,12 @@ The catalog states the function frees or replaces an argument (`params[].ownersh
 
 None in this run.
 
-### answers a value MEOS keeps — 0
+### answers a value MEOS keeps — 1
 
 The catalog states MEOS keeps the answer (`ownership` borrowed), and a value of this layer is one its owner releases. The flat surface keeps the function.
 
-None in this run.
+| class | member | what is missing |
+| --- | --- | --- |
+| PCSchema | get | meos_pc_schema answers a value MEOS keeps |
 
 <!-- gap-ledger:end object layer -->

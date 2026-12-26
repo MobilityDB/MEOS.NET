@@ -103,20 +103,52 @@ namespace MEOS.NET.Tests
         }
 
         [TestMethod]
+        public void ASearchFillsTheArrayItIsGiven()
+        {
+            RTree tree = RTree.CreateFloatspan()!;
+            Span first = FloatSpan.FromText("[1, 3]")!;
+            Span second = FloatSpan.FromText("[8, 10]")!;
+
+            Assert.IsTrue(tree.InsertSpan(first, 1));
+            Assert.IsTrue(tree.InsertSpan(second, 2));
+
+            MeosArray found = MeosArray.Create(sizeof(long))!;
+
+            // The operator is passed by the name of its SQL function, which
+            // indexsearchop_from_string reads.
+            Assert.AreEqual(1, tree.SearchSpan("overlaps", second, found));
+            Assert.AreEqual(1, found.Count());
+        }
+
+        [TestMethod]
+        public void ALoadTakesOneBoxForEachId()
+        {
+            RTree tree = RTree.CreateFloatspan()!;
+            Span first = FloatSpan.FromText("[1, 3]")!;
+            Span second = FloatSpan.FromText("[8, 10]")!;
+            Span third = FloatSpan.FromText("[9, 12]")!;
+
+            Assert.IsTrue(tree.LoadSpan([first, second, third], [1, 2, 3]));
+
+            // Every box is read, the last one included.
+            MeosArray found = MeosArray.Create(sizeof(long))!;
+            Assert.AreEqual(2, tree.SearchSpan("overlaps", second, found));
+
+            Assert.ThrowsException<ArgumentException>(
+                () => RTree.CreateFloatspan()!.LoadSpan([first, second], [1]));
+        }
+
+        [TestMethod]
         public void ANearestNeighbourStepAnswersTheEntryAndItsDistance()
         {
             RTree tree = RTree.CreateStbox()!;
             STBox near = STBox.FromText("STBOX X((1,1),(2,2))")!;
             STBox far = STBox.FromText("STBOX X((9,9),(10,10))")!;
-            Assert.IsTrue(tree.Insert(near.Ptr, 1));
-            Assert.IsTrue(tree.Insert(far.Ptr, 2));
+            Assert.IsTrue(tree.InsertStbox(near, 1));
+            Assert.IsTrue(tree.InsertStbox(far, 2));
 
             STBox query = STBox.FromText("STBOX X((0,0),(0,0))")!;
-            RTreeNNCursor walk = RTreeNNCursor.Open(tree, query.Ptr)!;
-            // The boxes are handed over as untyped pointers, which MEOS copies.
-            GC.KeepAlive(near);
-            GC.KeepAlive(far);
-            GC.KeepAlive(query);
+            RTreeNNCursor walk = RTreeNNCursor.OpenStbox(tree, query)!;
             try
             {
                 (long Id, double Distance)? nearest = walk.Next();

@@ -166,16 +166,12 @@ namespace MEOS.NET.Tests
             STBox near = STBox.FromText("STBOX X((1,1),(2,2))")!;
             STBox far = STBox.FromText("STBOX X((9,9),(10,10))")!;
             STBox query = STBox.FromText("STBOX X((0,0),(0,0))")!;
-            Assert.IsTrue(tree.Insert(near.Ptr, 1));
-            Assert.IsTrue(tree.Insert(far.Ptr, 2));
-            RTreeNNCursor cursor = RTreeNNCursor.Open(tree, query.Ptr)!;
-            GC.KeepAlive(near);
-            GC.KeepAlive(far);
-            GC.KeepAlive(query);
-            return cursor;
+            Assert.IsTrue(tree.InsertStbox(near, 1));
+            Assert.IsTrue(tree.InsertStbox(far, 2));
+            return RTreeNNCursor.OpenStbox(tree, query)!;
         }
 
-        /// rtree_nn_cursor_open keeps the tree it walks, so the cursor's owner
+        /// rtree_nn_cursor_open_stbox keeps the tree it walks, so the cursor's owner
         /// holds the tree's until the cursor is closed.
         [TestMethod]
         public void ACursorHoldsTheTreeItWalks()

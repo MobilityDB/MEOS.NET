@@ -212,14 +212,6 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "rtree_height", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial int RtreeHeight(IntPtr rtree);
 
-            [LibraryImport(DllPath, EntryPoint = "rtree_insert", StringMarshalling = StringMarshalling.Utf8)]
-            [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool RtreeInsert(IntPtr rtree, IntPtr bbox, long id);
-
-            [LibraryImport(DllPath, EntryPoint = "rtree_load", StringMarshalling = StringMarshalling.Utf8)]
-            [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool RtreeLoad(IntPtr rtree, IntPtr boxes, IntPtr ids, int count);
-
             [LibraryImport(DllPath, EntryPoint = "rtree_insert_temporal", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
             internal static partial bool RtreeInsertTemporal(IntPtr rtree, IntPtr temp, long id);
@@ -227,9 +219,6 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "rtree_insert_temporal_split", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
             internal static partial bool RtreeInsertTemporalSplit(IntPtr rtree, IntPtr temp, long id, int maxboxes);
-
-            [LibraryImport(DllPath, EntryPoint = "rtree_search", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial int RtreeSearch(IntPtr rtree, int op, IntPtr query, IntPtr result);
 
             [LibraryImport(DllPath, EntryPoint = "rtree_join", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial int RtreeJoin(IntPtr rtree1, IntPtr rtree2, int op, IntPtr result);
@@ -240,15 +229,54 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "rtree_search_temporal_dedup", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial int RtreeSearchTemporalDedup(IntPtr rtree, int op, IntPtr temp, int maxboxes, IntPtr result);
 
-            [LibraryImport(DllPath, EntryPoint = "rtree_nn_cursor_open", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr RtreeNnCursorOpen(IntPtr rtree, IntPtr query);
-
             [LibraryImport(DllPath, EntryPoint = "rtree_nn_cursor_next", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
             internal static partial bool RtreeNnCursorNext(IntPtr cursor, IntPtr id_out, IntPtr dist_out);
 
             [LibraryImport(DllPath, EntryPoint = "rtree_nn_cursor_close", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial void RtreeNnCursorClose(IntPtr cursor);
+
+            [LibraryImport(DllPath, EntryPoint = "rtree_insert_span", StringMarshalling = StringMarshalling.Utf8)]
+            [return: MarshalAs(UnmanagedType.U1)]
+            internal static partial bool RtreeInsertSpan(IntPtr rtree, IntPtr bbox, long id);
+
+            [LibraryImport(DllPath, EntryPoint = "rtree_load_span", StringMarshalling = StringMarshalling.Utf8)]
+            [return: MarshalAs(UnmanagedType.U1)]
+            internal static partial bool RtreeLoadSpan(IntPtr rtree, IntPtr boxes, IntPtr ids, int count);
+
+            [LibraryImport(DllPath, EntryPoint = "rtree_search_span", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial int RtreeSearchSpan(IntPtr rtree, int op, IntPtr query, IntPtr result);
+
+            [LibraryImport(DllPath, EntryPoint = "rtree_nn_cursor_open_span", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr RtreeNnCursorOpenSpan(IntPtr rtree, IntPtr query);
+
+            [LibraryImport(DllPath, EntryPoint = "rtree_insert_tbox", StringMarshalling = StringMarshalling.Utf8)]
+            [return: MarshalAs(UnmanagedType.U1)]
+            internal static partial bool RtreeInsertTbox(IntPtr rtree, IntPtr bbox, long id);
+
+            [LibraryImport(DllPath, EntryPoint = "rtree_load_tbox", StringMarshalling = StringMarshalling.Utf8)]
+            [return: MarshalAs(UnmanagedType.U1)]
+            internal static partial bool RtreeLoadTbox(IntPtr rtree, IntPtr boxes, IntPtr ids, int count);
+
+            [LibraryImport(DllPath, EntryPoint = "rtree_search_tbox", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial int RtreeSearchTbox(IntPtr rtree, int op, IntPtr query, IntPtr result);
+
+            [LibraryImport(DllPath, EntryPoint = "rtree_nn_cursor_open_tbox", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr RtreeNnCursorOpenTbox(IntPtr rtree, IntPtr query);
+
+            [LibraryImport(DllPath, EntryPoint = "rtree_insert_stbox", StringMarshalling = StringMarshalling.Utf8)]
+            [return: MarshalAs(UnmanagedType.U1)]
+            internal static partial bool RtreeInsertStbox(IntPtr rtree, IntPtr bbox, long id);
+
+            [LibraryImport(DllPath, EntryPoint = "rtree_load_stbox", StringMarshalling = StringMarshalling.Utf8)]
+            [return: MarshalAs(UnmanagedType.U1)]
+            internal static partial bool RtreeLoadStbox(IntPtr rtree, IntPtr boxes, IntPtr ids, int count);
+
+            [LibraryImport(DllPath, EntryPoint = "rtree_search_stbox", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial int RtreeSearchStbox(IntPtr rtree, int op, IntPtr query, IntPtr result);
+
+            [LibraryImport(DllPath, EntryPoint = "rtree_nn_cursor_open_stbox", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr RtreeNnCursorOpenStbox(IntPtr rtree, IntPtr query);
 
             [LibraryImport(DllPath, EntryPoint = "sptreekind_name", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr SptreekindName(int kind);
@@ -289,14 +317,6 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "sptree_height", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial int SptreeHeight(IntPtr sptree);
 
-            [LibraryImport(DllPath, EntryPoint = "sptree_insert", StringMarshalling = StringMarshalling.Utf8)]
-            [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool SptreeInsert(IntPtr sptree, IntPtr bbox, long id);
-
-            [LibraryImport(DllPath, EntryPoint = "sptree_load", StringMarshalling = StringMarshalling.Utf8)]
-            [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool SptreeLoad(IntPtr sptree, IntPtr boxes, IntPtr ids, int count);
-
             [LibraryImport(DllPath, EntryPoint = "sptree_insert_temporal", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
             internal static partial bool SptreeInsertTemporal(IntPtr sptree, IntPtr temp, long id);
@@ -304,9 +324,6 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "sptree_insert_temporal_split", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
             internal static partial bool SptreeInsertTemporalSplit(IntPtr sptree, IntPtr temp, long id, int maxboxes);
-
-            [LibraryImport(DllPath, EntryPoint = "sptree_search", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial int SptreeSearch(IntPtr sptree, int op, IntPtr query, IntPtr result);
 
             [LibraryImport(DllPath, EntryPoint = "sptree_join", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial int SptreeJoin(IntPtr sptree1, IntPtr sptree2, int op, IntPtr result);
@@ -317,15 +334,54 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "sptree_search_temporal_dedup", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial int SptreeSearchTemporalDedup(IntPtr sptree, int op, IntPtr temp, int maxboxes, IntPtr result);
 
-            [LibraryImport(DllPath, EntryPoint = "sptree_nn_cursor_open", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr SptreeNnCursorOpen(IntPtr sptree, IntPtr query);
-
             [LibraryImport(DllPath, EntryPoint = "sptree_nn_cursor_next", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
             internal static partial bool SptreeNnCursorNext(IntPtr cursor, IntPtr id_out, IntPtr dist_out);
 
             [LibraryImport(DllPath, EntryPoint = "sptree_nn_cursor_close", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial void SptreeNnCursorClose(IntPtr cursor);
+
+            [LibraryImport(DllPath, EntryPoint = "sptree_insert_span", StringMarshalling = StringMarshalling.Utf8)]
+            [return: MarshalAs(UnmanagedType.U1)]
+            internal static partial bool SptreeInsertSpan(IntPtr sptree, IntPtr bbox, long id);
+
+            [LibraryImport(DllPath, EntryPoint = "sptree_load_span", StringMarshalling = StringMarshalling.Utf8)]
+            [return: MarshalAs(UnmanagedType.U1)]
+            internal static partial bool SptreeLoadSpan(IntPtr sptree, IntPtr boxes, IntPtr ids, int count);
+
+            [LibraryImport(DllPath, EntryPoint = "sptree_search_span", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial int SptreeSearchSpan(IntPtr sptree, int op, IntPtr query, IntPtr result);
+
+            [LibraryImport(DllPath, EntryPoint = "sptree_nn_cursor_open_span", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr SptreeNnCursorOpenSpan(IntPtr sptree, IntPtr query);
+
+            [LibraryImport(DllPath, EntryPoint = "sptree_insert_tbox", StringMarshalling = StringMarshalling.Utf8)]
+            [return: MarshalAs(UnmanagedType.U1)]
+            internal static partial bool SptreeInsertTbox(IntPtr sptree, IntPtr bbox, long id);
+
+            [LibraryImport(DllPath, EntryPoint = "sptree_load_tbox", StringMarshalling = StringMarshalling.Utf8)]
+            [return: MarshalAs(UnmanagedType.U1)]
+            internal static partial bool SptreeLoadTbox(IntPtr sptree, IntPtr boxes, IntPtr ids, int count);
+
+            [LibraryImport(DllPath, EntryPoint = "sptree_search_tbox", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial int SptreeSearchTbox(IntPtr sptree, int op, IntPtr query, IntPtr result);
+
+            [LibraryImport(DllPath, EntryPoint = "sptree_nn_cursor_open_tbox", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr SptreeNnCursorOpenTbox(IntPtr sptree, IntPtr query);
+
+            [LibraryImport(DllPath, EntryPoint = "sptree_insert_stbox", StringMarshalling = StringMarshalling.Utf8)]
+            [return: MarshalAs(UnmanagedType.U1)]
+            internal static partial bool SptreeInsertStbox(IntPtr sptree, IntPtr bbox, long id);
+
+            [LibraryImport(DllPath, EntryPoint = "sptree_load_stbox", StringMarshalling = StringMarshalling.Utf8)]
+            [return: MarshalAs(UnmanagedType.U1)]
+            internal static partial bool SptreeLoadStbox(IntPtr sptree, IntPtr boxes, IntPtr ids, int count);
+
+            [LibraryImport(DllPath, EntryPoint = "sptree_search_stbox", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial int SptreeSearchStbox(IntPtr sptree, int op, IntPtr query, IntPtr result);
+
+            [LibraryImport(DllPath, EntryPoint = "sptree_nn_cursor_open_stbox", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr SptreeNnCursorOpenStbox(IntPtr sptree, IntPtr query);
 
             [LibraryImport(DllPath, EntryPoint = "meos_initialize_timezone", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial void MeosInitializeTimezone(string name);
@@ -9226,6 +9282,10 @@ namespace MEOS.NET.Functions
             [return: MarshalAs(UnmanagedType.U1)]
             internal static partial bool EnsureSameIndexBboxtype(int bboxtype1, int bboxtype2);
 
+            [LibraryImport(DllPath, EntryPoint = "ensure_index_spans_type", StringMarshalling = StringMarshalling.Utf8)]
+            [return: MarshalAs(UnmanagedType.U1)]
+            internal static partial bool EnsureIndexSpansType(int bboxtype, IntPtr spans, int count);
+
             [LibraryImport(DllPath, EntryPoint = "ensure_index_join_op", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
             internal static partial bool EnsureIndexJoinOp(int op);
@@ -9271,6 +9331,34 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "sptree_search_intl", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial int SptreeSearchIntl(IntPtr sptree, int op, IntPtr query, IntPtr result);
+
+            [LibraryImport(DllPath, EntryPoint = "rtree_insert", StringMarshalling = StringMarshalling.Utf8)]
+            [return: MarshalAs(UnmanagedType.U1)]
+            internal static partial bool RtreeInsert(IntPtr rtree, IntPtr bbox, long id);
+
+            [LibraryImport(DllPath, EntryPoint = "rtree_load", StringMarshalling = StringMarshalling.Utf8)]
+            [return: MarshalAs(UnmanagedType.U1)]
+            internal static partial bool RtreeLoad(IntPtr rtree, IntPtr boxes, IntPtr ids, int count);
+
+            [LibraryImport(DllPath, EntryPoint = "rtree_search", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial int RtreeSearch(IntPtr rtree, int op, IntPtr query, IntPtr result);
+
+            [LibraryImport(DllPath, EntryPoint = "rtree_nn_cursor_open", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr RtreeNnCursorOpen(IntPtr rtree, IntPtr query);
+
+            [LibraryImport(DllPath, EntryPoint = "sptree_insert", StringMarshalling = StringMarshalling.Utf8)]
+            [return: MarshalAs(UnmanagedType.U1)]
+            internal static partial bool SptreeInsert(IntPtr sptree, IntPtr bbox, long id);
+
+            [LibraryImport(DllPath, EntryPoint = "sptree_load", StringMarshalling = StringMarshalling.Utf8)]
+            [return: MarshalAs(UnmanagedType.U1)]
+            internal static partial bool SptreeLoad(IntPtr sptree, IntPtr boxes, IntPtr ids, int count);
+
+            [LibraryImport(DllPath, EntryPoint = "sptree_search", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial int SptreeSearch(IntPtr sptree, int op, IntPtr query, IntPtr result);
+
+            [LibraryImport(DllPath, EntryPoint = "sptree_nn_cursor_open", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr SptreeNnCursorOpen(IntPtr sptree, IntPtr query);
 
             [LibraryImport(DllPath, EntryPoint = "bbox_temporal_split_boxes", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr BboxTemporalSplitBoxes(int bboxtype, ulong boxsize, IntPtr temp, int maxboxes, IntPtr count);
@@ -12516,6 +12604,34 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "sptree_create_tpcbox", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr SptreeCreateTpcbox(int kind);
+
+            [LibraryImport(DllPath, EntryPoint = "rtree_insert_tpcbox", StringMarshalling = StringMarshalling.Utf8)]
+            [return: MarshalAs(UnmanagedType.U1)]
+            internal static partial bool RtreeInsertTpcbox(IntPtr rtree, IntPtr bbox, long id);
+
+            [LibraryImport(DllPath, EntryPoint = "rtree_load_tpcbox", StringMarshalling = StringMarshalling.Utf8)]
+            [return: MarshalAs(UnmanagedType.U1)]
+            internal static partial bool RtreeLoadTpcbox(IntPtr rtree, IntPtr boxes, IntPtr ids, int count);
+
+            [LibraryImport(DllPath, EntryPoint = "rtree_search_tpcbox", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial int RtreeSearchTpcbox(IntPtr rtree, int op, IntPtr query, IntPtr result);
+
+            [LibraryImport(DllPath, EntryPoint = "rtree_nn_cursor_open_tpcbox", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr RtreeNnCursorOpenTpcbox(IntPtr rtree, IntPtr query);
+
+            [LibraryImport(DllPath, EntryPoint = "sptree_insert_tpcbox", StringMarshalling = StringMarshalling.Utf8)]
+            [return: MarshalAs(UnmanagedType.U1)]
+            internal static partial bool SptreeInsertTpcbox(IntPtr sptree, IntPtr bbox, long id);
+
+            [LibraryImport(DllPath, EntryPoint = "sptree_load_tpcbox", StringMarshalling = StringMarshalling.Utf8)]
+            [return: MarshalAs(UnmanagedType.U1)]
+            internal static partial bool SptreeLoadTpcbox(IntPtr sptree, IntPtr boxes, IntPtr ids, int count);
+
+            [LibraryImport(DllPath, EntryPoint = "sptree_search_tpcbox", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial int SptreeSearchTpcbox(IntPtr sptree, int op, IntPtr query, IntPtr result);
+
+            [LibraryImport(DllPath, EntryPoint = "sptree_nn_cursor_open_tpcbox", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr SptreeNnCursorOpenTpcbox(IntPtr sptree, IntPtr query);
 
             [LibraryImport(DllPath, EntryPoint = "pcpoint_cmp", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial int PcpointCmp(IntPtr pt1, IntPtr pt2);
