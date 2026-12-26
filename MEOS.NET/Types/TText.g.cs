@@ -712,6 +712,32 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TneTemporalTemporal(this.Ptr, temp2.Ptr));
         }
 
+        public List<TimeTText> TimeSplit(Interval duration, DateTime torigin, bool border_inc)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            IntPtr _duration = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
+            try
+            {
+                Marshal.StructureToPtr(duration, _duration, false);
+                var _answered = Meos.TemporalTimeSplit(this.Ptr, _duration, MEOSConvert.ToTimestampTz(torigin), border_inc);
+
+                var _p0 = MEOSFactory.WrapTemporalArray(_answered.Item1);
+                var _p1 = MEOSConvert.ToDateTimeArray(_answered.Item2);
+                var _rows = new List<TimeTText>(_p1.Length);
+                for (int _i = 0; _i < _p1.Length; _i++)
+                {
+                    _rows.Add(new TimeTText(_p1[_i], (TText?) _p0[_i]));
+                }
+
+                return _rows;
+            }
+            finally
+            {
+                Marshal.FreeHGlobal(_duration);
+            }
+        }
+
         public Temporal? ToTjsonb()
         {
             using var _held = MEOSHold.Of(this);
@@ -719,13 +745,21 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TtextToTjsonb(this.Ptr));
         }
 
-        public (SpanSet?[], Text?[]) Unnest()
+        public List<TextTsTzSpanSet> Unnest()
         {
             using var _held = MEOSHold.Of(this);
 
             var _answered = Meos.TtextUnnest(this.Ptr);
 
-            return (MEOSFactory.WrapSpanSetArray(_answered.Item1), MEOSFactory.WrapTextArray(_answered.Item2));
+            var _p0 = MEOSFactory.WrapSpanSetArray(_answered.Item1);
+            var _p1 = MEOSFactory.WrapTextArray(_answered.Item2);
+            var _rows = new List<TextTsTzSpanSet>(_p1.Length);
+            for (int _i = 0; _i < _p1.Length; _i++)
+            {
+                _rows.Add(new TextTsTzSpanSet(_p1[_i], (TsTzSpanSet?) _p0[_i]));
+            }
+
+            return _rows;
         }
 
         public Temporal? Upper()

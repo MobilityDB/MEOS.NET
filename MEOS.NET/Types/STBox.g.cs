@@ -2612,14 +2612,23 @@ namespace MEOS.NET.Types
             }
         }
 
-        public STBox?[] SpaceTiles(double xsize, double ysize, double zsize, Geo sorigin, bool border_inc)
+        public List<IndexSTBox> SpaceTiles(double xsize, double ysize, double zsize, Geo sorigin, bool border_inc)
         {
             using var _held = MEOSHold.Of(this, sorigin);
 
-            return MEOSFactory.WrapSTBoxBlock(Meos.StboxSpaceTiles(this.Ptr, xsize, ysize, zsize, sorigin.Ptr, border_inc));
+            var _answered = Meos.StboxSpaceTiles(this.Ptr, xsize, ysize, zsize, sorigin.Ptr, border_inc);
+
+            var _p0 = MEOSFactory.WrapSTBoxBlock(_answered);
+            var _rows = new List<IndexSTBox>(_p0.Length);
+            for (int _i = 0; _i < _p0.Length; _i++)
+            {
+                _rows.Add(new IndexSTBox(_i + 1, _p0[_i]));
+            }
+
+            return _rows;
         }
 
-        public STBox?[] SpaceTimeTiles(double xsize, double ysize, double zsize, Interval duration, Geo sorigin, DateTime torigin, bool border_inc)
+        public List<IndexSTBox> SpaceTimeTiles(double xsize, double ysize, double zsize, Interval duration, Geo sorigin, DateTime torigin, bool border_inc)
         {
             using var _held = MEOSHold.Of(this, sorigin);
 
@@ -2627,7 +2636,16 @@ namespace MEOS.NET.Types
             try
             {
                 Marshal.StructureToPtr(duration, _duration, false);
-                return MEOSFactory.WrapSTBoxBlock(Meos.StboxSpaceTimeTiles(this.Ptr, xsize, ysize, zsize, _duration, sorigin.Ptr, MEOSConvert.ToTimestampTz(torigin), border_inc));
+                var _answered = Meos.StboxSpaceTimeTiles(this.Ptr, xsize, ysize, zsize, _duration, sorigin.Ptr, MEOSConvert.ToTimestampTz(torigin), border_inc);
+
+                var _p0 = MEOSFactory.WrapSTBoxBlock(_answered);
+                var _rows = new List<IndexSTBox>(_p0.Length);
+                for (int _i = 0; _i < _p0.Length; _i++)
+                {
+                    _rows.Add(new IndexSTBox(_i + 1, _p0[_i]));
+                }
+
+                return _rows;
             }
             finally
             {
@@ -2722,7 +2740,7 @@ namespace MEOS.NET.Types
             }
         }
 
-        public STBox?[] TimeTiles(Interval duration, DateTime torigin, bool border_inc)
+        public List<IndexSTBox> TimeTiles(Interval duration, DateTime torigin, bool border_inc)
         {
             using var _held = MEOSHold.Of(this);
 
@@ -2730,7 +2748,16 @@ namespace MEOS.NET.Types
             try
             {
                 Marshal.StructureToPtr(duration, _duration, false);
-                return MEOSFactory.WrapSTBoxBlock(Meos.StboxTimeTiles(this.Ptr, _duration, MEOSConvert.ToTimestampTz(torigin), border_inc));
+                var _answered = Meos.StboxTimeTiles(this.Ptr, _duration, MEOSConvert.ToTimestampTz(torigin), border_inc);
+
+                var _p0 = MEOSFactory.WrapSTBoxBlock(_answered);
+                var _rows = new List<IndexSTBox>(_p0.Length);
+                for (int _i = 0; _i < _p0.Length; _i++)
+                {
+                    _rows.Add(new IndexSTBox(_i + 1, _p0[_i]));
+                }
+
+                return _rows;
             }
             finally
             {

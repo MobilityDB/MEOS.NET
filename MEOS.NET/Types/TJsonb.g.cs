@@ -628,6 +628,32 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TneTemporalTemporal(this.Ptr, temp2.Ptr));
         }
 
+        public List<TimeTJsonb> TimeSplit(Interval duration, DateTime torigin, bool border_inc)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            IntPtr _duration = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
+            try
+            {
+                Marshal.StructureToPtr(duration, _duration, false);
+                var _answered = Meos.TemporalTimeSplit(this.Ptr, _duration, MEOSConvert.ToTimestampTz(torigin), border_inc);
+
+                var _p0 = MEOSFactory.WrapTemporalArray(_answered.Item1);
+                var _p1 = MEOSConvert.ToDateTimeArray(_answered.Item2);
+                var _rows = new List<TimeTJsonb>(_p1.Length);
+                for (int _i = 0; _i < _p1.Length; _i++)
+                {
+                    _rows.Add(new TimeTJsonb(_p1[_i], (TJsonb?) _p0[_i]));
+                }
+
+                return _rows;
+            }
+            finally
+            {
+                Marshal.FreeHGlobal(_duration);
+            }
+        }
+
         public Temporal? TjsonbContained(Jsonb jb)
         {
             using var _held = MEOSHold.Of(this, jb);
@@ -726,13 +752,21 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TjsonbToTtextKey(this.Ptr, key, Meos.NullhandletypeFromString(null_handle)));
         }
 
-        public (SpanSet?[], Jsonb?[]) Unnest()
+        public List<JsonbTsTzSpanSet> Unnest()
         {
             using var _held = MEOSHold.Of(this);
 
             var _answered = Meos.TjsonbUnnest(this.Ptr);
 
-            return (MEOSFactory.WrapSpanSetArray(_answered.Item1), MEOSFactory.WrapJsonbArray(_answered.Item2));
+            var _p0 = MEOSFactory.WrapSpanSetArray(_answered.Item1);
+            var _p1 = MEOSFactory.WrapJsonbArray(_answered.Item2);
+            var _rows = new List<JsonbTsTzSpanSet>(_p1.Length);
+            for (int _i = 0; _i < _p1.Length; _i++)
+            {
+                _rows.Add(new JsonbTsTzSpanSet(_p1[_i], (TsTzSpanSet?) _p0[_i]));
+            }
+
+            return _rows;
         }
 
         public Jsonb? Value()

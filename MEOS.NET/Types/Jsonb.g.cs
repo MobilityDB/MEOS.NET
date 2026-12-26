@@ -229,22 +229,38 @@ namespace MEOS.NET.Types
             return Meos.EverNeJsonbTjsonb(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public (Text?[], Jsonb?[]) Each()
+        public List<JsonbEach> Each()
         {
             using var _held = MEOSHold.Of(this);
 
             var _answered = Meos.JsonbEach(this.Ptr);
 
-            return (MEOSFactory.WrapTextArray(_answered.Item1), MEOSFactory.WrapJsonbArray(_answered.Item2));
+            var _p0 = MEOSFactory.WrapTextArray(_answered.Item1);
+            var _p1 = MEOSFactory.WrapJsonbArray(_answered.Item2);
+            var _rows = new List<JsonbEach>(_p0.Length);
+            for (int _i = 0; _i < _p0.Length; _i++)
+            {
+                _rows.Add(new JsonbEach(_p0[_i], _p1[_i]));
+            }
+
+            return _rows;
         }
 
-        public (Text?[], Text?[]) EachText()
+        public List<JsonbEachText> EachText()
         {
             using var _held = MEOSHold.Of(this);
 
             var _answered = Meos.JsonbEachText(this.Ptr);
 
-            return (MEOSFactory.WrapTextArray(_answered.Item1), MEOSFactory.WrapTextArray(_answered.Item2));
+            var _p0 = MEOSFactory.WrapTextArray(_answered.Item1);
+            var _p1 = MEOSFactory.WrapTextArray(_answered.Item2);
+            var _rows = new List<JsonbEachText>(_p0.Length);
+            for (int _i = 0; _i < _p0.Length; _i++)
+            {
+                _rows.Add(new JsonbEachText(_p0[_i], _p1[_i]));
+            }
+
+            return _rows;
         }
 
         public bool Eq(Jsonb jb2)

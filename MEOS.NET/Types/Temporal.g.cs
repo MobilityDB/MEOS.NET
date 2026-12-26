@@ -457,11 +457,20 @@ namespace MEOS.NET.Types
             return Meos.TemporalDynTimeWarpDistance(this.Ptr, temp2.Ptr, spheroid) switch { < 0 => (double?) null, var _answered => _answered };
         }
 
-        public Match[] DynTimeWarpPath(Temporal temp2, bool spheroid)
+        public List<Warp> DynTimeWarpPath(Temporal temp2, bool spheroid)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return MEOSConvert.ToStructArray<Match>(Meos.TemporalDynTimeWarpPath(this.Ptr, temp2.Ptr, spheroid), true);
+            var _answered = Meos.TemporalDynTimeWarpPath(this.Ptr, temp2.Ptr, spheroid);
+
+            var _p0 = MEOSConvert.ToStructArray<MEOS.NET.Structures.Match>(_answered, true);
+            var _rows = new List<Warp>(_p0.Length);
+            for (int _i = 0; _i < _p0.Length; _i++)
+            {
+                _rows.Add(new Warp(_p0[_i].i, _p0[_i].j));
+            }
+
+            return _rows;
         }
 
         public int? EEqual(Temporal temp2)
@@ -604,11 +613,20 @@ namespace MEOS.NET.Types
             return Meos.TemporalFrechetDistance(this.Ptr, temp2.Ptr, spheroid) switch { < 0 => (double?) null, var _answered => _answered };
         }
 
-        public Match[] FrechetDistancePath(Temporal temp2, bool spheroid)
+        public List<Warp> FrechetDistancePath(Temporal temp2, bool spheroid)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return MEOSConvert.ToStructArray<Match>(Meos.TemporalFrechetDistancePath(this.Ptr, temp2.Ptr, spheroid), true);
+            var _answered = Meos.TemporalFrechetDistancePath(this.Ptr, temp2.Ptr, spheroid);
+
+            var _p0 = MEOSConvert.ToStructArray<MEOS.NET.Structures.Match>(_answered, true);
+            var _rows = new List<Warp>(_p0.Length);
+            for (int _i = 0; _i < _p0.Length; _i++)
+            {
+                _rows.Add(new Warp(_p0[_i].i, _p0[_i].j));
+            }
+
+            return _rows;
         }
 
         public bool Ge(Temporal temp2)
@@ -872,13 +890,21 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSet(Meos.TemporalOccurrenceOrigins(this.Ptr, MEOSConvert.ToTimestampTz(reference), origins.Ptr, s.Ptr));
         }
 
-        public (Temporal?[], DateTime[]) Occurrences(DateTime reference, Set origins, Span s)
+        public List<Occurrences> Occurrences(DateTime reference, Set origins, Span s)
         {
             using var _held = MEOSHold.Of(this, origins, s);
 
             var _answered = Meos.TemporalOccurrences(this.Ptr, MEOSConvert.ToTimestampTz(reference), origins.Ptr, s.Ptr);
 
-            return (MEOSFactory.WrapTemporalArray(_answered.Item1), MEOSConvert.ToDateTimeArray(_answered.Item2));
+            var _p0 = MEOSFactory.WrapTemporalArray(_answered.Item1);
+            var _p1 = MEOSConvert.ToDateTimeArray(_answered.Item2);
+            var _rows = new List<Occurrences>(_p1.Length);
+            for (int _i = 0; _i < _p1.Length; _i++)
+            {
+                _rows.Add(new Occurrences(_p1[_i], _p0[_i]));
+            }
+
+            return _rows;
         }
 
         public bool Overafter(TsTzSpan s)
@@ -1257,24 +1283,6 @@ namespace MEOS.NET.Types
             {
                 Marshal.StructureToPtr(duration, _duration, false);
                 return MEOSFactory.WrapSpanBlock(Meos.TemporalTimeBins(this.Ptr, _duration, MEOSConvert.ToTimestampTz(torigin), border_inc));
-            }
-            finally
-            {
-                Marshal.FreeHGlobal(_duration);
-            }
-        }
-
-        public (Temporal?[], DateTime[]) TimeSplit(Interval duration, DateTime torigin, bool border_inc)
-        {
-            using var _held = MEOSHold.Of(this);
-
-            IntPtr _duration = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
-            try
-            {
-                Marshal.StructureToPtr(duration, _duration, false);
-                var _answered = Meos.TemporalTimeSplit(this.Ptr, _duration, MEOSConvert.ToTimestampTz(torigin), border_inc);
-
-                return (MEOSFactory.WrapTemporalArray(_answered.Item1), MEOSConvert.ToDateTimeArray(_answered.Item2));
             }
             finally
             {

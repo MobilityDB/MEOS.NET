@@ -596,15 +596,6 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSTBoxBlock(Meos.TgeoSpaceBoxes(this.Ptr, xsize, ysize, zsize, sorigin.Ptr, bitmatrix, border_inc));
         }
 
-        public (Temporal?[], Geo?[]) SpaceSplit(double xsize, double ysize, double zsize, Geo sorigin, bool bitmatrix, bool border_inc)
-        {
-            using var _held = MEOSHold.Of(this, sorigin);
-
-            var _answered = Meos.TgeoSpaceSplit(this.Ptr, xsize, ysize, zsize, sorigin.Ptr, bitmatrix, border_inc);
-
-            return (MEOSFactory.WrapTemporalArray(_answered.Item1), MEOSFactory.WrapGeoArray(_answered.Item2));
-        }
-
         public STBox?[] SpaceTimeBoxes(double xsize, double ysize, double zsize, Interval duration, Geo sorigin, DateTime torigin, bool bitmatrix, bool border_inc)
         {
             using var _held = MEOSHold.Of(this, sorigin);
@@ -614,24 +605,6 @@ namespace MEOS.NET.Types
             {
                 Marshal.StructureToPtr(duration, _duration, false);
                 return MEOSFactory.WrapSTBoxBlock(Meos.TgeoSpaceTimeBoxes(this.Ptr, xsize, ysize, zsize, _duration, sorigin.Ptr, MEOSConvert.ToTimestampTz(torigin), bitmatrix, border_inc));
-            }
-            finally
-            {
-                Marshal.FreeHGlobal(_duration);
-            }
-        }
-
-        public (Temporal?[], Geo?[], DateTime[]) SpaceTimeSplit(double xsize, double ysize, double zsize, Interval duration, Geo sorigin, DateTime torigin, bool bitmatrix, bool border_inc)
-        {
-            using var _held = MEOSHold.Of(this, sorigin);
-
-            IntPtr _duration = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
-            try
-            {
-                Marshal.StructureToPtr(duration, _duration, false);
-                var _answered = Meos.TgeoSpaceTimeSplit(this.Ptr, xsize, ysize, zsize, _duration, sorigin.Ptr, MEOSConvert.ToTimestampTz(torigin), bitmatrix, border_inc);
-
-                return (MEOSFactory.WrapTemporalArray(_answered.Item1), MEOSFactory.WrapGeoArray(_answered.Item2), MEOSConvert.ToDateTimeArray(_answered.Item3));
             }
             finally
             {
@@ -849,15 +822,6 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this);
 
             return MEOSFactory.WrapGeo(Meos.TgeoTraversedArea(this.Ptr, unary_union));
-        }
-
-        public (SpanSet?[], Geo?[]) Unnest()
-        {
-            using var _held = MEOSHold.Of(this);
-
-            var _answered = Meos.TgeoUnnest(this.Ptr);
-
-            return (MEOSFactory.WrapSpanSetArray(_answered.Item1), MEOSFactory.WrapGeoArray(_answered.Item2));
         }
 
         public Geo? Value()

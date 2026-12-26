@@ -64,13 +64,20 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TpointAngularDifference(this.Ptr));
         }
 
-        public (Geo?, long[])? AsMVTGeom(STBox bounds, int extent, int buffer, bool clip_geom)
+        public GeomTimes? AsMVTGeom(STBox bounds, int extent, int buffer, bool clip_geom)
         {
             using var _held = MEOSHold.Of(this, bounds);
 
             var _answered = Meos.TpointAsMvtgeom(this.Ptr, bounds.Ptr, extent, buffer, clip_geom);
 
-            return _answered is null ? null : (MEOSFactory.WrapGeo(_answered.Value.Item1), _answered.Value.Item2);
+            if (_answered is null)
+            {
+                return null;
+            }
+
+            var _p0 = MEOSFactory.WrapGeo(_answered.Value.Item1);
+            var _p1 = _answered.Value.Item2;
+            return new GeomTimes(_p0 is Geo _vp0 ? new Geometry(_vp0.Ptr, _vp0.Handle) : null, _p1);
         }
 
         public Temporal? AtElevation(Span s)

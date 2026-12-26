@@ -446,13 +446,21 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TgeogpointGreatCircleDistance(this.Ptr, b.Ptr));
         }
 
-        public (Temporal?[], H3Index[]) H3indexSplit(int resolution, bool border_inc)
+        public List<H3IndexTGeogPoint> H3indexSplit(int resolution, bool border_inc)
         {
             using var _held = MEOSHold.Of(this);
 
             var _answered = Meos.TgeogpointH3indexSplit(this.Ptr, resolution, border_inc);
 
-            return (MEOSFactory.WrapTemporalArray(_answered.Item1), Array.ConvertAll(_answered.Item2, v => new H3Index(v)));
+            var _p0 = MEOSFactory.WrapTemporalArray(_answered.Item1);
+            var _p1 = Array.ConvertAll(_answered.Item2, v => new H3Index(v));
+            var _rows = new List<H3IndexTGeogPoint>(_p1.Length);
+            for (int _i = 0; _i < _p1.Length; _i++)
+            {
+                _rows.Add(new H3IndexTGeogPoint(_p1[_i], (TGeogPoint?) _p0[_i]));
+            }
+
+            return _rows;
         }
 
         public double? Nad(Geography gs, bool spheroid)
@@ -518,22 +526,38 @@ namespace MEOS.NET.Types
             return Meos.OverlapsTspatialTspatial(this.Ptr, temp2.Ptr);
         }
 
-        public (Temporal?[], Quadbin[]) QuadbinSplit(int resolution, bool border_inc)
+        public List<QuadbinTGeogPoint> QuadbinSplit(int resolution, bool border_inc)
         {
             using var _held = MEOSHold.Of(this);
 
             var _answered = Meos.TgeogpointQuadbinSplit(this.Ptr, resolution, border_inc);
 
-            return (MEOSFactory.WrapTemporalArray(_answered.Item1), Array.ConvertAll(_answered.Item2, v => new Quadbin(v)));
+            var _p0 = MEOSFactory.WrapTemporalArray(_answered.Item1);
+            var _p1 = Array.ConvertAll(_answered.Item2, v => new Quadbin(v));
+            var _rows = new List<QuadbinTGeogPoint>(_p1.Length);
+            for (int _i = 0; _i < _p1.Length; _i++)
+            {
+                _rows.Add(new QuadbinTGeogPoint(_p1[_i], (TGeogPoint?) _p0[_i]));
+            }
+
+            return _rows;
         }
 
-        public (Temporal?[], S2Cell[]) S2cellSplit(int resolution, bool border_inc)
+        public List<S2CellTGeogPoint> S2cellSplit(int resolution, bool border_inc)
         {
             using var _held = MEOSHold.Of(this);
 
             var _answered = Meos.TgeogpointS2cellSplit(this.Ptr, resolution, border_inc);
 
-            return (MEOSFactory.WrapTemporalArray(_answered.Item1), Array.ConvertAll(_answered.Item2, v => new S2Cell(v)));
+            var _p0 = MEOSFactory.WrapTemporalArray(_answered.Item1);
+            var _p1 = Array.ConvertAll(_answered.Item2, v => new S2Cell(v));
+            var _rows = new List<S2CellTGeogPoint>(_p1.Length);
+            for (int _i = 0; _i < _p1.Length; _i++)
+            {
+                _rows.Add(new S2CellTGeogPoint(_p1[_i], (TGeogPoint?) _p0[_i]));
+            }
+
+            return _rows;
         }
 
         public bool Same(TGeogPoint temp2)
@@ -555,6 +579,50 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, temp2);
 
             return MEOSFactory.WrapGeo(Meos.ShortestlineTgeoTgeo(this.Ptr, temp2.Ptr, spheroid));
+        }
+
+        public List<PointTGeogPoint> SpaceSplit(double xsize, double ysize, double zsize, Geo sorigin, bool bitmatrix, bool border_inc)
+        {
+            using var _held = MEOSHold.Of(this, sorigin);
+
+            var _answered = Meos.TgeoSpaceSplit(this.Ptr, xsize, ysize, zsize, sorigin.Ptr, bitmatrix, border_inc);
+
+            var _p0 = MEOSFactory.WrapTemporalArray(_answered.Item1);
+            var _p1 = MEOSFactory.WrapGeoArray(_answered.Item2);
+            var _rows = new List<PointTGeogPoint>(_p1.Length);
+            for (int _i = 0; _i < _p1.Length; _i++)
+            {
+                _rows.Add(new PointTGeogPoint(_p1[_i] is Geo _vp1i ? new Geography(_vp1i.Ptr, _vp1i.Handle) : null, (TGeogPoint?) _p0[_i]));
+            }
+
+            return _rows;
+        }
+
+        public List<PointTimeTGeogPoint> SpaceTimeSplit(double xsize, double ysize, double zsize, Interval duration, Geo sorigin, DateTime torigin, bool bitmatrix, bool border_inc)
+        {
+            using var _held = MEOSHold.Of(this, sorigin);
+
+            IntPtr _duration = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
+            try
+            {
+                Marshal.StructureToPtr(duration, _duration, false);
+                var _answered = Meos.TgeoSpaceTimeSplit(this.Ptr, xsize, ysize, zsize, _duration, sorigin.Ptr, MEOSConvert.ToTimestampTz(torigin), bitmatrix, border_inc);
+
+                var _p0 = MEOSFactory.WrapTemporalArray(_answered.Item1);
+                var _p1 = MEOSFactory.WrapGeoArray(_answered.Item2);
+                var _p2 = MEOSConvert.ToDateTimeArray(_answered.Item3);
+                var _rows = new List<PointTimeTGeogPoint>(_p1.Length);
+                for (int _i = 0; _i < _p1.Length; _i++)
+                {
+                    _rows.Add(new PointTimeTGeogPoint(_p1[_i] is Geo _vp1i ? new Geography(_vp1i.Ptr, _vp1i.Handle) : null, _p2[_i], (TGeogPoint?) _p0[_i]));
+                }
+
+                return _rows;
+            }
+            finally
+            {
+                Marshal.FreeHGlobal(_duration);
+            }
         }
 
         public Temporal? TDisjoint(Geography gs)
@@ -725,6 +793,32 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TtouchesTgeoGeo(this.Ptr, gs.Ptr));
         }
 
+        public List<TimeTGeogPoint> TimeSplit(Interval duration, DateTime torigin, bool border_inc)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            IntPtr _duration = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
+            try
+            {
+                Marshal.StructureToPtr(duration, _duration, false);
+                var _answered = Meos.TemporalTimeSplit(this.Ptr, _duration, MEOSConvert.ToTimestampTz(torigin), border_inc);
+
+                var _p0 = MEOSFactory.WrapTemporalArray(_answered.Item1);
+                var _p1 = MEOSConvert.ToDateTimeArray(_answered.Item2);
+                var _rows = new List<TimeTGeogPoint>(_p1.Length);
+                for (int _i = 0; _i < _p1.Length; _i++)
+                {
+                    _rows.Add(new TimeTGeogPoint(_p1[_i], (TGeogPoint?) _p0[_i]));
+                }
+
+                return _rows;
+            }
+            finally
+            {
+                Marshal.FreeHGlobal(_duration);
+            }
+        }
+
         public Temporal? ToTgeography()
         {
             using var _held = MEOSHold.Of(this);
@@ -758,6 +852,23 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this);
 
             return MEOSFactory.WrapTemporal(Meos.TgeogpointToTs2cell(this.Ptr, resolution, border_inc));
+        }
+
+        public List<GeogTsTzSpanSet> Unnest()
+        {
+            using var _held = MEOSHold.Of(this);
+
+            var _answered = Meos.TgeoUnnest(this.Ptr);
+
+            var _p0 = MEOSFactory.WrapSpanSetArray(_answered.Item1);
+            var _p1 = MEOSFactory.WrapGeoArray(_answered.Item2);
+            var _rows = new List<GeogTsTzSpanSet>(_p1.Length);
+            for (int _i = 0; _i < _p1.Length; _i++)
+            {
+                _rows.Add(new GeogTsTzSpanSet(_p1[_i] is Geo _vp1i ? new Geography(_vp1i.Ptr, _vp1i.Handle) : null, (TsTzSpanSet?) _p0[_i]));
+            }
+
+            return _rows;
         }
 
         public static Temporal? AppendInstantAgg(TGeogPoint[] values, string interp, double maxdist, Interval maxt)

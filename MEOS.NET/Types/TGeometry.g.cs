@@ -712,6 +712,50 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapGeo(Meos.ShortestlineTgeoTgeo(this.Ptr, temp2.Ptr, spheroid));
         }
 
+        public List<PointTGeo> SpaceSplit(double xsize, double ysize, double zsize, Geo sorigin, bool bitmatrix, bool border_inc)
+        {
+            using var _held = MEOSHold.Of(this, sorigin);
+
+            var _answered = Meos.TgeoSpaceSplit(this.Ptr, xsize, ysize, zsize, sorigin.Ptr, bitmatrix, border_inc);
+
+            var _p0 = MEOSFactory.WrapTemporalArray(_answered.Item1);
+            var _p1 = MEOSFactory.WrapGeoArray(_answered.Item2);
+            var _rows = new List<PointTGeo>(_p1.Length);
+            for (int _i = 0; _i < _p1.Length; _i++)
+            {
+                _rows.Add(new PointTGeo(_p1[_i] is Geo _vp1i ? new Geometry(_vp1i.Ptr, _vp1i.Handle) : null, (TGeometry?) _p0[_i]));
+            }
+
+            return _rows;
+        }
+
+        public List<PointTimeTGeo> SpaceTimeSplit(double xsize, double ysize, double zsize, Interval duration, Geo sorigin, DateTime torigin, bool bitmatrix, bool border_inc)
+        {
+            using var _held = MEOSHold.Of(this, sorigin);
+
+            IntPtr _duration = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
+            try
+            {
+                Marshal.StructureToPtr(duration, _duration, false);
+                var _answered = Meos.TgeoSpaceTimeSplit(this.Ptr, xsize, ysize, zsize, _duration, sorigin.Ptr, MEOSConvert.ToTimestampTz(torigin), bitmatrix, border_inc);
+
+                var _p0 = MEOSFactory.WrapTemporalArray(_answered.Item1);
+                var _p1 = MEOSFactory.WrapGeoArray(_answered.Item2);
+                var _p2 = MEOSConvert.ToDateTimeArray(_answered.Item3);
+                var _rows = new List<PointTimeTGeo>(_p1.Length);
+                for (int _i = 0; _i < _p1.Length; _i++)
+                {
+                    _rows.Add(new PointTimeTGeo(_p1[_i] is Geo _vp1i ? new Geometry(_vp1i.Ptr, _vp1i.Handle) : null, _p2[_i], (TGeometry?) _p0[_i]));
+                }
+
+                return _rows;
+            }
+            finally
+            {
+                Marshal.FreeHGlobal(_duration);
+            }
+        }
+
         public Temporal? TContains(Geometry gs)
         {
             using var _held = MEOSHold.Of(this, gs);
@@ -950,6 +994,32 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TtouchesTgeoGeo(this.Ptr, gs.Ptr));
         }
 
+        public List<TimeTgeom> TimeSplit(Interval duration, DateTime torigin, bool border_inc)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            IntPtr _duration = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
+            try
+            {
+                Marshal.StructureToPtr(duration, _duration, false);
+                var _answered = Meos.TemporalTimeSplit(this.Ptr, _duration, MEOSConvert.ToTimestampTz(torigin), border_inc);
+
+                var _p0 = MEOSFactory.WrapTemporalArray(_answered.Item1);
+                var _p1 = MEOSConvert.ToDateTimeArray(_answered.Item2);
+                var _rows = new List<TimeTgeom>(_p1.Length);
+                for (int _i = 0; _i < _p1.Length; _i++)
+                {
+                    _rows.Add(new TimeTgeom(_p1[_i], (TGeometry?) _p0[_i]));
+                }
+
+                return _rows;
+            }
+            finally
+            {
+                Marshal.FreeHGlobal(_duration);
+            }
+        }
+
         public Temporal? ToTcbuffer()
         {
             using var _held = MEOSHold.Of(this);
@@ -969,6 +1039,23 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this);
 
             return MEOSFactory.WrapTemporal(Meos.TgeometryToTgeompoint(this.Ptr));
+        }
+
+        public List<GeomTsTzSpanSet> Unnest()
+        {
+            using var _held = MEOSHold.Of(this);
+
+            var _answered = Meos.TgeoUnnest(this.Ptr);
+
+            var _p0 = MEOSFactory.WrapSpanSetArray(_answered.Item1);
+            var _p1 = MEOSFactory.WrapGeoArray(_answered.Item2);
+            var _rows = new List<GeomTsTzSpanSet>(_p1.Length);
+            for (int _i = 0; _i < _p1.Length; _i++)
+            {
+                _rows.Add(new GeomTsTzSpanSet(_p1[_i] is Geo _vp1i ? new Geometry(_vp1i.Ptr, _vp1i.Handle) : null, (TsTzSpanSet?) _p0[_i]));
+            }
+
+            return _rows;
         }
 
         public static Temporal? AppendInstantAgg(TGeometry[] values, string interp, double maxdist, Interval maxt)

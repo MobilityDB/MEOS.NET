@@ -369,11 +369,20 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapRaster(Meos.DivRasterRaster(this.Ptr, rast2.Ptr));
         }
 
-        public GeomVal[] DumpAsPolygons(int band, bool exclude_nodata)
+        public List<GeomVal> DumpAsPolygons(int band, bool exclude_nodata)
         {
             using var _held = MEOSHold.Of(this);
 
-            return GeomVal.FromAnswer(Meos.RasterDumpAsPolygons(this.Ptr, band, exclude_nodata), (array, count) => Meos.GeomvalArrFree(array, count));
+            var _answered = Meos.RasterDumpAsPolygons(this.Ptr, band, exclude_nodata);
+
+            var _p0 = GeomVal.FromAnswer(_answered, (array, count) => Meos.GeomvalArrFree(array, count));
+            var _rows = new List<GeomVal>(_p0.Length);
+            for (int _i = 0; _i < _p0.Length; _i++)
+            {
+                _rows.Add(new GeomVal(_p0[_i].Geom, _p0[_i].Val));
+            }
+
+            return _rows;
         }
 
         public (double[], bool[]) DumpValues(int band, bool exclude_nodata)
@@ -448,11 +457,20 @@ namespace MEOS.NET.Types
             return Meos.RasterNumBands(this.Ptr);
         }
 
-        public Pixel[] PixelAsPoints(int band, bool exclude_nodata)
+        public List<PixelAsPoints> PixelAsPoints(int band, bool exclude_nodata)
         {
             using var _held = MEOSHold.Of(this);
 
-            return Pixel.FromAnswer(Meos.RasterPixelAsPoints(this.Ptr, band, exclude_nodata), (array, count) => Meos.PixelArrFree(array, count));
+            var _answered = Meos.RasterPixelAsPoints(this.Ptr, band, exclude_nodata);
+
+            var _p0 = Pixel.FromAnswer(_answered, (array, count) => Meos.PixelArrFree(array, count));
+            var _rows = new List<PixelAsPoints>(_p0.Length);
+            for (int _i = 0; _i < _p0.Length; _i++)
+            {
+                _rows.Add(new PixelAsPoints(_p0[_i].Geom, _p0[_i].Value, _p0[_i].X, _p0[_i].Y));
+            }
+
+            return _rows;
         }
 
         public Raster? Reclass(int band, string expr, string pixeltype, bool has_nodata, double nodataval)
@@ -595,14 +613,23 @@ namespace MEOS.NET.Types
             return Meos.RasterUpperLeftY(this.Ptr);
         }
 
-        public ValueCount[] ValueCount(int band, bool exclude_nodata, double[] searchvalues, double roundto)
+        public List<ValueCount> ValueCount(int band, bool exclude_nodata, double[] searchvalues, double roundto)
         {
             using var _held = MEOSHold.Of(this);
 
             GCHandle _searchvalues = GCHandle.Alloc(searchvalues, GCHandleType.Pinned);
             try
             {
-                return MEOSConvert.ToStructArray<ValueCount>(Meos.RasterValueCount(this.Ptr, band, exclude_nodata, _searchvalues.AddrOfPinnedObject(), searchvalues.Length, roundto), true);
+                var _answered = Meos.RasterValueCount(this.Ptr, band, exclude_nodata, _searchvalues.AddrOfPinnedObject(), searchvalues.Length, roundto);
+
+                var _p0 = MEOSConvert.ToStructArray<MEOS.NET.Structures.ValueCount>(_answered, true);
+                var _rows = new List<ValueCount>(_p0.Length);
+                for (int _i = 0; _i < _p0.Length; _i++)
+                {
+                    _rows.Add(new ValueCount(_p0[_i].value, _p0[_i].count));
+                }
+
+                return _rows;
             }
             finally
             {

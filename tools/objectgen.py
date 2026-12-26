@@ -100,6 +100,12 @@ DEFERRAL_KINDS: dict[str, str] = {
         "(`params[].ownership`), whose values are objects of this layer the "
         "caller still holds, each released by its owner (#MEOSHandle). The "
         "flat surface keeps the function.",
+    "rows the layer cannot read":
+        "The catalog states the columns of the rows the function answers "
+        "(`sqlSignatures[].columns`), and the layer reads no record of them "
+        "over the class: a column from a source it has no rule for, columns "
+        "differing between signatures, or a record name another class or "
+        "record already takes.",
     "takes an argument, its answer read beside others":
         "The catalog states the function frees or replaces an argument "
         "(`params[].ownership`), and its answer is read beside values it "
@@ -113,6 +119,10 @@ DEFERRAL_KINDS: dict[str, str] = {
 
 GENERATOR_VERSION = "0.1.0"
 NAMESPACE = "MEOS.NET.Types"
+# The roots the factory wraps in the class of a value's runtime type, read off
+# the discriminator its header carries (#factory_file).
+DISCRIMINATED = {"Temporal": "temptype", "Set": "settype", "Span": "spantype",
+                 "SpanSet": "spansettype"}
 ENUM_NAMESPACE = "MEOS.NET.Enums"
 ERROR_NAMESPACE = "MEOS.NET.Errors"
 EXCEPTION_NAMESPACE = "MEOS.NET.Exceptions"
@@ -513,12 +523,15 @@ class Method:
         # call (#hold_line): `this`, a parameter, or an array of values
         # spread as `.. values`.
         self.held: list[str] = []
+        # The statements reading the rows of a set-returning call off what it
+        # answered (#rows_for), one record a row.
+        self.rows: list[str] | None = None
 
     def needs_a_body(self) -> bool:
         """Whether the call needs anything allocated, pinned or read around it."""
         return bool(self.structs or self.arrays or self.scalar_arrays
                     or self.contiguous or self.written or self.out_params
-                    or self.length_out or self.parallel
+                    or self.length_out or self.parallel or self.rows is not None
                     or (self.ret.startswith("(") and self.ret.rstrip("?").endswith(")")))
 
 
@@ -577,6 +590,14 @@ class Generator:
         # the class (#role_named) and kept only for a ToString that writes
         # through it.
         self.flat_functions: dict[str, dict[str, Method]] = {}
+        # record -> its (C# type, field) per column, for each record a row of
+        # a set-returning function is (#as_rows), and the SQL type or function
+        # it is the row of.
+        self.row_records: dict[str, list[tuple[str, str]]] = {}
+        self.row_of: dict[str, str] = {}
+        # class -> the members a class above hands down because its signatures
+        # name several records, each class below answering its own.
+        self.inherited_rows: dict[str, list[dict]] = {}
         self.emitted = 0
         # Instantiated pairs a class's own operator already answers.
         self.restated = 0
@@ -752,6 +773,22 @@ class Generator:
                     return entry["function"]
         return None
 
+    def row_record_file(self, rec: str, fields: list[tuple[str, str]]) -> str:
+        """The record a row of a set-returning function is (#as_rows), its
+        fields the columns the catalog states, in their order."""
+        members = ", ".join(f"{cs_type} {name}" for cs_type, name in fields)
+        return "\n".join([
+            "#nullable enable",
+            "",
+            f"namespace {NAMESPACE}",
+            "{",
+            f"    /// <summary>A row of <c>{self.row_of[rec]}</c>.</summary>",
+            f'    [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "{GENERATOR_VERSION}")]',
+            f"    public readonly record struct {rec}({members});",
+            "}",
+            "",
+        ])
+
     def held_struct_file(self, struct: str, fields: list[tuple[str, str, str]]) -> str:
         """A struct holding MEOS values, as the record struct of its fields, and
         the reader of an array of it answered by MEOS (#held_struct_array)."""
@@ -836,7 +873,345 @@ class Generator:
         return (cls, 8, f"MEOSFactory.Wrap{cls}(Marshal.ReadIntPtr({{0}}))")
 
     def map_tuple_return(self, f: dict, wrapper_ret: str) -> tuple[str, str] | None:
-        """The C# type and per-item readers for a call answering SEVERAL arrays.
+        """The C# type and the reader of a call answering SEVERAL arrays: its
+        items (#tuple_items), read off what the call answered."""
+        items = self.tuple_items(f, wrapper_ret)
+        if items is None:
+            return None
+        types, readers, nullable = items
+        # The body evaluates the call once and reads each item off it, so the
+        # template carries the two halves apart: the call, then the reads.
+        reads = f"({', '.join(r.replace('$', '_answered') for r in readers)})"
+        if nullable:
+            return (f"({', '.join(types)})?",
+                    f"$|>_answered is null ? null : {reads}")
+        return (f"({', '.join(types)})", f"$|>{reads}")
+
+    # -- rows -------------------------------------------------------------
+
+    @staticmethod
+    def has_rows(f: dict) -> bool:
+        """Whether a signature of f states the columns of the rows it answers."""
+        return any(s.get("columns") for s in f.get("sqlSignatures") or [])
+
+    @staticmethod
+    def sql_name(f: dict, sig: dict) -> str:
+        """The SQL name of the function a signature of f states."""
+        return sig.get("sqlName") or f.get("sqlfn") or ""
+
+    def class_of_sql_type(self, sql: str) -> str | None:
+        """The class whose MEOS type is the SQL type, its name without its
+        `T_`, lower-cased: `tint` is TInt."""
+        for cls in self.m.classes():
+            mt = self.m.meostype.get(cls)
+            if mt and mt[2:].lower() == sql:
+                return cls
+        return None
+
+    def at_or_above(self, above: str, cls: str) -> bool:
+        """Whether `above` is the class or one of its ancestors."""
+        return above == cls or above in self.m.ancestors(cls)
+
+    def nearest_common(self, a: str, b: str) -> str | None:
+        """The nearest class both classes are or descend from."""
+        for c in [a] + self.m.ancestors(a):
+            if self.at_or_above(c, b):
+                return c
+        return None
+
+    def row_signatures(self, f: dict, name: str, receiver: int, cls: str) -> list[dict]:
+        """The signatures stating the rows a member of the class answers: those
+        over the class, a class above it or a class below it, or every one when
+        none is over a type of a class (a raster); of these, when they are of
+        several SQL functions (`valueCount` and `valuePercent` over
+        `raster_value_count`), those of the SQL function the member is named
+        as."""
+        sigs = [s for s in f.get("sqlSignatures") or [] if s.get("columns")]
+        args = [((s.get("args") or [None])[receiver] if receiver >= 0
+                 and receiver < len(s.get("args") or []) else None)
+                for s in f.get("sqlSignatures") or []]
+        classed = any(a and self.class_of_sql_type(a) for a in args)
+        out = []
+        for s in sigs:
+            if receiver < 0 or not classed:
+                out.append(s)
+                continue
+            r = self.class_of_sql_type((s.get("args") or [""])[receiver]
+                                       if receiver < len(s.get("args") or []) else "")
+            if r and (self.at_or_above(cls, r) or self.at_or_above(r, cls)):
+                out.append(s)
+        if len({self.sql_name(f, s) for s in out}) > 1:
+            out = [s for s in out if self.sql_name(f, s).lower() == name.lower()]
+        return out
+
+    def row_name(self, f: dict, sig: dict) -> str:
+        """The name of the record a row of the signature is: its SQL type
+        (`ret`), each word spelled as the class of that name spells it
+        (`int_tstzspanset` is IntTsTzSpanSet), else the SQL name of the
+        function when the type is `record` (`jsonbEach` is JsonbEach)."""
+        ret = sig.get("ret") or "record"
+        if ret == "record":
+            n = self.sql_name(f, sig)
+            return n[:1].upper() + n[1:]
+        spelled = {c.lower(): c for c in self.m.classes()}
+        return "".join(spelled.get(w, w[:1].upper() + w[1:]) for w in ret.split("_"))
+
+    @staticmethod
+    def field_name(column: str) -> str:
+        """The name of the field of a column in the C# idiom: `frame_id` is
+        FrameId, `value` is Value."""
+        return "".join(part[:1].upper() + part[1:] for part in column.split("_") if part)
+
+    def column_class(self, types: list[str]) -> str | None:
+        """The nearest class above the classes of a column's SQL types over the
+        signatures (`tint` and `tfloat` give TNumber), or None when one of them
+        has no class."""
+        common = None
+        for t in types:
+            cls = self.class_of_sql_type(t)
+            if cls is None:
+                return None
+            common = cls if common is None else self.nearest_common(common, cls)
+            if common is None:
+                return None
+        return common
+
+    def narrowed(self, held: str, item: str, types: list[str]) -> tuple[str, str]:
+        """The C# type of a value `item` of the class `held` and how a row
+        answers it: as the class of the column when that class is below `held`,
+        by a cast where the factory wrapped it in the class of its runtime type,
+        else as the column's class sharing the value's owner."""
+        narrow = self.column_class(types)
+        if narrow is None or narrow == held or not self.at_or_above(held, narrow):
+            return (f"{held}?", item)
+        if held in DISCRIMINATED:
+            return (f"{narrow}?", f"({narrow}?) {item}")
+        # The pattern names the value once checked, so the compiler reads it
+        # as not null: an element read twice is not known to be the same.
+        v = "_v" + "".join(ch for ch in item if ch.isalnum())
+        return (f"{narrow}?",
+                f"{item} is {held} {v} ? new {narrow}({v}.Ptr, {v}.Handle) : null")
+
+    def row_pieces(self, f: dict, wrapper_ret: str
+                   ) -> tuple[list[str], list[str], bool] | None:
+        """The C# type and reader of each array the call answers, as the
+        member answering them apart reads them: the items of a tuple
+        (#tuple_items), or the one answer."""
+        if wrapper_ret.startswith("(") and wrapper_ret.rstrip("?").endswith(")"):
+            return self.tuple_items(f, wrapper_ret)
+        ret = self.map_return(f, wrapper_ret)
+        if ret is None or "|>" in ret[1]:
+            return None
+        return [ret[0]], [ret[1]], False
+
+    def row_column(self, f: dict, col: dict, types: list[str], pieces: list[str],
+                   ret_set: bool) -> tuple[str, str, str | None] | None:
+        """The C# type of a column of the rows of f, how row `_i` reads it, and
+        the array whose length counts the rows, as the catalog states the
+        column's source (`from`): the row's number (`ordinal`); an element of
+        the array f answers, a field of it (`field`) or a value of a group of
+        its elements (`element`); an element of an output array, or the whole
+        of it for the one row of a function answering one."""
+        src = col["from"]
+        shape = f.get("shape") or {}
+        array_ret = shape.get("arrayReturn")
+        outputs = [a["param"] for a in shape.get("outputArrays") or []]
+        rt = clean(f["returnType"]["canonical"])
+        first = 1 if (array_ret or rt not in ("void", "bool")) and len(pieces) > len(outputs) else 0
+        i = "_i" if ret_set else "0"
+        if src == "ordinal":
+            return ("int", f"{i} + 1", None)
+        if src == "return":
+            k = 0
+        elif src in outputs:
+            k = first + outputs.index(src)
+        else:
+            return None
+        if k >= len(pieces):
+            return None
+        var = f"_p{k}"
+        piece = pieces[k]
+        if not piece.endswith("[]"):
+            # A value answered beside the arrays is the one row's.
+            if ret_set:
+                return None
+            cls = piece.rstrip("?")
+            if self.m.class_for_ctype(rt) == cls:
+                t, e = self.narrowed(cls, var, types)
+                return (t, e, None)
+            return (piece, var, None)
+        elem = piece[:-2]
+        if "field" in col:
+            struct = (codegen._bare(array_ret["element"]["canonical"])
+                      if array_ret else None)
+            if struct is None:
+                return None
+            fname = col["field"]
+            if struct in self.held_structs:
+                cs = self.field_name(fname)
+                hit = [t for n, t, _r in self.held_structs[struct] if n == cs]
+                if not hit:
+                    return None
+                return (hit[0], f"{var}[{i}].{cs}", var)
+            if struct in codegen.BY_VALUE_STRUCTS:
+                for fd in codegen.STRUCTS[struct]["fields"]:
+                    if fd["name"] == fname:
+                        try:
+                            cs_type = codegen.scalar_cs(fd["canonical"], f"{struct}.{fname}")
+                        except codegen.UnmappedType:
+                            return None
+                        if cs_type is None:
+                            return None
+                        return (cs_type, f"{var}[{i}].{fname}", var)
+            return None
+        if "element" in col:
+            g = (array_ret or {}).get("groupSize")
+            k_el = col["element"]
+            idx = (f"_i * {g} + {k_el}" if ret_set and g else
+                   None if ret_set else str(k_el))
+            if idx is None:
+                return None
+            read = f"{var}[{idx}]"
+            if "offset" in col:
+                read = f"{read} + {col['offset']}"
+            return (elem, read, None)
+        list_column = any(a["param"] == src and a.get("lengthFrom")
+                          for a in shape.get("outputArrays") or [])
+        if not ret_set and list_column:
+            return (piece, var, None)
+        held = elem.rstrip("?")
+        if elem.endswith("?") and held in self.m.classes():
+            t, e = self.narrowed(held, f"{var}[{i}]", types)
+            return (t, e, var)
+        value = self.column_class(types)
+        if value and value in self.m.value_of.values() and elem == value:
+            return (value, f"{var}[{i}]", var)
+        return (elem, f"{var}[{i}]", var)
+
+    def as_rows(self, cls: str, entry: dict, f: dict, method: Method, receiver: int,
+                wrapper_ret: str, call: str) -> Method | None:
+        """The member answering the rows of f, as the catalog's signatures over
+        the class state them: a list of records, one a row, or the record of
+        the one row a signature not `retSet` answers. The record is named as
+        #row_name names it, and its fields are the columns, in their order. A
+        member over a class whose signatures name several records goes to the
+        classes below it, each answering the record its own signatures name."""
+        oo = entry["ooName"]
+        inherited = entry in self.inherited_rows.get(cls, [])
+        if inherited and receiver < 0:
+            # A member handed down is a member of the classes whose values it is
+            # called on; a template subtype below Temporal is none of them.
+            return None
+        sigs = self.row_signatures(f, oo, receiver, cls)
+        names = sorted({self.row_name(f, s) for s in sigs})
+        if len(names) > 1:
+            below = [c for c in self.m.classes() if self.m.parent.get(c) == cls]
+            for c in below:
+                self.inherited_rows.setdefault(c, []).append(entry)
+            if not below:
+                self.defer(cls, oo, "rows the layer cannot read",
+                           f"{f['name']} answers the rows of {', '.join(names)}")
+            return None
+        if not names:
+            # A member a class above hands down answers no row over a class no
+            # signature is of.
+            if entry not in self.inherited_rows.get(cls, []):
+                self.defer(cls, oo, "rows the layer cannot read",
+                           f"no signature of {f['name']} states its rows")
+            return None
+        rec = names[0]
+        if rec in self.m.classes():
+            self.defer(cls, oo, "rows the layer cannot read",
+                       f"the record {rec} of {f['name']} is the name of a class")
+            return None
+        sig = sigs[0]
+        ret_set = bool(sig.get("retSet"))
+        got = self.row_pieces(f, wrapper_ret)
+        if got is None:
+            self.defer(cls, oo, "rows the layer cannot read",
+                       f"{f['name']} answers arrays the layer cannot read")
+            return None
+        types_, readers, nullable = got
+        fields: list[tuple[str, str]] = []
+        reads: list[str] = []
+        counted = None
+        for k, col in enumerate(sig["columns"]):
+            types = []
+            for s in sigs:
+                other = (s.get("columns") or [])[k] if k < len(s.get("columns") or []) else {}
+                if other.get("name") != col["name"] or other.get("from") != col["from"]:
+                    self.defer(cls, oo, "rows the layer cannot read",
+                               f"the columns of {rec} differ between its signatures")
+                    return None
+                types.append(other.get("type"))
+            got_col = self.row_column(f, col, types, types_, ret_set)
+            if got_col is None:
+                self.defer(cls, oo, "rows the layer cannot read",
+                           f"column {col['name']} of {rec} from {f['name']}")
+                return None
+            cs_type, read, array = got_col
+            fields.append((cs_type, self.field_name(col["name"])))
+            reads.append(read)
+            counted = counted or array
+        # A struct MEOS answers whose fields are the columns is the record
+        # itself, named as MEOS names it: the `GeomVal` of `geomval`.
+        same = [st for st, fs in self.held_structs.items()
+                if st.lower() == rec.lower() and [(t, n) for n, t, _r in fs] == fields]
+        if same:
+            rec = same[0]
+        known = self.row_records.get(rec)
+        if known is not None and known != fields:
+            self.defer(cls, oo, "rows the layer cannot read",
+                       f"the record {rec} has other fields elsewhere")
+            return None
+        if ret_set and counted is None:
+            self.defer(cls, oo, "rows the layer cannot read",
+                       f"no column of {rec} from {f['name']} is an array")
+            return None
+        if not same:
+            self.row_records[rec] = fields
+        self.row_of[rec] = (self.sql_name(f, sig) if (sig.get("ret") or "record") == "record"
+                            else sig["ret"])
+
+        item = "_answered.Value" if nullable else "_answered"
+        lines = []
+        if nullable:
+            lines += ["            if (_answered is null)", "            {",
+                      "                return null;", "            }", ""]
+        for k, reader in enumerate(readers):
+            if any(f"_p{k}" in r for r in reads):
+                # A struct MEOS answers is named by its namespace, which a
+                # record of the same name (`ValueCount`) shadows here.
+                reader = reader.replace("ToStructArray<", "ToStructArray<MEOS.NET.Structures.")
+                lines.append(f"            var _p{k} = {reader.replace('$.Value', item).replace('$', '_answered')};")
+        make = f"new {rec}({', '.join(reads)})"
+        if ret_set:
+            g = (f.get("shape") or {}).get("arrayReturn", {}).get("groupSize")
+            n = f"{counted}.Length / {g}" if g and any("element" in c for c in sig["columns"]) else f"{counted}.Length"
+            lines += [f"            var _rows = new List<{rec}>({n});",
+                      f"            for (int _i = 0; _i < {n}; _i++)",
+                      "            {",
+                      f"                _rows.Add({make});",
+                      "            }",
+                      "",
+                      "            return _rows;"]
+            ret_type = f"List<{rec}>"
+        else:
+            lines.append(f"            return {make};")
+            ret_type = rec
+        if nullable:
+            ret_type += "?"
+        method.ret = ret_type
+        method.body = f"{call}|>"
+        method.rows = lines
+        method.out_params = []
+        return method
+
+    def tuple_items(self, f: dict, wrapper_ret: str
+                    ) -> tuple[list[str], list[str], bool] | None:
+        """The C# type and reader of each item of a call answering SEVERAL
+        arrays, the reader spelling what the call answered as ``$``, and whether
+        the call may answer none.
 
         MEOS answers the primary array through the return and each parallel one
         through a pointer it fills, and the wrapper already hands them over as
@@ -886,13 +1261,7 @@ class Generator:
                 return None
             types.append(mapped[0])
             readers.append(mapped[1])
-        # The body evaluates the call once and reads each item off it, so the
-        # template carries the two halves apart: the call, then the reads.
-        reads = f"({', '.join(r.replace('$', '_answered') for r in readers)})"
-        if nullable:
-            return (f"({', '.join(types)})?",
-                    f"$|>_answered is null ? null : {reads}")
-        return (f"({', '.join(types)})", f"$|>{reads}")
+        return types, readers, nullable
 
     def map_value_item(self, piece: str, c_type: str, item: str,
                        value: str | None = None) -> tuple[str, str] | None:
@@ -1408,6 +1777,15 @@ class Generator:
             self.defer(cls, oo, "takes an argument, its answer read beside others",
                        f"{fname} takes an argument and its body reads more than its answer")
             return None
+        if self.has_rows(f):
+            # The arrays MEOS answers in step are the columns of rows, so the
+            # member answers the rows (#as_rows).
+            if method.taken or result_outs or kept:
+                self.defer(cls, oo, "rows the layer cannot read",
+                           f"{fname} answers rows beside other values")
+                return None
+            return self.as_rows(cls, entry, f, method, -1 if static else at,
+                                wrapper_ret, call)
         return method
 
     def written_struct(self, struct: str) -> tuple[int, list[tuple[str, str, int, str]]] | None:
@@ -1758,6 +2136,9 @@ class Generator:
         parent = self.m.parent.get(cls) or "MEOSObject"
         entries = [e for e in self.m.om["classes"].get(cls, {}).get("methods", [])
                    if not e.get("ooExclude")]
+        # The members a class above hands down, each answering the rows its own
+        # signatures name (#as_rows).
+        entries += self.inherited_rows.get(cls, [])
         paired = [(e["function"], self.method_for(cls, e)) for e in entries]
         paired = self.take_portable_names(cls, paired, entries)
         methods = [m for _f, m in paired if m]
@@ -2106,6 +2487,8 @@ class Generator:
             # Several values answered together: the call is made once and each
             # item read off what it answered.
             answered, reads = method.body.split("|>", 1)
+            if method.rows is not None:
+                return [f"            var _answered = {answered};", "", *method.rows]
             return [f"            var _answered = {answered};", "",
                     f"            return {reads};"]
         if method.taken:
@@ -3135,7 +3518,6 @@ namespace {EXCEPTION_NAMESPACE}
             "    public static class MEOSFactory",
             "    {",
         ]
-        temptype_offset = self.m.struct_offset("Temporal", "temptype")
         subtype_offset = self.m.struct_offset("Temporal", "subtype")
         subtype_values = {v["class"]: v["value"]
                           for v in self.m.om["axes"]["subtype"]["values"] if v.get("class")}
@@ -3143,11 +3525,8 @@ namespace {EXCEPTION_NAMESPACE}
         # (discriminator field, its byte offset) per root; a root with no
         # discriminator is wrapped in the root class itself.
         discriminator = {
-            "Temporal": ("Temporal.temptype", temptype_offset),
-            "Set": ("Set.settype", self.m.struct_offset("Set", "settype")),
-            "Span": ("Span.spantype", self.m.struct_offset("Span", "spantype")),
-            "SpanSet": ("SpanSet.spansettype",
-                        self.m.struct_offset("SpanSet", "spansettype")),
+            root: (f"{root}.{field}", self.m.struct_offset(root, field))
+            for root, field in DISCRIMINATED.items()
         }
         # Only the classes a pointer is actually wrapped in: the template subtypes
         # are Temporal at the surface (see Model.class_for_ctype).
@@ -3289,6 +3668,8 @@ namespace {EXCEPTION_NAMESPACE}
         for struct, (size, fields) in sorted(self.written_structs.items()):
             codegen.write_source(out_dir / f"{struct}.g.cs", 
                 self.written_struct_file(struct, size, fields))
+        for rec, fields in sorted(self.row_records.items()):
+            codegen.write_source(out_dir / f"{rec}.g.cs", self.row_record_file(rec, fields))
         codegen.write_source(out_dir / "MEOSFactory.g.cs", self.factory_file())
 
     def run_enums(self, enums_dir: Path) -> int:
