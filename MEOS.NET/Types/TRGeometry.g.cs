@@ -1080,6 +1080,32 @@ namespace MEOS.NET.Types
             }
         }
 
+        public List<TimeTRGeometry> TimeSplit(Interval duration, DateTime torigin, bool border_inc)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            IntPtr _duration = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
+            try
+            {
+                Marshal.StructureToPtr(duration, _duration, false);
+                var _answered = Meos.TemporalTimeSplit(this.Ptr, _duration, MEOSConvert.ToTimestampTz(torigin), border_inc);
+
+                var _p0 = MEOSFactory.WrapTemporalArray(_answered.Item1);
+                var _p1 = MEOSConvert.ToDateTimeArray(_answered.Item2);
+                var _rows = new List<TimeTRGeometry>(_p1.Length);
+                for (int _i = 0; _i < _p1.Length; _i++)
+                {
+                    _rows.Add(new TimeTRGeometry(_p1[_i], (TRGeometry?) _p0[_i]));
+                }
+
+                return _rows;
+            }
+            finally
+            {
+                Marshal.FreeHGlobal(_duration);
+            }
+        }
+
         public Temporal? ToTgeogpoint()
         {
             using var _held = MEOSHold.Of(this);
@@ -1136,13 +1162,21 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapGeo(Meos.TrgeometryTwcentroid(this.Ptr));
         }
 
-        public (SpanSet?[], Geo?[]) Unnest()
+        public List<GeomTsTzSpanSet> Unnest()
         {
             using var _held = MEOSHold.Of(this);
 
             var _answered = Meos.TrgeometryUnnest(this.Ptr);
 
-            return (MEOSFactory.WrapSpanSetArray(_answered.Item1), MEOSFactory.WrapGeoArray(_answered.Item2));
+            var _p0 = MEOSFactory.WrapSpanSetArray(_answered.Item1);
+            var _p1 = MEOSFactory.WrapGeoArray(_answered.Item2);
+            var _rows = new List<GeomTsTzSpanSet>(_p1.Length);
+            for (int _i = 0; _i < _p1.Length; _i++)
+            {
+                _rows.Add(new GeomTsTzSpanSet(_p1[_i] is Geo _vp1i ? new Geometry(_vp1i.Ptr, _vp1i.Handle) : null, (TsTzSpanSet?) _p0[_i]));
+            }
+
+            return _rows;
         }
 
         public Pose? Value()

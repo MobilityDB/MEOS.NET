@@ -41,23 +41,6 @@ namespace MEOS.NET.Tests
             "[POINT(1 1)@2000-01-01, POINT(2 2)@2000-01-02, POINT(3 3)@2000-01-03]";
 
         [TestMethod]
-        public void SplittingByTimeAnswersThePiecesAndTheirBins()
-        {
-            Temporal trip = TFloat.FromText(
-                "[1@2024-12-06, 2@2024-12-07, 3@2024-12-08]")!;
-
-            (Temporal?[] pieces, DateTime[] bins) = trip.TimeSplit(
-                Interval.In("1 day")!.Value,
-                new DateTime(2024, 12, 6, 0, 0, 0, DateTimeKind.Utc),
-                true);
-
-            Assert.AreEqual(pieces.Length, bins.Length);
-            Assert.IsTrue(pieces.Length > 1);
-            Assert.AreEqual(new DateTime(2024, 12, 6, 0, 0, 0, DateTimeKind.Utc),
-                bins[0]);
-        }
-
-        [TestMethod]
         public void SplittingBySpaceAnswersThePiecesAndTheirBins()
         {
             Temporal trip = TGeomPoint.FromText(Trip)!;

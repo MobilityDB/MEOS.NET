@@ -45,16 +45,16 @@ namespace MEOS.NET.Tests
             TPoint trip = (TPoint)TGeomPoint.FromText(Trip)!;
             STBox bounds = STBox.FromText("STBOX XT(((0,0),(10,10)),[2000-01-01, 2000-01-04])")!;
 
-            (Geo? geom, long[] times)? answer = trip.AsMVTGeom(bounds, 4096, 0, true);
+            GeomTimes? answer = trip.AsMVTGeom(bounds, 4096, 0, true);
 
             Assert.IsNotNull(answer);
             // The geometry is a GSERIALIZED the geometry functions read.
-            Assert.IsNotNull(answer!.Value.geom);
-            StringAssert.StartsWith(Meos.GeoAsText(answer.Value.geom!.Ptr, 6), "LINESTRING");
-            GC.KeepAlive(answer.Value.geom);
+            Assert.IsNotNull(answer!.Value.Geom);
+            StringAssert.StartsWith(Meos.GeoAsText(answer.Value.Geom!.Ptr, 6), "LINESTRING");
+            GC.KeepAlive(answer.Value.Geom);
 
             // The times are the array MEOS counted, in order.
-            long[] times = answer.Value.times;
+            long[] times = answer.Value.Times;
             Assert.IsTrue(times.Length > 0, $"count was {times.Length}");
             for (int i = 1; i < times.Length; i++)
             {

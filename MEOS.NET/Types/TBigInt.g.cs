@@ -910,6 +910,32 @@ namespace MEOS.NET.Types
             }
         }
 
+        public List<TimeTBigInt> TimeSplit(Interval duration, DateTime torigin, bool border_inc)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            IntPtr _duration = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
+            try
+            {
+                Marshal.StructureToPtr(duration, _duration, false);
+                var _answered = Meos.TemporalTimeSplit(this.Ptr, _duration, MEOSConvert.ToTimestampTz(torigin), border_inc);
+
+                var _p0 = MEOSFactory.WrapTemporalArray(_answered.Item1);
+                var _p1 = MEOSConvert.ToDateTimeArray(_answered.Item2);
+                var _rows = new List<TimeTBigInt>(_p1.Length);
+                for (int _i = 0; _i < _p1.Length; _i++)
+                {
+                    _rows.Add(new TimeTBigInt(_p1[_i], (TBigInt?) _p0[_i]));
+                }
+
+                return _rows;
+            }
+            finally
+            {
+                Marshal.FreeHGlobal(_duration);
+            }
+        }
+
         public Temporal? ToTfloat()
         {
             using var _held = MEOSHold.Of(this);
@@ -945,13 +971,21 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TbigintToTs2cell(this.Ptr));
         }
 
-        public (SpanSet?[], long[]) Unnest()
+        public List<BigintTsTzSpanSet> Unnest()
         {
             using var _held = MEOSHold.Of(this);
 
             var _answered = Meos.TbigintUnnest(this.Ptr);
 
-            return (MEOSFactory.WrapSpanSetArray(_answered.Item1), _answered.Item2);
+            var _p0 = MEOSFactory.WrapSpanSetArray(_answered.Item1);
+            var _p1 = _answered.Item2;
+            var _rows = new List<BigintTsTzSpanSet>(_p1.Length);
+            for (int _i = 0; _i < _p1.Length; _i++)
+            {
+                _rows.Add(new BigintTsTzSpanSet(_p1[_i], (TsTzSpanSet?) _p0[_i]));
+            }
+
+            return _rows;
         }
 
         public long Value()
@@ -1015,13 +1049,21 @@ namespace MEOS.NET.Types
             }
         }
 
-        public (Temporal?[], long[]) ValueSplit(long vsize, long vorigin, bool border_inc)
+        public List<NumberTBigInt> ValueSplit(long vsize, long vorigin, bool border_inc)
         {
             using var _held = MEOSHold.Of(this);
 
             var _answered = Meos.TbigintValueSplit(this.Ptr, vsize, vorigin, border_inc);
 
-            return (MEOSFactory.WrapTemporalArray(_answered.Item1), _answered.Item2);
+            var _p0 = MEOSFactory.WrapTemporalArray(_answered.Item1);
+            var _p1 = _answered.Item2;
+            var _rows = new List<NumberTBigInt>(_p1.Length);
+            for (int _i = 0; _i < _p1.Length; _i++)
+            {
+                _rows.Add(new NumberTBigInt(_p1[_i], (TBigInt?) _p0[_i]));
+            }
+
+            return _rows;
         }
 
         public TBox?[] ValueTimeBoxes(long vsize, Interval duration, long vorigin, DateTime torigin, bool border_inc)
@@ -1040,7 +1082,7 @@ namespace MEOS.NET.Types
             }
         }
 
-        public (Temporal?[], long[], DateTime[]) ValueTimeSplit(long vsize, Interval duration, long vorigin, DateTime torigin, bool border_inc)
+        public List<NumberTimeTBigInt> ValueTimeSplit(long vsize, Interval duration, long vorigin, DateTime torigin, bool border_inc)
         {
             using var _held = MEOSHold.Of(this);
 
@@ -1050,7 +1092,16 @@ namespace MEOS.NET.Types
                 Marshal.StructureToPtr(duration, _duration, false);
                 var _answered = Meos.TbigintValueTimeSplit(this.Ptr, vsize, _duration, vorigin, MEOSConvert.ToTimestampTz(torigin), border_inc);
 
-                return (MEOSFactory.WrapTemporalArray(_answered.Item1), _answered.Item2, MEOSConvert.ToDateTimeArray(_answered.Item3));
+                var _p0 = MEOSFactory.WrapTemporalArray(_answered.Item1);
+                var _p1 = _answered.Item2;
+                var _p2 = MEOSConvert.ToDateTimeArray(_answered.Item3);
+                var _rows = new List<NumberTimeTBigInt>(_p1.Length);
+                for (int _i = 0; _i < _p1.Length; _i++)
+                {
+                    _rows.Add(new NumberTimeTBigInt(_p1[_i], _p2[_i], (TBigInt?) _p0[_i]));
+                }
+
+                return _rows;
             }
             finally
             {

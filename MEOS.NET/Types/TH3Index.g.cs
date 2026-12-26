@@ -558,6 +558,32 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TneTemporalTemporal(this.Ptr, temp2.Ptr));
         }
 
+        public List<TimeTH3Index> TimeSplit(Interval duration, DateTime torigin, bool border_inc)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            IntPtr _duration = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
+            try
+            {
+                Marshal.StructureToPtr(duration, _duration, false);
+                var _answered = Meos.TemporalTimeSplit(this.Ptr, _duration, MEOSConvert.ToTimestampTz(torigin), border_inc);
+
+                var _p0 = MEOSFactory.WrapTemporalArray(_answered.Item1);
+                var _p1 = MEOSConvert.ToDateTimeArray(_answered.Item2);
+                var _rows = new List<TimeTH3Index>(_p1.Length);
+                for (int _i = 0; _i < _p1.Length; _i++)
+                {
+                    _rows.Add(new TimeTH3Index(_p1[_i], (TH3Index?) _p0[_i]));
+                }
+
+                return _rows;
+            }
+            finally
+            {
+                Marshal.FreeHGlobal(_duration);
+            }
+        }
+
         public Temporal? ToTbigint()
         {
             using var _held = MEOSHold.Of(this);
@@ -579,13 +605,21 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.Th3indexToTgeompoint(this.Ptr));
         }
 
-        public (SpanSet?[], H3Index[]) Unnest()
+        public List<H3IndexTsTzSpanSet> Unnest()
         {
             using var _held = MEOSHold.Of(this);
 
             var _answered = Meos.Th3indexUnnest(this.Ptr);
 
-            return (MEOSFactory.WrapSpanSetArray(_answered.Item1), Array.ConvertAll(_answered.Item2, v => new H3Index(v)));
+            var _p0 = MEOSFactory.WrapSpanSetArray(_answered.Item1);
+            var _p1 = Array.ConvertAll(_answered.Item2, v => new H3Index(v));
+            var _rows = new List<H3IndexTsTzSpanSet>(_p1.Length);
+            for (int _i = 0; _i < _p1.Length; _i++)
+            {
+                _rows.Add(new H3IndexTsTzSpanSet(_p1[_i], (TsTzSpanSet?) _p0[_i]));
+            }
+
+            return _rows;
         }
 
         public H3Index Value()

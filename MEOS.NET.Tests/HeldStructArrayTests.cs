@@ -47,11 +47,11 @@ namespace MEOS.NET.Tests
         {
             Raster raster = Raster.FromHexWKB(RasterValues)!;
 
-            GeomVal[] polygons = raster.DumpAsPolygons(1, true);
+            List<GeomVal> polygons = raster.DumpAsPolygons(1, true);
 
             // No two neighbouring pixels share a value, so every pixel is a
             // region of its own: eight polygons with the nodata pixel excluded.
-            Assert.AreEqual(8, polygons.Length);
+            Assert.AreEqual(8, polygons.Count);
             Assert.AreEqual(10.0 + 30.0 + 40.0 + 50.0 + 60.0 + 70.0 + 80.0 + 90.0,
                 polygons.Sum(p => p.Val));
             // geomval_arr_free has released the array and the geometries in it,
@@ -71,14 +71,13 @@ namespace MEOS.NET.Tests
         {
             Raster raster = Raster.FromHexWKB(RasterValues)!;
 
-            Pixel[] pixels = raster.PixelAsPoints(1, true);
+            List<PixelAsPoints> pixels = raster.PixelAsPoints(1, true);
 
-            Assert.AreEqual(8, pixels.Length);
+            Assert.AreEqual(8, pixels.Count);
             Assert.AreEqual(10.0 + 30.0 + 40.0 + 50.0 + 60.0 + 70.0 + 80.0 + 90.0,
-                pixels.Sum(p => p.Value));
-            Assert.IsTrue(pixels.All(p => !p.Nodata));
+                pixels.Sum(p => p.Val));
             Assert.IsTrue(pixels.All(p => p.X >= 1 && p.X <= 3 && p.Y >= 1 && p.Y <= 3));
-            foreach (Pixel pixel in pixels)
+            foreach (PixelAsPoints pixel in pixels)
             {
                 Assert.AreEqual(4326, pixel.Geom!.SRID());
                 StringAssert.StartsWith(pixel.Geom.ToString(), "POINT");

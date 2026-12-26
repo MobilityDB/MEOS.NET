@@ -10,14 +10,14 @@ A kind with no rows is a site the generators watch and that nothing reached in
 this run.  It prints so that an empty class reads as a measurement rather than
 as a class nobody looked at.
 
-Generated from `meos-idl.json` at MobilityDB `1fa34b3f24a0d6d52810a436426196e7b9b49dfb` by `tools/codegen.py`
+Generated from `meos-idl.json` at MobilityDB `b4b85824c267fd111ff698c41feb1df20b6a156d` by `tools/codegen.py`
 and `tools/objectgen.py`.  Do not edit.
 
 <!-- gap-ledger:begin flat surface -->
 
 ## The flat surface — `tools/codegen.py`
 
-### parameter nullability — 4661
+### parameter nullability — 4662
 
 `shape.nullable` names the parameters a function accepts NULL for, and the catalog carries no field saying a parameter is required. A pointer parameter named in neither reaches the surface with its contract unstated: the wrapper takes it, and nothing says whether zero is an argument or a fault.
 
@@ -701,6 +701,7 @@ and `tools/objectgen.py`.  Do not edit.
 | dateset_in | str |
 | dateset_make | values |
 | dateset_origins | s, zone |
+| dateset_origins_interval | s, zone, local |
 | dateset_scale | s |
 | dateset_shift | s |
 | dateset_shift_scale | s |
@@ -1649,7 +1650,6 @@ and `tools/objectgen.py`.  Do not edit.
 | left_value_set | s |
 | left_value_span | s |
 | left_value_spanset | ss |
-| lfnadj_span_span | s1, s2 |
 | line_interpolate_point | gs |
 | line_locate_point | gs1, gs2 |
 | line_num_points | gs |
@@ -1668,6 +1668,7 @@ and `tools/objectgen.py`.  Do not edit.
 | meos_get_datestyle | size_out |
 | meos_get_intervalstyle | size_out |
 | meos_initialize_timezone | name |
+| meos_memory_create | name |
 | meos_pc_patch_deserialize | serpatch, schema |
 | meos_pc_patch_serialize | patch_in, userdata |
 | meos_pc_patch_serialize_to_uncompressed | patch_in |
@@ -1682,6 +1683,7 @@ and `tools/objectgen.py`.  Do not edit.
 | meos_random_binomial20_half | rng |
 | meos_random_double | rng |
 | meos_random_exponential | rng |
+| meos_realloc | ptr |
 | meos_set_datestyle | newval, extra |
 | meos_set_intervalstyle | newval |
 | meos_set_spatial_ref_sys_csv | path |
@@ -1784,7 +1786,6 @@ and `tools/objectgen.py`.  Do not edit.
 | mul_tint_int | tnumber |
 | mul_tnumber_tnumber | tnumber1, tnumber2 |
 | nad_bigintspan_tbox | s, bbox |
-| nad_cbuffer_stbox | cb, bbox |
 | nad_floatspan_tbox | s, bbox |
 | nad_intspan_tbox | s, bbox |
 | nad_numspan_tbox | s, bbox |
@@ -1936,7 +1937,6 @@ and `tools/objectgen.py`.  Do not edit.
 | numspan_width | s |
 | numspanset_shift_scale | ss |
 | numspanset_width | ss |
-| ovadj_span_span | s1, s2 |
 | overabove_stbox_stbox | box1, box2 |
 | overabove_stbox_tspatial | bbox, temp |
 | overabove_tpcbox_tpcbox | box1, box2 |
@@ -2299,6 +2299,7 @@ and `tools/objectgen.py`.  Do not edit.
 | pose_ypr | pose, count |
 | posearr_as_ewkt | posearr |
 | posearr_as_text | posearr |
+| posearr_points | posearr |
 | posearr_round | posearr |
 | posechain_append | pc, pose |
 | posechain_as_ewkb | pc, size_out |
@@ -2688,6 +2689,7 @@ and `tools/objectgen.py`.  Do not edit.
 | span_cmp | s1, s2 |
 | span_contained | s1, s2 |
 | span_contains | s1, s2 |
+| span_contiguous | s1, s2 |
 | span_copy | s |
 | span_eq | s1, s2 |
 | span_expand | s1, s2 |
@@ -2700,6 +2702,7 @@ and `tools/objectgen.py`.  Do not edit.
 | span_in | str |
 | span_le | s1, s2 |
 | span_left | s1, s2 |
+| span_left_gap | s1, s2 |
 | span_lower_inc | s |
 | span_lt | s1, s2 |
 | span_ne | s1, s2 |
@@ -2786,6 +2789,7 @@ and `tools/objectgen.py`.  Do not edit.
 | sptree_search_temporal | sptree, temp, result |
 | sptree_search_temporal_dedup | sptree, temp, result |
 | sptreekind_from_string | str |
+| srs_srid | srs |
 | stbox_above | box1, box2 |
 | stbox_adjacent | box1, box2 |
 | stbox_after | box1, box2 |
@@ -2801,6 +2805,7 @@ and `tools/objectgen.py`.  Do not edit.
 | stbox_cmp | box1, box2 |
 | stbox_contained | box1, box2 |
 | stbox_contains | box1, box2 |
+| stbox_contiguous | box1, box2 |
 | stbox_copy | bbox |
 | stbox_eq | box1, box2 |
 | stbox_expand | box1, box2 |
@@ -2975,6 +2980,7 @@ and `tools/objectgen.py`.  Do not edit.
 | tbox_cmp | box1, box2 |
 | tbox_contained | box1, box2 |
 | tbox_contains | box1, box2 |
+| tbox_contiguous | box1, box2 |
 | tbox_copy | bbox |
 | tbox_eq | box1, box2 |
 | tbox_expand | box1, box2 |
@@ -3111,6 +3117,7 @@ and `tools/objectgen.py`.  Do not edit.
 | tdisjoint_tgeoarr_tgeoarr | arr1, arr2, count, periods |
 | tdisjoint_trgeometry_geo | temp, gs |
 | tdisjoint_trgeometry_trgeometry | temp1, temp2 |
+| tdistance_tbigint_bigint | temp |
 | tdistance_tcbuffer_cbuffer | temp, cb |
 | tdistance_tcbuffer_geo | temp, gs |
 | tdistance_tcbuffer_tcbuffer | temp1, temp2 |
@@ -3338,7 +3345,6 @@ and `tools/objectgen.py`.  Do not edit.
 | teq_tfloat_float | temp |
 | teq_tgeo_geo | temp, gs |
 | teq_th3index_h3index | temp |
-| teq_th3index_th3index | temp1, temp2 |
 | teq_tint_int | temp |
 | teq_tjsonb_jsonb | temp, jb |
 | teq_tnpoint_npoint | temp, np |
@@ -3347,10 +3353,8 @@ and `tools/objectgen.py`.  Do not edit.
 | teq_tpose_pose | temp, pose |
 | teq_tposechain_posechain | temp, posechain |
 | teq_tquadbin_quadbin | temp |
-| teq_tquadbin_tquadbin | temp1, temp2 |
 | teq_trgeometry_geo | temp, gs |
 | teq_ts2cell_s2cell | temp |
-| teq_ts2cell_ts2cell | temp1, temp2 |
 | teq_ttext_text | temp, txt |
 | text_cat | txt1, txt2 |
 | text_cmp | txt1, txt2 |
@@ -3916,7 +3920,6 @@ and `tools/objectgen.py`.  Do not edit.
 | tne_tfloat_float | temp |
 | tne_tgeo_geo | temp, gs |
 | tne_th3index_h3index | temp |
-| tne_th3index_th3index | temp1, temp2 |
 | tne_tint_int | temp |
 | tne_tjsonb_jsonb | temp, jb |
 | tne_tnpoint_npoint | temp, np |
@@ -3925,10 +3928,8 @@ and `tools/objectgen.py`.  Do not edit.
 | tne_tpose_pose | temp, pose |
 | tne_tposechain_posechain | temp, posechain |
 | tne_tquadbin_quadbin | temp |
-| tne_tquadbin_tquadbin | temp1, temp2 |
 | tne_trgeometry_geo | temp, gs |
 | tne_ts2cell_s2cell | temp |
-| tne_ts2cell_ts2cell | temp1, temp2 |
 | tne_ttext_text | temp, txt |
 | tnot_tbool | temp |
 | tnpoint_at_geom | temp, gs |
@@ -4804,6 +4805,12 @@ None in this run.
 ### takes the values of an array it is handed — 0
 
 The catalog states the function frees or replaces an array argument (`params[].ownership`), whose values are objects of this layer the caller still holds, each released by its owner (#MEOSHandle). The flat surface keeps the function.
+
+None in this run.
+
+### rows the layer cannot read — 0
+
+The catalog states the columns of the rows the function answers (`sqlSignatures[].columns`), and the layer reads no record of them over the class: a column from a source it has no rule for, columns differing between signatures, or a record name another class or record already takes.
 
 None in this run.
 

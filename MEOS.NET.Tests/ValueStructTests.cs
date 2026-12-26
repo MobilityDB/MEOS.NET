@@ -81,22 +81,20 @@ namespace MEOS.NET.Tests
             Temporal trip = TFloat.FromText("[1@2024-12-06, 3@2024-12-08]")!;
             Temporal other = TFloat.FromText("[2@2024-12-06, 4@2024-12-08]")!;
 
-            Match[] path = trip.FrechetDistancePath(other, true);
+            List<Warp> path = trip.FrechetDistancePath(other, true);
 
             // A match pairs an instant of the first value (i) with an instant
             // of the second (j), and MEOS answers the path in its own order,
             // from the first instants (0,0) to the last ones.
-            Assert.IsTrue(path.Length > 0);
-            foreach (Match match in path)
+            Assert.IsTrue(path.Count > 0);
+            foreach (Warp match in path)
             {
-                Assert.IsTrue(match.i >= 0 && match.i < 2, $"i={match.i}");
-                Assert.IsTrue(match.j >= 0 && match.j < 2, $"j={match.j}");
+                Assert.IsTrue(match.I >= 0 && match.I < 2, $"i={match.I}");
+                Assert.IsTrue(match.J >= 0 && match.J < 2, $"j={match.J}");
             }
 
-            Assert.AreEqual(0, path[0].i);
-            Assert.AreEqual(0, path[0].j);
-            Assert.AreEqual(1, path[path.Length - 1].i);
-            Assert.AreEqual(1, path[path.Length - 1].j);
+            Assert.AreEqual(new Warp(0, 0), path[0]);
+            Assert.AreEqual(new Warp(1, 1), path[path.Count - 1]);
         }
     }
 }

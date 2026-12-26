@@ -987,6 +987,32 @@ namespace MEOS.NET.Types
             }
         }
 
+        public List<TimeTFloat> TimeSplit(Interval duration, DateTime torigin, bool border_inc)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            IntPtr _duration = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
+            try
+            {
+                Marshal.StructureToPtr(duration, _duration, false);
+                var _answered = Meos.TemporalTimeSplit(this.Ptr, _duration, MEOSConvert.ToTimestampTz(torigin), border_inc);
+
+                var _p0 = MEOSFactory.WrapTemporalArray(_answered.Item1);
+                var _p1 = MEOSConvert.ToDateTimeArray(_answered.Item2);
+                var _rows = new List<TimeTFloat>(_p1.Length);
+                for (int _i = 0; _i < _p1.Length; _i++)
+                {
+                    _rows.Add(new TimeTFloat(_p1[_i], (TFloat?) _p0[_i]));
+                }
+
+                return _rows;
+            }
+            finally
+            {
+                Marshal.FreeHGlobal(_duration);
+            }
+        }
+
         public Temporal? ToTbigint()
         {
             using var _held = MEOSHold.Of(this);
@@ -1001,13 +1027,21 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TfloatToTint(this.Ptr));
         }
 
-        public (SpanSet?[], double[]) Unnest()
+        public List<FloatTsTzSpanSet> Unnest()
         {
             using var _held = MEOSHold.Of(this);
 
             var _answered = Meos.TfloatUnnest(this.Ptr);
 
-            return (MEOSFactory.WrapSpanSetArray(_answered.Item1), _answered.Item2);
+            var _p0 = MEOSFactory.WrapSpanSetArray(_answered.Item1);
+            var _p1 = _answered.Item2;
+            var _rows = new List<FloatTsTzSpanSet>(_p1.Length);
+            for (int _i = 0; _i < _p1.Length; _i++)
+            {
+                _rows.Add(new FloatTsTzSpanSet(_p1[_i], (TsTzSpanSet?) _p0[_i]));
+            }
+
+            return _rows;
         }
 
         public double Value()
@@ -1071,13 +1105,21 @@ namespace MEOS.NET.Types
             }
         }
 
-        public (Temporal?[], double[]) ValueSplit(double vsize, double vorigin, bool border_inc)
+        public List<NumberTFloat> ValueSplit(double vsize, double vorigin, bool border_inc)
         {
             using var _held = MEOSHold.Of(this);
 
             var _answered = Meos.TfloatValueSplit(this.Ptr, vsize, vorigin, border_inc);
 
-            return (MEOSFactory.WrapTemporalArray(_answered.Item1), _answered.Item2);
+            var _p0 = MEOSFactory.WrapTemporalArray(_answered.Item1);
+            var _p1 = _answered.Item2;
+            var _rows = new List<NumberTFloat>(_p1.Length);
+            for (int _i = 0; _i < _p1.Length; _i++)
+            {
+                _rows.Add(new NumberTFloat(_p1[_i], (TFloat?) _p0[_i]));
+            }
+
+            return _rows;
         }
 
         public TBox?[] ValueTimeBoxes(double vsize, Interval duration, double vorigin, DateTime torigin, bool border_inc)
@@ -1096,7 +1138,7 @@ namespace MEOS.NET.Types
             }
         }
 
-        public (Temporal?[], double[], DateTime[]) ValueTimeSplit(double vsize, Interval duration, double vorigin, DateTime torigin, bool border_inc)
+        public List<NumberTimeTFloat> ValueTimeSplit(double vsize, Interval duration, double vorigin, DateTime torigin, bool border_inc)
         {
             using var _held = MEOSHold.Of(this);
 
@@ -1106,7 +1148,16 @@ namespace MEOS.NET.Types
                 Marshal.StructureToPtr(duration, _duration, false);
                 var _answered = Meos.TfloatValueTimeSplit(this.Ptr, vsize, _duration, vorigin, MEOSConvert.ToTimestampTz(torigin), border_inc);
 
-                return (MEOSFactory.WrapTemporalArray(_answered.Item1), _answered.Item2, MEOSConvert.ToDateTimeArray(_answered.Item3));
+                var _p0 = MEOSFactory.WrapTemporalArray(_answered.Item1);
+                var _p1 = _answered.Item2;
+                var _p2 = MEOSConvert.ToDateTimeArray(_answered.Item3);
+                var _rows = new List<NumberTimeTFloat>(_p1.Length);
+                for (int _i = 0; _i < _p1.Length; _i++)
+                {
+                    _rows.Add(new NumberTimeTFloat(_p1[_i], _p2[_i], (TFloat?) _p0[_i]));
+                }
+
+                return _rows;
             }
             finally
             {

@@ -380,11 +380,14 @@ namespace MEOS.NET.Types
             return Meos.PosePitch(this.Ptr);
         }
 
-        public double[] Quaternion()
+        public Quaternion Quaternion()
         {
             using var _held = MEOSHold.Of(this);
 
-            return Meos.PoseQuaternion(this.Ptr);
+            var _answered = Meos.PoseQuaternion(this.Ptr);
+
+            var _p0 = _answered;
+            return new Quaternion(_p0[0], _p0[1], _p0[2], _p0[3]);
         }
 
         public double Roll()
@@ -506,11 +509,14 @@ namespace MEOS.NET.Types
             return Meos.PoseYaw(this.Ptr);
         }
 
-        public double[] Ypr()
+        public Ypr Ypr()
         {
             using var _held = MEOSHold.Of(this);
 
-            return Meos.PoseYpr(this.Ptr);
+            var _answered = Meos.PoseYpr(this.Ptr);
+
+            var _p0 = _answered;
+            return new Ypr(_p0[0], _p0[1], _p0[2]);
         }
 
         public static Pose? FromBinary(byte[] wkb)

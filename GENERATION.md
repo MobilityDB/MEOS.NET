@@ -36,9 +36,18 @@ This document states the rule every MobilityDB binding follows, as MobilityDB's
    `build-libmeos: "true"` (`.github/workflows/ci.yml`), regenerates both layers and builds and tests
    them against that libmeos.
 5. **A binding's object layer is generated from the catalog's object model.** `tools/objectgen.py`
-   removes `Types/` and writes every file of it again, 165 `.g.cs` files on `main`: every class,
-   method, name and default string comes from `objectModel`, and no hand-written class stands beside
-   them.
+   removes `Types/` and writes every file of it again, 231 `.g.cs` files over the catalog of
+   MobilityDB `b4b85824c2`: every class, method, name and default string comes from `objectModel`,
+   and no hand-written class stands beside them.
+   A function whose catalog signatures state the columns of its rows (`sqlSignatures[].columns`)
+   answers a `List` of records, one a row, or the record of its one row, as every binding does:
+   the record's fields are the columns, in their order, named in the C# idiom (`frame_id` is
+   `FrameId`); the record is named after the SQL type of the row (`time_tfloat` is `TimeTFloat`,
+   `warp` is `Warp`), each word spelled as the class of that name spells it, or after the SQL function where the row is a `record` (`jsonbEach` is
+   `JsonbEach`), and a struct MEOS answers with those fields is that record (`GeomVal`). A member
+   whose signatures over a class name several records goes to the classes below it, each
+   answering its own (`TFloat.TimeSplit` answers `List<TimeTFloat>`). 66 records are written
+   (`tools/objectgen.py` #as_rows).
 
 ## What is written by hand
 
