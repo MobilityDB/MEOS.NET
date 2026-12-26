@@ -162,6 +162,14 @@ OUT_PARAM_READERS = {
     "DateADT *": ("DateOnly", 4, "MEOSConvert.ToDateOnly(Marshal.ReadInt32({0}))"),
 }
 
+# How an element of a block of rows (#blocks_of) is written, keyed by its
+# `canonical` as #OUT_PARAM_READERS reads one back: the C# type, the bytes it
+# takes, and the statement writing value {v} at offset {o} of block {p}.
+BLOCK_WRITERS = {
+    "double": ("double", 8, "Marshal.WriteInt64({p}, {o}, BitConverter.DoubleToInt64Bits{v})"),
+    "bool": ("bool", 1, "Marshal.WriteByte({p}, {o}, (byte) ({v} ? 1 : 0))"),
+}
+
 def is_scalar(cs_type: str) -> bool:
     """Whether the wrapper already states this as a C# value the layer hands on.
 
@@ -510,6 +518,9 @@ class Method:
         # (parameter name, bytes per element) for each array MEOS reads as
         # struct values one after another, gathered from the caller's handles.
         self.contiguous = contiguous or []
+        # (parameter name, block) for each rectangular array the method lays out
+        # for MEOS row by row (#blocks_of).
+        self.blocks: list[tuple[str, dict]] = []
         # (parameter name, struct) for each array of structs of scalars and
         # strings the method lays out for MEOS (#written_struct).
         self.written: list[tuple[str, str]] = []
@@ -530,7 +541,7 @@ class Method:
     def needs_a_body(self) -> bool:
         """Whether the call needs anything allocated, pinned or read around it."""
         return bool(self.structs or self.arrays or self.scalar_arrays
-                    or self.contiguous or self.written or self.out_params
+                    or self.contiguous or self.written or self.blocks or self.out_params
                     or self.length_out or self.parallel or self.rows is not None
                     or (self.ret.startswith("(") and self.ret.rstrip("?").endswith(")")))
 
@@ -1496,6 +1507,15 @@ class Generator:
         # The parameters MEOS accepts as NULL, as the catalog states them.
         nullable = {codegen.csharp_param_name(n)
                     for n in (f.get("shape") or {}).get("nullable") or []}
+        blocks, block_parts = self.blocks_of(f, c_by_name, nullable)
+        if blocks is None:
+            self.defer(cls, oo, "argument needs a class", block_parts)
+            return None
+        # What a block lays out is the block's own, so no part of one is an
+        # array counted beside it.
+        input_arrays = [a for a in input_arrays
+                        if codegen.csharp_param_name(a["param"]) not in blocks
+                        and codegen.csharp_param_name(a["param"]) not in block_parts]
         recv_ctype = self.m.ctype.get(cls)
 
         # The receiver is the parameter the method is called on: the first, or
@@ -1660,6 +1680,14 @@ class Generator:
             if pname == length_out:
                 args.append(scratch(pname))
                 continue
+            if pname in blocks:
+                block = blocks[pname]
+                sig.append((block["type"], pname))
+                args.append(scratch(pname))
+                continue
+            if pname in block_parts:
+                args.append(block_parts[pname])
+                continue
             if pname in count_of:
                 cast = "" if cs_type == "int" else f"({cs_type}) "
                 args.append(f"{cast}{count_of[pname][0]}.Length")
@@ -1767,6 +1795,7 @@ class Generator:
                         [names for names in count_of.values() if len(names) > 1],
                         contiguous)
         method.written = written
+        method.blocks = list(blocks.items())
         method.held = held
         names = [p["name"] for p in f.get("params") or []]
         for n in self.taken_params(f):
@@ -1883,6 +1912,52 @@ class Generator:
         if base not in codegen.STRUCTS:
             return None
         return codegen.struct_layout(base)[0]
+
+    def blocks_of(self, f: dict, c_by_name: dict[str, str], nullable: set[str]
+                  ) -> tuple[dict[str, dict] | None, dict[str, str] | str]:
+        """The blocks of rows a function takes, laid out for MEOS as
+        #written_struct lays out an array of structs, and read as #blockOf of
+        MEOS.js's codegen/ObjectGenerator.ts reads them after #sig_call_block of
+        MobilityDuck's tools/codegen_duck_udfs.py: a layout a SQL signature states
+        (`sqlSignatures[].inputShape`) with rows or columns is one C# rectangular
+        array to the caller, and to MEOS its elements row by row, its rows, its
+        columns, its count and either its NULL flags or the value a NULL element
+        passes (`raster_set_values` takes the pixels of a block and the pixels
+        it leaves). Answers the blocks by the parameter holding their elements
+        and, by parameter, what the call passes for each other part; or None and
+        the reason a block cannot be written."""
+        blocks: dict[str, dict] = {}
+        parts: dict[str, str] = {}
+        for s in f.get("sqlSignatures") or []:
+            for lay in (s.get("inputShape") or {}).values():
+                if not (lay.get("rows") or lay.get("columns")):
+                    continue
+                name = codegen.csharp_param_name(lay["values"])
+                pointee = clean(c_by_name.get(name, "")).removesuffix("*").strip()
+                writer = BLOCK_WRITERS.get(pointee)
+                if writer is None:
+                    return None, f"argument {name} is a block of {pointee}, which no writer lays out"
+                cs, size, write = writer
+                nulls = (codegen.csharp_param_name(lay["nulls"])
+                         if lay.get("nulls") else None)
+                element = f"{cs}?" if nulls or lay.get("nullElement") else cs
+                is_null = name in nullable
+                blocks[name] = {
+                    "type": f"{element}[,]" + ("?" if is_null else ""),
+                    "element": element, "size": size, "write": write,
+                    "nulls": nulls, "nullElement": lay.get("nullElement"),
+                    "nullable": is_null,
+                }
+                n = ident(name)
+                of = (lambda e, n=n: f"({n}?.{e} ?? 0)") if is_null else (lambda e, n=n: f"{n}.{e}")
+                for part, expr in (("rows", of("GetLength(0)")),
+                                   ("columns", of("GetLength(1)")),
+                                   ("count", of("Length"))):
+                    if lay.get(part):
+                        parts[codegen.csharp_param_name(lay[part])] = expr
+                if nulls:
+                    parts[nulls] = scratch(nulls)
+        return blocks, parts
 
     def operator_methods(self, cls: str, methods: list[Method]) -> list[Method]:
         """The operators the model assigns the class (`classes.<C>.operators`,
@@ -2389,6 +2464,44 @@ class Generator:
                 "                }",
                 f"                Marshal.FreeHGlobal({scratch(name)});",
             ]
+        for name, block in method.blocks:
+            # The elements are written row by row, as a C# rectangular array is
+            # enumerated, into a block MEOS reads at the element's own stride;
+            # a NULL element is flagged in the block of NULL flags, or passes the
+            # value the catalog states for it. MEOS copies what it reads, so
+            # both blocks go with the call.
+            n, values = ident(name), scratch(name)
+            size, nulls = block["size"], block.get("nulls")
+            count = f"({n}?.Length ?? 0)" if block["nullable"] else f"{n}.Length"
+            alloc = (f"{n} is null ? IntPtr.Zero : " if block["nullable"] else "")
+            setup.append(f"            IntPtr {values} = {alloc}"
+                         f"Marshal.AllocHGlobal(Math.Max({size} * {count}, 1));")
+            if nulls:
+                setup.append(f"            IntPtr {scratch(nulls)} = {alloc}"
+                             f"Marshal.AllocHGlobal(Math.Max({count}, 1));")
+            element = block["element"]
+            value = (f"_x ?? {block['nullElement']}" if block.get("nullElement")
+                     else "_x ?? default" if element.endswith("?") else "_x")
+            loop = [
+                f"            int {values}At = 0;",
+                f"            foreach ({element} _x in {n})",
+                "            {",
+                "                " + block["write"].format(
+                    p=values, o=f"{values}At * {size}", v=f"({value})") + ";",
+            ]
+            if nulls:
+                loop.append(f"                Marshal.WriteByte({scratch(nulls)}, {values}At, "
+                            "(byte) (_x is null ? 1 : 0));")
+            loop += [f"                {values}At++;", "            }"]
+            if block["nullable"]:
+                setup += [f"            if ({n} is not null)", "            {"]
+                setup += [f"    {line}" for line in loop] + ["            }"]
+            else:
+                setup += loop
+            setup.append("")
+            teardown.append(f"                Marshal.FreeHGlobal({values});")
+            if nulls:
+                teardown.append(f"                Marshal.FreeHGlobal({scratch(nulls)});")
         for name, size in method.contiguous:
             # The values are copied out of the caller's handles into one block
             # MEOS reads in step; MEOS copies what it keeps, so the block goes
