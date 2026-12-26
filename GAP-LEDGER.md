@@ -10,7 +10,7 @@ A kind with no rows is a site the generators watch and that nothing reached in
 this run.  It prints so that an empty class reads as a measurement rather than
 as a class nobody looked at.
 
-Generated from `meos-idl.json` at MobilityDB `b4b85824c267fd111ff698c41feb1df20b6a156d` by `tools/codegen.py`
+Generated from `meos-idl.json` at MobilityDB `8285428169800247e9ea9e3b994dea620f090b9c` by `tools/codegen.py`
 and `tools/objectgen.py`.  Do not edit.
 
 <!-- gap-ledger:begin flat surface -->
@@ -4758,13 +4758,11 @@ The function answers a type no class stands for and no scalar, value struct or a
 
 None in this run.
 
-### argument needs a class — 1
+### argument needs a class — 0
 
 The function takes a type no class stands for and no marshalling rule reads, so there is nothing for a caller to pass.
 
-| class | member | what is missing |
-| --- | --- | --- |
-| Raster | setValues | argument noset of type bool * needs marshalling |
+None in this run.
 
 ### overloads of one C# signature — 0
 
