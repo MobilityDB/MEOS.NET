@@ -515,6 +515,43 @@ namespace MEOS.NET.Types
             return Meos.RasterScaleY(this.Ptr);
         }
 
+        public Raster? SetValues(int band, int x, int y, double?[,] values, bool?[,]? noset, bool keepnodata)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            IntPtr _values = Marshal.AllocHGlobal(Math.Max(8 * values.Length, 1));
+            IntPtr _nodata = Marshal.AllocHGlobal(Math.Max(values.Length, 1));
+            int _valuesAt = 0;
+            foreach (double? _x in values)
+            {
+                Marshal.WriteInt64(_values, _valuesAt * 8, BitConverter.DoubleToInt64Bits(_x ?? default));
+                Marshal.WriteByte(_nodata, _valuesAt, (byte) (_x is null ? 1 : 0));
+                _valuesAt++;
+            }
+
+            IntPtr _noset = noset is null ? IntPtr.Zero : Marshal.AllocHGlobal(Math.Max(1 * (noset?.Length ?? 0), 1));
+            if (noset is not null)
+            {
+                int _nosetAt = 0;
+                foreach (bool? _x in noset)
+                {
+                    Marshal.WriteByte(_noset, _nosetAt * 1, (byte) ((_x ?? false) ? 1 : 0));
+                    _nosetAt++;
+                }
+            }
+
+            try
+            {
+                return MEOSFactory.WrapRaster(Meos.RasterSetValues(this.Ptr, band, x, y, values.GetLength(1), values.GetLength(0), _values, _nodata, _noset, (noset?.GetLength(1) ?? 0), (noset?.GetLength(0) ?? 0), values.Length, keepnodata));
+            }
+            finally
+            {
+                Marshal.FreeHGlobal(_values);
+                Marshal.FreeHGlobal(_nodata);
+                Marshal.FreeHGlobal(_noset);
+            }
+        }
+
         public double SkewX()
         {
             using var _held = MEOSHold.Of(this);
