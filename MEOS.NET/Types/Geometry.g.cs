@@ -996,7 +996,7 @@ namespace MEOS.NET.Types
             return Meos.GeomIsSimple(this.Ptr);
         }
 
-        public (Geo?, double) MinimumBoundingRadius()
+        public BoundingCircle MinimumBoundingRadius()
         {
             using var _held = MEOSHold.Of(this);
 
@@ -1005,7 +1005,7 @@ namespace MEOS.NET.Types
             {
                 var _answered = Meos.GeomMinimumBoundingRadius(this.Ptr, _radius);
 
-                return (MEOSFactory.WrapGeo(_answered), Marshal.PtrToStructure<double>(_radius));
+                return new BoundingCircle(MEOSFactory.WrapGeo(_answered), Marshal.PtrToStructure<double>(_radius));
             }
             finally
             {

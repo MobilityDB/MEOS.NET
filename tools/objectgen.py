@@ -518,6 +518,9 @@ class Method:
         # (parameter name, bytes per element) for each array MEOS reads as
         # struct values one after another, gathered from the caller's handles.
         self.contiguous = contiguous or []
+        # The expression of the record the values answered together make
+        # (#answered_record).
+        self.record: str | None = None
         # The arrays MEOS takes as NULL (`shape.nullable`), null in C# too.
         self.null_arrays: set[str] = set()
         # (parameter name, block) for each rectangular array the method lays out
@@ -608,6 +611,9 @@ class Generator:
         # it is the row of.
         self.row_records: dict[str, list[tuple[str, str]]] = {}
         self.row_of: dict[str, str] = {}
+        # What the catalog says of each record of values answered together
+        # (#answered_record).
+        self.record_docs: dict[str, str] = {}
         # class -> the members a class above hands down because its signatures
         # name several records, each class below answering its own.
         self.inherited_rows: dict[str, list[dict]] = {}
@@ -786,16 +792,42 @@ class Generator:
                     return entry["function"]
         return None
 
+    def answered_record(self, entry: dict, values: dict[str, tuple[str, str]]
+                        ) -> tuple[str, str] | None:
+        """`(type, expression)` of the record holding the values a member answers
+        together, as the catalog states it (`methods[].record`,
+        `objectModel.records`): each field is the value MEOS writes through the
+        parameter it names, or the function's own result, `values` giving the C#
+        type and the reader of each by parameter, the result under "". None for
+        a member the catalog names no record of."""
+        stated = entry.get("record")
+        if not stated:
+            return None
+        rec, fields, reads = stated["name"], [], []
+        for field in stated["fields"]:
+            key = "" if field.get("result") else codegen.csharp_param_name(field["param"])
+            if key not in values:
+                raise ValueError(f"{entry['function']}: no value answers the field "
+                                 f"{field['name']} of {rec}")
+            cs_type, read = values[key]
+            fields.append((cs_type, self.field_name(field["name"])))
+            reads.append(read)
+        if self.row_records.setdefault(rec, fields) != fields:
+            raise ValueError(f"{entry['function']}: the record {rec} has other fields elsewhere")
+        self.record_docs[rec] = self.m.om["records"][rec]["doc"]
+        return rec, f"new {rec}({', '.join(reads)})"
+
     def row_record_file(self, rec: str, fields: list[tuple[str, str]]) -> str:
         """The record a row of a set-returning function is (#as_rows), its
-        fields the columns the catalog states, in their order."""
+        fields the columns the catalog states, in their order, or the record of
+        values answered together (#answered_record)."""
         members = ", ".join(f"{cs_type} {name}" for cs_type, name in fields)
         return "\n".join([
             "#nullable enable",
             "",
             f"namespace {NAMESPACE}",
             "{",
-            f"    /// <summary>A row of <c>{self.row_of[rec]}</c>.</summary>",
+            f"    /// <summary>{self.record_docs.get(rec) or f'A row of <c>{self.row_of[rec]}</c>.'}</summary>",
             f'    [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "{GENERATOR_VERSION}")]',
             f"    public readonly record struct {rec}({members});",
             "}",
@@ -1790,6 +1822,14 @@ class Generator:
         outs = [(name, size, reader.format(scratch(name)))
                 for name, (_t, size, reader) in result_outs]
         body = ret_expr.replace("$", call)
+        record = None
+        if result_outs:
+            # The values the catalog names a record of are that record.
+            answers = {} if answers_existence else {"": (ret[0], ret_expr.replace("$", "_answered"))}
+            answers.update((n, (r[0], read)) for (n, r), (_n, _s, read) in zip(result_outs, outs))
+            record = self.answered_record(entry, answers)
+            if record:
+                ret_type = record[0] + ("?" if answers_existence else "")
         kept = self.borrowed_args(f, static, at)
         if kept and not result_outs:
             # The answer reads these arguments until it is released
@@ -1800,12 +1840,13 @@ class Generator:
             # wrote, so the template carries the two halves apart.
             read = ", ".join([ret_expr.replace("$", "_answered")]
                              + [reader for _n, _s, reader in outs])
-            body = f"{call}|>({read})"
+            body = f"{call}|>{record[1] if record else f'({read})'}"
         method = Method(pascal(oo), ret_type, sig, body, static,
                         arrays, outs, structs, scalar_arrays, length_out,
                         ret_type == "byte[]?",
                         [names for names in count_of.values() if len(names) > 1],
                         contiguous)
+        method.record = record[1] if record else None
         method.written = written
         method.blocks = list(blocks.items())
         method.held = held
@@ -2589,7 +2630,7 @@ class Generator:
             # MEOS answers `false` where the values do not exist and leaves the
             # out-parameters untouched, so the method answers null there.
             read = ", ".join(reader for _n, _s, reader in method.out_params)
-            answered = read if len(method.out_params) == 1 else f"({read})"
+            answered = method.record or (read if len(method.out_params) == 1 else f"({read})")
             return [
                 f"            if (!{method.body})",
                 "            {",

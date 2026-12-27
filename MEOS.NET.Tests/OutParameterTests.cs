@@ -112,12 +112,13 @@ namespace MEOS.NET.Tests
             Assert.IsTrue(tree.InsertSpan(first, 1));
             Assert.IsTrue(tree.InsertSpan(second, 2));
 
-            MeosArray found = MeosArray.Create(sizeof(long))!;
+            MeosArray found = MeosArray.CreateIndexResult()!;
 
             // The operator is passed by the name of its SQL function, which
             // indexsearchop_from_string reads.
             Assert.AreEqual(1, tree.SearchSpan("overlaps", second, found));
             Assert.AreEqual(1, found.Count());
+            Assert.AreEqual(2L, found.Id(0));
         }
 
         [TestMethod]
@@ -131,7 +132,7 @@ namespace MEOS.NET.Tests
             Assert.IsTrue(tree.LoadSpan([first, second, third], [1, 2, 3]));
 
             // Every box is read, the last one included.
-            MeosArray found = MeosArray.Create(sizeof(long))!;
+            MeosArray found = MeosArray.CreateIndexResult()!;
             Assert.AreEqual(2, tree.SearchSpan("overlaps", second, found));
 
             Assert.ThrowsException<ArgumentException>(
@@ -151,8 +152,8 @@ namespace MEOS.NET.Tests
             RTreeNNCursor walk = RTreeNNCursor.OpenStbox(tree, query)!;
             try
             {
-                (long Id, double Distance)? nearest = walk.Next();
-                (long Id, double Distance)? next = walk.Next();
+                IndexNeighbor? nearest = walk.Next();
+                IndexNeighbor? next = walk.Next();
 
                 Assert.IsNotNull(nearest);
                 Assert.IsNotNull(next);
@@ -165,6 +166,16 @@ namespace MEOS.NET.Tests
             {
                 walk.Close();
             }
+        }
+
+        [TestMethod]
+        public void ABoundingCircleAnswersItsCenterAndItsRadius()
+        {
+            var moving = (TGeometry)TGeometry.FromText("LINESTRING(0 0,2 0)@2000-01-01")!;
+            Geometry line = moving.Unnest()[0].Value!;
+            BoundingCircle circle = line.MinimumBoundingRadius();
+            Assert.AreEqual("POINT(1 0)", circle.Center!.AsText(6));
+            Assert.AreEqual(1.0, circle.Radius);
         }
     }
 }
