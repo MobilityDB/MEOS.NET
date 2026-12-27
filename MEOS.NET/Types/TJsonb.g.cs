@@ -397,27 +397,6 @@ namespace MEOS.NET.Types
             }
         }
 
-        public Temporal? Insert(Text[] keys, Jsonb newjb, bool after)
-        {
-            using var _held = MEOSHold.Of([this, .. keys, newjb]);
-
-            IntPtr[] _keysValues = new IntPtr[keys.Length];
-            for (int i = 0; i < keys.Length; i++)
-            {
-                _keysValues[i] = keys[i].Ptr;
-            }
-
-            GCHandle _keys = GCHandle.Alloc(_keysValues, GCHandleType.Pinned);
-            try
-            {
-                return MEOSFactory.WrapTemporal(Meos.TjsonbInsert(this.Ptr, _keys.AddrOfPinnedObject(), keys.Length, newjb.Ptr, after));
-            }
-            finally
-            {
-                _keys.Free();
-            }
-        }
-
         public Temporal? MinusValue(Jsonb jsb)
         {
             using var _held = MEOSHold.Of(this, jsb);
@@ -680,6 +659,27 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, temp2);
 
             return MEOSFactory.WrapTemporal(Meos.ContainsTjsonbTjsonb(this.Ptr, temp2.Ptr));
+        }
+
+        public Temporal? TjsonbInsert(Text[] keys, Jsonb newjb, bool after)
+        {
+            using var _held = MEOSHold.Of([this, .. keys, newjb]);
+
+            IntPtr[] _keysValues = new IntPtr[keys.Length];
+            for (int i = 0; i < keys.Length; i++)
+            {
+                _keysValues[i] = keys[i].Ptr;
+            }
+
+            GCHandle _keys = GCHandle.Alloc(_keysValues, GCHandleType.Pinned);
+            try
+            {
+                return MEOSFactory.WrapTemporal(Meos.TjsonbInsert(this.Ptr, _keys.AddrOfPinnedObject(), keys.Length, newjb.Ptr, after));
+            }
+            finally
+            {
+                _keys.Free();
+            }
         }
 
         public Temporal? ToTbigint(string key, string null_handle)
