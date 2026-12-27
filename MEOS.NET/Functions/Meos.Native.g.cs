@@ -11350,6 +11350,14 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "json_typeof", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr JsonTypeof(IntPtr js);
 
+            [LibraryImport(DllPath, EntryPoint = "contained_jsonb_jsonb", StringMarshalling = StringMarshalling.Utf8)]
+            [return: MarshalAs(UnmanagedType.U1)]
+            internal static partial bool ContainedJsonbJsonb(IntPtr jb1, IntPtr jb2);
+
+            [LibraryImport(DllPath, EntryPoint = "contains_jsonb_jsonb", StringMarshalling = StringMarshalling.Utf8)]
+            [return: MarshalAs(UnmanagedType.U1)]
+            internal static partial bool ContainsJsonbJsonb(IntPtr jb1, IntPtr jb2);
+
             [LibraryImport(DllPath, EntryPoint = "jsonb_array_element", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr JsonbArrayElement(IntPtr jb, int element);
 
@@ -11364,14 +11372,6 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "jsonb_array_length", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial int JsonbArrayLength(IntPtr jb);
-
-            [LibraryImport(DllPath, EntryPoint = "jsonb_contained", StringMarshalling = StringMarshalling.Utf8)]
-            [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool JsonbContained(IntPtr jb1, IntPtr jb2);
-
-            [LibraryImport(DllPath, EntryPoint = "jsonb_contains", StringMarshalling = StringMarshalling.Utf8)]
-            [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool JsonbContains(IntPtr jb1, IntPtr jb2);
 
             [LibraryImport(DllPath, EntryPoint = "jsonb_each", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr JsonbEach(IntPtr jb, IntPtr values, IntPtr count);

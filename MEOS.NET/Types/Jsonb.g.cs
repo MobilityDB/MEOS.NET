@@ -135,7 +135,7 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, jb2);
 
-            return Meos.JsonbContained(this.Ptr, jb2.Ptr);
+            return Meos.ContainedJsonbJsonb(this.Ptr, jb2.Ptr);
         }
 
         public bool Contained(JsonbSet s)
@@ -149,7 +149,7 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, jb2);
 
-            return Meos.JsonbContains(this.Ptr, jb2.Ptr);
+            return Meos.ContainsJsonbJsonb(this.Ptr, jb2.Ptr);
         }
 
         public Jsonb? Copy()
