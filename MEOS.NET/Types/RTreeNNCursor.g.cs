@@ -48,7 +48,7 @@ namespace MEOS.NET.Types
             this.Dispose();
         }
 
-        public (long, double)? Next()
+        public IndexNeighbor? Next()
         {
             using var _held = MEOSHold.Of(this);
 
@@ -61,7 +61,7 @@ namespace MEOS.NET.Types
                     return null;
                 }
 
-                return (Marshal.ReadInt64(_id_out), Marshal.PtrToStructure<double>(_dist_out));
+                return new IndexNeighbor(Marshal.ReadInt64(_id_out), Marshal.PtrToStructure<double>(_dist_out));
             }
             finally
             {

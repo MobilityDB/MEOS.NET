@@ -182,8 +182,8 @@ namespace MEOS.NET.Tests
 
             // The three boxes are released, the tree is not.
             Assert.AreEqual(before + 3, Released());
-            Assert.AreEqual(1L, cursor.Next()!.Value.Item1);
-            Assert.AreEqual(2L, cursor.Next()!.Value.Item1);
+            Assert.AreEqual(1L, cursor.Next()!.Value.Id);
+            Assert.AreEqual(2L, cursor.Next()!.Value.Id);
 
             cursor.Close();
 

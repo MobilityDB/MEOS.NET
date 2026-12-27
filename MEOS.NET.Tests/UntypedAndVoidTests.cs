@@ -30,9 +30,9 @@ using MEOS.NET.Types;
 namespace MEOS.NET.Tests
 {
     /// <summary>
-    /// A method MEOS states nothing about the pointee of, and a method that
-    /// answers nothing, are both methods: the first takes the pointer of the
-    /// value the caller means, the second is called for what it does.
+    /// A function MEOS states nothing about the pointee of stays in the flat
+    /// layer, taking the pointer of the value the caller means; a function that
+    /// answers nothing is a method, called for what it does.
     /// </summary>
     [TestClass]
     public class UntypedAndVoidTests : MeosTest
@@ -50,7 +50,7 @@ namespace MEOS.NET.Tests
             try
             {
                 Marshal.WriteInt64(value, 42);
-                array!.Add(value);
+                Meos.MeosArrayAdd(array!.Ptr, value);
             }
             finally
             {
@@ -58,7 +58,7 @@ namespace MEOS.NET.Tests
             }
 
             Assert.AreEqual(1, array.Count());
-            Assert.AreEqual(42L, Marshal.ReadInt64(array.Get(0)));
+            Assert.AreEqual(42L, Marshal.ReadInt64(Meos.MeosArrayGet(array.Ptr, 0)));
         }
 
         [TestMethod]
