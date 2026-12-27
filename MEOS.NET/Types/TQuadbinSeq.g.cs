@@ -43,21 +43,21 @@ namespace MEOS.NET.Types
         internal TQuadbinSeq(IntPtr ptr, MEOSHandle? owner = null)
             : base(ptr, owner ?? new MEOSHandle(ptr, static p => Meos.MeosFree(p))) { }
 
-        public static Temporal? FromBaseTstzset(Quadbin value, Set s)
+        public static TQuadbinSeq? FromBaseTstzset(Quadbin value, Set s)
         {
             using var _held = MEOSHold.Of(s);
 
-            return MEOSFactory.WrapTemporal(Meos.TquadbinseqFromBaseTstzset(value.value, s.Ptr));
+            return (TQuadbinSeq?) MEOSFactory.WrapTemporal(Meos.TquadbinseqFromBaseTstzset(value.value, s.Ptr));
         }
 
-        public static Temporal? FromBaseTstzspan(Quadbin value, Span s)
+        public static TQuadbinSeq? FromBaseTstzspan(Quadbin value, Span s)
         {
             using var _held = MEOSHold.Of(s);
 
-            return MEOSFactory.WrapTemporal(Meos.TquadbinseqFromBaseTstzspan(value.value, s.Ptr));
+            return (TQuadbinSeq?) MEOSFactory.WrapTemporal(Meos.TquadbinseqFromBaseTstzspan(value.value, s.Ptr));
         }
 
-        public static Temporal? Make(Quadbin[] values, long[] times, bool lower_inc, bool upper_inc)
+        public static TQuadbinSeq? Make(Quadbin[] values, long[] times, bool lower_inc, bool upper_inc)
         {
             if (values.Length != times.Length)
             {
@@ -69,7 +69,7 @@ namespace MEOS.NET.Types
             GCHandle _times = GCHandle.Alloc(times, GCHandleType.Pinned);
             try
             {
-                return MEOSFactory.WrapTemporal(Meos.TquadbinseqMake(_values.AddrOfPinnedObject(), _times.AddrOfPinnedObject(), values.Length, lower_inc, upper_inc));
+                return (TQuadbinSeq?) MEOSFactory.WrapTemporal(Meos.TquadbinseqMake(_values.AddrOfPinnedObject(), _times.AddrOfPinnedObject(), values.Length, lower_inc, upper_inc));
             }
             finally
             {

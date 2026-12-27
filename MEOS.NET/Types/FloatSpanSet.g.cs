@@ -393,17 +393,17 @@ namespace MEOS.NET.Types
             return Meos.FloatspansetWidth(this.Ptr, boundspan);
         }
 
-        public static SpanSet? FromFloat(double d)
-            => MEOSFactory.WrapSpanSet(Meos.FloatToSpanset(d));
+        public static FloatSpanSet? FromFloat(double d)
+            => (FloatSpanSet?) MEOSFactory.WrapSpanSet(Meos.FloatToSpanset(d));
 
-        public static SpanSet? FromText(string str)
-            => MEOSFactory.WrapSpanSet(Meos.FloatspansetIn(str));
+        public static FloatSpanSet? FromText(string str)
+            => (FloatSpanSet?) MEOSFactory.WrapSpanSet(Meos.FloatspansetIn(str));
 
-        public static SpanSet? Minus(double d, SpanSet ss)
+        public static FloatSpanSet? Minus(double d, SpanSet ss)
         {
             using var _held = MEOSHold.Of(ss);
 
-            return MEOSFactory.WrapSpanSet(Meos.MinusFloatSpanset(d, ss.Ptr));
+            return (FloatSpanSet?) MEOSFactory.WrapSpanSet(Meos.MinusFloatSpanset(d, ss.Ptr));
         }
 
         public static bool Overleft(double d, SpanSet ss)

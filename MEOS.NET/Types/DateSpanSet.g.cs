@@ -471,17 +471,17 @@ namespace MEOS.NET.Types
             return MEOSConvert.ToDateOnly(Meos.DatespansetUpper(this.Ptr));
         }
 
-        public static SpanSet? FromDate(DateOnly d)
-            => MEOSFactory.WrapSpanSet(Meos.DateToSpanset(MEOSConvert.ToDateADT(d)));
+        public static DateSpanSet? FromDate(DateOnly d)
+            => (DateSpanSet?) MEOSFactory.WrapSpanSet(Meos.DateToSpanset(MEOSConvert.ToDateADT(d)));
 
-        public static SpanSet? FromText(string str)
-            => MEOSFactory.WrapSpanSet(Meos.DatespansetIn(str));
+        public static DateSpanSet? FromText(string str)
+            => (DateSpanSet?) MEOSFactory.WrapSpanSet(Meos.DatespansetIn(str));
 
-        public static SpanSet? Minus(DateOnly d, SpanSet ss)
+        public static DateSpanSet? Minus(DateOnly d, SpanSet ss)
         {
             using var _held = MEOSHold.Of(ss);
 
-            return MEOSFactory.WrapSpanSet(Meos.MinusDateSpanset(MEOSConvert.ToDateADT(d), ss.Ptr));
+            return (DateSpanSet?) MEOSFactory.WrapSpanSet(Meos.MinusDateSpanset(MEOSConvert.ToDateADT(d), ss.Ptr));
         }
 
         public static bool Overafter(DateOnly d, SpanSet ss)

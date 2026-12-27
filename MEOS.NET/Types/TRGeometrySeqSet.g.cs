@@ -43,7 +43,7 @@ namespace MEOS.NET.Types
         internal TRGeometrySeqSet(IntPtr ptr, MEOSHandle? owner = null)
             : base(ptr, owner ?? new MEOSHandle(ptr, static p => Meos.MeosFree(p))) { }
 
-        public static Temporal? Make(Geo geom, Temporal[] sequences, bool normalize)
+        public static TRGeometrySeqSet? Make(Geo geom, Temporal[] sequences, bool normalize)
         {
             using var _held = MEOSHold.Of([geom, .. sequences]);
 
@@ -56,7 +56,7 @@ namespace MEOS.NET.Types
             GCHandle _sequences = GCHandle.Alloc(_sequencesValues, GCHandleType.Pinned);
             try
             {
-                return MEOSFactory.WrapTemporal(Meos.TrgeometryseqsetMake(geom.Ptr, _sequences.AddrOfPinnedObject(), sequences.Length, normalize));
+                return (TRGeometrySeqSet?) MEOSFactory.WrapTemporal(Meos.TrgeometryseqsetMake(geom.Ptr, _sequences.AddrOfPinnedObject(), sequences.Length, normalize));
             }
             finally
             {

@@ -393,18 +393,18 @@ namespace MEOS.NET.Types
             return Meos.TstzsetValues(this.Ptr);
         }
 
-        public static Set? FromText(string str)
-            => MEOSFactory.WrapSet(Meos.TstzsetIn(str));
+        public static TsTzSet? FromText(string str)
+            => (TsTzSet?) MEOSFactory.WrapSet(Meos.TstzsetIn(str));
 
-        public static Set? FromTimestamptz(DateTime t)
-            => MEOSFactory.WrapSet(Meos.TimestamptzToSet(MEOSConvert.ToTimestampTz(t)));
+        public static TsTzSet? FromTimestamptz(DateTime t)
+            => (TsTzSet?) MEOSFactory.WrapSet(Meos.TimestamptzToSet(MEOSConvert.ToTimestampTz(t)));
 
-        public static Set? Make(long[] values)
+        public static TsTzSet? Make(long[] values)
         {
             GCHandle _values = GCHandle.Alloc(values, GCHandleType.Pinned);
             try
             {
-                return MEOSFactory.WrapSet(Meos.TstzsetMake(_values.AddrOfPinnedObject(), values.Length));
+                return (TsTzSet?) MEOSFactory.WrapSet(Meos.TstzsetMake(_values.AddrOfPinnedObject(), values.Length));
             }
             finally
             {
@@ -412,11 +412,11 @@ namespace MEOS.NET.Types
             }
         }
 
-        public static Set? Minus(DateTime t, Set s)
+        public static TsTzSet? Minus(DateTime t, Set s)
         {
             using var _held = MEOSHold.Of(s);
 
-            return MEOSFactory.WrapSet(Meos.MinusTimestamptzSet(MEOSConvert.ToTimestampTz(t), s.Ptr));
+            return (TsTzSet?) MEOSFactory.WrapSet(Meos.MinusTimestamptzSet(MEOSConvert.ToTimestampTz(t), s.Ptr));
         }
 
         public static bool Overafter(DateTime t, Set s)

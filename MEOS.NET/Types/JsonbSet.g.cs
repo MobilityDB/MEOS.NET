@@ -473,10 +473,10 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapJsonbArray(Meos.JsonbsetValues(this.Ptr));
         }
 
-        public static Set? FromText(string str)
-            => MEOSFactory.WrapSet(Meos.JsonbsetIn(str));
+        public static JsonbSet? FromText(string str)
+            => (JsonbSet?) MEOSFactory.WrapSet(Meos.JsonbsetIn(str));
 
-        public static Set? Make(Jsonb[] values)
+        public static JsonbSet? Make(Jsonb[] values)
         {
             using var _held = MEOSHold.Of([.. values]);
 
@@ -489,7 +489,7 @@ namespace MEOS.NET.Types
             GCHandle _values = GCHandle.Alloc(_valuesValues, GCHandleType.Pinned);
             try
             {
-                return MEOSFactory.WrapSet(Meos.JsonbsetMake(_values.AddrOfPinnedObject(), values.Length));
+                return (JsonbSet?) MEOSFactory.WrapSet(Meos.JsonbsetMake(_values.AddrOfPinnedObject(), values.Length));
             }
             finally
             {

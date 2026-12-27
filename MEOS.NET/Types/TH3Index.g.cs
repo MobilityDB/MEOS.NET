@@ -731,27 +731,27 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSTBox(_state);
         }
 
-        public static Temporal? FromBaseTemp(H3Index value, Temporal temp)
+        public static TH3Index? FromBaseTemp(H3Index value, Temporal temp)
         {
             using var _held = MEOSHold.Of(temp);
 
-            return MEOSFactory.WrapTemporal(Meos.Th3indexFromBaseTemp(value.value, temp.Ptr));
+            return (TH3Index?) MEOSFactory.WrapTemporal(Meos.Th3indexFromBaseTemp(value.value, temp.Ptr));
         }
 
         public static Temporal? FromEWKB(byte[] wkb)
             => Temporal.FromBinary(wkb);
 
-        public static Temporal? FromEWKT(string str)
+        public static TH3Index? FromEWKT(string str)
             => TH3Index.FromText(str);
 
         public static Temporal? FromHexEWKB(string hexwkb)
             => Temporal.FromHexWKB(hexwkb);
 
-        public static Temporal? FromMFJSON(string mfjson)
-            => MEOSFactory.WrapTemporal(Meos.Th3indexFromMfjson(mfjson));
+        public static TH3Index? FromMFJSON(string mfjson)
+            => (TH3Index?) MEOSFactory.WrapTemporal(Meos.Th3indexFromMfjson(mfjson));
 
-        public static Temporal? FromText(string str)
-            => MEOSFactory.WrapTemporal(Meos.Th3indexIn(str));
+        public static TH3Index? FromText(string str)
+            => (TH3Index?) MEOSFactory.WrapTemporal(Meos.Th3indexIn(str));
 
         public static Temporal? MergeAgg(TH3Index[] values)
         {

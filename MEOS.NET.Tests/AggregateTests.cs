@@ -88,8 +88,8 @@ namespace MEOS.NET.Tests
         {
             var floats = new[]
             {
-                (TFloat)TFloat.FromText("[1@2000-01-01, 3@2000-01-03]")!,
-                (TFloat)TFloat.FromText("[2@2000-01-02, 2@2000-01-04]")!,
+                TFloat.FromText("[1@2000-01-01, 3@2000-01-03]")!,
+                TFloat.FromText("[2@2000-01-02, 2@2000-01-04]")!,
             };
             Assert.AreEqual(TBox.FromText("TBOXFLOAT XT([1, 3],[2000-01-01, 2000-01-04])")!.ToString(),
                 TFloat.Extent(floats)!.ToString());
@@ -100,8 +100,8 @@ namespace MEOS.NET.Tests
         {
             var bools = new[]
             {
-                (TBool)TBool.FromText("[t@2000-01-01, f@2000-01-03]")!,
-                (TBool)TBool.FromText("[t@2000-01-02, t@2000-01-04]")!,
+                TBool.FromText("[t@2000-01-01, f@2000-01-03]")!,
+                TBool.FromText("[t@2000-01-02, t@2000-01-04]")!,
             };
             Assert.AreEqual(TsTzSpan.FromText("[2000-01-01, 2000-01-04]")!.ToString(),
                 TBool.Extent(bools)!.ToString());

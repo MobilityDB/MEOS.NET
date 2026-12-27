@@ -906,27 +906,27 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSTBox(_state);
         }
 
-        public static Temporal? FromBaseTemp(NPoint np, Temporal temp)
+        public static TNPoint? FromBaseTemp(NPoint np, Temporal temp)
         {
             using var _held = MEOSHold.Of(np, temp);
 
-            return MEOSFactory.WrapTemporal(Meos.TnpointFromBaseTemp(np.Ptr, temp.Ptr));
+            return (TNPoint?) MEOSFactory.WrapTemporal(Meos.TnpointFromBaseTemp(np.Ptr, temp.Ptr));
         }
 
         public static Temporal? FromEWKB(byte[] wkb)
             => Temporal.FromBinary(wkb);
 
-        public static Temporal? FromEWKT(string str)
+        public static TNPoint? FromEWKT(string str)
             => TNPoint.FromText(str);
 
         public static Temporal? FromHexEWKB(string hexwkb)
             => Temporal.FromHexWKB(hexwkb);
 
-        public static Temporal? FromMFJSON(string mfjson)
-            => MEOSFactory.WrapTemporal(Meos.TnpointFromMfjson(mfjson));
+        public static TNPoint? FromMFJSON(string mfjson)
+            => (TNPoint?) MEOSFactory.WrapTemporal(Meos.TnpointFromMfjson(mfjson));
 
-        public static Temporal? FromText(string str)
-            => MEOSFactory.WrapTemporal(Meos.TnpointIn(str));
+        public static TNPoint? FromText(string str)
+            => (TNPoint?) MEOSFactory.WrapTemporal(Meos.TnpointIn(str));
 
         public static Temporal? MergeAgg(TNPoint[] values)
         {

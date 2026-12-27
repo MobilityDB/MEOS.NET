@@ -50,11 +50,11 @@ namespace MEOS.NET.Types
             return MEOSConvert.ToDateTime(Meos.TinstantTimestamptz(this.Ptr));
         }
 
-        public static Temporal? Make(CBuffer cb, DateTime t)
+        public static TCBufferInst? Make(CBuffer cb, DateTime t)
         {
             using var _held = MEOSHold.Of(cb);
 
-            return MEOSFactory.WrapTemporal(Meos.TcbufferinstMake(cb.Ptr, MEOSConvert.ToTimestampTz(t)));
+            return (TCBufferInst?) MEOSFactory.WrapTemporal(Meos.TcbufferinstMake(cb.Ptr, MEOSConvert.ToTimestampTz(t)));
         }
 
     }

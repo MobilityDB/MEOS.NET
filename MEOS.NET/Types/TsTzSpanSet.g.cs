@@ -2218,17 +2218,17 @@ namespace MEOS.NET.Types
             return MEOSConvert.ToDateTime(Meos.TstzspansetUpper(this.Ptr));
         }
 
-        public static SpanSet? FromText(string str)
-            => MEOSFactory.WrapSpanSet(Meos.TstzspansetIn(str));
+        public static TsTzSpanSet? FromText(string str)
+            => (TsTzSpanSet?) MEOSFactory.WrapSpanSet(Meos.TstzspansetIn(str));
 
-        public static SpanSet? FromTimestamptz(DateTime t)
-            => MEOSFactory.WrapSpanSet(Meos.TimestamptzToSpanset(MEOSConvert.ToTimestampTz(t)));
+        public static TsTzSpanSet? FromTimestamptz(DateTime t)
+            => (TsTzSpanSet?) MEOSFactory.WrapSpanSet(Meos.TimestamptzToSpanset(MEOSConvert.ToTimestampTz(t)));
 
-        public static SpanSet? Minus(DateTime t, SpanSet ss)
+        public static TsTzSpanSet? Minus(DateTime t, SpanSet ss)
         {
             using var _held = MEOSHold.Of(ss);
 
-            return MEOSFactory.WrapSpanSet(Meos.MinusTimestamptzSpanset(MEOSConvert.ToTimestampTz(t), ss.Ptr));
+            return (TsTzSpanSet?) MEOSFactory.WrapSpanSet(Meos.MinusTimestamptzSpanset(MEOSConvert.ToTimestampTz(t), ss.Ptr));
         }
 
         public static bool Overafter(DateTime t, SpanSet ss)

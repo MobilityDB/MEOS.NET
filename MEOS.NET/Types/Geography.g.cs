@@ -766,7 +766,7 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSet(Meos.UnionGeoSet(this.Ptr, s.Ptr));
         }
 
-        public static Geo? ArrayUnion(Geo[] gsarr)
+        public static Geography? ArrayUnion(Geo[] gsarr)
         {
             using var _held = MEOSHold.Of([.. gsarr]);
 
@@ -779,7 +779,7 @@ namespace MEOS.NET.Types
             GCHandle _gsarr = GCHandle.Alloc(_gsarrValues, GCHandleType.Pinned);
             try
             {
-                return MEOSFactory.WrapGeo(Meos.GeogArrayUnion(_gsarr.AddrOfPinnedObject(), gsarr.Length));
+                return (Geography?) MEOSFactory.WrapGeo(Meos.GeogArrayUnion(_gsarr.AddrOfPinnedObject(), gsarr.Length));
             }
             finally
             {
@@ -787,15 +787,15 @@ namespace MEOS.NET.Types
             }
         }
 
-        public static Geo? FromBinary(byte[] wkb)
+        public static Geography? FromBinary(byte[] wkb)
             => Geography.FromEWKB(wkb);
 
-        public static Geo? FromEWKB(byte[] wkb)
+        public static Geography? FromEWKB(byte[] wkb)
         {
             GCHandle _wkb = GCHandle.Alloc(wkb, GCHandleType.Pinned);
             try
             {
-                return MEOSFactory.WrapGeo(Meos.GeogFromEwkb(_wkb.AddrOfPinnedObject(), (ulong) wkb.Length));
+                return (Geography?) MEOSFactory.WrapGeo(Meos.GeogFromEwkb(_wkb.AddrOfPinnedObject(), (ulong) wkb.Length));
             }
             finally
             {
@@ -803,19 +803,19 @@ namespace MEOS.NET.Types
             }
         }
 
-        public static Geo? FromEWKT(string ewkt)
-            => MEOSFactory.WrapGeo(Meos.GeogFromEwkt(ewkt));
+        public static Geography? FromEWKT(string ewkt)
+            => (Geography?) MEOSFactory.WrapGeo(Meos.GeogFromEwkt(ewkt));
 
-        public new static Geo? FromGeoJSON(string geojson)
-            => MEOSFactory.WrapGeo(Meos.GeogFromGeojson(geojson));
+        public new static Geography? FromGeoJSON(string geojson)
+            => (Geography?) MEOSFactory.WrapGeo(Meos.GeogFromGeojson(geojson));
 
-        public static Geo? FromHexEWKB(string hexwkb)
-            => MEOSFactory.WrapGeo(Meos.GeogFromHexewkb(hexwkb));
+        public static Geography? FromHexEWKB(string hexwkb)
+            => (Geography?) MEOSFactory.WrapGeo(Meos.GeogFromHexewkb(hexwkb));
 
-        public static Geo? FromHexWKB(string hexwkb)
+        public static Geography? FromHexWKB(string hexwkb)
             => Geography.FromHexEWKB(hexwkb);
 
-        public static Geo? FromMFJSON(string geojson)
+        public static Geography? FromMFJSON(string geojson)
             => Geography.FromGeoJSON(geojson);
 
     }

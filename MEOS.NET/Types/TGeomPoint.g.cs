@@ -985,17 +985,17 @@ namespace MEOS.NET.Types
         public static Temporal? FromEWKB(byte[] wkb)
             => Temporal.FromBinary(wkb);
 
-        public static Temporal? FromEWKT(string str)
+        public static TGeomPoint? FromEWKT(string str)
             => TGeomPoint.FromText(str);
 
         public static Temporal? FromHexEWKB(string hexwkb)
             => Temporal.FromHexWKB(hexwkb);
 
-        public static Temporal? FromMFJSON(string str)
-            => MEOSFactory.WrapTemporal(Meos.TgeompointFromMfjson(str));
+        public static TGeomPoint? FromMFJSON(string str)
+            => (TGeomPoint?) MEOSFactory.WrapTemporal(Meos.TgeompointFromMfjson(str));
 
-        public static Temporal? FromText(string str)
-            => MEOSFactory.WrapTemporal(Meos.TgeompointIn(str));
+        public static TGeomPoint? FromText(string str)
+            => (TGeomPoint?) MEOSFactory.WrapTemporal(Meos.TgeompointIn(str));
 
         public static Temporal? MergeAgg(TGeomPoint[] values)
         {

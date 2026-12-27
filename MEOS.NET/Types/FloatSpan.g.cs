@@ -407,17 +407,17 @@ namespace MEOS.NET.Types
             return Meos.FloatspanWidth(this.Ptr);
         }
 
-        public static Span? FromFloat(double d)
-            => MEOSFactory.WrapSpan(Meos.FloatToSpan(d));
+        public static FloatSpan? FromFloat(double d)
+            => (FloatSpan?) MEOSFactory.WrapSpan(Meos.FloatToSpan(d));
 
-        public static Span? FromText(string str)
-            => MEOSFactory.WrapSpan(Meos.FloatspanIn(str));
+        public static FloatSpan? FromText(string str)
+            => (FloatSpan?) MEOSFactory.WrapSpan(Meos.FloatspanIn(str));
 
-        public static Span? GetBin(double value, double vsize, double vorigin)
-            => MEOSFactory.WrapSpan(Meos.FloatspanGetBin(value, vsize, vorigin));
+        public static FloatSpan? GetBin(double value, double vsize, double vorigin)
+            => (FloatSpan?) MEOSFactory.WrapSpan(Meos.FloatspanGetBin(value, vsize, vorigin));
 
-        public static Span? Make(double lower, double upper, bool lower_inc, bool upper_inc)
-            => MEOSFactory.WrapSpan(Meos.FloatspanMake(lower, upper, lower_inc, upper_inc));
+        public static FloatSpan? Make(double lower, double upper, bool lower_inc, bool upper_inc)
+            => (FloatSpan?) MEOSFactory.WrapSpan(Meos.FloatspanMake(lower, upper, lower_inc, upper_inc));
 
         public static SpanSet? Minus(double d, Span s)
         {

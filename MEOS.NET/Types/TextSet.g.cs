@@ -249,10 +249,10 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTextArray(Meos.TextsetValues(this.Ptr));
         }
 
-        public static Set? FromText(string str)
-            => MEOSFactory.WrapSet(Meos.TextsetIn(str));
+        public static TextSet? FromText(string str)
+            => (TextSet?) MEOSFactory.WrapSet(Meos.TextsetIn(str));
 
-        public static Set? Make(Text[] values)
+        public static TextSet? Make(Text[] values)
         {
             using var _held = MEOSHold.Of([.. values]);
 
@@ -265,7 +265,7 @@ namespace MEOS.NET.Types
             GCHandle _values = GCHandle.Alloc(_valuesValues, GCHandleType.Pinned);
             try
             {
-                return MEOSFactory.WrapSet(Meos.TextsetMake(_values.AddrOfPinnedObject(), values.Length));
+                return (TextSet?) MEOSFactory.WrapSet(Meos.TextsetMake(_values.AddrOfPinnedObject(), values.Length));
             }
             finally
             {

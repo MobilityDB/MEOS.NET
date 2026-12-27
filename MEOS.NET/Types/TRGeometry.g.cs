@@ -1291,24 +1291,24 @@ namespace MEOS.NET.Types
         public static Temporal? FromEWKB(byte[] wkb)
             => Temporal.FromBinary(wkb);
 
-        public static Temporal? FromEWKT(string str)
+        public static TRGeometry? FromEWKT(string str)
             => TRGeometry.FromText(str);
 
-        public static Temporal? FromGeometryTpose(Geo gs, Temporal temp)
+        public static TRGeometry? FromGeometryTpose(Geo gs, Temporal temp)
         {
             using var _held = MEOSHold.Of(gs, temp);
 
-            return MEOSFactory.WrapTemporal(Meos.GeometryTposeToTrgeometry(gs.Ptr, temp.Ptr));
+            return (TRGeometry?) MEOSFactory.WrapTemporal(Meos.GeometryTposeToTrgeometry(gs.Ptr, temp.Ptr));
         }
 
         public static Temporal? FromHexEWKB(string hexwkb)
             => Temporal.FromHexWKB(hexwkb);
 
-        public static Temporal? FromMFJSON(string mfjson)
-            => MEOSFactory.WrapTemporal(Meos.TrgeometryFromMfjson(mfjson));
+        public static TRGeometry? FromMFJSON(string mfjson)
+            => (TRGeometry?) MEOSFactory.WrapTemporal(Meos.TrgeometryFromMfjson(mfjson));
 
-        public static Temporal? FromText(string str)
-            => MEOSFactory.WrapTemporal(Meos.TrgeometryIn(str));
+        public static TRGeometry? FromText(string str)
+            => (TRGeometry?) MEOSFactory.WrapTemporal(Meos.TrgeometryIn(str));
 
         public static Temporal? MergeAgg(TRGeometry[] values)
         {

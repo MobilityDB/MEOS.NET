@@ -750,17 +750,17 @@ namespace MEOS.NET.Types
         public static Temporal? FromEWKB(byte[] wkb)
             => Temporal.FromBinary(wkb);
 
-        public static Temporal? FromEWKT(string str)
+        public static TGeography? FromEWKT(string str)
             => TGeography.FromText(str);
 
         public static Temporal? FromHexEWKB(string hexwkb)
             => Temporal.FromHexWKB(hexwkb);
 
-        public static Temporal? FromMFJSON(string mfjson)
-            => MEOSFactory.WrapTemporal(Meos.TgeographyFromMfjson(mfjson));
+        public static TGeography? FromMFJSON(string mfjson)
+            => (TGeography?) MEOSFactory.WrapTemporal(Meos.TgeographyFromMfjson(mfjson));
 
-        public static Temporal? FromText(string str)
-            => MEOSFactory.WrapTemporal(Meos.TgeographyIn(str));
+        public static TGeography? FromText(string str)
+            => (TGeography?) MEOSFactory.WrapTemporal(Meos.TgeographyIn(str));
 
         public static Temporal? MergeAgg(TGeography[] values)
         {

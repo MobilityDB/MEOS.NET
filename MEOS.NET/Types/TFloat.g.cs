@@ -1220,18 +1220,18 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTBox(_state);
         }
 
-        public static Temporal? FromBaseTemp(double d, Temporal temp)
+        public static TFloat? FromBaseTemp(double d, Temporal temp)
         {
             using var _held = MEOSHold.Of(temp);
 
-            return MEOSFactory.WrapTemporal(Meos.TfloatFromBaseTemp(d, temp.Ptr));
+            return (TFloat?) MEOSFactory.WrapTemporal(Meos.TfloatFromBaseTemp(d, temp.Ptr));
         }
 
-        public static Temporal? FromMFJSON(string str)
-            => MEOSFactory.WrapTemporal(Meos.TfloatFromMfjson(str));
+        public static TFloat? FromMFJSON(string str)
+            => (TFloat?) MEOSFactory.WrapTemporal(Meos.TfloatFromMfjson(str));
 
-        public static Temporal? FromText(string str)
-            => MEOSFactory.WrapTemporal(Meos.TfloatIn(str));
+        public static TFloat? FromText(string str)
+            => (TFloat?) MEOSFactory.WrapTemporal(Meos.TfloatIn(str));
 
         public static Temporal? MergeAgg(TFloat[] values)
         {
@@ -1285,11 +1285,11 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TemporalTaggFinalfn(_state));
         }
 
-        public static Temporal? TDiv(double d, Temporal tnumber)
+        public static TFloat? TDiv(double d, Temporal tnumber)
         {
             using var _held = MEOSHold.Of(tnumber);
 
-            return MEOSFactory.WrapTemporal(Meos.DivFloatTfloat(d, tnumber.Ptr));
+            return (TFloat?) MEOSFactory.WrapTemporal(Meos.DivFloatTfloat(d, tnumber.Ptr));
         }
 
         public static Temporal? TMaxAgg(TFloat[] values)
@@ -1318,11 +1318,11 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TemporalTaggFinalfn(_state));
         }
 
-        public static Temporal? TSub(double d, Temporal tnumber)
+        public static TFloat? TSub(double d, Temporal tnumber)
         {
             using var _held = MEOSHold.Of(tnumber);
 
-            return MEOSFactory.WrapTemporal(Meos.SubFloatTfloat(d, tnumber.Ptr));
+            return (TFloat?) MEOSFactory.WrapTemporal(Meos.SubFloatTfloat(d, tnumber.Ptr));
         }
 
         public static Temporal? TSum(TFloat[] values)

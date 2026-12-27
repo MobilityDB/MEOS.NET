@@ -333,18 +333,18 @@ namespace MEOS.NET.Types
             return Meos.BigintsetValues(this.Ptr);
         }
 
-        public static Set? FromBigint(long i)
-            => MEOSFactory.WrapSet(Meos.BigintToSet(i));
+        public static BigIntSet? FromBigint(long i)
+            => (BigIntSet?) MEOSFactory.WrapSet(Meos.BigintToSet(i));
 
-        public static Set? FromText(string str)
-            => MEOSFactory.WrapSet(Meos.BigintsetIn(str));
+        public static BigIntSet? FromText(string str)
+            => (BigIntSet?) MEOSFactory.WrapSet(Meos.BigintsetIn(str));
 
-        public static Set? Make(long[] values)
+        public static BigIntSet? Make(long[] values)
         {
             GCHandle _values = GCHandle.Alloc(values, GCHandleType.Pinned);
             try
             {
-                return MEOSFactory.WrapSet(Meos.BigintsetMake(_values.AddrOfPinnedObject(), values.Length));
+                return (BigIntSet?) MEOSFactory.WrapSet(Meos.BigintsetMake(_values.AddrOfPinnedObject(), values.Length));
             }
             finally
             {
@@ -352,11 +352,11 @@ namespace MEOS.NET.Types
             }
         }
 
-        public static Set? Minus(long i, Set s)
+        public static BigIntSet? Minus(long i, Set s)
         {
             using var _held = MEOSHold.Of(s);
 
-            return MEOSFactory.WrapSet(Meos.MinusBigintSet(i, s.Ptr));
+            return (BigIntSet?) MEOSFactory.WrapSet(Meos.MinusBigintSet(i, s.Ptr));
         }
 
         public static bool Overleft(long i, Set s)

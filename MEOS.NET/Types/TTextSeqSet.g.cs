@@ -43,11 +43,11 @@ namespace MEOS.NET.Types
         internal TTextSeqSet(IntPtr ptr, MEOSHandle? owner = null)
             : base(ptr, owner ?? new MEOSHandle(ptr, static p => Meos.MeosFree(p))) { }
 
-        public static Temporal? FromBaseTstzspanset(Text txt, SpanSet ss)
+        public static TTextSeqSet? FromBaseTstzspanset(Text txt, SpanSet ss)
         {
             using var _held = MEOSHold.Of(txt, ss);
 
-            return MEOSFactory.WrapTemporal(Meos.TtextseqsetFromBaseTstzspanset(txt.Ptr, ss.Ptr));
+            return (TTextSeqSet?) MEOSFactory.WrapTemporal(Meos.TtextseqsetFromBaseTstzspanset(txt.Ptr, ss.Ptr));
         }
 
     }

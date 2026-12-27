@@ -39,7 +39,7 @@ namespace MEOS.NET.Tests
     {
         private const string Sequence = "[1.0@2024-12-06, 3.0@2024-12-07]";
 
-        private static TFloat Rising() => (TFloat)TFloat.FromText(Sequence)!;
+        private static TFloat Rising() => TFloat.FromText(Sequence)!;
 
         [TestMethod]
         public void EverEqualToAScalarIsTheOverloadTakingThatScalar()
@@ -77,7 +77,7 @@ namespace MEOS.NET.Tests
         {
             TBox low = TBox.FromText("TBOXFLOAT X([1.0, 2.0])")!;
             TBox high = TBox.FromText("TBOXFLOAT X([5.0, 6.0])")!;
-            TNumber temp = (TNumber)TFloat.FromText("[7.0@2024-12-06, 8.0@2024-12-07]")!;
+            TNumber temp = TFloat.FromText("[7.0@2024-12-06, 8.0@2024-12-07]")!;
 
             // left_tbox_tbox and left_tbox_tnumber.
             Assert.IsTrue(low.Left(high));
@@ -123,8 +123,8 @@ namespace MEOS.NET.Tests
             // left_span_span, the SQL spanBefore over two tstzspans: its
             // (TsTzSpan, TsTzSpan) pair is named before, and the pair is also a
             // member under the entry's own name, Left.
-            TsTzSpan early = (TsTzSpan)TsTzSpan.FromText("[2024-12-06, 2024-12-07]")!;
-            TsTzSpan late = (TsTzSpan)TsTzSpan.FromText("[2025-01-01, 2025-01-02]")!;
+            TsTzSpan early = TsTzSpan.FromText("[2024-12-06, 2024-12-07]")!;
+            TsTzSpan late = TsTzSpan.FromText("[2025-01-01, 2025-01-02]")!;
 
             Assert.IsTrue(early.Before(late));
             Assert.IsFalse(late.Before(early));
@@ -141,8 +141,8 @@ namespace MEOS.NET.Tests
             TNumber temp = Rising();
             Span values = FloatSpan.FromText("[1.5, 2.5]")!;
             Span far = FloatSpan.FromText("[5.0, 6.0]")!;
-            TsTzSpan period = (TsTzSpan)TsTzSpan.FromText("[2024-12-06, 2024-12-07]")!;
-            TsTzSpan later = (TsTzSpan)TsTzSpan.FromText("[2025-01-01, 2025-01-02]")!;
+            TsTzSpan period = TsTzSpan.FromText("[2024-12-06, 2024-12-07]")!;
+            TsTzSpan later = TsTzSpan.FromText("[2025-01-01, 2025-01-02]")!;
 
             Assert.IsTrue(temp.Contains(values));
             Assert.IsFalse(temp.Contains(far));
@@ -155,9 +155,9 @@ namespace MEOS.NET.Tests
         {
             // teq_th3index_th3index, SQL's tEqual(th3index, th3index): its other
             // operand is the TH3Index its type token names.
-            TH3Index cells = (TH3Index)TH3Index.FromText(
+            TH3Index cells = TH3Index.FromText(
                 "[831c02fffffffff@2001-01-01, 831c00fffffffff@2001-01-02]")!;
-            TH3Index first = (TH3Index)TH3Index.FromText("831c02fffffffff@2001-01-01")!;
+            TH3Index first = TH3Index.FromText("831c02fffffffff@2001-01-01")!;
 
             // The overload is TH3Index's own, not the inherited TEqual(Temporal).
             Assert.AreEqual(typeof(TH3Index),

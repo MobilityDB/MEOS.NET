@@ -133,7 +133,7 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapGeoArray(Meos.GeosetValues(this.Ptr));
         }
 
-        public static Set? Make(Geo[] values)
+        public static GeoSet? Make(Geo[] values)
         {
             using var _held = MEOSHold.Of([.. values]);
 
@@ -146,7 +146,7 @@ namespace MEOS.NET.Types
             GCHandle _values = GCHandle.Alloc(_valuesValues, GCHandleType.Pinned);
             try
             {
-                return MEOSFactory.WrapSet(Meos.GeosetMake(_values.AddrOfPinnedObject(), values.Length));
+                return (GeoSet?) MEOSFactory.WrapSet(Meos.GeosetMake(_values.AddrOfPinnedObject(), values.Length));
             }
             finally
             {

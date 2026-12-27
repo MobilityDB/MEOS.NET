@@ -591,27 +591,27 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSTBox(_state);
         }
 
-        public static Temporal? FromBaseTemp(S2Cell value, Temporal temp)
+        public static TS2Cell? FromBaseTemp(S2Cell value, Temporal temp)
         {
             using var _held = MEOSHold.Of(temp);
 
-            return MEOSFactory.WrapTemporal(Meos.Ts2cellFromBaseTemp(value.value, temp.Ptr));
+            return (TS2Cell?) MEOSFactory.WrapTemporal(Meos.Ts2cellFromBaseTemp(value.value, temp.Ptr));
         }
 
         public static Temporal? FromEWKB(byte[] wkb)
             => Temporal.FromBinary(wkb);
 
-        public static Temporal? FromEWKT(string str)
+        public static TS2Cell? FromEWKT(string str)
             => TS2Cell.FromText(str);
 
         public static Temporal? FromHexEWKB(string hexwkb)
             => Temporal.FromHexWKB(hexwkb);
 
-        public static Temporal? FromMFJSON(string mfjson)
-            => MEOSFactory.WrapTemporal(Meos.Ts2cellFromMfjson(mfjson));
+        public static TS2Cell? FromMFJSON(string mfjson)
+            => (TS2Cell?) MEOSFactory.WrapTemporal(Meos.Ts2cellFromMfjson(mfjson));
 
-        public static Temporal? FromText(string str)
-            => MEOSFactory.WrapTemporal(Meos.Ts2cellIn(str));
+        public static TS2Cell? FromText(string str)
+            => (TS2Cell?) MEOSFactory.WrapTemporal(Meos.Ts2cellIn(str));
 
         public static Temporal? MergeAgg(TS2Cell[] values)
         {

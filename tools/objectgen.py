@@ -1051,6 +1051,25 @@ class Generator:
         return (f"{narrow}?",
                 f"{item} is {held} {v} ? new {narrow}({v}.Ptr, {v}.Handle) : null")
 
+    def answers_class(self, cls: str, entry: dict, f: dict, ret_type: str) -> bool:
+        """Whether a static member of ``cls`` whose function is typed as an
+        ancestor answers a value of ``cls``, as MEOS.js's ObjectGenerator.ts
+        types it: a constructor the model assigns to the class
+        (``tfloat_from_base_temp`` of TFloat), or a function whose every SQL
+        signature answers the SQL type of the class (``geom_from_ewkt`` answers
+        a geometry), the type's name read as #text_writer reads it.  A template
+        subtype (TSequence) holds no instance of its own: a sequence is the
+        concrete ``<leaf>Seq`` the factory picks."""
+        if (ret_type.rstrip("?") not in self.m.ancestors(cls)
+                or any(v.get("class") == cls
+                       for v in self.m.om["axes"]["subtype"]["values"])):
+            return False
+        meostype = self.m.meostype.get(cls)
+        rets = [s.get("ret") for s in f.get("sqlSignatures") or []]
+        return (entry.get("role") == "constructor"
+                or bool(rets and meostype
+                        and all(r == meostype[2:].lower() for r in rets)))
+
     def row_pieces(self, f: dict, wrapper_ret: str
                    ) -> tuple[list[str], list[str], bool] | None:
         """The C# type and reader of each array the call answers, as the
@@ -1680,6 +1699,11 @@ class Generator:
             self.defer(cls, oo, "answers a value MEOS keeps",
                        f"{fname} answers a value MEOS keeps")
             return None
+        if static and self.answers_class(cls, entry, f, ret_type):
+            # The factory wraps the pointer in the class its header names, so
+            # only the declared type narrows from the struct's root to it.
+            ret_type = f"{cls}?"
+            ret_expr = f"({ret_type}) {ret_expr}"
 
         # The length is the array's own, so it leaves the C# signature.  Arrays
         # the catalog gives ONE length are read in parallel and counted once, so

@@ -50,11 +50,11 @@ namespace MEOS.NET.Types
             return MEOSConvert.ToDateTime(Meos.TinstantTimestamptz(this.Ptr));
         }
 
-        public static Temporal? Make(Jsonb jsonb, DateTime t)
+        public static TJsonbInst? Make(Jsonb jsonb, DateTime t)
         {
             using var _held = MEOSHold.Of(jsonb);
 
-            return MEOSFactory.WrapTemporal(Meos.TjsonbinstMake(jsonb.Ptr, MEOSConvert.ToTimestampTz(t)));
+            return (TJsonbInst?) MEOSFactory.WrapTemporal(Meos.TjsonbinstMake(jsonb.Ptr, MEOSConvert.ToTimestampTz(t)));
         }
 
     }

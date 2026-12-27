@@ -43,21 +43,21 @@ namespace MEOS.NET.Types
         internal TH3IndexSeq(IntPtr ptr, MEOSHandle? owner = null)
             : base(ptr, owner ?? new MEOSHandle(ptr, static p => Meos.MeosFree(p))) { }
 
-        public static Temporal? FromBaseTstzset(H3Index value, Set s)
+        public static TH3IndexSeq? FromBaseTstzset(H3Index value, Set s)
         {
             using var _held = MEOSHold.Of(s);
 
-            return MEOSFactory.WrapTemporal(Meos.Th3indexseqFromBaseTstzset(value.value, s.Ptr));
+            return (TH3IndexSeq?) MEOSFactory.WrapTemporal(Meos.Th3indexseqFromBaseTstzset(value.value, s.Ptr));
         }
 
-        public static Temporal? FromBaseTstzspan(H3Index value, Span s)
+        public static TH3IndexSeq? FromBaseTstzspan(H3Index value, Span s)
         {
             using var _held = MEOSHold.Of(s);
 
-            return MEOSFactory.WrapTemporal(Meos.Th3indexseqFromBaseTstzspan(value.value, s.Ptr));
+            return (TH3IndexSeq?) MEOSFactory.WrapTemporal(Meos.Th3indexseqFromBaseTstzspan(value.value, s.Ptr));
         }
 
-        public static Temporal? Make(H3Index[] values, long[] times, bool lower_inc, bool upper_inc)
+        public static TH3IndexSeq? Make(H3Index[] values, long[] times, bool lower_inc, bool upper_inc)
         {
             if (values.Length != times.Length)
             {
@@ -69,7 +69,7 @@ namespace MEOS.NET.Types
             GCHandle _times = GCHandle.Alloc(times, GCHandleType.Pinned);
             try
             {
-                return MEOSFactory.WrapTemporal(Meos.Th3indexseqMake(_values.AddrOfPinnedObject(), _times.AddrOfPinnedObject(), values.Length, lower_inc, upper_inc));
+                return (TH3IndexSeq?) MEOSFactory.WrapTemporal(Meos.Th3indexseqMake(_values.AddrOfPinnedObject(), _times.AddrOfPinnedObject(), values.Length, lower_inc, upper_inc));
             }
             finally
             {

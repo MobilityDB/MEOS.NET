@@ -500,27 +500,27 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTPCBox(_state);
         }
 
-        public static Temporal? FromBaseTemp(PCPoint pt, Temporal temp)
+        public static TPCPoint? FromBaseTemp(PCPoint pt, Temporal temp)
         {
             using var _held = MEOSHold.Of(pt, temp);
 
-            return MEOSFactory.WrapTemporal(Meos.TpcpointFromBaseTemp(pt.Ptr, temp.Ptr));
+            return (TPCPoint?) MEOSFactory.WrapTemporal(Meos.TpcpointFromBaseTemp(pt.Ptr, temp.Ptr));
         }
 
         public static Temporal? FromEWKB(byte[] wkb)
             => Temporal.FromBinary(wkb);
 
-        public static Temporal? FromEWKT(string str)
+        public static TPCPoint? FromEWKT(string str)
             => TPCPoint.FromText(str);
 
         public static Temporal? FromHexEWKB(string hexwkb)
             => Temporal.FromHexWKB(hexwkb);
 
-        public static Temporal? FromMFJSON(string mfjson)
-            => MEOSFactory.WrapTemporal(Meos.TpcpointFromMfjson(mfjson));
+        public static TPCPoint? FromMFJSON(string mfjson)
+            => (TPCPoint?) MEOSFactory.WrapTemporal(Meos.TpcpointFromMfjson(mfjson));
 
-        public static Temporal? FromText(string str)
-            => MEOSFactory.WrapTemporal(Meos.TpcpointIn(str));
+        public static TPCPoint? FromText(string str)
+            => (TPCPoint?) MEOSFactory.WrapTemporal(Meos.TpcpointIn(str));
 
         public static Temporal? MergeAgg(TPCPoint[] values)
         {

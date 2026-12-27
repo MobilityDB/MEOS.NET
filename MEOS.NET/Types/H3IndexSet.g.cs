@@ -203,21 +203,21 @@ namespace MEOS.NET.Types
         public static Set? FromEWKB(byte[] wkb)
             => Set.FromBinary(wkb);
 
-        public static Set? FromEWKT(string str)
+        public static H3IndexSet? FromEWKT(string str)
             => H3IndexSet.FromText(str);
 
         public static Set? FromHexEWKB(string hexwkb)
             => Set.FromHexWKB(hexwkb);
 
-        public static Set? FromText(string str)
-            => MEOSFactory.WrapSet(Meos.H3indexsetIn(str));
+        public static H3IndexSet? FromText(string str)
+            => (H3IndexSet?) MEOSFactory.WrapSet(Meos.H3indexsetIn(str));
 
-        public static Set? Make(H3Index[] values)
+        public static H3IndexSet? Make(H3Index[] values)
         {
             GCHandle _values = GCHandle.Alloc(values, GCHandleType.Pinned);
             try
             {
-                return MEOSFactory.WrapSet(Meos.H3indexsetMake(_values.AddrOfPinnedObject(), values.Length));
+                return (H3IndexSet?) MEOSFactory.WrapSet(Meos.H3indexsetMake(_values.AddrOfPinnedObject(), values.Length));
             }
             finally
             {
@@ -225,11 +225,11 @@ namespace MEOS.NET.Types
             }
         }
 
-        public static Set? Minus(H3Index cell, Set s)
+        public static H3IndexSet? Minus(H3Index cell, Set s)
         {
             using var _held = MEOSHold.Of(s);
 
-            return MEOSFactory.WrapSet(Meos.MinusH3indexSet(cell.value, s.Ptr));
+            return (H3IndexSet?) MEOSFactory.WrapSet(Meos.MinusH3indexSet(cell.value, s.Ptr));
         }
 
     }

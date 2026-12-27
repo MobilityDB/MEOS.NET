@@ -423,19 +423,19 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSet(Meos.DatespanWeekdays(this.Ptr, weekdays));
         }
 
-        public static Span? FromDate(DateOnly d)
-            => MEOSFactory.WrapSpan(Meos.DateToSpan(MEOSConvert.ToDateADT(d)));
+        public static DateSpan? FromDate(DateOnly d)
+            => (DateSpan?) MEOSFactory.WrapSpan(Meos.DateToSpan(MEOSConvert.ToDateADT(d)));
 
-        public static Span? FromText(string str)
-            => MEOSFactory.WrapSpan(Meos.DatespanIn(str));
+        public static DateSpan? FromText(string str)
+            => (DateSpan?) MEOSFactory.WrapSpan(Meos.DatespanIn(str));
 
-        public static Span? GetBin(DateOnly d, Interval duration, DateOnly torigin)
+        public static DateSpan? GetBin(DateOnly d, Interval duration, DateOnly torigin)
         {
             IntPtr _duration = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
             try
             {
                 Marshal.StructureToPtr(duration, _duration, false);
-                return MEOSFactory.WrapSpan(Meos.DatespanGetBin(MEOSConvert.ToDateADT(d), _duration, MEOSConvert.ToDateADT(torigin)));
+                return (DateSpan?) MEOSFactory.WrapSpan(Meos.DatespanGetBin(MEOSConvert.ToDateADT(d), _duration, MEOSConvert.ToDateADT(torigin)));
             }
             finally
             {
@@ -443,8 +443,8 @@ namespace MEOS.NET.Types
             }
         }
 
-        public static Span? Make(DateOnly lower, DateOnly upper, bool lower_inc, bool upper_inc)
-            => MEOSFactory.WrapSpan(Meos.DatespanMake(MEOSConvert.ToDateADT(lower), MEOSConvert.ToDateADT(upper), lower_inc, upper_inc));
+        public static DateSpan? Make(DateOnly lower, DateOnly upper, bool lower_inc, bool upper_inc)
+            => (DateSpan?) MEOSFactory.WrapSpan(Meos.DatespanMake(MEOSConvert.ToDateADT(lower), MEOSConvert.ToDateADT(upper), lower_inc, upper_inc));
 
         public static SpanSet? Minus(DateOnly d, Span s)
         {

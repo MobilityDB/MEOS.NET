@@ -161,16 +161,16 @@ namespace MEOS.NET.Types
         public static Set? FromEWKB(byte[] wkb)
             => Set.FromBinary(wkb);
 
-        public static Set? FromEWKT(string str)
+        public static PCPatchSet? FromEWKT(string str)
             => PCPatchSet.FromText(str);
 
         public static Set? FromHexEWKB(string hexwkb)
             => Set.FromHexWKB(hexwkb);
 
-        public static Set? FromText(string str)
-            => MEOSFactory.WrapSet(Meos.PcpatchsetIn(str));
+        public static PCPatchSet? FromText(string str)
+            => (PCPatchSet?) MEOSFactory.WrapSet(Meos.PcpatchsetIn(str));
 
-        public static Set? Make(PCPatch[] values)
+        public static PCPatchSet? Make(PCPatch[] values)
         {
             using var _held = MEOSHold.Of([.. values]);
 
@@ -183,7 +183,7 @@ namespace MEOS.NET.Types
             GCHandle _values = GCHandle.Alloc(_valuesValues, GCHandleType.Pinned);
             try
             {
-                return MEOSFactory.WrapSet(Meos.PcpatchsetMake(_values.AddrOfPinnedObject(), values.Length));
+                return (PCPatchSet?) MEOSFactory.WrapSet(Meos.PcpatchsetMake(_values.AddrOfPinnedObject(), values.Length));
             }
             finally
             {

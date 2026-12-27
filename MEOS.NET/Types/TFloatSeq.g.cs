@@ -43,18 +43,18 @@ namespace MEOS.NET.Types
         internal TFloatSeq(IntPtr ptr, MEOSHandle? owner = null)
             : base(ptr, owner ?? new MEOSHandle(ptr, static p => Meos.MeosFree(p))) { }
 
-        public static Temporal? FromBaseTstzset(double d, Set s)
+        public static TFloatSeq? FromBaseTstzset(double d, Set s)
         {
             using var _held = MEOSHold.Of(s);
 
-            return MEOSFactory.WrapTemporal(Meos.TfloatseqFromBaseTstzset(d, s.Ptr));
+            return (TFloatSeq?) MEOSFactory.WrapTemporal(Meos.TfloatseqFromBaseTstzset(d, s.Ptr));
         }
 
-        public static Temporal? FromBaseTstzspan(double d, Span s, string interp)
+        public static TFloatSeq? FromBaseTstzspan(double d, Span s, string interp)
         {
             using var _held = MEOSHold.Of(s);
 
-            return MEOSFactory.WrapTemporal(Meos.TfloatseqFromBaseTstzspan(d, s.Ptr, Meos.InterptypeFromString(interp)));
+            return (TFloatSeq?) MEOSFactory.WrapTemporal(Meos.TfloatseqFromBaseTstzspan(d, s.Ptr, Meos.InterptypeFromString(interp)));
         }
 
     }

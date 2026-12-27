@@ -43,11 +43,11 @@ namespace MEOS.NET.Types
         internal TBoolSeqSet(IntPtr ptr, MEOSHandle? owner = null)
             : base(ptr, owner ?? new MEOSHandle(ptr, static p => Meos.MeosFree(p))) { }
 
-        public static Temporal? FromBaseTstzspanset(bool b, SpanSet ss)
+        public static TBoolSeqSet? FromBaseTstzspanset(bool b, SpanSet ss)
         {
             using var _held = MEOSHold.Of(ss);
 
-            return MEOSFactory.WrapTemporal(Meos.TboolseqsetFromBaseTstzspanset(b, ss.Ptr));
+            return (TBoolSeqSet?) MEOSFactory.WrapTemporal(Meos.TboolseqsetFromBaseTstzspanset(b, ss.Ptr));
         }
 
     }

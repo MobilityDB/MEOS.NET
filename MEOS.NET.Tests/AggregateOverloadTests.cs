@@ -39,8 +39,8 @@ namespace MEOS.NET.Tests
     [TestClass]
     public class AggregateOverloadTests : MeosTest
     {
-        private static TFloat Float(string text) => (TFloat)TFloat.FromText(text)!;
-        private static TInt Int(string text) => (TInt)TInt.FromText(text)!;
+        private static TFloat Float(string text) => TFloat.FromText(text)!;
+        private static TInt Int(string text) => TInt.FromText(text)!;
 
         [TestMethod]
         public void TheSumOfTwoTemporalFloatsAddsThemWhereTheyOverlap()

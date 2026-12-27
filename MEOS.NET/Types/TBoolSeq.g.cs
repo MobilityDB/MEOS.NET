@@ -43,18 +43,18 @@ namespace MEOS.NET.Types
         internal TBoolSeq(IntPtr ptr, MEOSHandle? owner = null)
             : base(ptr, owner ?? new MEOSHandle(ptr, static p => Meos.MeosFree(p))) { }
 
-        public static Temporal? FromBaseTstzset(bool b, Set s)
+        public static TBoolSeq? FromBaseTstzset(bool b, Set s)
         {
             using var _held = MEOSHold.Of(s);
 
-            return MEOSFactory.WrapTemporal(Meos.TboolseqFromBaseTstzset(b, s.Ptr));
+            return (TBoolSeq?) MEOSFactory.WrapTemporal(Meos.TboolseqFromBaseTstzset(b, s.Ptr));
         }
 
-        public static Temporal? FromBaseTstzspan(bool b, Span s)
+        public static TBoolSeq? FromBaseTstzspan(bool b, Span s)
         {
             using var _held = MEOSHold.Of(s);
 
-            return MEOSFactory.WrapTemporal(Meos.TboolseqFromBaseTstzspan(b, s.Ptr));
+            return (TBoolSeq?) MEOSFactory.WrapTemporal(Meos.TboolseqFromBaseTstzspan(b, s.Ptr));
         }
 
     }

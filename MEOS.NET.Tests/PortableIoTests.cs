@@ -69,7 +69,7 @@ namespace MEOS.NET.Tests
         [TestMethod]
         public void ATemporalPointRoundTripsThroughItsExtendedWkb()
         {
-            TSpatial temp = (TSpatial)TGeomPoint.FromEWKT(Point)!;
+            TSpatial temp = TGeomPoint.FromEWKT(Point)!;
 
             Temporal? fromBytes = TGeomPoint.FromEWKB(temp.AsEWKB(0)!);
             Temporal? fromHex = TGeomPoint.FromHexEWKB(temp.AsHexEWKB(0));
@@ -128,7 +128,7 @@ namespace MEOS.NET.Tests
         [TestMethod]
         public void ATemporalCellAnswersItsValueAsTheCellClass()
         {
-            TH3Index temp = (TH3Index)TH3Index.FromText("8a2a1072b59ffff@2024-12-06")!;
+            TH3Index temp = TH3Index.FromText("8a2a1072b59ffff@2024-12-06")!;
 
             Assert.AreEqual(H3Index.FromText("8a2a1072b59ffff"), temp.StartValue());
             Assert.AreEqual("8a2a1072b59ffff", temp.StartValue().ToString());
