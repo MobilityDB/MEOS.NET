@@ -1342,7 +1342,7 @@ def main(idl_path: str, dll_path: str = DLL_PATH) -> None:
     # The ledger comes last: it takes the emission's own fall-throughs, which
     # are only known once every wrapper and every struct has been written.
     survey(funcs, idl)
-    ledger_path = LEDGER.write(repo_root, idl.get("sourceCommit", "unknown"))
+    ledger_path = LEDGER.write(repo_root)
 
     vendored = len(idl["functions"]) - len(funcs)
     print(f"Wrote {len(funcs)} functions and {len(macros)} constants across "
