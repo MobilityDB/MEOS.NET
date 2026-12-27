@@ -518,6 +518,8 @@ class Method:
         # (parameter name, bytes per element) for each array MEOS reads as
         # struct values one after another, gathered from the caller's handles.
         self.contiguous = contiguous or []
+        # The arrays MEOS takes as NULL (`shape.nullable`), null in C# too.
+        self.null_arrays: set[str] = set()
         # (parameter name, block) for each rectangular array the method lays out
         # for MEOS row by row (#blocks_of).
         self.blocks: list[tuple[str, dict]] = []
@@ -1638,6 +1640,7 @@ class Generator:
         # the method takes the length from the first of them and states that the
         # rest agree — nothing in MEOS can see a shorter one, and it reads past
         # the end of it.
+        null_arrays = nullable & counted.keys()
         count_of: dict[str, list[str]] = {}
         for a in input_arrays:
             count_of.setdefault(
@@ -1690,16 +1693,25 @@ class Generator:
                 continue
             if pname in count_of:
                 cast = "" if cs_type == "int" else f"({cs_type}) "
-                args.append(f"{cast}{count_of[pname][0]}.Length")
+                # An array MEOS always reads states the count before one it takes
+                # as NULL, which states no elements when it is null.
+                first = min(count_of[pname], key=null_arrays.__contains__)
+                args.append(f"{cast}({first}?.Length ?? 0)" if first in null_arrays
+                            else f"{cast}{first}.Length")
                 continue
             if pname in counted:
                 pointee = clean(counted[pname])
+                # An array the catalog states MEOS accepts as NULL takes null,
+                # which crosses as a null pointer.
+                opt = "?" if pname in null_arrays else ""
+                spread = (f".. {ident(pname)} ?? []" if opt
+                          else f".. {ident(pname)}")
                 element = self.m.class_for_ctype(pointee)
                 if element is not None:
-                    sig.append((f"{element}[]", pname))
+                    sig.append((f"{element}[]{opt}", pname))
                     arrays.append((pname, element))
                     args.append(f"{scratch(pname)}.AddrOfPinnedObject()")
-                    held.append(f".. {ident(pname)}")
+                    held.append(spread)
                     continue
                 # An element that is a struct VALUE rather than a pointer to one
                 # — `spanset_make(Span *spans, int count)` — is an array MEOS
@@ -1710,10 +1722,10 @@ class Generator:
                 value = self.m.class_for_ctype(f"{pointee} *")
                 stride = self.struct_stride(pointee)
                 if value is not None and stride:
-                    sig.append((f"{value}[]", pname))
+                    sig.append((f"{value}[]{opt}", pname))
                     contiguous.append((pname, stride))
                     args.append(scratch(pname))
-                    held.append(f".. {ident(pname)}")
+                    held.append(spread)
                     continue
                 # A struct no class stands for, of scalars and strings —
                 # `PCDimensionSpec { const char *name; ...; int32_t position;
@@ -1721,7 +1733,7 @@ class Generator:
                 # fields, laid out at the offsets the catalog records
                 # (#written_struct).
                 if self.written_struct(pointee) is not None:
-                    sig.append((f"{pointee}[]", pname))
+                    sig.append((f"{pointee}[]{opt}", pname))
                     written.append((pname, pointee))
                     args.append(scratch(pname))
                     continue
@@ -1733,7 +1745,7 @@ class Generator:
                 scalar = codegen.scalar_cs(
                     pointee, f"{fname} parameter {pname} (array element)")
                 if scalar is not None:
-                    sig.append((f"{value_by_name.get(pname) or scalar}[]", pname))
+                    sig.append((f"{value_by_name.get(pname) or scalar}[]{opt}", pname))
                     scalar_arrays.append(pname)
                     args.append(f"{scratch(pname)}.AddrOfPinnedObject()")
                     continue
@@ -1797,6 +1809,7 @@ class Generator:
         method.written = written
         method.blocks = list(blocks.items())
         method.held = held
+        method.null_arrays = null_arrays
         names = [p["name"] for p in f.get("params") or []]
         for n in self.taken_params(f):
             i = names.index(n)
@@ -2416,8 +2429,11 @@ class Generator:
         for names in method.parallel:
             # MEOS reads these arrays in step off one count, so a shorter one is
             # read past the end of. Nothing on the MEOS side can see it.
-            first, rest = names[0], names[1:]
+            first = min(names, key=method.null_arrays.__contains__)
+            rest = [n for n in names if n != first]
             test = " || ".join(
+                f"({ident(other)} is not null && {ident(first)}.Length != {ident(other)}.Length)"
+                if other in method.null_arrays else
                 f"{ident(first)}.Length != {ident(other)}.Length" for other in rest)
             named = ident(names[0]) if len(names) == 1 else (
                 ", ".join(ident(n) for n in names[:-1]) + " and " + ident(names[-1]))
@@ -2454,6 +2470,7 @@ class Generator:
             setup += [
                 f"            var {scratch(name)}Strings = new List<IntPtr>();",
                 f"            IntPtr {scratch(name)} = "
+                + (f"{ident(name)} is null ? IntPtr.Zero : " if name in method.null_arrays else "") +
                 f"{_struct}.ToBlock({ident(name)}, {scratch(name)}Strings);",
                 "",
             ]
@@ -2506,13 +2523,16 @@ class Generator:
             # The values are copied out of the caller's handles into one block
             # MEOS reads in step; MEOS copies what it keeps, so the block goes
             # with the call.
+            opt = name in method.null_arrays
+            length = f"({ident(name)}?.Length ?? 0)" if opt else f"{ident(name)}.Length"
             setup += [
                 f"            IntPtr {scratch(name)} = "
-                f"Marshal.AllocHGlobal({size} * Math.Max({ident(name)}.Length, 1));",
+                + (f"{ident(name)} is null ? IntPtr.Zero : " if opt else "") +
+                f"Marshal.AllocHGlobal({size} * Math.Max({length}, 1));",
                 f"            byte[] {scratch(name)}Value = new byte[{size}];",
-                f"            for (int i = 0; i < {ident(name)}.Length; i++)",
+                f"            for (int i = 0; i < {length}; i++)",
                 "            {",
-                f"                Marshal.Copy({ident(name)}[i].Ptr, {scratch(name)}Value, 0, {size});",
+                f"                Marshal.Copy({ident(name)}{'!' if opt else ''}[i].Ptr, {scratch(name)}Value, 0, {size});",
                 f"                Marshal.Copy({scratch(name)}Value, 0, "
                 f"IntPtr.Add({scratch(name)}, i * {size}), {size});",
                 "            }",
@@ -2520,17 +2540,23 @@ class Generator:
             ]
             teardown.append(f"                Marshal.FreeHGlobal({scratch(name)});")
         for name in method.scalar_arrays:
+            # A handle pinning null answers a null address, so an array MEOS
+            # takes as NULL needs no test of its own.
             setup.append(
                 f"            GCHandle {scratch(name)} = "
                 f"GCHandle.Alloc({ident(name)}, GCHandleType.Pinned);")
             teardown.append(f"                {scratch(name)}.Free();")
         for name, _element in method.arrays:
+            opt = name in method.null_arrays
+            length = f"({ident(name)}?.Length ?? 0)" if opt else f"{ident(name)}.Length"
             setup += [
-                f"            IntPtr[] {scratch(name)}Values = "
+                f"            IntPtr[]{'?' if opt else ''} {scratch(name)}Values = "
+                + (f"{ident(name)} is null ? null : " if opt else "") +
                 f"new IntPtr[{ident(name)}.Length];",
-                f"            for (int i = 0; i < {ident(name)}.Length; i++)",
+                f"            for (int i = 0; i < {length}; i++)",
                 "            {",
-                f"                {scratch(name)}Values[i] = {ident(name)}[i].Ptr;",
+                f"                {scratch(name)}Values{'!' if opt else ''}[i] = "
+                f"{ident(name)}{'!' if opt else ''}[i].Ptr;",
                 "            }",
                 "",
                 f"            GCHandle {scratch(name)} = "

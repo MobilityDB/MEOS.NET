@@ -108,21 +108,21 @@ namespace MEOS.NET.Types
             return Meos.RasterAsCoveragejson(this.Ptr);
         }
 
-        public byte[]? AsGdal(string format, Text[] options, int srid)
+        public byte[]? AsGdal(string format, Text[]? options, int srid)
         {
-            using var _held = MEOSHold.Of([this, .. options]);
+            using var _held = MEOSHold.Of([this, .. options ?? []]);
 
-            IntPtr[] _optionsValues = new IntPtr[options.Length];
-            for (int i = 0; i < options.Length; i++)
+            IntPtr[]? _optionsValues = options is null ? null : new IntPtr[options.Length];
+            for (int i = 0; i < (options?.Length ?? 0); i++)
             {
-                _optionsValues[i] = options[i].Ptr;
+                _optionsValues![i] = options![i].Ptr;
             }
 
             GCHandle _options = GCHandle.Alloc(_optionsValues, GCHandleType.Pinned);
             IntPtr _size_out = Marshal.AllocHGlobal(sizeof(long));
             try
             {
-                IntPtr _bytes = Meos.RasterAsGdal(this.Ptr, format, _options.AddrOfPinnedObject(), options.Length, srid, _size_out);
+                IntPtr _bytes = Meos.RasterAsGdal(this.Ptr, format, _options.AddrOfPinnedObject(), (options?.Length ?? 0), srid, _size_out);
                 if (_bytes == IntPtr.Zero)
                 {
                     return null;
@@ -153,21 +153,21 @@ namespace MEOS.NET.Types
             return Meos.RasterAsHexwkb(this.Ptr, variant);
         }
 
-        public byte[]? AsJPEG(Text[] options)
+        public byte[]? AsJPEG(Text[]? options)
         {
-            using var _held = MEOSHold.Of([this, .. options]);
+            using var _held = MEOSHold.Of([this, .. options ?? []]);
 
-            IntPtr[] _optionsValues = new IntPtr[options.Length];
-            for (int i = 0; i < options.Length; i++)
+            IntPtr[]? _optionsValues = options is null ? null : new IntPtr[options.Length];
+            for (int i = 0; i < (options?.Length ?? 0); i++)
             {
-                _optionsValues[i] = options[i].Ptr;
+                _optionsValues![i] = options![i].Ptr;
             }
 
             GCHandle _options = GCHandle.Alloc(_optionsValues, GCHandleType.Pinned);
             IntPtr _size_out = Marshal.AllocHGlobal(sizeof(long));
             try
             {
-                IntPtr _bytes = Meos.RasterAsJpeg(this.Ptr, _options.AddrOfPinnedObject(), options.Length, _size_out);
+                IntPtr _bytes = Meos.RasterAsJpeg(this.Ptr, _options.AddrOfPinnedObject(), (options?.Length ?? 0), _size_out);
                 if (_bytes == IntPtr.Zero)
                 {
                     return null;
@@ -191,21 +191,21 @@ namespace MEOS.NET.Types
             }
         }
 
-        public byte[]? AsPNG(Text[] options)
+        public byte[]? AsPNG(Text[]? options)
         {
-            using var _held = MEOSHold.Of([this, .. options]);
+            using var _held = MEOSHold.Of([this, .. options ?? []]);
 
-            IntPtr[] _optionsValues = new IntPtr[options.Length];
-            for (int i = 0; i < options.Length; i++)
+            IntPtr[]? _optionsValues = options is null ? null : new IntPtr[options.Length];
+            for (int i = 0; i < (options?.Length ?? 0); i++)
             {
-                _optionsValues[i] = options[i].Ptr;
+                _optionsValues![i] = options![i].Ptr;
             }
 
             GCHandle _options = GCHandle.Alloc(_optionsValues, GCHandleType.Pinned);
             IntPtr _size_out = Marshal.AllocHGlobal(sizeof(long));
             try
             {
-                IntPtr _bytes = Meos.RasterAsPng(this.Ptr, _options.AddrOfPinnedObject(), options.Length, _size_out);
+                IntPtr _bytes = Meos.RasterAsPng(this.Ptr, _options.AddrOfPinnedObject(), (options?.Length ?? 0), _size_out);
                 if (_bytes == IntPtr.Zero)
                 {
                     return null;
@@ -229,21 +229,21 @@ namespace MEOS.NET.Types
             }
         }
 
-        public byte[]? AsTIFF(Text[] options, int srid)
+        public byte[]? AsTIFF(Text[]? options, int srid)
         {
-            using var _held = MEOSHold.Of([this, .. options]);
+            using var _held = MEOSHold.Of([this, .. options ?? []]);
 
-            IntPtr[] _optionsValues = new IntPtr[options.Length];
-            for (int i = 0; i < options.Length; i++)
+            IntPtr[]? _optionsValues = options is null ? null : new IntPtr[options.Length];
+            for (int i = 0; i < (options?.Length ?? 0); i++)
             {
-                _optionsValues[i] = options[i].Ptr;
+                _optionsValues![i] = options![i].Ptr;
             }
 
             GCHandle _options = GCHandle.Alloc(_optionsValues, GCHandleType.Pinned);
             IntPtr _size_out = Marshal.AllocHGlobal(sizeof(long));
             try
             {
-                IntPtr _bytes = Meos.RasterAsTiff(this.Ptr, _options.AddrOfPinnedObject(), options.Length, srid, _size_out);
+                IntPtr _bytes = Meos.RasterAsTiff(this.Ptr, _options.AddrOfPinnedObject(), (options?.Length ?? 0), srid, _size_out);
                 if (_bytes == IntPtr.Zero)
                 {
                     return null;
@@ -331,7 +331,7 @@ namespace MEOS.NET.Types
             }
         }
 
-        public Raster? Clip(int[] bands, Geo gs, double[] nodata, bool crop, bool touched)
+        public Raster? Clip(int[]? bands, Geo gs, double[]? nodata, bool crop, bool touched)
         {
             using var _held = MEOSHold.Of(this, gs);
 
@@ -339,7 +339,7 @@ namespace MEOS.NET.Types
             GCHandle _nodata = GCHandle.Alloc(nodata, GCHandleType.Pinned);
             try
             {
-                return MEOSFactory.WrapRaster(Meos.RasterClip(this.Ptr, _bands.AddrOfPinnedObject(), bands.Length, gs.Ptr, _nodata.AddrOfPinnedObject(), nodata.Length, crop, touched));
+                return MEOSFactory.WrapRaster(Meos.RasterClip(this.Ptr, _bands.AddrOfPinnedObject(), (bands?.Length ?? 0), gs.Ptr, _nodata.AddrOfPinnedObject(), (nodata?.Length ?? 0), crop, touched));
             }
             finally
             {
@@ -650,14 +650,14 @@ namespace MEOS.NET.Types
             return Meos.RasterUpperLeftY(this.Ptr);
         }
 
-        public List<ValueCount> ValueCount(int band, bool exclude_nodata, double[] searchvalues, double roundto)
+        public List<ValueCount> ValueCount(int band, bool exclude_nodata, double[]? searchvalues, double roundto)
         {
             using var _held = MEOSHold.Of(this);
 
             GCHandle _searchvalues = GCHandle.Alloc(searchvalues, GCHandleType.Pinned);
             try
             {
-                var _answered = Meos.RasterValueCount(this.Ptr, band, exclude_nodata, _searchvalues.AddrOfPinnedObject(), searchvalues.Length, roundto);
+                var _answered = Meos.RasterValueCount(this.Ptr, band, exclude_nodata, _searchvalues.AddrOfPinnedObject(), (searchvalues?.Length ?? 0), roundto);
 
                 var _p0 = MEOSConvert.ToStructArray<MEOS.NET.Structures.ValueCount>(_answered, true);
                 var _rows = new List<ValueCount>(_p0.Length);
