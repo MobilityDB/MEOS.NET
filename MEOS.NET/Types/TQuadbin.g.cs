@@ -647,27 +647,27 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSTBox(_state);
         }
 
-        public static Temporal? FromBaseTemp(Quadbin value, Temporal temp)
+        public static TQuadbin? FromBaseTemp(Quadbin value, Temporal temp)
         {
             using var _held = MEOSHold.Of(temp);
 
-            return MEOSFactory.WrapTemporal(Meos.TquadbinFromBaseTemp(value.value, temp.Ptr));
+            return (TQuadbin?) MEOSFactory.WrapTemporal(Meos.TquadbinFromBaseTemp(value.value, temp.Ptr));
         }
 
         public static Temporal? FromEWKB(byte[] wkb)
             => Temporal.FromBinary(wkb);
 
-        public static Temporal? FromEWKT(string str)
+        public static TQuadbin? FromEWKT(string str)
             => TQuadbin.FromText(str);
 
         public static Temporal? FromHexEWKB(string hexwkb)
             => Temporal.FromHexWKB(hexwkb);
 
-        public static Temporal? FromMFJSON(string mfjson)
-            => MEOSFactory.WrapTemporal(Meos.TquadbinFromMfjson(mfjson));
+        public static TQuadbin? FromMFJSON(string mfjson)
+            => (TQuadbin?) MEOSFactory.WrapTemporal(Meos.TquadbinFromMfjson(mfjson));
 
-        public static Temporal? FromText(string str)
-            => MEOSFactory.WrapTemporal(Meos.TquadbinIn(str));
+        public static TQuadbin? FromText(string str)
+            => (TQuadbin?) MEOSFactory.WrapTemporal(Meos.TquadbinIn(str));
 
         public static Temporal? MergeAgg(TQuadbin[] values)
         {

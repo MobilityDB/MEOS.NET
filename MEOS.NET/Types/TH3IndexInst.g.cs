@@ -50,8 +50,8 @@ namespace MEOS.NET.Types
             return MEOSConvert.ToDateTime(Meos.TinstantTimestamptz(this.Ptr));
         }
 
-        public static Temporal? Make(H3Index value, DateTime t)
-            => MEOSFactory.WrapTemporal(Meos.Th3indexinstMake(value.value, MEOSConvert.ToTimestampTz(t)));
+        public static TH3IndexInst? Make(H3Index value, DateTime t)
+            => (TH3IndexInst?) MEOSFactory.WrapTemporal(Meos.Th3indexinstMake(value.value, MEOSConvert.ToTimestampTz(t)));
 
     }
 }

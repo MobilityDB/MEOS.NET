@@ -363,18 +363,18 @@ namespace MEOS.NET.Types
             return Meos.DatesetValues(this.Ptr);
         }
 
-        public static Set? FromDate(DateOnly d)
-            => MEOSFactory.WrapSet(Meos.DateToSet(MEOSConvert.ToDateADT(d)));
+        public static DateSet? FromDate(DateOnly d)
+            => (DateSet?) MEOSFactory.WrapSet(Meos.DateToSet(MEOSConvert.ToDateADT(d)));
 
-        public static Set? FromText(string str)
-            => MEOSFactory.WrapSet(Meos.DatesetIn(str));
+        public static DateSet? FromText(string str)
+            => (DateSet?) MEOSFactory.WrapSet(Meos.DatesetIn(str));
 
-        public static Set? Make(int[] values)
+        public static DateSet? Make(int[] values)
         {
             GCHandle _values = GCHandle.Alloc(values, GCHandleType.Pinned);
             try
             {
-                return MEOSFactory.WrapSet(Meos.DatesetMake(_values.AddrOfPinnedObject(), values.Length));
+                return (DateSet?) MEOSFactory.WrapSet(Meos.DatesetMake(_values.AddrOfPinnedObject(), values.Length));
             }
             finally
             {
@@ -382,11 +382,11 @@ namespace MEOS.NET.Types
             }
         }
 
-        public static Set? Minus(DateOnly d, Set s)
+        public static DateSet? Minus(DateOnly d, Set s)
         {
             using var _held = MEOSHold.Of(s);
 
-            return MEOSFactory.WrapSet(Meos.MinusDateSet(MEOSConvert.ToDateADT(d), s.Ptr));
+            return (DateSet?) MEOSFactory.WrapSet(Meos.MinusDateSet(MEOSConvert.ToDateADT(d), s.Ptr));
         }
 
         public static bool Overafter(DateOnly d, Set s)

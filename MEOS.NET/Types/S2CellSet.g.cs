@@ -210,21 +210,21 @@ namespace MEOS.NET.Types
         public static Set? FromEWKB(byte[] wkb)
             => Set.FromBinary(wkb);
 
-        public static Set? FromEWKT(string str)
+        public static S2CellSet? FromEWKT(string str)
             => S2CellSet.FromText(str);
 
         public static Set? FromHexEWKB(string hexwkb)
             => Set.FromHexWKB(hexwkb);
 
-        public static Set? FromText(string str)
-            => MEOSFactory.WrapSet(Meos.S2cellsetIn(str));
+        public static S2CellSet? FromText(string str)
+            => (S2CellSet?) MEOSFactory.WrapSet(Meos.S2cellsetIn(str));
 
-        public static Set? Make(S2Cell[] values)
+        public static S2CellSet? Make(S2Cell[] values)
         {
             GCHandle _values = GCHandle.Alloc(values, GCHandleType.Pinned);
             try
             {
-                return MEOSFactory.WrapSet(Meos.S2cellsetMake(_values.AddrOfPinnedObject(), values.Length));
+                return (S2CellSet?) MEOSFactory.WrapSet(Meos.S2cellsetMake(_values.AddrOfPinnedObject(), values.Length));
             }
             finally
             {
@@ -232,11 +232,11 @@ namespace MEOS.NET.Types
             }
         }
 
-        public static Set? Minus(S2Cell cell, Set s)
+        public static S2CellSet? Minus(S2Cell cell, Set s)
         {
             using var _held = MEOSHold.Of(s);
 
-            return MEOSFactory.WrapSet(Meos.MinusS2cellSet(cell.value, s.Ptr));
+            return (S2CellSet?) MEOSFactory.WrapSet(Meos.MinusS2cellSet(cell.value, s.Ptr));
         }
 
     }

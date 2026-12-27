@@ -43,18 +43,18 @@ namespace MEOS.NET.Types
         internal TNPointSeq(IntPtr ptr, MEOSHandle? owner = null)
             : base(ptr, owner ?? new MEOSHandle(ptr, static p => Meos.MeosFree(p))) { }
 
-        public static Temporal? FromBaseTstzset(NPoint np, Set s)
+        public static TNPointSeq? FromBaseTstzset(NPoint np, Set s)
         {
             using var _held = MEOSHold.Of(np, s);
 
-            return MEOSFactory.WrapTemporal(Meos.TnpointseqFromBaseTstzset(np.Ptr, s.Ptr));
+            return (TNPointSeq?) MEOSFactory.WrapTemporal(Meos.TnpointseqFromBaseTstzset(np.Ptr, s.Ptr));
         }
 
-        public static Temporal? FromBaseTstzspan(NPoint np, Span s, string interp)
+        public static TNPointSeq? FromBaseTstzspan(NPoint np, Span s, string interp)
         {
             using var _held = MEOSHold.Of(np, s);
 
-            return MEOSFactory.WrapTemporal(Meos.TnpointseqFromBaseTstzspan(np.Ptr, s.Ptr, Meos.InterptypeFromString(interp)));
+            return (TNPointSeq?) MEOSFactory.WrapTemporal(Meos.TnpointseqFromBaseTstzspan(np.Ptr, s.Ptr, Meos.InterptypeFromString(interp)));
         }
 
     }

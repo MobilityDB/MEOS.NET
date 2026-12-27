@@ -43,18 +43,18 @@ namespace MEOS.NET.Types
         internal TJsonbSeq(IntPtr ptr, MEOSHandle? owner = null)
             : base(ptr, owner ?? new MEOSHandle(ptr, static p => Meos.MeosFree(p))) { }
 
-        public static Temporal? FromBaseTstzset(Jsonb jsonb, Set s)
+        public static TJsonbSeq? FromBaseTstzset(Jsonb jsonb, Set s)
         {
             using var _held = MEOSHold.Of(jsonb, s);
 
-            return MEOSFactory.WrapTemporal(Meos.TjsonbseqFromBaseTstzset(jsonb.Ptr, s.Ptr));
+            return (TJsonbSeq?) MEOSFactory.WrapTemporal(Meos.TjsonbseqFromBaseTstzset(jsonb.Ptr, s.Ptr));
         }
 
-        public static Temporal? FromBaseTstzspan(Jsonb jsonb, Span sp)
+        public static TJsonbSeq? FromBaseTstzspan(Jsonb jsonb, Span sp)
         {
             using var _held = MEOSHold.Of(jsonb, sp);
 
-            return MEOSFactory.WrapTemporal(Meos.TjsonbseqFromBaseTstzspan(jsonb.Ptr, sp.Ptr));
+            return (TJsonbSeq?) MEOSFactory.WrapTemporal(Meos.TjsonbseqFromBaseTstzspan(jsonb.Ptr, sp.Ptr));
         }
 
     }

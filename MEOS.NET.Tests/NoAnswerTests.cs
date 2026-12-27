@@ -41,9 +41,9 @@ namespace MEOS.NET.Tests
         {
             // always_eq_temporal_temporal answers -1 (`< 0`) when the two
             // values share no time, and 1 or 0 when they do.
-            TFloat first = (TFloat)TFloat.FromText("[1.0@2024-12-06, 1.0@2024-12-07]")!;
-            TFloat later = (TFloat)TFloat.FromText("[1.0@2024-12-08, 1.0@2024-12-09]")!;
-            TFloat same = (TFloat)TFloat.FromText("[1.0@2024-12-06, 1.0@2024-12-07]")!;
+            TFloat first = TFloat.FromText("[1.0@2024-12-06, 1.0@2024-12-07]")!;
+            TFloat later = TFloat.FromText("[1.0@2024-12-08, 1.0@2024-12-09]")!;
+            TFloat same = TFloat.FromText("[1.0@2024-12-06, 1.0@2024-12-07]")!;
 
             Assert.IsNull(first.AEqual(later));
             Assert.AreEqual(1, first.AEqual(same));

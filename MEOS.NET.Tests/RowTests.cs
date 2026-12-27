@@ -39,7 +39,7 @@ namespace MEOS.NET.Tests
         [TestMethod]
         public void UnnestAnswersEachValueWithItsTime()
         {
-            TInt t = (TInt) TInt.FromText("[1@2001-01-01, 2@2001-01-02, 1@2001-01-03]")!;
+            TInt t = TInt.FromText("[1@2001-01-01, 2@2001-01-02, 1@2001-01-03]")!;
 
             List<IntTsTzSpanSet> rows = t.Unnest();
 
@@ -54,7 +54,7 @@ namespace MEOS.NET.Tests
         [TestMethod]
         public void UnnestOfAGeometryAnswersItsGeometries()
         {
-            TGeometry t = (TGeometry) TGeometry.FromText(
+            TGeometry t = TGeometry.FromText(
                 "{Point(1 1)@2001-01-01, Point(2 2)@2001-01-02}")!;
 
             List<GeomTsTzSpanSet> rows = t.Unnest();
@@ -66,7 +66,7 @@ namespace MEOS.NET.Tests
         [TestMethod]
         public void SplittingByTimeAnswersEachPieceWithItsBin()
         {
-            TFloat t = (TFloat) TFloat.FromText("[1@2024-12-06, 2@2024-12-07, 3@2024-12-08]")!;
+            TFloat t = TFloat.FromText("[1@2024-12-06, 2@2024-12-07, 3@2024-12-08]")!;
 
             List<TimeTFloat> rows = t.TimeSplit(Interval.In("1 day")!.Value,
                 new DateTime(2024, 12, 6, 0, 0, 0, DateTimeKind.Utc), true);
@@ -96,7 +96,7 @@ namespace MEOS.NET.Tests
         [TestMethod]
         public void TheWarpingPathIsItsPairsOfIndexes()
         {
-            TFloat t = (TFloat) TFloat.FromText("[1@2001-01-01, 2@2001-01-02]")!;
+            TFloat t = TFloat.FromText("[1@2001-01-01, 2@2001-01-02]")!;
 
             List<Warp> path = t.DynTimeWarpPath(t, false);
 

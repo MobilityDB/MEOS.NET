@@ -175,16 +175,16 @@ namespace MEOS.NET.Types
         public static Set? FromEWKB(byte[] wkb)
             => Set.FromBinary(wkb);
 
-        public static Set? FromEWKT(string str)
+        public static NPointSet? FromEWKT(string str)
             => NPointSet.FromText(str);
 
         public static Set? FromHexEWKB(string hexwkb)
             => Set.FromHexWKB(hexwkb);
 
-        public static Set? FromText(string str)
-            => MEOSFactory.WrapSet(Meos.NpointsetIn(str));
+        public static NPointSet? FromText(string str)
+            => (NPointSet?) MEOSFactory.WrapSet(Meos.NpointsetIn(str));
 
-        public static Set? Make(NPoint[] values)
+        public static NPointSet? Make(NPoint[] values)
         {
             using var _held = MEOSHold.Of([.. values]);
 
@@ -198,7 +198,7 @@ namespace MEOS.NET.Types
 
             try
             {
-                return MEOSFactory.WrapSet(Meos.NpointsetMake(_values, values.Length));
+                return (NPointSet?) MEOSFactory.WrapSet(Meos.NpointsetMake(_values, values.Length));
             }
             finally
             {

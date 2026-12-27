@@ -138,7 +138,7 @@ namespace MEOS.NET.Tests
         [TestMethod]
         public void ValueSpanOfTheSequenceIsItsFloatExtent()
         {
-            TNumber temp = (TNumber)TFloat.FromText(Sequence)!;
+            TNumber temp = TFloat.FromText(Sequence)!;
 
             Span span = temp.ToSpan()!;
 

@@ -50,8 +50,8 @@ namespace MEOS.NET.Types
             return MEOSConvert.ToDateTime(Meos.TinstantTimestamptz(this.Ptr));
         }
 
-        public static Temporal? Make(int i, DateTime t)
-            => MEOSFactory.WrapTemporal(Meos.TintinstMake(i, MEOSConvert.ToTimestampTz(t)));
+        public static TIntInst? Make(int i, DateTime t)
+            => (TIntInst?) MEOSFactory.WrapTemporal(Meos.TintinstMake(i, MEOSConvert.ToTimestampTz(t)));
 
     }
 }

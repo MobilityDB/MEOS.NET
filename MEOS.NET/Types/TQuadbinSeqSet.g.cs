@@ -43,14 +43,14 @@ namespace MEOS.NET.Types
         internal TQuadbinSeqSet(IntPtr ptr, MEOSHandle? owner = null)
             : base(ptr, owner ?? new MEOSHandle(ptr, static p => Meos.MeosFree(p))) { }
 
-        public static Temporal? FromBaseTstzspanset(Quadbin value, SpanSet ss)
+        public static TQuadbinSeqSet? FromBaseTstzspanset(Quadbin value, SpanSet ss)
         {
             using var _held = MEOSHold.Of(ss);
 
-            return MEOSFactory.WrapTemporal(Meos.TquadbinseqsetFromBaseTstzspanset(value.value, ss.Ptr));
+            return (TQuadbinSeqSet?) MEOSFactory.WrapTemporal(Meos.TquadbinseqsetFromBaseTstzspanset(value.value, ss.Ptr));
         }
 
-        public static Temporal? Make(Temporal[] sequences)
+        public static TQuadbinSeqSet? Make(Temporal[] sequences)
         {
             using var _held = MEOSHold.Of([.. sequences]);
 
@@ -63,7 +63,7 @@ namespace MEOS.NET.Types
             GCHandle _sequences = GCHandle.Alloc(_sequencesValues, GCHandleType.Pinned);
             try
             {
-                return MEOSFactory.WrapTemporal(Meos.TquadbinseqsetMake(_sequences.AddrOfPinnedObject(), sequences.Length));
+                return (TQuadbinSeqSet?) MEOSFactory.WrapTemporal(Meos.TquadbinseqsetMake(_sequences.AddrOfPinnedObject(), sequences.Length));
             }
             finally
             {

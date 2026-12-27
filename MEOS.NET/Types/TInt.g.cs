@@ -1143,18 +1143,18 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTBox(_state);
         }
 
-        public static Temporal? FromBaseTemp(int i, Temporal temp)
+        public static TInt? FromBaseTemp(int i, Temporal temp)
         {
             using var _held = MEOSHold.Of(temp);
 
-            return MEOSFactory.WrapTemporal(Meos.TintFromBaseTemp(i, temp.Ptr));
+            return (TInt?) MEOSFactory.WrapTemporal(Meos.TintFromBaseTemp(i, temp.Ptr));
         }
 
-        public static Temporal? FromMFJSON(string str)
-            => MEOSFactory.WrapTemporal(Meos.TintFromMfjson(str));
+        public static TInt? FromMFJSON(string str)
+            => (TInt?) MEOSFactory.WrapTemporal(Meos.TintFromMfjson(str));
 
-        public static Temporal? FromText(string str)
-            => MEOSFactory.WrapTemporal(Meos.TintIn(str));
+        public static TInt? FromText(string str)
+            => (TInt?) MEOSFactory.WrapTemporal(Meos.TintIn(str));
 
         public static Temporal? MergeAgg(TInt[] values)
         {
@@ -1195,11 +1195,11 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TemporalTaggFinalfn(_state));
         }
 
-        public static Temporal? TDiv(int i, Temporal tnumber)
+        public static TInt? TDiv(int i, Temporal tnumber)
         {
             using var _held = MEOSHold.Of(tnumber);
 
-            return MEOSFactory.WrapTemporal(Meos.DivIntTint(i, tnumber.Ptr));
+            return (TInt?) MEOSFactory.WrapTemporal(Meos.DivIntTint(i, tnumber.Ptr));
         }
 
         public static Temporal? TMaxAgg(TInt[] values)
@@ -1228,11 +1228,11 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TemporalTaggFinalfn(_state));
         }
 
-        public static Temporal? TSub(int i, Temporal tnumber)
+        public static TInt? TSub(int i, Temporal tnumber)
         {
             using var _held = MEOSHold.Of(tnumber);
 
-            return MEOSFactory.WrapTemporal(Meos.SubIntTint(i, tnumber.Ptr));
+            return (TInt?) MEOSFactory.WrapTemporal(Meos.SubIntTint(i, tnumber.Ptr));
         }
 
         public static Temporal? TSum(TInt[] values)

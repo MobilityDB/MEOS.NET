@@ -878,39 +878,39 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapGeoArray(Meos.TgeoValues(this.Ptr));
         }
 
-        public static Temporal? FromBaseTemp(Geo gs, Temporal temp)
+        public static TGeo? FromBaseTemp(Geo gs, Temporal temp)
         {
             using var _held = MEOSHold.Of(gs, temp);
 
-            return MEOSFactory.WrapTemporal(Meos.TgeoFromBaseTemp(gs.Ptr, temp.Ptr));
+            return (TGeo?) MEOSFactory.WrapTemporal(Meos.TgeoFromBaseTemp(gs.Ptr, temp.Ptr));
         }
 
-        public static Temporal? FromBaseTstzset(Geo gs, Set s)
+        public static TGeo? FromBaseTstzset(Geo gs, Set s)
         {
             using var _held = MEOSHold.Of(gs, s);
 
-            return MEOSFactory.WrapTemporal(Meos.TgeoseqFromBaseTstzset(gs.Ptr, s.Ptr));
+            return (TGeo?) MEOSFactory.WrapTemporal(Meos.TgeoseqFromBaseTstzset(gs.Ptr, s.Ptr));
         }
 
-        public static Temporal? FromBaseTstzspan(Geo gs, Span s, string interp)
+        public static TGeo? FromBaseTstzspan(Geo gs, Span s, string interp)
         {
             using var _held = MEOSHold.Of(gs, s);
 
-            return MEOSFactory.WrapTemporal(Meos.TgeoseqFromBaseTstzspan(gs.Ptr, s.Ptr, Meos.InterptypeFromString(interp)));
+            return (TGeo?) MEOSFactory.WrapTemporal(Meos.TgeoseqFromBaseTstzspan(gs.Ptr, s.Ptr, Meos.InterptypeFromString(interp)));
         }
 
-        public static Temporal? FromBaseTstzspanset(Geo gs, SpanSet ss, string interp)
+        public static TGeo? FromBaseTstzspanset(Geo gs, SpanSet ss, string interp)
         {
             using var _held = MEOSHold.Of(gs, ss);
 
-            return MEOSFactory.WrapTemporal(Meos.TgeoseqsetFromBaseTstzspanset(gs.Ptr, ss.Ptr, Meos.InterptypeFromString(interp)));
+            return (TGeo?) MEOSFactory.WrapTemporal(Meos.TgeoseqsetFromBaseTstzspanset(gs.Ptr, ss.Ptr, Meos.InterptypeFromString(interp)));
         }
 
-        public static Temporal? Make(Geo gs, DateTime t)
+        public static TGeo? Make(Geo gs, DateTime t)
         {
             using var _held = MEOSHold.Of(gs);
 
-            return MEOSFactory.WrapTemporal(Meos.TgeoinstMake(gs.Ptr, MEOSConvert.ToTimestampTz(t)));
+            return (TGeo?) MEOSFactory.WrapTemporal(Meos.TgeoinstMake(gs.Ptr, MEOSConvert.ToTimestampTz(t)));
         }
 
     }

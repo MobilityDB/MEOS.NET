@@ -43,11 +43,11 @@ namespace MEOS.NET.Types
         internal TPoseChainSeqSet(IntPtr ptr, MEOSHandle? owner = null)
             : base(ptr, owner ?? new MEOSHandle(ptr, static p => Meos.MeosFree(p))) { }
 
-        public static Temporal? FromBaseTstzspanset(PoseChain pc, SpanSet ss, string interp)
+        public static TPoseChainSeqSet? FromBaseTstzspanset(PoseChain pc, SpanSet ss, string interp)
         {
             using var _held = MEOSHold.Of(pc, ss);
 
-            return MEOSFactory.WrapTemporal(Meos.TposechainseqsetFromBaseTstzspanset(pc.Ptr, ss.Ptr, Meos.InterptypeFromString(interp)));
+            return (TPoseChainSeqSet?) MEOSFactory.WrapTemporal(Meos.TposechainseqsetFromBaseTstzspanset(pc.Ptr, ss.Ptr, Meos.InterptypeFromString(interp)));
         }
 
     }

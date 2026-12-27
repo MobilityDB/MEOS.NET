@@ -50,7 +50,7 @@ namespace MEOS.NET.Tests
             // th3index_value_n and th3index_value_at_timestamptz write an
             // H3Index, a uint64_t, through their result pointer, and the
             // method answers it as the H3Index it is.
-            TH3Index cells = (TH3Index)TH3Index.FromText(
+            TH3Index cells = TH3Index.FromText(
                 "[831c02fffffffff@2001-01-01, 831c00fffffffff@2001-01-02]")!;
             DateTime second = new DateTime(2001, 1, 2, 0, 0, 0, DateTimeKind.Utc);
 
@@ -94,7 +94,7 @@ namespace MEOS.NET.Tests
         [TestMethod]
         public void ATemporalFloatAnswersItsValueAtAMoment()
         {
-            TFloat temp = (TFloat)TFloat.FromText("[25.0@2024-12-06, 27.0@2024-12-08]")!;
+            TFloat temp = TFloat.FromText("[25.0@2024-12-06, 27.0@2024-12-08]")!;
 
             Assert.AreEqual(25.0,
                 temp.ValueAtTimestamp(new DateTime(2024, 12, 6, 0, 0, 0, DateTimeKind.Utc), true));
@@ -171,7 +171,7 @@ namespace MEOS.NET.Tests
         [TestMethod]
         public void ABoundingCircleAnswersItsCenterAndItsRadius()
         {
-            var line = (Geometry)Geometry.FromEWKT("LINESTRING(0 0,2 0)")!;
+            var line = Geometry.FromEWKT("LINESTRING(0 0,2 0)")!;
             BoundingCircle circle = line.MinimumBoundingRadius();
             Assert.AreEqual("POINT(1 0)", circle.Center!.AsText(6));
             Assert.AreEqual(1.0, circle.Radius);

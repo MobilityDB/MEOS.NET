@@ -43,18 +43,18 @@ namespace MEOS.NET.Types
         internal TPCPatchSeq(IntPtr ptr, MEOSHandle? owner = null)
             : base(ptr, owner ?? new MEOSHandle(ptr, static p => Meos.MeosFree(p))) { }
 
-        public static Temporal? FromBaseTstzset(PCPatch pa, Set s)
+        public static TPCPatchSeq? FromBaseTstzset(PCPatch pa, Set s)
         {
             using var _held = MEOSHold.Of(pa, s);
 
-            return MEOSFactory.WrapTemporal(Meos.TpcpatchseqFromBaseTstzset(pa.Ptr, s.Ptr));
+            return (TPCPatchSeq?) MEOSFactory.WrapTemporal(Meos.TpcpatchseqFromBaseTstzset(pa.Ptr, s.Ptr));
         }
 
-        public static Temporal? FromBaseTstzspan(PCPatch pa, Span sp)
+        public static TPCPatchSeq? FromBaseTstzspan(PCPatch pa, Span sp)
         {
             using var _held = MEOSHold.Of(pa, sp);
 
-            return MEOSFactory.WrapTemporal(Meos.TpcpatchseqFromBaseTstzspan(pa.Ptr, sp.Ptr));
+            return (TPCPatchSeq?) MEOSFactory.WrapTemporal(Meos.TpcpatchseqFromBaseTstzspan(pa.Ptr, sp.Ptr));
         }
 
     }

@@ -67,7 +67,7 @@ namespace MEOS.NET.Tests
         [TestMethod]
         public void ATemporalPointIsRelatedToAGeometryReadFromText()
         {
-            var trip = (TGeomPoint)TGeomPoint.FromText("[POINT(0 0)@2000-01-01, POINT(2 0)@2000-01-02]")!;
+            var trip = TGeomPoint.FromText("[POINT(0 0)@2000-01-01, POINT(2 0)@2000-01-02]")!;
             Assert.IsInstanceOfType(trip.StartValue(), typeof(Geometry));
             var line = (Geometry)Geo.FromText("LINESTRING(0 0,2 0)", 0)!;
             Assert.AreEqual(1.0, line.MinimumBoundingRadius().Radius);

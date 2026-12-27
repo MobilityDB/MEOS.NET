@@ -372,17 +372,17 @@ namespace MEOS.NET.Types
             return Meos.BigintspanWidth(this.Ptr);
         }
 
-        public static Span? FromBigint(long i)
-            => MEOSFactory.WrapSpan(Meos.BigintToSpan(i));
+        public static BigIntSpan? FromBigint(long i)
+            => (BigIntSpan?) MEOSFactory.WrapSpan(Meos.BigintToSpan(i));
 
-        public static Span? FromText(string str)
-            => MEOSFactory.WrapSpan(Meos.BigintspanIn(str));
+        public static BigIntSpan? FromText(string str)
+            => (BigIntSpan?) MEOSFactory.WrapSpan(Meos.BigintspanIn(str));
 
-        public static Span? GetBin(long value, long vsize, long vorigin)
-            => MEOSFactory.WrapSpan(Meos.BigintspanGetBin(value, vsize, vorigin));
+        public static BigIntSpan? GetBin(long value, long vsize, long vorigin)
+            => (BigIntSpan?) MEOSFactory.WrapSpan(Meos.BigintspanGetBin(value, vsize, vorigin));
 
-        public static Span? Make(long lower, long upper, bool lower_inc, bool upper_inc)
-            => MEOSFactory.WrapSpan(Meos.BigintspanMake(lower, upper, lower_inc, upper_inc));
+        public static BigIntSpan? Make(long lower, long upper, bool lower_inc, bool upper_inc)
+            => (BigIntSpan?) MEOSFactory.WrapSpan(Meos.BigintspanMake(lower, upper, lower_inc, upper_inc));
 
         public static SpanSet? Minus(long i, Span s)
         {

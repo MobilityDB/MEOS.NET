@@ -39,7 +39,7 @@ namespace MEOS.NET.Tests
         [TestMethod]
         public void ASpanAnswersItsDurationAsAnInterval()
         {
-            TsTzSpan span = (TsTzSpan)TsTzSpan.FromText("[2024-12-06, 2024-12-08]")!;
+            TsTzSpan span = TsTzSpan.FromText("[2024-12-06, 2024-12-08]")!;
 
             Interval? duration = span.Duration();
 
@@ -65,7 +65,7 @@ namespace MEOS.NET.Tests
         [TestMethod]
         public void ASpanIsShiftedByAnIntervalItIsGivenAsAValue()
         {
-            TsTzSpan span = (TsTzSpan)TsTzSpan.FromText("[2024-12-06, 2024-12-08]")!;
+            TsTzSpan span = TsTzSpan.FromText("[2024-12-06, 2024-12-08]")!;
 
             Span? shifted = span.ShiftScale(Interval.In("1 day")!.Value,
                                             Interval.In("4 days")!.Value);

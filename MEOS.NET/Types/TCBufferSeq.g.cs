@@ -43,18 +43,18 @@ namespace MEOS.NET.Types
         internal TCBufferSeq(IntPtr ptr, MEOSHandle? owner = null)
             : base(ptr, owner ?? new MEOSHandle(ptr, static p => Meos.MeosFree(p))) { }
 
-        public static Temporal? FromBaseTstzset(CBuffer cb, Set s)
+        public static TCBufferSeq? FromBaseTstzset(CBuffer cb, Set s)
         {
             using var _held = MEOSHold.Of(cb, s);
 
-            return MEOSFactory.WrapTemporal(Meos.TcbufferseqFromBaseTstzset(cb.Ptr, s.Ptr));
+            return (TCBufferSeq?) MEOSFactory.WrapTemporal(Meos.TcbufferseqFromBaseTstzset(cb.Ptr, s.Ptr));
         }
 
-        public static Temporal? FromBaseTstzspan(CBuffer cb, Span s, string interp)
+        public static TCBufferSeq? FromBaseTstzspan(CBuffer cb, Span s, string interp)
         {
             using var _held = MEOSHold.Of(cb, s);
 
-            return MEOSFactory.WrapTemporal(Meos.TcbufferseqFromBaseTstzspan(cb.Ptr, s.Ptr, Meos.InterptypeFromString(interp)));
+            return (TCBufferSeq?) MEOSFactory.WrapTemporal(Meos.TcbufferseqFromBaseTstzspan(cb.Ptr, s.Ptr, Meos.InterptypeFromString(interp)));
         }
 
     }

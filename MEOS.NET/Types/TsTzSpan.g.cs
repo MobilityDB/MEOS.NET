@@ -2179,19 +2179,19 @@ namespace MEOS.NET.Types
             return MEOSConvert.ToDateTime(Meos.TstzspanUpper(this.Ptr));
         }
 
-        public static Span? FromText(string str)
-            => MEOSFactory.WrapSpan(Meos.TstzspanIn(str));
+        public static TsTzSpan? FromText(string str)
+            => (TsTzSpan?) MEOSFactory.WrapSpan(Meos.TstzspanIn(str));
 
-        public static Span? FromTimestamptz(DateTime t)
-            => MEOSFactory.WrapSpan(Meos.TimestamptzToSpan(MEOSConvert.ToTimestampTz(t)));
+        public static TsTzSpan? FromTimestamptz(DateTime t)
+            => (TsTzSpan?) MEOSFactory.WrapSpan(Meos.TimestamptzToSpan(MEOSConvert.ToTimestampTz(t)));
 
-        public static Span? GetBin(DateTime t, Interval duration, DateTime torigin)
+        public static TsTzSpan? GetBin(DateTime t, Interval duration, DateTime torigin)
         {
             IntPtr _duration = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
             try
             {
                 Marshal.StructureToPtr(duration, _duration, false);
-                return MEOSFactory.WrapSpan(Meos.TstzspanGetBin(MEOSConvert.ToTimestampTz(t), _duration, MEOSConvert.ToTimestampTz(torigin)));
+                return (TsTzSpan?) MEOSFactory.WrapSpan(Meos.TstzspanGetBin(MEOSConvert.ToTimestampTz(t), _duration, MEOSConvert.ToTimestampTz(torigin)));
             }
             finally
             {
@@ -2199,8 +2199,8 @@ namespace MEOS.NET.Types
             }
         }
 
-        public static Span? Make(DateTime lower, DateTime upper, bool lower_inc, bool upper_inc)
-            => MEOSFactory.WrapSpan(Meos.TstzspanMake(MEOSConvert.ToTimestampTz(lower), MEOSConvert.ToTimestampTz(upper), lower_inc, upper_inc));
+        public static TsTzSpan? Make(DateTime lower, DateTime upper, bool lower_inc, bool upper_inc)
+            => (TsTzSpan?) MEOSFactory.WrapSpan(Meos.TstzspanMake(MEOSConvert.ToTimestampTz(lower), MEOSConvert.ToTimestampTz(upper), lower_inc, upper_inc));
 
         public static SpanSet? Minus(DateTime t, Span s)
         {

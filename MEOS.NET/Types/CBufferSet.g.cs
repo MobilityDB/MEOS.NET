@@ -168,16 +168,16 @@ namespace MEOS.NET.Types
         public static Set? FromEWKB(byte[] wkb)
             => Set.FromBinary(wkb);
 
-        public static Set? FromEWKT(string str)
+        public static CBufferSet? FromEWKT(string str)
             => CBufferSet.FromText(str);
 
         public static Set? FromHexEWKB(string hexwkb)
             => Set.FromHexWKB(hexwkb);
 
-        public static Set? FromText(string str)
-            => MEOSFactory.WrapSet(Meos.CbuffersetIn(str));
+        public static CBufferSet? FromText(string str)
+            => (CBufferSet?) MEOSFactory.WrapSet(Meos.CbuffersetIn(str));
 
-        public static Set? Make(CBuffer[] values)
+        public static CBufferSet? Make(CBuffer[] values)
         {
             using var _held = MEOSHold.Of([.. values]);
 
@@ -191,7 +191,7 @@ namespace MEOS.NET.Types
 
             try
             {
-                return MEOSFactory.WrapSet(Meos.CbuffersetMake(_values, values.Length));
+                return (CBufferSet?) MEOSFactory.WrapSet(Meos.CbuffersetMake(_values, values.Length));
             }
             finally
             {

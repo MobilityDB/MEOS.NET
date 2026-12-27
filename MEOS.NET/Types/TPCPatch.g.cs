@@ -502,27 +502,27 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTPCBox(_state);
         }
 
-        public static Temporal? FromBaseTemp(PCPatch pa, Temporal temp)
+        public static TPCPatch? FromBaseTemp(PCPatch pa, Temporal temp)
         {
             using var _held = MEOSHold.Of(pa, temp);
 
-            return MEOSFactory.WrapTemporal(Meos.TpcpatchFromBaseTemp(pa.Ptr, temp.Ptr));
+            return (TPCPatch?) MEOSFactory.WrapTemporal(Meos.TpcpatchFromBaseTemp(pa.Ptr, temp.Ptr));
         }
 
         public static Temporal? FromEWKB(byte[] wkb)
             => Temporal.FromBinary(wkb);
 
-        public static Temporal? FromEWKT(string str)
+        public static TPCPatch? FromEWKT(string str)
             => TPCPatch.FromText(str);
 
         public static Temporal? FromHexEWKB(string hexwkb)
             => Temporal.FromHexWKB(hexwkb);
 
-        public static Temporal? FromMFJSON(string mfjson)
-            => MEOSFactory.WrapTemporal(Meos.TpcpatchFromMfjson(mfjson));
+        public static TPCPatch? FromMFJSON(string mfjson)
+            => (TPCPatch?) MEOSFactory.WrapTemporal(Meos.TpcpatchFromMfjson(mfjson));
 
-        public static Temporal? FromText(string str)
-            => MEOSFactory.WrapTemporal(Meos.TpcpatchIn(str));
+        public static TPCPatch? FromText(string str)
+            => (TPCPatch?) MEOSFactory.WrapTemporal(Meos.TpcpatchIn(str));
 
         public static Temporal? MergeAgg(TPCPatch[] values)
         {

@@ -1039,30 +1039,30 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSTBox(_state);
         }
 
-        public static Temporal? FromBaseTemp(Pose pose, Temporal temp)
+        public static TPose? FromBaseTemp(Pose pose, Temporal temp)
         {
             using var _held = MEOSHold.Of(pose, temp);
 
-            return MEOSFactory.WrapTemporal(Meos.TposeFromBaseTemp(pose.Ptr, temp.Ptr));
+            return (TPose?) MEOSFactory.WrapTemporal(Meos.TposeFromBaseTemp(pose.Ptr, temp.Ptr));
         }
 
         public static Temporal? FromEWKB(byte[] wkb)
             => Temporal.FromBinary(wkb);
 
-        public static Temporal? FromEWKT(string str)
+        public static TPose? FromEWKT(string str)
             => TPose.FromText(str);
 
-        public static Temporal? FromGeoPose(string json)
-            => MEOSFactory.WrapTemporal(Meos.TposeFromGeopose(json));
+        public static TPose? FromGeoPose(string json)
+            => (TPose?) MEOSFactory.WrapTemporal(Meos.TposeFromGeopose(json));
 
         public static Temporal? FromHexEWKB(string hexwkb)
             => Temporal.FromHexWKB(hexwkb);
 
-        public static Temporal? FromMFJSON(string str)
-            => MEOSFactory.WrapTemporal(Meos.TposeFromMfjson(str));
+        public static TPose? FromMFJSON(string str)
+            => (TPose?) MEOSFactory.WrapTemporal(Meos.TposeFromMfjson(str));
 
-        public static Temporal? FromText(string str)
-            => MEOSFactory.WrapTemporal(Meos.TposeIn(str));
+        public static TPose? FromText(string str)
+            => (TPose?) MEOSFactory.WrapTemporal(Meos.TposeIn(str));
 
         public static Temporal? MergeAgg(TPose[] values)
         {

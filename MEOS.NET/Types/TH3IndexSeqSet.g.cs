@@ -43,14 +43,14 @@ namespace MEOS.NET.Types
         internal TH3IndexSeqSet(IntPtr ptr, MEOSHandle? owner = null)
             : base(ptr, owner ?? new MEOSHandle(ptr, static p => Meos.MeosFree(p))) { }
 
-        public static Temporal? FromBaseTstzspanset(H3Index value, SpanSet ss)
+        public static TH3IndexSeqSet? FromBaseTstzspanset(H3Index value, SpanSet ss)
         {
             using var _held = MEOSHold.Of(ss);
 
-            return MEOSFactory.WrapTemporal(Meos.Th3indexseqsetFromBaseTstzspanset(value.value, ss.Ptr));
+            return (TH3IndexSeqSet?) MEOSFactory.WrapTemporal(Meos.Th3indexseqsetFromBaseTstzspanset(value.value, ss.Ptr));
         }
 
-        public static Temporal? Make(Temporal[] sequences)
+        public static TH3IndexSeqSet? Make(Temporal[] sequences)
         {
             using var _held = MEOSHold.Of([.. sequences]);
 
@@ -63,7 +63,7 @@ namespace MEOS.NET.Types
             GCHandle _sequences = GCHandle.Alloc(_sequencesValues, GCHandleType.Pinned);
             try
             {
-                return MEOSFactory.WrapTemporal(Meos.Th3indexseqsetMake(_sequences.AddrOfPinnedObject(), sequences.Length));
+                return (TH3IndexSeqSet?) MEOSFactory.WrapTemporal(Meos.Th3indexseqsetMake(_sequences.AddrOfPinnedObject(), sequences.Length));
             }
             finally
             {

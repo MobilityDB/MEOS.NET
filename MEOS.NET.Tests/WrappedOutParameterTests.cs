@@ -50,7 +50,7 @@ namespace MEOS.NET.Tests
         [TestMethod]
         public void ATemporalTextAnswersItsValueAtAMoment()
         {
-            TText temp = (TText)TText.FromText("[AA@2024-12-06, AA@2024-12-08]")!;
+            TText temp = TText.FromText("[AA@2024-12-06, AA@2024-12-08]")!;
 
             Text? inside = temp.ValueAtTimestamp(
                 new DateTime(2024, 12, 7, 0, 0, 0, DateTimeKind.Utc), true);

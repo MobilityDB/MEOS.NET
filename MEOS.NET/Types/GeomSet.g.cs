@@ -141,14 +141,14 @@ namespace MEOS.NET.Types
         public static Set? FromEWKB(byte[] wkb)
             => Set.FromBinary(wkb);
 
-        public static Set? FromEWKT(string str)
+        public static GeomSet? FromEWKT(string str)
             => GeomSet.FromText(str);
 
         public static Set? FromHexEWKB(string hexwkb)
             => Set.FromHexWKB(hexwkb);
 
-        public static Set? FromText(string str)
-            => MEOSFactory.WrapSet(Meos.GeomsetIn(str));
+        public static GeomSet? FromText(string str)
+            => (GeomSet?) MEOSFactory.WrapSet(Meos.GeomsetIn(str));
 
     }
 }

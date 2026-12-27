@@ -312,18 +312,18 @@ namespace MEOS.NET.Types
             return Meos.IntsetValues(this.Ptr);
         }
 
-        public static Set? FromInt(int i)
-            => MEOSFactory.WrapSet(Meos.IntToSet(i));
+        public static IntSet? FromInt(int i)
+            => (IntSet?) MEOSFactory.WrapSet(Meos.IntToSet(i));
 
-        public static Set? FromText(string str)
-            => MEOSFactory.WrapSet(Meos.IntsetIn(str));
+        public static IntSet? FromText(string str)
+            => (IntSet?) MEOSFactory.WrapSet(Meos.IntsetIn(str));
 
-        public static Set? Make(int[] values)
+        public static IntSet? Make(int[] values)
         {
             GCHandle _values = GCHandle.Alloc(values, GCHandleType.Pinned);
             try
             {
-                return MEOSFactory.WrapSet(Meos.IntsetMake(_values.AddrOfPinnedObject(), values.Length));
+                return (IntSet?) MEOSFactory.WrapSet(Meos.IntsetMake(_values.AddrOfPinnedObject(), values.Length));
             }
             finally
             {
@@ -331,11 +331,11 @@ namespace MEOS.NET.Types
             }
         }
 
-        public static Set? Minus(int i, Set s)
+        public static IntSet? Minus(int i, Set s)
         {
             using var _held = MEOSHold.Of(s);
 
-            return MEOSFactory.WrapSet(Meos.MinusIntSet(i, s.Ptr));
+            return (IntSet?) MEOSFactory.WrapSet(Meos.MinusIntSet(i, s.Ptr));
         }
 
         public static bool Overleft(int i, Set s)

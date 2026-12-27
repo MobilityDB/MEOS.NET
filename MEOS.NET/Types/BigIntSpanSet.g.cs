@@ -351,17 +351,17 @@ namespace MEOS.NET.Types
             return Meos.BigintspansetWidth(this.Ptr, boundspan);
         }
 
-        public static SpanSet? FromBigint(long i)
-            => MEOSFactory.WrapSpanSet(Meos.BigintToSpanset(i));
+        public static BigIntSpanSet? FromBigint(long i)
+            => (BigIntSpanSet?) MEOSFactory.WrapSpanSet(Meos.BigintToSpanset(i));
 
-        public static SpanSet? FromText(string str)
-            => MEOSFactory.WrapSpanSet(Meos.BigintspansetIn(str));
+        public static BigIntSpanSet? FromText(string str)
+            => (BigIntSpanSet?) MEOSFactory.WrapSpanSet(Meos.BigintspansetIn(str));
 
-        public static SpanSet? Minus(long i, SpanSet ss)
+        public static BigIntSpanSet? Minus(long i, SpanSet ss)
         {
             using var _held = MEOSHold.Of(ss);
 
-            return MEOSFactory.WrapSpanSet(Meos.MinusBigintSpanset(i, ss.Ptr));
+            return (BigIntSpanSet?) MEOSFactory.WrapSpanSet(Meos.MinusBigintSpanset(i, ss.Ptr));
         }
 
         public static bool Overleft(long i, SpanSet ss)

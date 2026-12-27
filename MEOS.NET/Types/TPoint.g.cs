@@ -248,46 +248,46 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapGeo(Meos.TpointTwcentroid(this.Ptr));
         }
 
-        public new static Temporal? FromBaseTemp(Geo gs, Temporal temp)
+        public new static TPoint? FromBaseTemp(Geo gs, Temporal temp)
         {
             using var _held = MEOSHold.Of(gs, temp);
 
-            return MEOSFactory.WrapTemporal(Meos.TpointFromBaseTemp(gs.Ptr, temp.Ptr));
+            return (TPoint?) MEOSFactory.WrapTemporal(Meos.TpointFromBaseTemp(gs.Ptr, temp.Ptr));
         }
 
-        public new static Temporal? FromBaseTstzset(Geo gs, Set s)
+        public new static TPoint? FromBaseTstzset(Geo gs, Set s)
         {
             using var _held = MEOSHold.Of(gs, s);
 
-            return MEOSFactory.WrapTemporal(Meos.TpointseqFromBaseTstzset(gs.Ptr, s.Ptr));
+            return (TPoint?) MEOSFactory.WrapTemporal(Meos.TpointseqFromBaseTstzset(gs.Ptr, s.Ptr));
         }
 
-        public new static Temporal? FromBaseTstzspan(Geo gs, Span s, string interp)
+        public new static TPoint? FromBaseTstzspan(Geo gs, Span s, string interp)
         {
             using var _held = MEOSHold.Of(gs, s);
 
-            return MEOSFactory.WrapTemporal(Meos.TpointseqFromBaseTstzspan(gs.Ptr, s.Ptr, Meos.InterptypeFromString(interp)));
+            return (TPoint?) MEOSFactory.WrapTemporal(Meos.TpointseqFromBaseTstzspan(gs.Ptr, s.Ptr, Meos.InterptypeFromString(interp)));
         }
 
-        public new static Temporal? FromBaseTstzspanset(Geo gs, SpanSet ss, string interp)
+        public new static TPoint? FromBaseTstzspanset(Geo gs, SpanSet ss, string interp)
         {
             using var _held = MEOSHold.Of(gs, ss);
 
-            return MEOSFactory.WrapTemporal(Meos.TpointseqsetFromBaseTstzspanset(gs.Ptr, ss.Ptr, Meos.InterptypeFromString(interp)));
+            return (TPoint?) MEOSFactory.WrapTemporal(Meos.TpointseqsetFromBaseTstzspanset(gs.Ptr, ss.Ptr, Meos.InterptypeFromString(interp)));
         }
 
-        public static Temporal? FromGeomeas(Geo gs)
+        public static TPoint? FromGeomeas(Geo gs)
         {
             using var _held = MEOSHold.Of(gs);
 
-            return MEOSFactory.WrapTemporal(Meos.GeomeasToTpoint(gs.Ptr));
+            return (TPoint?) MEOSFactory.WrapTemporal(Meos.GeomeasToTpoint(gs.Ptr));
         }
 
-        public new static Temporal? Make(Geo gs, DateTime t)
+        public new static TPoint? Make(Geo gs, DateTime t)
         {
             using var _held = MEOSHold.Of(gs);
 
-            return MEOSFactory.WrapTemporal(Meos.TpointinstMake(gs.Ptr, MEOSConvert.ToTimestampTz(t)));
+            return (TPoint?) MEOSFactory.WrapTemporal(Meos.TpointinstMake(gs.Ptr, MEOSConvert.ToTimestampTz(t)));
         }
 
         public static Temporal? MakeCoords(double[] xcoords, double[] ycoords, double[]? zcoords, long[] times, int srid, bool geodetic, bool lower_inc, bool upper_inc, string interp, bool normalize)

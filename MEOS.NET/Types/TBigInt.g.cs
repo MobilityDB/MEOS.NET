@@ -1164,18 +1164,18 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTBox(_state);
         }
 
-        public static Temporal? FromBaseTemp(long i, Temporal temp)
+        public static TBigInt? FromBaseTemp(long i, Temporal temp)
         {
             using var _held = MEOSHold.Of(temp);
 
-            return MEOSFactory.WrapTemporal(Meos.TbigintFromBaseTemp(i, temp.Ptr));
+            return (TBigInt?) MEOSFactory.WrapTemporal(Meos.TbigintFromBaseTemp(i, temp.Ptr));
         }
 
-        public static Temporal? FromMFJSON(string str)
-            => MEOSFactory.WrapTemporal(Meos.TbigintFromMfjson(str));
+        public static TBigInt? FromMFJSON(string str)
+            => (TBigInt?) MEOSFactory.WrapTemporal(Meos.TbigintFromMfjson(str));
 
-        public static Temporal? FromText(string str)
-            => MEOSFactory.WrapTemporal(Meos.TbigintIn(str));
+        public static TBigInt? FromText(string str)
+            => (TBigInt?) MEOSFactory.WrapTemporal(Meos.TbigintIn(str));
 
         public static Temporal? MergeAgg(TBigInt[] values)
         {
@@ -1216,11 +1216,11 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TemporalTaggFinalfn(_state));
         }
 
-        public static Temporal? TDiv(long i, Temporal tnumber)
+        public static TBigInt? TDiv(long i, Temporal tnumber)
         {
             using var _held = MEOSHold.Of(tnumber);
 
-            return MEOSFactory.WrapTemporal(Meos.DivBigintTbigint(i, tnumber.Ptr));
+            return (TBigInt?) MEOSFactory.WrapTemporal(Meos.DivBigintTbigint(i, tnumber.Ptr));
         }
 
         public static Temporal? TMaxAgg(TBigInt[] values)
@@ -1249,11 +1249,11 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TemporalTaggFinalfn(_state));
         }
 
-        public static Temporal? TSub(long i, Temporal tnumber)
+        public static TBigInt? TSub(long i, Temporal tnumber)
         {
             using var _held = MEOSHold.Of(tnumber);
 
-            return MEOSFactory.WrapTemporal(Meos.SubBigintTbigint(i, tnumber.Ptr));
+            return (TBigInt?) MEOSFactory.WrapTemporal(Meos.SubBigintTbigint(i, tnumber.Ptr));
         }
 
         public static Temporal? TSum(TBigInt[] values)

@@ -871,18 +871,18 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSpan(_state);
         }
 
-        public static Temporal? FromBaseTemp(Text txt, Temporal temp)
+        public static TText? FromBaseTemp(Text txt, Temporal temp)
         {
             using var _held = MEOSHold.Of(txt, temp);
 
-            return MEOSFactory.WrapTemporal(Meos.TtextFromBaseTemp(txt.Ptr, temp.Ptr));
+            return (TText?) MEOSFactory.WrapTemporal(Meos.TtextFromBaseTemp(txt.Ptr, temp.Ptr));
         }
 
-        public static Temporal? FromMFJSON(string str)
-            => MEOSFactory.WrapTemporal(Meos.TtextFromMfjson(str));
+        public static TText? FromMFJSON(string str)
+            => (TText?) MEOSFactory.WrapTemporal(Meos.TtextFromMfjson(str));
 
-        public static Temporal? FromText(string str)
-            => MEOSFactory.WrapTemporal(Meos.TtextIn(str));
+        public static TText? FromText(string str)
+            => (TText?) MEOSFactory.WrapTemporal(Meos.TtextIn(str));
 
         public static Temporal? MergeAgg(TText[] values)
         {

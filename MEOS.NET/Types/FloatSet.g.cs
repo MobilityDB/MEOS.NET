@@ -340,18 +340,18 @@ namespace MEOS.NET.Types
             return Meos.FloatsetValues(this.Ptr);
         }
 
-        public static Set? FromFloat(double d)
-            => MEOSFactory.WrapSet(Meos.FloatToSet(d));
+        public static FloatSet? FromFloat(double d)
+            => (FloatSet?) MEOSFactory.WrapSet(Meos.FloatToSet(d));
 
-        public static Set? FromText(string str)
-            => MEOSFactory.WrapSet(Meos.FloatsetIn(str));
+        public static FloatSet? FromText(string str)
+            => (FloatSet?) MEOSFactory.WrapSet(Meos.FloatsetIn(str));
 
-        public static Set? Make(double[] values)
+        public static FloatSet? Make(double[] values)
         {
             GCHandle _values = GCHandle.Alloc(values, GCHandleType.Pinned);
             try
             {
-                return MEOSFactory.WrapSet(Meos.FloatsetMake(_values.AddrOfPinnedObject(), values.Length));
+                return (FloatSet?) MEOSFactory.WrapSet(Meos.FloatsetMake(_values.AddrOfPinnedObject(), values.Length));
             }
             finally
             {
@@ -359,11 +359,11 @@ namespace MEOS.NET.Types
             }
         }
 
-        public static Set? Minus(double d, Set s)
+        public static FloatSet? Minus(double d, Set s)
         {
             using var _held = MEOSHold.Of(s);
 
-            return MEOSFactory.WrapSet(Meos.MinusFloatSet(d, s.Ptr));
+            return (FloatSet?) MEOSFactory.WrapSet(Meos.MinusFloatSet(d, s.Ptr));
         }
 
         public static bool Overleft(double d, Set s)

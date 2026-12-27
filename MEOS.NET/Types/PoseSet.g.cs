@@ -168,16 +168,16 @@ namespace MEOS.NET.Types
         public static Set? FromEWKB(byte[] wkb)
             => Set.FromBinary(wkb);
 
-        public static Set? FromEWKT(string str)
+        public static PoseSet? FromEWKT(string str)
             => PoseSet.FromText(str);
 
         public static Set? FromHexEWKB(string hexwkb)
             => Set.FromHexWKB(hexwkb);
 
-        public static Set? FromText(string str)
-            => MEOSFactory.WrapSet(Meos.PosesetIn(str));
+        public static PoseSet? FromText(string str)
+            => (PoseSet?) MEOSFactory.WrapSet(Meos.PosesetIn(str));
 
-        public static Set? Make(Pose[] values)
+        public static PoseSet? Make(Pose[] values)
         {
             using var _held = MEOSHold.Of([.. values]);
 
@@ -190,7 +190,7 @@ namespace MEOS.NET.Types
             GCHandle _values = GCHandle.Alloc(_valuesValues, GCHandleType.Pinned);
             try
             {
-                return MEOSFactory.WrapSet(Meos.PosesetMake(_values.AddrOfPinnedObject(), values.Length));
+                return (PoseSet?) MEOSFactory.WrapSet(Meos.PosesetMake(_values.AddrOfPinnedObject(), values.Length));
             }
             finally
             {

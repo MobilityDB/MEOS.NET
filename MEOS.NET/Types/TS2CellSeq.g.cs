@@ -43,21 +43,21 @@ namespace MEOS.NET.Types
         internal TS2CellSeq(IntPtr ptr, MEOSHandle? owner = null)
             : base(ptr, owner ?? new MEOSHandle(ptr, static p => Meos.MeosFree(p))) { }
 
-        public static Temporal? FromBaseTstzset(S2Cell value, Set s)
+        public static TS2CellSeq? FromBaseTstzset(S2Cell value, Set s)
         {
             using var _held = MEOSHold.Of(s);
 
-            return MEOSFactory.WrapTemporal(Meos.Ts2cellseqFromBaseTstzset(value.value, s.Ptr));
+            return (TS2CellSeq?) MEOSFactory.WrapTemporal(Meos.Ts2cellseqFromBaseTstzset(value.value, s.Ptr));
         }
 
-        public static Temporal? FromBaseTstzspan(S2Cell value, Span s)
+        public static TS2CellSeq? FromBaseTstzspan(S2Cell value, Span s)
         {
             using var _held = MEOSHold.Of(s);
 
-            return MEOSFactory.WrapTemporal(Meos.Ts2cellseqFromBaseTstzspan(value.value, s.Ptr));
+            return (TS2CellSeq?) MEOSFactory.WrapTemporal(Meos.Ts2cellseqFromBaseTstzspan(value.value, s.Ptr));
         }
 
-        public static Temporal? Make(S2Cell[] values, long[] times, bool lower_inc, bool upper_inc)
+        public static TS2CellSeq? Make(S2Cell[] values, long[] times, bool lower_inc, bool upper_inc)
         {
             if (values.Length != times.Length)
             {
@@ -69,7 +69,7 @@ namespace MEOS.NET.Types
             GCHandle _times = GCHandle.Alloc(times, GCHandleType.Pinned);
             try
             {
-                return MEOSFactory.WrapTemporal(Meos.Ts2cellseqMake(_values.AddrOfPinnedObject(), _times.AddrOfPinnedObject(), values.Length, lower_inc, upper_inc));
+                return (TS2CellSeq?) MEOSFactory.WrapTemporal(Meos.Ts2cellseqMake(_values.AddrOfPinnedObject(), _times.AddrOfPinnedObject(), values.Length, lower_inc, upper_inc));
             }
             finally
             {

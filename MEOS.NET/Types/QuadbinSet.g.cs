@@ -217,21 +217,21 @@ namespace MEOS.NET.Types
         public static Set? FromEWKB(byte[] wkb)
             => Set.FromBinary(wkb);
 
-        public static Set? FromEWKT(string str)
+        public static QuadbinSet? FromEWKT(string str)
             => QuadbinSet.FromText(str);
 
         public static Set? FromHexEWKB(string hexwkb)
             => Set.FromHexWKB(hexwkb);
 
-        public static Set? FromText(string str)
-            => MEOSFactory.WrapSet(Meos.QuadbinsetIn(str));
+        public static QuadbinSet? FromText(string str)
+            => (QuadbinSet?) MEOSFactory.WrapSet(Meos.QuadbinsetIn(str));
 
-        public static Set? Make(Quadbin[] values)
+        public static QuadbinSet? Make(Quadbin[] values)
         {
             GCHandle _values = GCHandle.Alloc(values, GCHandleType.Pinned);
             try
             {
-                return MEOSFactory.WrapSet(Meos.QuadbinsetMake(_values.AddrOfPinnedObject(), values.Length));
+                return (QuadbinSet?) MEOSFactory.WrapSet(Meos.QuadbinsetMake(_values.AddrOfPinnedObject(), values.Length));
             }
             finally
             {
@@ -239,11 +239,11 @@ namespace MEOS.NET.Types
             }
         }
 
-        public static Set? Minus(Quadbin cell, Set s)
+        public static QuadbinSet? Minus(Quadbin cell, Set s)
         {
             using var _held = MEOSHold.Of(s);
 
-            return MEOSFactory.WrapSet(Meos.MinusQuadbinSet(cell.value, s.Ptr));
+            return (QuadbinSet?) MEOSFactory.WrapSet(Meos.MinusQuadbinSet(cell.value, s.Ptr));
         }
 
     }

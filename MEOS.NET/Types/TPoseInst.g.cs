@@ -50,11 +50,11 @@ namespace MEOS.NET.Types
             return MEOSConvert.ToDateTime(Meos.TinstantTimestamptz(this.Ptr));
         }
 
-        public static Temporal? Make(Pose pose, DateTime t)
+        public static TPoseInst? Make(Pose pose, DateTime t)
         {
             using var _held = MEOSHold.Of(pose);
 
-            return MEOSFactory.WrapTemporal(Meos.TposeinstMake(pose.Ptr, MEOSConvert.ToTimestampTz(t)));
+            return (TPoseInst?) MEOSFactory.WrapTemporal(Meos.TposeinstMake(pose.Ptr, MEOSConvert.ToTimestampTz(t)));
         }
 
     }
