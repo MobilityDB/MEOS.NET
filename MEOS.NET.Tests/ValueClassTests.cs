@@ -50,9 +50,27 @@ namespace MEOS.NET.Tests
         {
             Geo square = Geo.FromText("POLYGON((0 0,0 2,2 2,2 0,0 0))", 4326)!;
 
-            Assert.IsInstanceOfType(square, typeof(Geo));
+            Assert.IsInstanceOfType(square, typeof(Geometry));
             Assert.AreEqual(4326, square.SRID());
             StringAssert.StartsWith(square.AsText(6), "POLYGON(");
+        }
+
+        [TestMethod]
+        public void AGeographyIsAValueOfItsOwnClass()
+        {
+            Geo geodetic = Geography.FromEWKT("POINT(4 50)")!;
+            Assert.IsInstanceOfType(geodetic, typeof(Geography));
+            Assert.IsInstanceOfType(Geography.FromHexEWKB(geodetic.AsHexEWKB(0)!), typeof(Geography));
+            Assert.IsInstanceOfType(Geometry.FromEWKT("POINT(4 50)"), typeof(Geometry));
+        }
+
+        [TestMethod]
+        public void ATemporalPointIsRelatedToAGeometryReadFromText()
+        {
+            var trip = (TGeomPoint)TGeomPoint.FromText("[POINT(0 0)@2000-01-01, POINT(2 0)@2000-01-02]")!;
+            Assert.IsInstanceOfType(trip.StartValue(), typeof(Geometry));
+            var line = (Geometry)Geo.FromText("LINESTRING(0 0,2 0)", 0)!;
+            Assert.AreEqual(1.0, line.MinimumBoundingRadius().Radius);
         }
 
         [TestMethod]

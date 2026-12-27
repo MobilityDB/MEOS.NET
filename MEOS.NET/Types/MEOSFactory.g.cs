@@ -165,7 +165,10 @@ namespace MEOS.NET.Types
                 return null;
             }
 
-            return new Geo(ptr, owner);
+            // GSERIALIZED.gflags, at byte 7; LWFLAG_GEODETIC is 8
+            return (Marshal.ReadByte(ptr, 7) & 8) != 0
+                ? new Geography(ptr, owner)
+                : new Geometry(ptr, owner);
         }
 
         /// <summary>Every element of a C array of Geo pointers, wrapped.</summary>
