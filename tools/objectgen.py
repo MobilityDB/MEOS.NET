@@ -123,6 +123,9 @@ NAMESPACE = "MEOS.NET.Types"
 # the discriminator its header carries (#factory_file).
 DISCRIMINATED = {"Temporal": "temptype", "Set": "settype", "Span": "spantype",
                  "SpanSet": "spansettype"}
+# The root whose header carries no MEOS type but the flag of its geodetic class:
+# the struct, its field and the C macro naming the flag, all three of the catalog.
+GEODETIC_FLAG = {"Geo": ("GSERIALIZED", "gflags", "LWFLAG_GEODETIC")}
 ENUM_NAMESPACE = "MEOS.NET.Enums"
 ERROR_NAMESPACE = "MEOS.NET.Errors"
 EXCEPTION_NAMESPACE = "MEOS.NET.Exceptions"
@@ -447,6 +450,17 @@ class Model:
         for n in sorted(self.parent):
             emit(n)
         return ordered
+
+    def by_geodetic(self, root: str) -> tuple[str, str]:
+        """The geodetic and the planar class below `root`, as their traits state them."""
+        below = [(name, node) for family in self.companion_families()
+                 for name, node in self.om["companions"][family]["nodes"].items()
+                 if node.get("parent") == root]
+        geodetic = [n for n, node in below if "geodetic" in (node.get("traits") or [])]
+        planar = [n for n, node in below if "geodetic" not in (node.get("traits") or [])]
+        if len(geodetic) != 1 or len(planar) != 1:
+            raise ValueError(f"{root} has {len(geodetic)} geodetic and {len(planar)} planar classes")
+        return geodetic[0], planar[0]
 
     def struct_offset(self, struct: str, field: str) -> int:
         for s in self.idl["structs"]:
@@ -3742,7 +3756,18 @@ namespace {EXCEPTION_NAMESPACE}
             "            }",
             "",
         ]
-        if discriminator is None:
+        if root in GEODETIC_FLAG:
+            struct, field, macro = GEODETIC_FLAG[root]
+            bit = next(m["value"] for m in self.m.idl["macros"] if m["name"] == macro)
+            offset = self.m.struct_offset(struct, field)
+            geodetic, planar = self.m.by_geodetic(root)
+            lines += [
+                f"            // {struct}.{field}, at byte {offset}; {macro} is {bit}",
+                f"            return (Marshal.ReadByte(ptr, {offset}) & {bit}) != 0",
+                f"                ? new {geodetic}(ptr, owner)",
+                f"                : new {planar}(ptr, owner);",
+            ]
+        elif discriminator is None:
             lines.append(f"            return new {root}(ptr, owner);")
         else:
             field, offset = discriminator

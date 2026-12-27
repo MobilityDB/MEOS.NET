@@ -171,8 +171,7 @@ namespace MEOS.NET.Tests
         [TestMethod]
         public void ABoundingCircleAnswersItsCenterAndItsRadius()
         {
-            var moving = (TGeometry)TGeometry.FromText("LINESTRING(0 0,2 0)@2000-01-01")!;
-            Geometry line = moving.Unnest()[0].Value!;
+            var line = (Geometry)Geometry.FromEWKT("LINESTRING(0 0,2 0)")!;
             BoundingCircle circle = line.MinimumBoundingRadius();
             Assert.AreEqual("POINT(1 0)", circle.Center!.AsText(6));
             Assert.AreEqual(1.0, circle.Radius);
