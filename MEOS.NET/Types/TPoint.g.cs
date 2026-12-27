@@ -290,9 +290,9 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TpointinstMake(gs.Ptr, MEOSConvert.ToTimestampTz(t)));
         }
 
-        public static Temporal? MakeCoords(double[] xcoords, double[] ycoords, double[] zcoords, long[] times, int srid, bool geodetic, bool lower_inc, bool upper_inc, string interp, bool normalize)
+        public static Temporal? MakeCoords(double[] xcoords, double[] ycoords, double[]? zcoords, long[] times, int srid, bool geodetic, bool lower_inc, bool upper_inc, string interp, bool normalize)
         {
-            if (xcoords.Length != ycoords.Length || xcoords.Length != zcoords.Length || xcoords.Length != times.Length)
+            if (xcoords.Length != ycoords.Length || (zcoords is not null && xcoords.Length != zcoords.Length) || xcoords.Length != times.Length)
             {
                 throw new ArgumentException(
                     "xcoords, ycoords, zcoords and times are read in step, so they hold the same number of elements.");
