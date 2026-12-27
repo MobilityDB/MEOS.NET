@@ -10,8 +10,8 @@ A kind with no rows is a site the generators watch and that nothing reached in
 this run.  It prints so that an empty class reads as a measurement rather than
 as a class nobody looked at.
 
-Generated from `meos-idl.json` at MobilityDB `61d4638b1bae7647b1e247a0416fb918f3b3072c` by `tools/codegen.py`
-and `tools/objectgen.py`.  Do not edit.
+Generated from `meos-idl.json` by `tools/codegen.py` and `tools/objectgen.py`.
+Do not edit.
 
 <!-- gap-ledger:begin flat surface -->
 
@@ -560,6 +560,7 @@ and `tools/objectgen.py`.  Do not edit.
 | contained_int_set | s |
 | contained_int_span | s |
 | contained_int_spanset | ss |
+| contained_jsonb_jsonb | jb1, jb2 |
 | contained_jsonb_set | jb, s |
 | contained_jsonb_tjsonb | jb, temp |
 | contained_npoint_set | np, s |
@@ -618,6 +619,7 @@ and `tools/objectgen.py`.  Do not edit.
 | contained_value_span | s |
 | contained_value_spanset | ss |
 | contains_cbuffer_cbuffer | cb1, cb2 |
+| contains_jsonb_jsonb | jb1, jb2 |
 | contains_jsonb_tjsonb | jb, temp |
 | contains_numspan_tbox | s, bbox |
 | contains_numspan_tnumber | s, temp |
@@ -1509,8 +1511,6 @@ and `tools/objectgen.py`.  Do not edit.
 | jsonb_array_length | jb |
 | jsonb_cmp | jb1, jb2 |
 | jsonb_concat | jb1, jb2 |
-| jsonb_contained | jb1, jb2 |
-| jsonb_contains | jb1, jb2 |
 | jsonb_copy | jb |
 | jsonb_delete | jb, key |
 | jsonb_delete_array | jb, keys_elems |

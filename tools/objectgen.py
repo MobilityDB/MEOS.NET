@@ -3943,7 +3943,7 @@ def main() -> int:
     enums = gen.run_enums(repo_root / "MEOS.NET" / "Enums")
 
     classes = model.classes()
-    ledger_path = gen.ledger.write(repo_root, idl.get("sourceCommit", "unknown"))
+    ledger_path = gen.ledger.write(repo_root)
     total_deferred = sum(len(v) for v in gen.deferred.values())
     print(f"objectgen: {len(classes)} classes, {gen.emitted} methods emitted, "
           f"{total_deferred} deferred to {ledger_path.name}, {enums} enums",

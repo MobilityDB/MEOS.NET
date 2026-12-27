@@ -66,8 +66,8 @@ A kind with no rows is a site the generators watch and that nothing reached in
 this run.  It prints so that an empty class reads as a measurement rather than
 as a class nobody looked at.
 
-Generated from `meos-idl.json` at MobilityDB `{commit}` by `tools/codegen.py`
-and `tools/objectgen.py`.  Do not edit.
+Generated from `meos-idl.json` by `tools/codegen.py` and `tools/objectgen.py`.
+Do not edit.
 """
 
 _BEGIN = "<!-- gap-ledger:begin {name} -->"
@@ -128,12 +128,12 @@ class Ledger:
             out.append("")
         return "\n".join(out)
 
-    def write(self, repo_root: Path, commit: str) -> Path:
+    def write(self, repo_root: Path) -> Path:
         path = Path(repo_root) / LEDGER_FILE
         existing = path.read_text() if path.exists() else ""
         bodies = {name: _section_body(existing, name) for name in SECTIONS}
         bodies[self.section] = self.render()
-        text = _PREAMBLE.format(commit=commit)
+        text = _PREAMBLE
         for name in SECTIONS:
             body = bodies[name] or _PLACEHOLDER
             text += ("\n" + _BEGIN.format(name=name) + "\n\n"
