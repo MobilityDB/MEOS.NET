@@ -4,36 +4,26 @@ __Author__: Dudziak Thomas
 
 __My website__ : https://dudziak-thomas.be/
 
-This is a **proof of concept** for the final MEOS.NET project.
-MEOS.NET is a library that aims to wrap the functions of [MEOS](https://duckduckgo.com), the core component of [MobilityDB](https://mobilitydb.com/).
+MEOS.NET is the .NET binding of [MEOS](https://libmeos.org/), the C library of [MobilityDB](https://github.com/MobilityDB/MobilityDB). Both of its layers are generated from the catalog of the MEOS functions: `MEOS.NET.Functions`, one method per MEOS function, and `MEOS.NET.Types`, one class per MEOS type. [GENERATION.md](GENERATION.md) states how.
 
 ## What's in this project?
 
-The application features :
+The solution holds :
 
 - The MEOS.NET wrapper
 - The unit tests of MEOS.NET
 - An example application based on the wrapper
 - Ports of the MEOS examples of MobilityDB, each printing what its C program prints
-- An empty project that will host the code for database communication later
 
 ## Build
 
-To build this project, clone this repository and run the following command at the root of the solution. Please note that MobilityDB should be installed before trying to run this project.
+The build needs the .NET 8 SDK alone. At the root of the solution, run:
 
 ```
 dotnet build
 ```
 
-If an error is encountered, please remove the following lines from the MEOS.NET.csproj file and retry. This could happen if there is no meos.h file under "~/Externals/MobilityDB/meos/include/meos.h".
-
-```
-  <Target Name="BeforeBuild">
-    <Exec Command="echo Building MEOS Functions..." />
-    <Exec Command="python3 $(ProjectDir)API/Builder/MEOSFunctionsBuilder.py &gt; &quot;$(ProjectDir)API/Internal/MEOSFunctions.cs&quot;" />
-    <Exec Command="echo MEOS Functions built successfully" />
-  </Target>
-```
+Running a program that uses MEOS.NET needs `libmeos`, built from MobilityDB with `-DMEOS=ON -DALL=ON`, where the system loader finds it: `LD_LIBRARY_PATH` on Linux, `DYLD_LIBRARY_PATH` on macOS, `PATH` on Windows.
 
 ## Run the unit tests
 

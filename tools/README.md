@@ -19,33 +19,21 @@ one C# enum per catalog enum under `MEOS.NET/Enums/`, from the same catalog's
 `objectModel` and `enums`, which is the ecosystem-wide
 source of truth for the class hierarchy implicit in MEOS.
 
-This replaces the previous regex-based `MEOS.NET.Builder` workflow, which
-had known parse defects (e.g. `int32_t srid` rendered as `int_t srid`,
-single-line-only regex, hardcoded developer DllPath).
+## Running
 
-## Quick start
+```
+tools/refresh-from-master.sh
+```
 
-1. Build `meos-idl.json` from the MobilityDB headers you want to target.
-   Current MEOS lives on MobilityDB `master` (there is no stable-1.4
-   branch yet). The bindings consume MEOS-API's shape metadata, available
-   only on the `feat/shape-metadata` branch until it merges to MEOS-API
-   `master`:
-   ```
-   git clone --branch feat/shape-metadata https://github.com/MobilityDB/MEOS-API
-   cd MEOS-API
-   pip install -r requirements.txt
-   python setup.py --branch master                # MobilityDB ref to target
-   python run.py                                  # emits output/meos-idl.json
-   ```
+derives the catalog and libmeos from MobilityDB master, as `refresh.conf` states, stages the
+catalog at `tools/meos-idl.json`, which git ignores, regenerates both layers, and builds and
+tests the solution. With a catalog already there, the two generators run alone; either takes
+another catalog as its argument:
 
-2. Stage it at `tools/meos-idl.json`, where `tools/refresh.conf`'s `CATALOG_DEST`
-   stages it (git ignores it), and run the generators from this repo; either takes
-   another catalog as its argument:
-   ```
-   cp /path/to/meos-idl.json tools/meos-idl.json
-   python3 tools/codegen.py
-   python3 tools/objectgen.py --report
-   ```
+```
+python3 tools/codegen.py
+python3 tools/objectgen.py --report
+```
 
 `MEOS.NET/Functions/` is rewritten with a binding for every MEOS function in
 the catalog, and
@@ -71,8 +59,8 @@ own parent edges: the temporal lattice under `Temporal`, the `Set`/`Span`/
 concrete class is the product leaf x subtype — `TFloatSeq`, `TGeomPointInst`
 — and inherits its leaf, which carries the larger surface.
 
-Every method delegates to the `MEOSExposedFunctions` wrapper of the function
-the model assigns it, reading that wrapper's signature from `codegen.py` so
+Every method delegates to the `Meos` method of the function
+the model assigns it, reading that method's signature from `codegen.py` so
 the two generators cannot disagree about a folded out-parameter. A returned
 MEOS pointer goes through `MEOSFactory`, which reads the discriminator the
 catalog's own struct layout puts in the value's header — `Temporal.temptype`
@@ -128,21 +116,3 @@ Pointer types of any depth map to `IntPtr`. `char *` parameters with
 `StringMarshalling.Utf8` map to managed `string`. Scalar types
 (`int`/`int32`/`int64`/`bool`/`double`/...) map per the table in
 `SCALAR_MAP` inside `codegen.py`.
-
-## Known follow-up after a MEOS major-version bump
-
-The bindings are auto-generated; the high-level C# code under
-`MEOS.NET/Types/` is hand-written and calls into the bindings. When MEOS
-renames or re-types a function, the call sites must follow. Two recurring
-adaptation classes:
-
-- `int` / `bool` boundary: `_Bool` returns and parameters marshal as C#
-  `bool` (`UnmanagedType.U1`), so predicate wrappers must not wrap calls
-  in `!= 0` and flags pass as `bool`, not `(cond ? 1 : 0)`.
-- Renames or type-suffixed replacements: a function that no longer
-  resolves directly has moved or been split into type-specific names.
-
-Running `dotnet build MEOS.NET/MEOS.NET.csproj` against the regenerated
-bindings surfaces every adaptation point as a compiler error, with no
-hidden runtime breakage. The CI workflow does exactly this on every
-push.
