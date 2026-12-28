@@ -22,16 +22,13 @@
 # PROVIDE MAINTENANCE, SUPPORT, UPDATES, ENHANCEMENTS, OR MODIFICATIONS.
 #
 
-"""Generate MEOSExternalFunctions.cs and MEOSExposedFunctions.cs from MEOS-API's meos-idl.json.
+"""Generate the flat layer of MEOS.NET, MEOS.NET/Functions/, from MEOS-API's meos-idl.json.
 
-Consumes the unified MEOS API catalog (https://github.com/MobilityDB/MEOS-API) and produces
-the two MEOS.NET internal-binding files. Replaces the regex-based MEOS.NET.Builder which has
-known parse defects on signatures like `int32_t srid` (rendered as `int_t`).
+Consumes the unified MEOS API catalog (https://github.com/MobilityDB/MEOS-API) and writes the
+P/Invoke declarations, Meos.Native.g.cs, and the public class Meos, one file per MEOS header.
 
 Usage:
-    python3 tools/codegen.py path/to/meos-idl.json [--dll-path NAME]
-
-Writes MEOS.NET/Internal/MEOSExternalFunctions.cs and MEOSExposedFunctions.cs in-place.
+    python3 tools/codegen.py [path/to/meos-idl.json] [--dll-path NAME]
 """
 
 from __future__ import annotations

@@ -65,9 +65,7 @@ jobs:
           LD_LIBRARY_PATH: ${{ steps.provision.outputs.libmeos-prefix }}/lib
 
       - name: Pack
-        run: |
-          dotnet pack MEOS.NET/MEOS.NET.csproj -c Release --no-build -o packages
-          dotnet pack MEOS.NET.NpgSql/MEOS.NET.NpgSql.csproj -c Release --no-build -o packages
+        run: dotnet pack MEOS.NET/MEOS.NET.csproj -c Release --no-build -o packages
 
       # The catalog stamps the MobilityDB commit it was derived from, so the run
       # states which surface the packages carry.
