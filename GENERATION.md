@@ -12,7 +12,8 @@ This document states the rule every MobilityDB binding follows, as MobilityDB's
   `MeosNetVersion.g.cs`, the version pair of MEOS.NET under its own name, `MeosNetVersion` and
   `MeosNetFullVersion`, each name derived from the binding's name, `MEOS.NET`, as MobilityDuck writes
   `mobilityduckVersion`.
-- `tools/objectgen.py` writes the object layer, `MEOS.NET/Types/`, the error taxonomy and one C# enum
+- `tools/objectgen.py` writes the object layer, `MEOS.NET/Types/`, the error taxonomy, the class
+  opening and closing a MEOS session, `MEOS.NET/Lifecycle/`, and one C# enum
   per catalog enum under `MEOS.NET/Enums/`, from the catalog's `objectModel` and `enums`.
 - `tools/refresh-from-master.sh` derives the catalog and libmeos from MobilityDB master through
   MEOS-API's `refresh-binding.sh` and regenerates both layers; `tools/refresh.conf` is its last leg.
@@ -51,7 +52,7 @@ This document states the rule every MobilityDB binding follows, as MobilityDB's
 
 ## What is written by hand
 
-`Functions/MeosSafeExecution.cs`, `Lifecycle/MEOSLifecycle.cs` and `ExampleApp/`.
+`Functions/MeosSafeExecution.cs` and `ExampleApp/`.
 
 ## Who releases a value
 

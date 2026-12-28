@@ -14,7 +14,8 @@ macro and a function are MEOS's surface by the same predicate, so a
 vendored project's macros stay out as its functions do.
 
 `objectgen.py` regenerates `MEOS.NET/Types/*.g.cs` — the object layer —
-the error taxonomy under `MEOS.NET/Errors/` and `MEOS.NET/Exceptions/`, and
+the error taxonomy under `MEOS.NET/Errors/` and `MEOS.NET/Exceptions/`, the
+class opening and closing a MEOS session under `MEOS.NET/Lifecycle/`, and
 one C# enum per catalog enum under `MEOS.NET/Enums/`, from the same catalog's
 `objectModel` and `enums`, which is the ecosystem-wide
 source of truth for the class hierarchy implicit in MEOS.

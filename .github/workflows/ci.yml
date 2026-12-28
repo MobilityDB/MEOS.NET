@@ -59,7 +59,7 @@ jobs:
       # a difference here fails rather than lets the snapshot fall behind MEOS.
       - name: The committed bindings are what the catalog declares
         run: |
-          paths="MEOS.NET/Functions MEOS.NET/Structures MEOS.NET/Types MEOS.NET/Errors MEOS.NET/Exceptions MEOS.NET/Enums GAP-LEDGER.md"
+          paths="MEOS.NET/Functions MEOS.NET/Structures MEOS.NET/Types MEOS.NET/Errors MEOS.NET/Exceptions MEOS.NET/Lifecycle MEOS.NET/Enums GAP-LEDGER.md"
           if [ -n "$(git status --porcelain -- $paths)" ]; then
             echo "::error::the committed bindings are not what the catalog of MobilityDB master declares. Regenerate them: tools/refresh-from-master.sh"
             git status --short -- $paths
