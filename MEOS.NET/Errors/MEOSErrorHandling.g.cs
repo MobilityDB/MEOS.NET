@@ -33,6 +33,9 @@ namespace MEOS.NET.Errors
     [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
     internal static class MEOSErrorHandling
     {
+        // MEOS calls the handler on the thread whose call raises, so each thread
+        // keeps its own error.
+        [ThreadStatic]
         private static MeosException? pending;
 
         /// <summary>Raise what MEOS reported since the last check, if anything.</summary>
