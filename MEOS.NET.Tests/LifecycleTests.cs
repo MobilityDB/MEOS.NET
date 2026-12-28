@@ -1,4 +1,4 @@
-﻿/*****************************************************************************
+/*****************************************************************************
  *
  * This MobilityDB code is provided under The PostgreSQL License.
  * Copyright (c) 2020-2026, Université libre de Bruxelles and MobilityDB
@@ -23,32 +23,30 @@
  *
  *****************************************************************************/
 
-using System.Runtime.InteropServices;
+using MEOS.NET.Exceptions;
+using MEOS.NET.Lifecycle;
 
-using MEOS.NET.Errors;
-using MEOS.NET.Functions;
-
-namespace MEOS.NET.Lifecycle
+namespace MEOS.NET.Tests
 {
-    public static class MEOSLifecycle
+    /// <summary>
+    /// <see cref="MEOSLifecycle"/> installs the error handler before anything else,
+    /// so an error of the initialization raises as the error of any other call.
+    /// </summary>
+    [TestClass]
+    public class LifecycleTests : MeosTest
     {
-        // Hold a managed reference to the error-handler delegate for the lifetime
-        // of the process so the GC does not free it while MEOS holds the
-        // function pointer.  MEOS 1.3 `meos_initialize_error_handler` takes a
-        // raw `error_handler_fn` (function pointer / nint) rather than a P/Invoke
-        // delegate, so the call site marshals the delegate explicitly.
-        private static Meos.ErrorHandlingMethod? errorHandlerDelegate;
-
-        public static void Initialize(string timeZone)
+        [TestMethod]
+        public void ATimeZoneMeosDoesNotKnowRaises()
         {
-            Meos.MeosInitialize();
-            Meos.MeosInitializeTimezone(timeZone);
-            errorHandlerDelegate = MEOSErrorHandling.InternalErrorHandler;
-            var fnPtr = Marshal.GetFunctionPointerForDelegate(errorHandlerDelegate);
-            Meos.MeosInitializeErrorHandler(fnPtr);
+            try
+            {
+                Assert.ThrowsException<MeosInternalErrorException>(
+                    () => MEOSLifecycle.Initialize("No/Such_Zone"));
+            }
+            finally
+            {
+                MEOSLifecycle.Initialize("UTC");
+            }
         }
-
-        public static void Terminate()
-            => Meos.MeosFinalize();
     }
 }

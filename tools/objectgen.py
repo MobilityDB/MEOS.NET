@@ -41,8 +41,9 @@ parameter list, so the two generators cannot disagree about a folded out-paramet
 Usage:
     python3 tools/objectgen.py path/to/meos-idl.json [--report]
 
-Writes MEOS.NET/Types/*.g.cs, plus the error taxonomy under MEOS.NET/Errors
- and MEOS.NET/Exceptions, replacing those directories.
+Writes MEOS.NET/Types/*.g.cs, the error taxonomy under MEOS.NET/Errors and
+MEOS.NET/Exceptions, the session under MEOS.NET/Lifecycle and the enums under
+MEOS.NET/Enums, replacing those directories.
 """
 
 from __future__ import annotations
@@ -129,6 +130,7 @@ GEODETIC_FLAG = {"Geo": ("GSERIALIZED", "gflags", "LWFLAG_GEODETIC")}
 ENUM_NAMESPACE = "MEOS.NET.Enums"
 ERROR_NAMESPACE = "MEOS.NET.Errors"
 EXCEPTION_NAMESPACE = "MEOS.NET.Exceptions"
+LIFECYCLE_NAMESPACE = "MEOS.NET.Lifecycle"
 
 # The C struct a class's instances are pointers to.  Every other class resolves to
 # one of these through the model's own hierarchy, so this map holds only the roots
@@ -3710,6 +3712,51 @@ namespace {EXCEPTION_NAMESPACE}
         ]
         return "\n".join(lines)
 
+    def lifecycle_file(self) -> str:
+        """The session a program opens before its first MEOS call and closes after
+        its last. The handler is installed first, as #meos_initialize allows, so an
+        error of the initialization itself, a time zone MEOS does not know, raises
+        as the error of any other call does."""
+        names = ("meos_initialize_error_handler", "meos_initialize",
+                 "meos_initialize_timezone", "meos_finalize")
+        missing = [n for n in names if n not in codegen.SIGNATURES]
+        if missing:
+            sys.exit(f"objectgen: the lifecycle calls no function of the catalog: {missing}")
+        handler, start, zone, stop = map(codegen.public_name, names)
+        return f'''#nullable enable
+
+using System.Runtime.InteropServices;
+
+using {ERROR_NAMESPACE};
+using MEOS.NET.Functions;
+
+namespace {LIFECYCLE_NAMESPACE}
+{{
+    /// <summary>Opens and closes the MEOS session of a program.</summary>
+    [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "{GENERATOR_VERSION}")]
+    public static class MEOSLifecycle
+    {{
+        // MEOS holds the function pointer of this delegate, so one reference keeps
+        // it from the collector for the lifetime of the process.
+        private static readonly Meos.ErrorHandlingMethod ErrorHandler =
+            MEOSErrorHandling.InternalErrorHandler;
+
+        /// <summary>Initialize MEOS, with the time zone its text input and output
+        /// read and write in; an empty one is the zone of the machine.</summary>
+        public static void Initialize(string timeZone)
+        {{
+            Meos.{handler}(Marshal.GetFunctionPointerForDelegate(ErrorHandler));
+            Meos.{start}();
+            Meos.{zone}(timeZone);
+        }}
+
+        /// <summary>Free what MEOS holds for the session.</summary>
+        public static void Terminate()
+            => Meos.{stop}();
+    }}
+}}
+'''
+
     def factory_file(self) -> str:
         """The runtime factory: a MEOS value carries its own type in its header, so
         a pointer is wrapped in the exact class the model gives that type.  Every
@@ -3916,6 +3963,12 @@ namespace {EXCEPTION_NAMESPACE}
             emitted += 1
         return emitted
 
+    def run_lifecycle(self, lifecycle_dir: Path) -> None:
+        if lifecycle_dir.exists():
+            shutil.rmtree(lifecycle_dir)
+        lifecycle_dir.mkdir(parents=True)
+        codegen.write_source(lifecycle_dir / "MEOSLifecycle.g.cs", self.lifecycle_file())
+
     def run_errors(self, errors_dir: Path, exceptions_dir: Path) -> None:
         for directory in (errors_dir, exceptions_dir):
             if directory.exists():
@@ -3964,6 +4017,7 @@ def main() -> int:
     gen.run(repo_root / "MEOS.NET" / "Types")
     gen.run_errors(repo_root / "MEOS.NET" / "Errors",
                    repo_root / "MEOS.NET" / "Exceptions")
+    gen.run_lifecycle(repo_root / "MEOS.NET" / "Lifecycle")
     enums = gen.run_enums(repo_root / "MEOS.NET" / "Enums")
 
     classes = model.classes()
