@@ -1800,12 +1800,12 @@ namespace MEOS.NET.Functions
             finally { Marshal.FreeHGlobal(_cnt); }
         }
 
-        public static IntPtr[] TgeoTimeBoxes(IntPtr temp, IntPtr duration, long torigin, bool bitmatrix, bool border_inc)
+        public static IntPtr[] TgeoTimeBoxes(IntPtr temp, IntPtr duration, long torigin, bool bitmatrix, bool border_inc, IntPtr zone)
         {
             IntPtr _cnt = Marshal.AllocHGlobal(sizeof(int));
             try
             {
-                IntPtr _p = SafeExecution<IntPtr>(() => Native.TgeoTimeBoxes(temp, duration, torigin, bitmatrix, border_inc, _cnt));
+                IntPtr _p = SafeExecution<IntPtr>(() => Native.TgeoTimeBoxes(temp, duration, torigin, bitmatrix, border_inc, zone, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
                 IntPtr[] _out = new IntPtr[_n];
                 for (int _i = 0; _i < _n; _i++)
@@ -1815,12 +1815,12 @@ namespace MEOS.NET.Functions
             finally { Marshal.FreeHGlobal(_cnt); }
         }
 
-        public static IntPtr[] TgeoSpaceTimeBoxes(IntPtr temp, double xsize, double ysize, double zsize, IntPtr duration, IntPtr sorigin, long torigin, bool bitmatrix, bool border_inc)
+        public static IntPtr[] TgeoSpaceTimeBoxes(IntPtr temp, double xsize, double ysize, double zsize, IntPtr duration, IntPtr sorigin, long torigin, bool bitmatrix, bool border_inc, IntPtr zone)
         {
             IntPtr _cnt = Marshal.AllocHGlobal(sizeof(int));
             try
             {
-                IntPtr _p = SafeExecution<IntPtr>(() => Native.TgeoSpaceTimeBoxes(temp, xsize, ysize, zsize, duration, sorigin, torigin, bitmatrix, border_inc, _cnt));
+                IntPtr _p = SafeExecution<IntPtr>(() => Native.TgeoSpaceTimeBoxes(temp, xsize, ysize, zsize, duration, sorigin, torigin, bitmatrix, border_inc, zone, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
                 IntPtr[] _out = new IntPtr[_n];
                 for (int _i = 0; _i < _n; _i++)
@@ -2637,11 +2637,11 @@ namespace MEOS.NET.Functions
         public static IntPtr StboxGetSpaceTile(IntPtr point, double xsize, double ysize, double zsize, IntPtr sorigin)
             => SafeExecution<IntPtr>(() => Native.StboxGetSpaceTile(point, xsize, ysize, zsize, sorigin));
 
-        public static IntPtr StboxGetSpaceTimeTile(IntPtr point, long t, double xsize, double ysize, double zsize, IntPtr duration, IntPtr sorigin, long torigin)
-            => SafeExecution<IntPtr>(() => Native.StboxGetSpaceTimeTile(point, t, xsize, ysize, zsize, duration, sorigin, torigin));
+        public static IntPtr StboxGetSpaceTimeTile(IntPtr point, long t, double xsize, double ysize, double zsize, IntPtr duration, IntPtr sorigin, long torigin, IntPtr zone)
+            => SafeExecution<IntPtr>(() => Native.StboxGetSpaceTimeTile(point, t, xsize, ysize, zsize, duration, sorigin, torigin, zone));
 
-        public static IntPtr StboxGetTimeTile(long t, IntPtr duration, long torigin)
-            => SafeExecution<IntPtr>(() => Native.StboxGetTimeTile(t, duration, torigin));
+        public static IntPtr StboxGetTimeTile(long t, IntPtr duration, long torigin, IntPtr zone)
+            => SafeExecution<IntPtr>(() => Native.StboxGetTimeTile(t, duration, torigin, zone));
 
         public static IntPtr[] StboxSpaceTiles(IntPtr bounds, double xsize, double ysize, double zsize, IntPtr sorigin, bool border_inc)
         {
@@ -2658,12 +2658,12 @@ namespace MEOS.NET.Functions
             finally { Marshal.FreeHGlobal(_cnt); }
         }
 
-        public static IntPtr[] StboxSpaceTimeTiles(IntPtr bounds, double xsize, double ysize, double zsize, IntPtr duration, IntPtr sorigin, long torigin, bool border_inc)
+        public static IntPtr[] StboxSpaceTimeTiles(IntPtr bounds, double xsize, double ysize, double zsize, IntPtr duration, IntPtr sorigin, long torigin, bool border_inc, IntPtr zone)
         {
             IntPtr _cnt = Marshal.AllocHGlobal(sizeof(int));
             try
             {
-                IntPtr _p = SafeExecution<IntPtr>(() => Native.StboxSpaceTimeTiles(bounds, xsize, ysize, zsize, duration, sorigin, torigin, border_inc, _cnt));
+                IntPtr _p = SafeExecution<IntPtr>(() => Native.StboxSpaceTimeTiles(bounds, xsize, ysize, zsize, duration, sorigin, torigin, border_inc, zone, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
                 IntPtr[] _out = new IntPtr[_n];
                 for (int _i = 0; _i < _n; _i++)
@@ -2673,12 +2673,12 @@ namespace MEOS.NET.Functions
             finally { Marshal.FreeHGlobal(_cnt); }
         }
 
-        public static IntPtr[] StboxTimeTiles(IntPtr bounds, IntPtr duration, long torigin, bool border_inc)
+        public static IntPtr[] StboxTimeTiles(IntPtr bounds, IntPtr duration, long torigin, bool border_inc, IntPtr zone)
         {
             IntPtr _cnt = Marshal.AllocHGlobal(sizeof(int));
             try
             {
-                IntPtr _p = SafeExecution<IntPtr>(() => Native.StboxTimeTiles(bounds, duration, torigin, border_inc, _cnt));
+                IntPtr _p = SafeExecution<IntPtr>(() => Native.StboxTimeTiles(bounds, duration, torigin, border_inc, zone, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
                 IntPtr[] _out = new IntPtr[_n];
                 for (int _i = 0; _i < _n; _i++)
@@ -2712,14 +2712,14 @@ namespace MEOS.NET.Functions
             }
         }
 
-        public static (IntPtr[], IntPtr[], long[]) TgeoSpaceTimeSplit(IntPtr temp, double xsize, double ysize, double zsize, IntPtr duration, IntPtr sorigin, long torigin, bool bitmatrix, bool border_inc)
+        public static (IntPtr[], IntPtr[], long[]) TgeoSpaceTimeSplit(IntPtr temp, double xsize, double ysize, double zsize, IntPtr duration, IntPtr sorigin, long torigin, bool bitmatrix, bool border_inc, IntPtr zone)
         {
             IntPtr _out_space_bins = Marshal.AllocHGlobal(IntPtr.Size);
             IntPtr _out_time_bins = Marshal.AllocHGlobal(IntPtr.Size);
             IntPtr _count_count = Marshal.AllocHGlobal(sizeof(int));
             try
             {
-                IntPtr _resultPtr = SafeExecution<IntPtr>(() => Native.TgeoSpaceTimeSplit(temp, xsize, ysize, zsize, duration, sorigin, torigin, bitmatrix, border_inc, _out_space_bins, _out_time_bins, _count_count));
+                IntPtr _resultPtr = SafeExecution<IntPtr>(() => Native.TgeoSpaceTimeSplit(temp, xsize, ysize, zsize, duration, sorigin, torigin, bitmatrix, border_inc, zone, _out_space_bins, _out_time_bins, _count_count));
                 int _n = Marshal.ReadInt32(_count_count);
                 IntPtr[] _resultArr = new IntPtr[_n];
                 for (int _i = 0; _i < _n; _i++)

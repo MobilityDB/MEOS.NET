@@ -1161,7 +1161,7 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr TextsetUpper(IntPtr s);
 
             [LibraryImport(DllPath, EntryPoint = "timestamptz_tprecision", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial long TimestamptzTprecision(long t, IntPtr duration, long torigin);
+            internal static partial long TimestamptzTprecision(long t, IntPtr duration, long torigin, IntPtr zone);
 
             [LibraryImport(DllPath, EntryPoint = "tstzset_scale", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TstzsetScale(IntPtr s, IntPtr duration);
@@ -1173,7 +1173,7 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr TstzsetShiftScale(IntPtr s, IntPtr shift, IntPtr duration);
 
             [LibraryImport(DllPath, EntryPoint = "tstzset_tprecision", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TstzsetTprecision(IntPtr s, IntPtr duration, long torigin);
+            internal static partial IntPtr TstzsetTprecision(IntPtr s, IntPtr duration, long torigin, IntPtr zone);
 
             [LibraryImport(DllPath, EntryPoint = "tstzspan_scale", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TstzspanScale(IntPtr s, IntPtr duration);
@@ -1185,7 +1185,7 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr TstzspanShiftScale(IntPtr s, IntPtr shift, IntPtr duration);
 
             [LibraryImport(DllPath, EntryPoint = "tstzspan_tprecision", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TstzspanTprecision(IntPtr s, IntPtr duration, long torigin);
+            internal static partial IntPtr TstzspanTprecision(IntPtr s, IntPtr duration, long torigin, IntPtr zone);
 
             [LibraryImport(DllPath, EntryPoint = "tstzspanset_scale", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TstzspansetScale(IntPtr ss, IntPtr duration);
@@ -1197,7 +1197,7 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr TstzspansetShiftScale(IntPtr ss, IntPtr shift, IntPtr duration);
 
             [LibraryImport(DllPath, EntryPoint = "tstzspanset_tprecision", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TstzspansetTprecision(IntPtr ss, IntPtr duration, long torigin);
+            internal static partial IntPtr TstzspansetTprecision(IntPtr ss, IntPtr duration, long torigin, IntPtr zone);
 
             [LibraryImport(DllPath, EntryPoint = "set_cmp", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial int SetCmp(IntPtr s1, IntPtr s2);
@@ -2784,6 +2784,24 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "timestamptz_union_transfn", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TimestamptzUnionTransfn(IntPtr state, long t);
 
+            [LibraryImport(DllPath, EntryPoint = "span_stats_bounds", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr SpanStatsBounds(IntPtr stats, IntPtr count);
+
+            [LibraryImport(DllPath, EntryPoint = "span_stats_deserialize", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr SpanStatsDeserialize(IntPtr bytes, ulong size);
+
+            [LibraryImport(DllPath, EntryPoint = "span_stats_free", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial void SpanStatsFree(IntPtr stats);
+
+            [LibraryImport(DllPath, EntryPoint = "span_stats_lengths", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr SpanStatsLengths(IntPtr stats, IntPtr count);
+
+            [LibraryImport(DllPath, EntryPoint = "span_stats_make", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr SpanStatsMake(IntPtr spans, int count, int nbins);
+
+            [LibraryImport(DllPath, EntryPoint = "span_stats_serialize", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr SpanStatsSerialize(IntPtr stats, IntPtr size_out);
+
             [LibraryImport(DllPath, EntryPoint = "bigint_get_bin", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial long BigintGetBin(long value, long vsize, long vorigin);
 
@@ -2833,16 +2851,16 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr IntspansetBins(IntPtr ss, int vsize, int vorigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "timestamptz_get_bin", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial long TimestamptzGetBin(long t, IntPtr duration, long torigin);
+            internal static partial long TimestamptzGetBin(long t, IntPtr duration, long torigin, IntPtr zone);
 
             [LibraryImport(DllPath, EntryPoint = "tstzspan_bins", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TstzspanBins(IntPtr s, IntPtr duration, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
+            internal static partial IntPtr TstzspanBins(IntPtr s, IntPtr duration, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr zone, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "tstzspan_get_bin", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TstzspanGetBin(long t, IntPtr duration, long torigin);
+            internal static partial IntPtr TstzspanGetBin(long t, IntPtr duration, long torigin, IntPtr zone);
 
             [LibraryImport(DllPath, EntryPoint = "tstzspanset_bins", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TstzspansetBins(IntPtr ss, IntPtr duration, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
+            internal static partial IntPtr TstzspansetBins(IntPtr ss, IntPtr duration, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr zone, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "tbox_as_hexwkb", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TboxAsHexwkb(IntPtr bbox, byte variant, out nuint size_out);
@@ -5444,10 +5462,10 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr TemporalMinTimeDeltaSimplify(IntPtr temp, IntPtr mint);
 
             [LibraryImport(DllPath, EntryPoint = "temporal_tprecision", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TemporalTprecision(IntPtr temp, IntPtr duration, long torigin);
+            internal static partial IntPtr TemporalTprecision(IntPtr temp, IntPtr duration, long torigin, IntPtr zone);
 
             [LibraryImport(DllPath, EntryPoint = "temporal_tsample", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TemporalTsample(IntPtr temp, IntPtr duration, long torigin, int interp);
+            internal static partial IntPtr TemporalTsample(IntPtr temp, IntPtr duration, long torigin, int interp, IntPtr zone);
 
             [LibraryImport(DllPath, EntryPoint = "temporal_dyn_time_warp_distance", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial double TemporalDynTimeWarpDistance(IntPtr temp1, IntPtr temp2, [MarshalAs(UnmanagedType.U1)] bool spheroid);
@@ -5507,13 +5525,13 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr ReachabilitystateSerialize(IntPtr state, IntPtr size_out);
 
             [LibraryImport(DllPath, EntryPoint = "temporal_time_bins", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TemporalTimeBins(IntPtr temp, IntPtr duration, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
+            internal static partial IntPtr TemporalTimeBins(IntPtr temp, IntPtr duration, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr zone, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "temporal_time_split", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TemporalTimeSplit(IntPtr temp, IntPtr duration, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr bins, IntPtr count);
+            internal static partial IntPtr TemporalTimeSplit(IntPtr temp, IntPtr duration, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr zone, IntPtr bins, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "tbigint_time_boxes", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TbigintTimeBoxes(IntPtr temp, IntPtr duration, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
+            internal static partial IntPtr TbigintTimeBoxes(IntPtr temp, IntPtr duration, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr zone, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "tbigint_value_bins", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TbigintValueBins(IntPtr temp, long vsize, long vorigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
@@ -5525,34 +5543,34 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr TbigintValueSplit(IntPtr temp, long vsize, long vorigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr bins, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "tbigint_value_time_boxes", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TbigintValueTimeBoxes(IntPtr temp, long vsize, IntPtr duration, long vorigin, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
+            internal static partial IntPtr TbigintValueTimeBoxes(IntPtr temp, long vsize, IntPtr duration, long vorigin, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr zone, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "tbigint_value_time_split", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TbigintValueTimeSplit(IntPtr temp, long vsize, IntPtr duration, long vorigin, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr value_bins, IntPtr time_bins, IntPtr count);
+            internal static partial IntPtr TbigintValueTimeSplit(IntPtr temp, long vsize, IntPtr duration, long vorigin, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr zone, IntPtr value_bins, IntPtr time_bins, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "tbigintbox_time_tiles", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TbigintboxTimeTiles(IntPtr bbox, IntPtr duration, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
+            internal static partial IntPtr TbigintboxTimeTiles(IntPtr bbox, IntPtr duration, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr zone, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "tbigintbox_value_tiles", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TbigintboxValueTiles(IntPtr bbox, long vsize, long vorigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "tbigintbox_value_time_tiles", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TbigintboxValueTimeTiles(IntPtr bbox, long vsize, IntPtr duration, long vorigin, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
+            internal static partial IntPtr TbigintboxValueTimeTiles(IntPtr bbox, long vsize, IntPtr duration, long vorigin, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr zone, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "tbox_get_time_tile", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TboxGetTimeTile(long t, IntPtr duration, long torigin);
+            internal static partial IntPtr TboxGetTimeTile(long t, IntPtr duration, long torigin, IntPtr zone);
 
             [LibraryImport(DllPath, EntryPoint = "tbox_get_value_tile", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TboxGetValueTile(double value, double vsize, double vorigin);
 
             [LibraryImport(DllPath, EntryPoint = "tbox_get_value_time_tile", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TboxGetValueTimeTile(double value, long t, double vsize, IntPtr duration, double vorigin, long torigin);
+            internal static partial IntPtr TboxGetValueTimeTile(double value, long t, double vsize, IntPtr duration, double vorigin, long torigin, IntPtr zone);
 
             [LibraryImport(DllPath, EntryPoint = "tbox_time_tiles", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TboxTimeTiles(IntPtr bbox, IntPtr duration, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
+            internal static partial IntPtr TboxTimeTiles(IntPtr bbox, IntPtr duration, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr zone, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "tfloat_time_boxes", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TfloatTimeBoxes(IntPtr temp, IntPtr duration, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
+            internal static partial IntPtr TfloatTimeBoxes(IntPtr temp, IntPtr duration, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr zone, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "tfloat_value_bins", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TfloatValueBins(IntPtr temp, double vsize, double vorigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
@@ -5564,22 +5582,22 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr TfloatValueSplit(IntPtr temp, double vsize, double vorigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr bins, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "tfloat_value_time_boxes", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TfloatValueTimeBoxes(IntPtr temp, double vsize, IntPtr duration, double vorigin, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
+            internal static partial IntPtr TfloatValueTimeBoxes(IntPtr temp, double vsize, IntPtr duration, double vorigin, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr zone, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "tfloat_value_time_split", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TfloatValueTimeSplit(IntPtr temp, double vsize, IntPtr duration, double vorigin, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr value_bins, IntPtr time_bins, IntPtr count);
+            internal static partial IntPtr TfloatValueTimeSplit(IntPtr temp, double vsize, IntPtr duration, double vorigin, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr zone, IntPtr value_bins, IntPtr time_bins, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "tfloatbox_time_tiles", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TfloatboxTimeTiles(IntPtr bbox, IntPtr duration, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
+            internal static partial IntPtr TfloatboxTimeTiles(IntPtr bbox, IntPtr duration, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr zone, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "tfloatbox_value_tiles", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TfloatboxValueTiles(IntPtr bbox, double vsize, double vorigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "tfloatbox_value_time_tiles", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TfloatboxValueTimeTiles(IntPtr bbox, double vsize, IntPtr duration, double vorigin, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
+            internal static partial IntPtr TfloatboxValueTimeTiles(IntPtr bbox, double vsize, IntPtr duration, double vorigin, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr zone, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "tint_time_boxes", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TintTimeBoxes(IntPtr temp, IntPtr duration, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
+            internal static partial IntPtr TintTimeBoxes(IntPtr temp, IntPtr duration, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr zone, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "tint_value_bins", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TintValueBins(IntPtr temp, int vsize, int vorigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
@@ -5591,19 +5609,19 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr TintValueSplit(IntPtr temp, int vsize, int vorigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr bins, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "tint_value_time_boxes", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TintValueTimeBoxes(IntPtr temp, int vsize, IntPtr duration, int vorigin, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
+            internal static partial IntPtr TintValueTimeBoxes(IntPtr temp, int vsize, IntPtr duration, int vorigin, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr zone, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "tint_value_time_split", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TintValueTimeSplit(IntPtr temp, int vsize, IntPtr duration, int vorigin, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr value_bins, IntPtr time_bins, IntPtr count);
+            internal static partial IntPtr TintValueTimeSplit(IntPtr temp, int vsize, IntPtr duration, int vorigin, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr zone, IntPtr value_bins, IntPtr time_bins, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "tintbox_time_tiles", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TintboxTimeTiles(IntPtr bbox, IntPtr duration, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
+            internal static partial IntPtr TintboxTimeTiles(IntPtr bbox, IntPtr duration, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr zone, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "tintbox_value_tiles", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TintboxValueTiles(IntPtr bbox, int vsize, int vorigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "tintbox_value_time_tiles", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TintboxValueTimeTiles(IntPtr bbox, int vsize, IntPtr duration, int vorigin, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
+            internal static partial IntPtr TintboxValueTimeTiles(IntPtr bbox, int vsize, IntPtr duration, int vorigin, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr zone, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "temptype_subtype", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
@@ -7173,10 +7191,10 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr TgeoSpaceBoxes(IntPtr temp, double xsize, double ysize, double zsize, IntPtr sorigin, [MarshalAs(UnmanagedType.U1)] bool bitmatrix, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "tgeo_time_boxes", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TgeoTimeBoxes(IntPtr temp, IntPtr duration, long torigin, [MarshalAs(UnmanagedType.U1)] bool bitmatrix, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
+            internal static partial IntPtr TgeoTimeBoxes(IntPtr temp, IntPtr duration, long torigin, [MarshalAs(UnmanagedType.U1)] bool bitmatrix, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr zone, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "tgeo_space_time_boxes", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TgeoSpaceTimeBoxes(IntPtr temp, double xsize, double ysize, double zsize, IntPtr duration, IntPtr sorigin, long torigin, [MarshalAs(UnmanagedType.U1)] bool bitmatrix, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
+            internal static partial IntPtr TgeoSpaceTimeBoxes(IntPtr temp, double xsize, double ysize, double zsize, IntPtr duration, IntPtr sorigin, long torigin, [MarshalAs(UnmanagedType.U1)] bool bitmatrix, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr zone, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "tgeo_merge_each_n_stboxes", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TgeoMergeEachNStboxes(IntPtr temp, int elem_count, IntPtr count);
@@ -7737,25 +7755,25 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr StboxGetSpaceTile(IntPtr point, double xsize, double ysize, double zsize, IntPtr sorigin);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_get_space_time_tile", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr StboxGetSpaceTimeTile(IntPtr point, long t, double xsize, double ysize, double zsize, IntPtr duration, IntPtr sorigin, long torigin);
+            internal static partial IntPtr StboxGetSpaceTimeTile(IntPtr point, long t, double xsize, double ysize, double zsize, IntPtr duration, IntPtr sorigin, long torigin, IntPtr zone);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_get_time_tile", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr StboxGetTimeTile(long t, IntPtr duration, long torigin);
+            internal static partial IntPtr StboxGetTimeTile(long t, IntPtr duration, long torigin, IntPtr zone);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_space_tiles", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr StboxSpaceTiles(IntPtr bounds, double xsize, double ysize, double zsize, IntPtr sorigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_space_time_tiles", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr StboxSpaceTimeTiles(IntPtr bounds, double xsize, double ysize, double zsize, IntPtr duration, IntPtr sorigin, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
+            internal static partial IntPtr StboxSpaceTimeTiles(IntPtr bounds, double xsize, double ysize, double zsize, IntPtr duration, IntPtr sorigin, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr zone, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "stbox_time_tiles", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr StboxTimeTiles(IntPtr bounds, IntPtr duration, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
+            internal static partial IntPtr StboxTimeTiles(IntPtr bounds, IntPtr duration, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr zone, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "tgeo_space_split", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TgeoSpaceSplit(IntPtr temp, double xsize, double ysize, double zsize, IntPtr sorigin, [MarshalAs(UnmanagedType.U1)] bool bitmatrix, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr space_bins, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "tgeo_space_time_split", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TgeoSpaceTimeSplit(IntPtr temp, double xsize, double ysize, double zsize, IntPtr duration, IntPtr sorigin, long torigin, [MarshalAs(UnmanagedType.U1)] bool bitmatrix, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr space_bins, IntPtr time_bins, IntPtr count);
+            internal static partial IntPtr TgeoSpaceTimeSplit(IntPtr temp, double xsize, double ysize, double zsize, IntPtr duration, IntPtr sorigin, long torigin, [MarshalAs(UnmanagedType.U1)] bool bitmatrix, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr zone, IntPtr space_bins, IntPtr time_bins, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "geo_cluster_kmeans", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr GeoClusterKmeans(IntPtr geoms, uint ngeoms, uint k, IntPtr count);
@@ -10636,25 +10654,25 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr SpansetBins(IntPtr ss, ulong vsize, ulong vorigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "temporal_time_bins_intl", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TemporalTimeBinsIntl(IntPtr temp, IntPtr duration, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
+            internal static partial IntPtr TemporalTimeBinsIntl(IntPtr temp, IntPtr duration, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr zone, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "tnumber_value_bins", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TnumberValueBins(IntPtr temp, ulong vsize, ulong vorigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "tnumber_value_time_boxes", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TnumberValueTimeBoxes(IntPtr temp, ulong vsize, IntPtr duration, ulong vorigin, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
+            internal static partial IntPtr TnumberValueTimeBoxes(IntPtr temp, ulong vsize, IntPtr duration, ulong vorigin, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr zone, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "tnumber_value_split", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TnumberValueSplit(IntPtr temp, ulong vsize, ulong vorigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr bins, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "tbox_value_time_tile", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TboxValueTimeTile(ulong value, long t, ulong vsize, IntPtr duration, ulong vorigin, long torigin, int basetype, int spantype);
+            internal static partial IntPtr TboxValueTimeTile(ulong value, long t, ulong vsize, IntPtr duration, ulong vorigin, long torigin, int basetype, int spantype, IntPtr zone);
 
             [LibraryImport(DllPath, EntryPoint = "tbox_value_time_tiles", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TboxValueTimeTiles(IntPtr bbox, ulong vsize, IntPtr duration, ulong vorigin, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
+            internal static partial IntPtr TboxValueTimeTiles(IntPtr bbox, ulong vsize, IntPtr duration, ulong vorigin, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr zone, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "tnumber_value_time_split", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TnumberValueTimeSplit(IntPtr temp, ulong vsize, IntPtr duration, ulong vorigin, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr value_bins, IntPtr time_bins, IntPtr count);
+            internal static partial IntPtr TnumberValueTimeSplit(IntPtr temp, ulong vsize, IntPtr duration, ulong vorigin, long torigin, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr zone, IntPtr value_bins, IntPtr time_bins, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "meos_proj_get_context", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr MeosProjGetContext();
@@ -11107,10 +11125,6 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "geo_edge_ctx_free", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial void GeoEdgeCtxFree(IntPtr ctx);
-
-            [LibraryImport(DllPath, EntryPoint = "geo_covers2d", StringMarshalling = StringMarshalling.Utf8)]
-            [return: MarshalAs(UnmanagedType.U1)]
-            internal static partial bool GeoCovers2d(IntPtr gs1, IntPtr gs2);
 
             [LibraryImport(DllPath, EntryPoint = "tpoint_linear_inter_geom", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TpointLinearInterGeom(IntPtr temp, IntPtr gs, [MarshalAs(UnmanagedType.U1)] bool clip);
@@ -15507,10 +15521,10 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr TrgeometrySpaceBoxes(IntPtr temp, double xsize, double ysize, double zsize, IntPtr sorigin, [MarshalAs(UnmanagedType.U1)] bool bitmatrix, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "trgeometry_time_boxes", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TrgeometryTimeBoxes(IntPtr temp, IntPtr duration, long torigin, [MarshalAs(UnmanagedType.U1)] bool bitmatrix, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
+            internal static partial IntPtr TrgeometryTimeBoxes(IntPtr temp, IntPtr duration, long torigin, [MarshalAs(UnmanagedType.U1)] bool bitmatrix, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr zone, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "trgeometry_space_time_boxes", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TrgeometrySpaceTimeBoxes(IntPtr temp, double xsize, double ysize, double zsize, IntPtr duration, IntPtr sorigin, long torigin, [MarshalAs(UnmanagedType.U1)] bool bitmatrix, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr count);
+            internal static partial IntPtr TrgeometrySpaceTimeBoxes(IntPtr temp, double xsize, double ysize, double zsize, IntPtr duration, IntPtr sorigin, long torigin, [MarshalAs(UnmanagedType.U1)] bool bitmatrix, [MarshalAs(UnmanagedType.U1)] bool border_inc, IntPtr zone, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "trgeometry_stboxes", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TrgeometryStboxes(IntPtr temp, IntPtr count);

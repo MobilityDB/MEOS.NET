@@ -17,7 +17,7 @@ Do not edit.
 
 ## The flat surface — `tools/codegen.py`
 
-### parameter nullability — 4696
+### parameter nullability — 4700
 
 `shape.nullable` names the parameters a function accepts NULL for, and the catalog carries no field saying a parameter is required. A pointer parameter named in neither reaches the surface with its contract unstated: the wrapper takes it, and nothing says whether zero is an argument or a fault.
 
@@ -1164,7 +1164,6 @@ Do not edit.
 | geo_contains | gs1, gs2 |
 | geo_copy | gs |
 | geo_covers | gs1, gs2 |
-| geo_covers2d | gs1, gs2 |
 | geo_disjoint | gs1, gs2 |
 | geo_distance | gs1, gs2 |
 | geo_dwithin | gs1, gs2 |
@@ -2732,6 +2731,11 @@ Do not edit.
 | span_set | s |
 | span_sortkey | s, size |
 | span_sortkey_intl | s, size |
+| span_stats_bounds | stats, count |
+| span_stats_deserialize | bytes |
+| span_stats_lengths | stats, count |
+| span_stats_make | spans |
+| span_stats_serialize | stats, size_out |
 | span_to_spanset | s |
 | span_to_tbox | s |
 | span_upper_inc | s |
@@ -2852,8 +2856,8 @@ Do not edit.
 | stbox_geo | bbox |
 | stbox_get_space | bbox |
 | stbox_get_space_tile | point, sorigin |
-| stbox_get_space_time_tile | point, duration, sorigin |
-| stbox_get_time_tile | duration |
+| stbox_get_space_time_tile | point, duration, sorigin, zone |
+| stbox_get_time_tile | duration, zone |
 | stbox_gt | box1, box2 |
 | stbox_hash | bbox |
 | stbox_hash_extended | bbox |
@@ -2893,10 +2897,10 @@ Do not edit.
 | stbox_sortkey | bbox, size |
 | stbox_sortkey_intl | bbox, size |
 | stbox_space_tiles | bounds, sorigin, count |
-| stbox_space_time_tiles | bounds, duration, sorigin, count |
+| stbox_space_time_tiles | bounds, duration, sorigin, zone, count |
 | stbox_spatial_distance | box1, box2 |
 | stbox_srid | bbox |
-| stbox_time_tiles | bounds, duration, count |
+| stbox_time_tiles | bounds, duration, zone, count |
 | stbox_tmax | bbox, result |
 | stbox_tmax_inc | bbox, result |
 | stbox_tmin | bbox, result |
@@ -2945,7 +2949,7 @@ Do not edit.
 | tbigint_shift_scale_value | temp |
 | tbigint_shift_value | temp |
 | tbigint_start_value | temp |
-| tbigint_time_boxes | temp, duration, count |
+| tbigint_time_boxes | temp, duration, zone, count |
 | tbigint_to_tfloat | temp |
 | tbigint_to_th3index | temp |
 | tbigint_to_tint | temp |
@@ -2958,8 +2962,8 @@ Do not edit.
 | tbigint_value_boxes | temp, count |
 | tbigint_value_n | temp, result |
 | tbigint_value_split | temp, count |
-| tbigint_value_time_boxes | temp, duration, count |
-| tbigint_value_time_split | temp, duration, time_bins, count |
+| tbigint_value_time_boxes | temp, duration, zone, count |
+| tbigint_value_time_split | temp, duration, zone, time_bins, count |
 | tbigint_values | temp, count |
 | tbigint_wmax_transfn | interv |
 | tbigint_wmin_transfn | interv |
@@ -2968,9 +2972,9 @@ Do not edit.
 | tbigintbox_scale_value | bbox |
 | tbigintbox_shift_scale_value | bbox |
 | tbigintbox_shift_value | bbox |
-| tbigintbox_time_tiles | bbox, duration, count |
+| tbigintbox_time_tiles | bbox, duration, zone, count |
 | tbigintbox_value_tiles | bbox, count |
-| tbigintbox_value_time_tiles | bbox, duration, count |
+| tbigintbox_value_time_tiles | bbox, duration, zone, count |
 | tbigintinst_from_mfjson | mfjson |
 | tbigintinst_in | str |
 | tbigintseq_from_base_tstzset | s |
@@ -3022,8 +3026,8 @@ Do not edit.
 | tbox_from_hexwkb | hexwkb |
 | tbox_from_wkb | wkb |
 | tbox_ge | box1, box2 |
-| tbox_get_time_tile | duration |
-| tbox_get_value_time_tile | duration |
+| tbox_get_time_tile | duration, zone |
+| tbox_get_value_time_tile | duration, zone |
 | tbox_gt | box1, box2 |
 | tbox_hash | bbox |
 | tbox_hash_extended | bbox |
@@ -3051,7 +3055,7 @@ Do not edit.
 | tbox_shift_time | bbox, shift |
 | tbox_sortkey | bbox, size |
 | tbox_sortkey_intl | bbox, size |
-| tbox_time_tiles | bbox, duration, count |
+| tbox_time_tiles | bbox, duration, zone, count |
 | tbox_tmax | bbox, result |
 | tbox_tmax_inc | bbox, result |
 | tbox_tmin | bbox, result |
@@ -3328,18 +3332,18 @@ Do not edit.
 | temporal_subtype | temp |
 | temporal_tcount_combinefn | state1, state2 |
 | temporal_time | temp |
-| temporal_time_bins | temp, duration, count |
-| temporal_time_bins_intl | temp, duration, count |
+| temporal_time_bins | temp, duration, zone, count |
+| temporal_time_bins_intl | temp, duration, zone, count |
 | temporal_time_overlaps | temp1, temp2 |
-| temporal_time_split | temp, duration, bins, count |
+| temporal_time_split | temp, duration, zone, bins, count |
 | temporal_timestamps | temp, count |
 | temporal_timestamptz_n | temp, result |
 | temporal_tmax_combinefn | state1, state2 |
 | temporal_tmin_combinefn | state1, state2 |
 | temporal_to_taggstate | temp |
 | temporal_to_tstzspan | temp |
-| temporal_tprecision | temp, duration |
-| temporal_tsample | temp, duration |
+| temporal_tprecision | temp, duration, zone |
+| temporal_tsample | temp, duration, zone |
 | temporal_tsequence | temp |
 | temporal_tsequenceset | temp |
 | temporal_unnest | temp, values, count |
@@ -3469,7 +3473,7 @@ Do not edit.
 | tfloat_sin | temp |
 | tfloat_start_value | temp |
 | tfloat_tan | temp |
-| tfloat_time_boxes | temp, duration, count |
+| tfloat_time_boxes | temp, duration, zone, count |
 | tfloat_to_tbigint | temp |
 | tfloat_to_tint | temp |
 | tfloat_unnest | temp, values, count |
@@ -3479,8 +3483,8 @@ Do not edit.
 | tfloat_value_boxes | temp, count |
 | tfloat_value_n | temp, result |
 | tfloat_value_split | temp, count |
-| tfloat_value_time_boxes | temp, duration, count |
-| tfloat_value_time_split | temp, duration, time_bins, count |
+| tfloat_value_time_boxes | temp, duration, zone, count |
+| tfloat_value_time_split | temp, duration, zone, time_bins, count |
 | tfloat_values | temp, count |
 | tfloat_wmax_transfn | interv |
 | tfloat_wmin_transfn | interv |
@@ -3489,9 +3493,9 @@ Do not edit.
 | tfloatbox_scale_value | bbox |
 | tfloatbox_shift_scale_value | bbox |
 | tfloatbox_shift_value | bbox |
-| tfloatbox_time_tiles | bbox, duration, count |
+| tfloatbox_time_tiles | bbox, duration, zone, count |
 | tfloatbox_value_tiles | bbox, count |
-| tfloatbox_value_time_tiles | bbox, duration, count |
+| tfloatbox_value_time_tiles | bbox, duration, zone, count |
 | tfloatinst_from_mfjson | mfjson |
 | tfloatinst_in | str |
 | tfloatseq_from_base_tstzset | s |
@@ -3546,8 +3550,8 @@ Do not edit.
 | tgeo_scale_geo_origin | temp, scale, sorigin |
 | tgeo_space_boxes | temp, sorigin, count |
 | tgeo_space_split | temp, sorigin, count |
-| tgeo_space_time_boxes | temp, duration, sorigin, count |
-| tgeo_space_time_split | temp, duration, sorigin, count |
+| tgeo_space_time_boxes | temp, duration, sorigin, zone, count |
+| tgeo_space_time_split | temp, duration, sorigin, zone, count |
 | tgeo_space_time_volume | temp |
 | tgeo_split_each_n_stboxes | temp, count |
 | tgeo_split_each_n_stboxes_intl | temp, count |
@@ -3556,7 +3560,7 @@ Do not edit.
 | tgeo_start_value | temp |
 | tgeo_stboxes | temp, count |
 | tgeo_stboxes_intl | temp, count |
-| tgeo_time_boxes | temp, duration, count |
+| tgeo_time_boxes | temp, duration, zone, count |
 | tgeo_tpoint | temp |
 | tgeo_translate | temp |
 | tgeo_transscale | temp |
@@ -3713,7 +3717,7 @@ Do not edit.
 | timestamp_zone | zone |
 | timestamptz_bin | stride |
 | timestamptz_extract | units |
-| timestamptz_get_bin | duration |
+| timestamptz_get_bin | duration, zone |
 | timestamptz_in | str |
 | timestamptz_izone | zone |
 | timestamptz_make_at_timezone | zone |
@@ -3722,7 +3726,7 @@ Do not edit.
 | timestamptz_set_stbox | result |
 | timestamptz_set_tbox | bbox |
 | timestamptz_shift | interv |
-| timestamptz_tprecision | duration |
+| timestamptz_tprecision | duration, zone |
 | timestamptz_trunc | units |
 | timestamptz_trunc_zone | units, zone |
 | timestamptz_zone | zone |
@@ -3794,7 +3798,7 @@ Do not edit.
 | tint_shift_scale_value | temp |
 | tint_shift_value | temp |
 | tint_start_value | temp |
-| tint_time_boxes | temp, duration, count |
+| tint_time_boxes | temp, duration, zone, count |
 | tint_to_tbigint | temp |
 | tint_to_tfloat | temp |
 | tint_unnest | temp, values, count |
@@ -3804,8 +3808,8 @@ Do not edit.
 | tint_value_boxes | temp, count |
 | tint_value_n | temp, result |
 | tint_value_split | temp, count |
-| tint_value_time_boxes | temp, duration, count |
-| tint_value_time_split | temp, duration, time_bins, count |
+| tint_value_time_boxes | temp, duration, zone, count |
+| tint_value_time_split | temp, duration, zone, time_bins, count |
 | tint_values | temp, count |
 | tint_wmax_transfn | interv |
 | tint_wmin_transfn | interv |
@@ -3814,9 +3818,9 @@ Do not edit.
 | tintbox_scale_value | bbox |
 | tintbox_shift_scale_value | bbox |
 | tintbox_shift_value | bbox |
-| tintbox_time_tiles | bbox, duration, count |
+| tintbox_time_tiles | bbox, duration, zone, count |
 | tintbox_value_tiles | bbox, count |
-| tintbox_value_time_tiles | bbox, duration, count |
+| tintbox_value_time_tiles | bbox, duration, zone, count |
 | tintersects_cbuffer_tcbuffer | cb, temp |
 | tintersects_geo_tcbuffer | gs, temp |
 | tintersects_geo_tgeo | gs, temp |
@@ -4034,7 +4038,7 @@ Do not edit.
 | tnumber_value_bins | temp, count |
 | tnumber_value_split | temp, bins, count |
 | tnumber_value_time_boxes | temp, count |
-| tnumber_value_time_split | temp, duration, time_bins, count |
+| tnumber_value_time_split | temp, duration, zone, time_bins, count |
 | tnumber_valuespans | temp |
 | tnumber_wavg_transfn | interv |
 | tnumberinst_abs | inst |
@@ -4361,14 +4365,14 @@ Do not edit.
 | trgeometry_rotate_y | temp |
 | trgeometry_rotate_z | temp |
 | trgeometry_space_boxes | temp, sorigin, count |
-| trgeometry_space_time_boxes | temp, duration, sorigin, count |
+| trgeometry_space_time_boxes | temp, duration, sorigin, zone, count |
 | trgeometry_space_time_volume | temp |
 | trgeometry_speed | temp |
 | trgeometry_split_each_n_stboxes | temp, count |
 | trgeometry_split_n_stboxes | temp, count |
 | trgeometry_start_value | temp |
 | trgeometry_stboxes | temp, count |
-| trgeometry_time_boxes | temp, duration, count |
+| trgeometry_time_boxes | temp, duration, zone, count |
 | trgeometry_to_tgeogpoint | temp |
 | trgeometry_to_tgeography | temp |
 | trgeometry_to_tgeometry | temp |
@@ -4566,13 +4570,13 @@ Do not edit.
 | tstzset_start_value | s |
 | tstzset_to_dateset | s |
 | tstzset_to_stbox | s |
-| tstzset_tprecision | s, duration |
+| tstzset_tprecision | s, duration, zone |
 | tstzset_value_n | s, result |
 | tstzset_values | s, count |
-| tstzspan_bins | s, duration, count |
+| tstzspan_bins | s, duration, zone, count |
 | tstzspan_duration | s |
 | tstzspan_expand | s, interv |
-| tstzspan_get_bin | duration |
+| tstzspan_get_bin | duration, zone |
 | tstzspan_in | str |
 | tstzspan_lower | s |
 | tstzspan_scale | s, duration |
@@ -4584,9 +4588,9 @@ Do not edit.
 | tstzspan_shift_scale_intl | s, shift, duration |
 | tstzspan_to_datespan | s |
 | tstzspan_to_stbox | s |
-| tstzspan_tprecision | s, duration |
+| tstzspan_tprecision | s, duration, zone |
 | tstzspan_upper | s |
-| tstzspanset_bins | ss, duration, count |
+| tstzspanset_bins | ss, duration, zone, count |
 | tstzspanset_duration | ss |
 | tstzspanset_end_timestamptz | ss |
 | tstzspanset_in | str |
@@ -4603,7 +4607,7 @@ Do not edit.
 | tstzspanset_timestamptz_n | ss, result |
 | tstzspanset_to_datespanset | ss |
 | tstzspanset_to_stbox | ss |
-| tstzspanset_tprecision | ss, duration |
+| tstzspanset_tprecision | ss, duration, zone |
 | tstzspanset_upper | ss |
 | ttext_at_value | temp, txt |
 | ttext_end_value | temp |
@@ -4786,17 +4790,25 @@ The flat surface emits no wrapper for the function, so the layer has no signatur
 
 None in this run.
 
-### return needs a class — 0
+### return needs a class — 2
 
 The function answers a type no class stands for and no scalar, value struct or array rule reads, so there is nothing to hand back.
 
-None in this run.
+| class | member | what is missing |
+| --- | --- | --- |
+| Span | statsDeserialize | return SpanStats * needs wrapping |
+| Span | statsMake | return SpanStats * needs wrapping |
 
-### argument needs a class — 0
+### argument needs a class — 4
 
 The function takes a type no class stands for and no marshalling rule reads, so there is nothing for a caller to pass.
 
-None in this run.
+| class | member | what is missing |
+| --- | --- | --- |
+| Span | statsBounds | argument stats of type SpanStats * needs marshalling |
+| Span | statsFree | argument stats of type SpanStats * needs marshalling |
+| Span | statsLengths | argument stats of type SpanStats * needs marshalling |
+| Span | statsSerialize | argument stats of type SpanStats * needs marshalling |
 
 ### overloads of one C# signature — 0
 

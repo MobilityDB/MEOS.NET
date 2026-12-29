@@ -455,9 +455,6 @@ namespace MEOS.NET.Functions
         public static void GeoEdgeCtxFree(IntPtr ctx)
             => SafeExecution(() => Native.GeoEdgeCtxFree(ctx));
 
-        public static bool GeoCovers2d(IntPtr gs1, IntPtr gs2)
-            => SafeExecution<bool>(() => Native.GeoCovers2d(gs1, gs2));
-
         public static IntPtr TpointLinearInterGeom(IntPtr temp, IntPtr gs, bool clip)
             => SafeExecution<IntPtr>(() => Native.TpointLinearInterGeom(temp, gs, clip));
 

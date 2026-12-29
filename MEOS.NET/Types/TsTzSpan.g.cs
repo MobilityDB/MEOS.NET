@@ -631,15 +631,15 @@ namespace MEOS.NET.Types
             return Meos.BeforeTstzspanTemporal(this.Ptr, temp.Ptr);
         }
 
-        public Span?[] Bins(Interval duration, DateTime torigin, bool border_inc)
+        public Span?[] Bins(Interval duration, DateTime torigin, bool border_inc, Text zone)
         {
-            using var _held = MEOSHold.Of(this);
+            using var _held = MEOSHold.Of(this, zone);
 
             IntPtr _duration = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
             try
             {
                 Marshal.StructureToPtr(duration, _duration, false);
-                return MEOSFactory.WrapSpanBlock(Meos.TstzspanBins(this.Ptr, _duration, MEOSConvert.ToTimestampTz(torigin), border_inc));
+                return MEOSFactory.WrapSpanBlock(Meos.TstzspanBins(this.Ptr, _duration, MEOSConvert.ToTimestampTz(torigin), border_inc, zone.Ptr));
             }
             finally
             {
@@ -2128,15 +2128,15 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSTBox(Meos.TstzspanToStbox(this.Ptr));
         }
 
-        public Span? Tprecision(Interval duration, DateTime torigin)
+        public Span? Tprecision(Interval duration, DateTime torigin, Text zone)
         {
-            using var _held = MEOSHold.Of(this);
+            using var _held = MEOSHold.Of(this, zone);
 
             IntPtr _duration = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
             try
             {
                 Marshal.StructureToPtr(duration, _duration, false);
-                return MEOSFactory.WrapSpan(Meos.TstzspanTprecision(this.Ptr, _duration, MEOSConvert.ToTimestampTz(torigin)));
+                return MEOSFactory.WrapSpan(Meos.TstzspanTprecision(this.Ptr, _duration, MEOSConvert.ToTimestampTz(torigin), zone.Ptr));
             }
             finally
             {
@@ -2185,13 +2185,15 @@ namespace MEOS.NET.Types
         public static TsTzSpan? FromTimestamptz(DateTime t)
             => (TsTzSpan?) MEOSFactory.WrapSpan(Meos.TimestamptzToSpan(MEOSConvert.ToTimestampTz(t)));
 
-        public static TsTzSpan? GetBin(DateTime t, Interval duration, DateTime torigin)
+        public static TsTzSpan? GetBin(DateTime t, Interval duration, DateTime torigin, Text zone)
         {
+            using var _held = MEOSHold.Of(zone);
+
             IntPtr _duration = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
             try
             {
                 Marshal.StructureToPtr(duration, _duration, false);
-                return (TsTzSpan?) MEOSFactory.WrapSpan(Meos.TstzspanGetBin(MEOSConvert.ToTimestampTz(t), _duration, MEOSConvert.ToTimestampTz(torigin)));
+                return (TsTzSpan?) MEOSFactory.WrapSpan(Meos.TstzspanGetBin(MEOSConvert.ToTimestampTz(t), _duration, MEOSConvert.ToTimestampTz(torigin), zone.Ptr));
             }
             finally
             {

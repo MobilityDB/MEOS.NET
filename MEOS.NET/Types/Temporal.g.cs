@@ -1274,15 +1274,15 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSpanSet(Meos.TemporalTime(this.Ptr));
         }
 
-        public Span?[] TimeBins(Interval duration, DateTime torigin, bool border_inc)
+        public Span?[] TimeBins(Interval duration, DateTime torigin, bool border_inc, Text zone)
         {
-            using var _held = MEOSHold.Of(this);
+            using var _held = MEOSHold.Of(this, zone);
 
             IntPtr _duration = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
             try
             {
                 Marshal.StructureToPtr(duration, _duration, false);
-                return MEOSFactory.WrapSpanBlock(Meos.TemporalTimeBins(this.Ptr, _duration, MEOSConvert.ToTimestampTz(torigin), border_inc));
+                return MEOSFactory.WrapSpanBlock(Meos.TemporalTimeBins(this.Ptr, _duration, MEOSConvert.ToTimestampTz(torigin), border_inc, zone.Ptr));
             }
             finally
             {
@@ -1331,15 +1331,15 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSpan(Meos.TemporalToTstzspan(this.Ptr));
         }
 
-        public Temporal? Tprecision(Interval duration, DateTime torigin)
+        public Temporal? Tprecision(Interval duration, DateTime torigin, Text zone)
         {
-            using var _held = MEOSHold.Of(this);
+            using var _held = MEOSHold.Of(this, zone);
 
             IntPtr _duration = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
             try
             {
                 Marshal.StructureToPtr(duration, _duration, false);
-                return MEOSFactory.WrapTemporal(Meos.TemporalTprecision(this.Ptr, _duration, MEOSConvert.ToTimestampTz(torigin)));
+                return MEOSFactory.WrapTemporal(Meos.TemporalTprecision(this.Ptr, _duration, MEOSConvert.ToTimestampTz(torigin), zone.Ptr));
             }
             finally
             {
@@ -1347,15 +1347,15 @@ namespace MEOS.NET.Types
             }
         }
 
-        public Temporal? Tsample(Interval duration, DateTime torigin, string interp)
+        public Temporal? Tsample(Interval duration, DateTime torigin, string interp, Text zone)
         {
-            using var _held = MEOSHold.Of(this);
+            using var _held = MEOSHold.Of(this, zone);
 
             IntPtr _duration = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
             try
             {
                 Marshal.StructureToPtr(duration, _duration, false);
-                return MEOSFactory.WrapTemporal(Meos.TemporalTsample(this.Ptr, _duration, MEOSConvert.ToTimestampTz(torigin), Meos.InterptypeFromString(interp)));
+                return MEOSFactory.WrapTemporal(Meos.TemporalTsample(this.Ptr, _duration, MEOSConvert.ToTimestampTz(torigin), Meos.InterptypeFromString(interp), zone.Ptr));
             }
             finally
             {

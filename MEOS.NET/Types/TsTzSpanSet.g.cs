@@ -631,15 +631,15 @@ namespace MEOS.NET.Types
             return Meos.BeforeTstzspansetTemporal(this.Ptr, temp.Ptr);
         }
 
-        public Span?[] Bins(Interval duration, DateTime torigin, bool border_inc)
+        public Span?[] Bins(Interval duration, DateTime torigin, bool border_inc, Text zone)
         {
-            using var _held = MEOSHold.Of(this);
+            using var _held = MEOSHold.Of(this, zone);
 
             IntPtr _duration = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
             try
             {
                 Marshal.StructureToPtr(duration, _duration, false);
-                return MEOSFactory.WrapSpanBlock(Meos.TstzspansetBins(this.Ptr, _duration, MEOSConvert.ToTimestampTz(torigin), border_inc));
+                return MEOSFactory.WrapSpanBlock(Meos.TstzspansetBins(this.Ptr, _duration, MEOSConvert.ToTimestampTz(torigin), border_inc, zone.Ptr));
             }
             finally
             {
@@ -2167,15 +2167,15 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSTBox(Meos.TstzspansetToStbox(this.Ptr));
         }
 
-        public SpanSet? Tprecision(Interval duration, DateTime torigin)
+        public SpanSet? Tprecision(Interval duration, DateTime torigin, Text zone)
         {
-            using var _held = MEOSHold.Of(this);
+            using var _held = MEOSHold.Of(this, zone);
 
             IntPtr _duration = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
             try
             {
                 Marshal.StructureToPtr(duration, _duration, false);
-                return MEOSFactory.WrapSpanSet(Meos.TstzspansetTprecision(this.Ptr, _duration, MEOSConvert.ToTimestampTz(torigin)));
+                return MEOSFactory.WrapSpanSet(Meos.TstzspansetTprecision(this.Ptr, _duration, MEOSConvert.ToTimestampTz(torigin), zone.Ptr));
             }
             finally
             {
