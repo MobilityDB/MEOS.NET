@@ -4790,25 +4790,17 @@ The flat surface emits no wrapper for the function, so the layer has no signatur
 
 None in this run.
 
-### return needs a class — 2
+### return needs a class — 0
 
 The function answers a type no class stands for and no scalar, value struct or array rule reads, so there is nothing to hand back.
 
-| class | member | what is missing |
-| --- | --- | --- |
-| Span | statsDeserialize | return SpanStats * needs wrapping |
-| Span | statsMake | return SpanStats * needs wrapping |
+None in this run.
 
-### argument needs a class — 4
+### argument needs a class — 0
 
 The function takes a type no class stands for and no marshalling rule reads, so there is nothing for a caller to pass.
 
-| class | member | what is missing |
-| --- | --- | --- |
-| Span | statsBounds | argument stats of type SpanStats * needs marshalling |
-| Span | statsFree | argument stats of type SpanStats * needs marshalling |
-| Span | statsLengths | argument stats of type SpanStats * needs marshalling |
-| Span | statsSerialize | argument stats of type SpanStats * needs marshalling |
+None in this run.
 
 ### overloads of one C# signature — 0
 
