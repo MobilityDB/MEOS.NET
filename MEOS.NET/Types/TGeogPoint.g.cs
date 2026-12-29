@@ -598,15 +598,15 @@ namespace MEOS.NET.Types
             return _rows;
         }
 
-        public List<PointTimeTGeogPoint> SpaceTimeSplit(double xsize, double ysize, double zsize, Interval duration, Geo sorigin, DateTime torigin, bool bitmatrix, bool border_inc)
+        public List<PointTimeTGeogPoint> SpaceTimeSplit(double xsize, double ysize, double zsize, Interval duration, Geo sorigin, DateTime torigin, bool bitmatrix, bool border_inc, Text zone)
         {
-            using var _held = MEOSHold.Of(this, sorigin);
+            using var _held = MEOSHold.Of(this, sorigin, zone);
 
             IntPtr _duration = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
             try
             {
                 Marshal.StructureToPtr(duration, _duration, false);
-                var _answered = Meos.TgeoSpaceTimeSplit(this.Ptr, xsize, ysize, zsize, _duration, sorigin.Ptr, MEOSConvert.ToTimestampTz(torigin), bitmatrix, border_inc);
+                var _answered = Meos.TgeoSpaceTimeSplit(this.Ptr, xsize, ysize, zsize, _duration, sorigin.Ptr, MEOSConvert.ToTimestampTz(torigin), bitmatrix, border_inc, zone.Ptr);
 
                 var _p0 = MEOSFactory.WrapTemporalArray(_answered.Item1);
                 var _p1 = MEOSFactory.WrapGeoArray(_answered.Item2);
@@ -793,15 +793,15 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TtouchesTgeoGeo(this.Ptr, gs.Ptr));
         }
 
-        public List<TimeTGeogPoint> TimeSplit(Interval duration, DateTime torigin, bool border_inc)
+        public List<TimeTGeogPoint> TimeSplit(Interval duration, DateTime torigin, bool border_inc, Text zone)
         {
-            using var _held = MEOSHold.Of(this);
+            using var _held = MEOSHold.Of(this, zone);
 
             IntPtr _duration = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
             try
             {
                 Marshal.StructureToPtr(duration, _duration, false);
-                var _answered = Meos.TemporalTimeSplit(this.Ptr, _duration, MEOSConvert.ToTimestampTz(torigin), border_inc);
+                var _answered = Meos.TemporalTimeSplit(this.Ptr, _duration, MEOSConvert.ToTimestampTz(torigin), border_inc, zone.Ptr);
 
                 var _p0 = MEOSFactory.WrapTemporalArray(_answered.Item1);
                 var _p1 = MEOSConvert.ToDateTimeArray(_answered.Item2);

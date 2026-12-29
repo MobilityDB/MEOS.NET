@@ -2628,15 +2628,15 @@ namespace MEOS.NET.Types
             return _rows;
         }
 
-        public List<IndexSTBox> SpaceTimeTiles(double xsize, double ysize, double zsize, Interval duration, Geo sorigin, DateTime torigin, bool border_inc)
+        public List<IndexSTBox> SpaceTimeTiles(double xsize, double ysize, double zsize, Interval duration, Geo sorigin, DateTime torigin, bool border_inc, Text zone)
         {
-            using var _held = MEOSHold.Of(this, sorigin);
+            using var _held = MEOSHold.Of(this, sorigin, zone);
 
             IntPtr _duration = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
             try
             {
                 Marshal.StructureToPtr(duration, _duration, false);
-                var _answered = Meos.StboxSpaceTimeTiles(this.Ptr, xsize, ysize, zsize, _duration, sorigin.Ptr, MEOSConvert.ToTimestampTz(torigin), border_inc);
+                var _answered = Meos.StboxSpaceTimeTiles(this.Ptr, xsize, ysize, zsize, _duration, sorigin.Ptr, MEOSConvert.ToTimestampTz(torigin), border_inc, zone.Ptr);
 
                 var _p0 = MEOSFactory.WrapSTBoxBlock(_answered);
                 var _rows = new List<IndexSTBox>(_p0.Length);
@@ -2740,15 +2740,15 @@ namespace MEOS.NET.Types
             }
         }
 
-        public List<IndexSTBox> TimeTiles(Interval duration, DateTime torigin, bool border_inc)
+        public List<IndexSTBox> TimeTiles(Interval duration, DateTime torigin, bool border_inc, Text zone)
         {
-            using var _held = MEOSHold.Of(this);
+            using var _held = MEOSHold.Of(this, zone);
 
             IntPtr _duration = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
             try
             {
                 Marshal.StructureToPtr(duration, _duration, false);
-                var _answered = Meos.StboxTimeTiles(this.Ptr, _duration, MEOSConvert.ToTimestampTz(torigin), border_inc);
+                var _answered = Meos.StboxTimeTiles(this.Ptr, _duration, MEOSConvert.ToTimestampTz(torigin), border_inc, zone.Ptr);
 
                 var _p0 = MEOSFactory.WrapSTBoxBlock(_answered);
                 var _rows = new List<IndexSTBox>(_p0.Length);
@@ -3134,15 +3134,15 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSTBox(Meos.StboxGetSpaceTile(point.Ptr, xsize, ysize, zsize, sorigin.Ptr));
         }
 
-        public static STBox? GetSpaceTimeTile(Geo point, DateTime t, double xsize, double ysize, double zsize, Interval duration, Geo sorigin, DateTime torigin)
+        public static STBox? GetSpaceTimeTile(Geo point, DateTime t, double xsize, double ysize, double zsize, Interval duration, Geo sorigin, DateTime torigin, Text zone)
         {
-            using var _held = MEOSHold.Of(point, sorigin);
+            using var _held = MEOSHold.Of(point, sorigin, zone);
 
             IntPtr _duration = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
             try
             {
                 Marshal.StructureToPtr(duration, _duration, false);
-                return MEOSFactory.WrapSTBox(Meos.StboxGetSpaceTimeTile(point.Ptr, MEOSConvert.ToTimestampTz(t), xsize, ysize, zsize, _duration, sorigin.Ptr, MEOSConvert.ToTimestampTz(torigin)));
+                return MEOSFactory.WrapSTBox(Meos.StboxGetSpaceTimeTile(point.Ptr, MEOSConvert.ToTimestampTz(t), xsize, ysize, zsize, _duration, sorigin.Ptr, MEOSConvert.ToTimestampTz(torigin), zone.Ptr));
             }
             finally
             {
@@ -3150,13 +3150,15 @@ namespace MEOS.NET.Types
             }
         }
 
-        public static STBox? GetTimeTile(DateTime t, Interval duration, DateTime torigin)
+        public static STBox? GetTimeTile(DateTime t, Interval duration, DateTime torigin, Text zone)
         {
+            using var _held = MEOSHold.Of(zone);
+
             IntPtr _duration = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
             try
             {
                 Marshal.StructureToPtr(duration, _duration, false);
-                return MEOSFactory.WrapSTBox(Meos.StboxGetTimeTile(MEOSConvert.ToTimestampTz(t), _duration, MEOSConvert.ToTimestampTz(torigin)));
+                return MEOSFactory.WrapSTBox(Meos.StboxGetTimeTile(MEOSConvert.ToTimestampTz(t), _duration, MEOSConvert.ToTimestampTz(torigin), zone.Ptr));
             }
             finally
             {

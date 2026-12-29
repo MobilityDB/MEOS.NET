@@ -322,15 +322,15 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSTBox(Meos.TstzsetToStbox(this.Ptr));
         }
 
-        public Set? Tprecision(Interval duration, DateTime torigin)
+        public Set? Tprecision(Interval duration, DateTime torigin, Text zone)
         {
-            using var _held = MEOSHold.Of(this);
+            using var _held = MEOSHold.Of(this, zone);
 
             IntPtr _duration = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
             try
             {
                 Marshal.StructureToPtr(duration, _duration, false);
-                return MEOSFactory.WrapSet(Meos.TstzsetTprecision(this.Ptr, _duration, MEOSConvert.ToTimestampTz(torigin)));
+                return MEOSFactory.WrapSet(Meos.TstzsetTprecision(this.Ptr, _duration, MEOSConvert.ToTimestampTz(torigin), zone.Ptr));
             }
             finally
             {

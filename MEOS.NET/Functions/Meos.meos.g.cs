@@ -1502,8 +1502,8 @@ namespace MEOS.NET.Functions
         public static IntPtr TextsetUpper(IntPtr s)
             => SafeExecution<IntPtr>(() => Native.TextsetUpper(s));
 
-        public static long TimestamptzTprecision(long t, IntPtr duration, long torigin)
-            => SafeExecution<long>(() => Native.TimestamptzTprecision(t, duration, torigin));
+        public static long TimestamptzTprecision(long t, IntPtr duration, long torigin, IntPtr zone)
+            => SafeExecution<long>(() => Native.TimestamptzTprecision(t, duration, torigin, zone));
 
         public static IntPtr TstzsetScale(IntPtr s, IntPtr duration)
             => SafeExecution<IntPtr>(() => Native.TstzsetScale(s, duration));
@@ -1514,8 +1514,8 @@ namespace MEOS.NET.Functions
         public static IntPtr TstzsetShiftScale(IntPtr s, IntPtr shift, IntPtr duration)
             => SafeExecution<IntPtr>(() => Native.TstzsetShiftScale(s, shift, duration));
 
-        public static IntPtr TstzsetTprecision(IntPtr s, IntPtr duration, long torigin)
-            => SafeExecution<IntPtr>(() => Native.TstzsetTprecision(s, duration, torigin));
+        public static IntPtr TstzsetTprecision(IntPtr s, IntPtr duration, long torigin, IntPtr zone)
+            => SafeExecution<IntPtr>(() => Native.TstzsetTprecision(s, duration, torigin, zone));
 
         public static IntPtr TstzspanScale(IntPtr s, IntPtr duration)
             => SafeExecution<IntPtr>(() => Native.TstzspanScale(s, duration));
@@ -1526,8 +1526,8 @@ namespace MEOS.NET.Functions
         public static IntPtr TstzspanShiftScale(IntPtr s, IntPtr shift, IntPtr duration)
             => SafeExecution<IntPtr>(() => Native.TstzspanShiftScale(s, shift, duration));
 
-        public static IntPtr TstzspanTprecision(IntPtr s, IntPtr duration, long torigin)
-            => SafeExecution<IntPtr>(() => Native.TstzspanTprecision(s, duration, torigin));
+        public static IntPtr TstzspanTprecision(IntPtr s, IntPtr duration, long torigin, IntPtr zone)
+            => SafeExecution<IntPtr>(() => Native.TstzspanTprecision(s, duration, torigin, zone));
 
         public static IntPtr TstzspansetScale(IntPtr ss, IntPtr duration)
             => SafeExecution<IntPtr>(() => Native.TstzspansetScale(ss, duration));
@@ -1538,8 +1538,8 @@ namespace MEOS.NET.Functions
         public static IntPtr TstzspansetShiftScale(IntPtr ss, IntPtr shift, IntPtr duration)
             => SafeExecution<IntPtr>(() => Native.TstzspansetShiftScale(ss, shift, duration));
 
-        public static IntPtr TstzspansetTprecision(IntPtr ss, IntPtr duration, long torigin)
-            => SafeExecution<IntPtr>(() => Native.TstzspansetTprecision(ss, duration, torigin));
+        public static IntPtr TstzspansetTprecision(IntPtr ss, IntPtr duration, long torigin, IntPtr zone)
+            => SafeExecution<IntPtr>(() => Native.TstzspansetTprecision(ss, duration, torigin, zone));
 
         public static int SetCmp(IntPtr s1, IntPtr s2)
             => SafeExecution<int>(() => Native.SetCmp(s1, s2));
@@ -3032,6 +3032,47 @@ namespace MEOS.NET.Functions
         public static IntPtr TimestamptzUnionTransfn(IntPtr state, long t)
             => SafeExecution<IntPtr>(() => Native.TimestamptzUnionTransfn(state, t));
 
+        public static IntPtr[] SpanStatsBounds(IntPtr stats)
+        {
+            IntPtr _cnt = Marshal.AllocHGlobal(sizeof(int));
+            try
+            {
+                IntPtr _p = SafeExecution<IntPtr>(() => Native.SpanStatsBounds(stats, _cnt));
+                int _n = Marshal.ReadInt32(_cnt);
+                IntPtr[] _out = new IntPtr[_n];
+                for (int _i = 0; _i < _n; _i++)
+                { _out[_i] = IntPtr.Add(_p, _i * 24); }
+                return _out;
+            }
+            finally { Marshal.FreeHGlobal(_cnt); }
+        }
+
+        public static IntPtr SpanStatsDeserialize(IntPtr bytes, ulong size)
+            => SafeExecution<IntPtr>(() => Native.SpanStatsDeserialize(bytes, size));
+
+        public static void SpanStatsFree(IntPtr stats)
+            => SafeExecution(() => Native.SpanStatsFree(stats));
+
+        public static double[] SpanStatsLengths(IntPtr stats)
+        {
+            IntPtr _cnt = Marshal.AllocHGlobal(sizeof(int));
+            try
+            {
+                IntPtr _p = SafeExecution<IntPtr>(() => Native.SpanStatsLengths(stats, _cnt));
+                int _n = Marshal.ReadInt32(_cnt);
+                double[] _out = new double[_n];
+                Marshal.Copy(_p, _out, 0, _n);
+                return _out;
+            }
+            finally { Marshal.FreeHGlobal(_cnt); }
+        }
+
+        public static IntPtr SpanStatsMake(IntPtr spans, int count, int nbins)
+            => SafeExecution<IntPtr>(() => Native.SpanStatsMake(spans, count, nbins));
+
+        public static IntPtr SpanStatsSerialize(IntPtr stats, IntPtr size_out)
+            => SafeExecution<IntPtr>(() => Native.SpanStatsSerialize(stats, size_out));
+
         public static long BigintGetBin(long value, long vsize, long vorigin)
             => SafeExecution<long>(() => Native.BigintGetBin(value, vsize, vorigin));
 
@@ -3176,15 +3217,15 @@ namespace MEOS.NET.Functions
             finally { Marshal.FreeHGlobal(_cnt); }
         }
 
-        public static long TimestamptzGetBin(long t, IntPtr duration, long torigin)
-            => SafeExecution<long>(() => Native.TimestamptzGetBin(t, duration, torigin));
+        public static long TimestamptzGetBin(long t, IntPtr duration, long torigin, IntPtr zone)
+            => SafeExecution<long>(() => Native.TimestamptzGetBin(t, duration, torigin, zone));
 
-        public static IntPtr[] TstzspanBins(IntPtr s, IntPtr duration, long torigin, bool border_inc)
+        public static IntPtr[] TstzspanBins(IntPtr s, IntPtr duration, long torigin, bool border_inc, IntPtr zone)
         {
             IntPtr _cnt = Marshal.AllocHGlobal(sizeof(int));
             try
             {
-                IntPtr _p = SafeExecution<IntPtr>(() => Native.TstzspanBins(s, duration, torigin, border_inc, _cnt));
+                IntPtr _p = SafeExecution<IntPtr>(() => Native.TstzspanBins(s, duration, torigin, border_inc, zone, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
                 IntPtr[] _out = new IntPtr[_n];
                 for (int _i = 0; _i < _n; _i++)
@@ -3194,15 +3235,15 @@ namespace MEOS.NET.Functions
             finally { Marshal.FreeHGlobal(_cnt); }
         }
 
-        public static IntPtr TstzspanGetBin(long t, IntPtr duration, long torigin)
-            => SafeExecution<IntPtr>(() => Native.TstzspanGetBin(t, duration, torigin));
+        public static IntPtr TstzspanGetBin(long t, IntPtr duration, long torigin, IntPtr zone)
+            => SafeExecution<IntPtr>(() => Native.TstzspanGetBin(t, duration, torigin, zone));
 
-        public static IntPtr[] TstzspansetBins(IntPtr ss, IntPtr duration, long torigin, bool border_inc)
+        public static IntPtr[] TstzspansetBins(IntPtr ss, IntPtr duration, long torigin, bool border_inc, IntPtr zone)
         {
             IntPtr _cnt = Marshal.AllocHGlobal(sizeof(int));
             try
             {
-                IntPtr _p = SafeExecution<IntPtr>(() => Native.TstzspansetBins(ss, duration, torigin, border_inc, _cnt));
+                IntPtr _p = SafeExecution<IntPtr>(() => Native.TstzspansetBins(ss, duration, torigin, border_inc, zone, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
                 IntPtr[] _out = new IntPtr[_n];
                 for (int _i = 0; _i < _n; _i++)
@@ -6060,11 +6101,11 @@ namespace MEOS.NET.Functions
         public static IntPtr TemporalMinTimeDeltaSimplify(IntPtr temp, IntPtr mint)
             => SafeExecution<IntPtr>(() => Native.TemporalMinTimeDeltaSimplify(temp, mint));
 
-        public static IntPtr TemporalTprecision(IntPtr temp, IntPtr duration, long torigin)
-            => SafeExecution<IntPtr>(() => Native.TemporalTprecision(temp, duration, torigin));
+        public static IntPtr TemporalTprecision(IntPtr temp, IntPtr duration, long torigin, IntPtr zone)
+            => SafeExecution<IntPtr>(() => Native.TemporalTprecision(temp, duration, torigin, zone));
 
-        public static IntPtr TemporalTsample(IntPtr temp, IntPtr duration, long torigin, int interp)
-            => SafeExecution<IntPtr>(() => Native.TemporalTsample(temp, duration, torigin, interp));
+        public static IntPtr TemporalTsample(IntPtr temp, IntPtr duration, long torigin, int interp, IntPtr zone)
+            => SafeExecution<IntPtr>(() => Native.TemporalTsample(temp, duration, torigin, interp, zone));
 
         public static double TemporalDynTimeWarpDistance(IntPtr temp1, IntPtr temp2, bool spheroid)
             => SafeExecution<double>(() => Native.TemporalDynTimeWarpDistance(temp1, temp2, spheroid));
@@ -6171,12 +6212,12 @@ namespace MEOS.NET.Functions
         public static IntPtr ReachabilitystateSerialize(IntPtr state, IntPtr size_out)
             => SafeExecution<IntPtr>(() => Native.ReachabilitystateSerialize(state, size_out));
 
-        public static IntPtr[] TemporalTimeBins(IntPtr temp, IntPtr duration, long torigin, bool border_inc)
+        public static IntPtr[] TemporalTimeBins(IntPtr temp, IntPtr duration, long torigin, bool border_inc, IntPtr zone)
         {
             IntPtr _cnt = Marshal.AllocHGlobal(sizeof(int));
             try
             {
-                IntPtr _p = SafeExecution<IntPtr>(() => Native.TemporalTimeBins(temp, duration, torigin, border_inc, _cnt));
+                IntPtr _p = SafeExecution<IntPtr>(() => Native.TemporalTimeBins(temp, duration, torigin, border_inc, zone, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
                 IntPtr[] _out = new IntPtr[_n];
                 for (int _i = 0; _i < _n; _i++)
@@ -6186,13 +6227,13 @@ namespace MEOS.NET.Functions
             finally { Marshal.FreeHGlobal(_cnt); }
         }
 
-        public static (IntPtr[], long[]) TemporalTimeSplit(IntPtr temp, IntPtr duration, long torigin, bool border_inc)
+        public static (IntPtr[], long[]) TemporalTimeSplit(IntPtr temp, IntPtr duration, long torigin, bool border_inc, IntPtr zone)
         {
             IntPtr _out_bins = Marshal.AllocHGlobal(IntPtr.Size);
             IntPtr _count_count = Marshal.AllocHGlobal(sizeof(int));
             try
             {
-                IntPtr _resultPtr = SafeExecution<IntPtr>(() => Native.TemporalTimeSplit(temp, duration, torigin, border_inc, _out_bins, _count_count));
+                IntPtr _resultPtr = SafeExecution<IntPtr>(() => Native.TemporalTimeSplit(temp, duration, torigin, border_inc, zone, _out_bins, _count_count));
                 int _n = Marshal.ReadInt32(_count_count);
                 IntPtr[] _resultArr = new IntPtr[_n];
                 for (int _i = 0; _i < _n; _i++)
@@ -6209,12 +6250,12 @@ namespace MEOS.NET.Functions
             }
         }
 
-        public static IntPtr[] TbigintTimeBoxes(IntPtr temp, IntPtr duration, long torigin, bool border_inc)
+        public static IntPtr[] TbigintTimeBoxes(IntPtr temp, IntPtr duration, long torigin, bool border_inc, IntPtr zone)
         {
             IntPtr _cnt = Marshal.AllocHGlobal(sizeof(int));
             try
             {
-                IntPtr _p = SafeExecution<IntPtr>(() => Native.TbigintTimeBoxes(temp, duration, torigin, border_inc, _cnt));
+                IntPtr _p = SafeExecution<IntPtr>(() => Native.TbigintTimeBoxes(temp, duration, torigin, border_inc, zone, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
                 IntPtr[] _out = new IntPtr[_n];
                 for (int _i = 0; _i < _n; _i++)
@@ -6277,12 +6318,12 @@ namespace MEOS.NET.Functions
             }
         }
 
-        public static IntPtr[] TbigintValueTimeBoxes(IntPtr temp, long vsize, IntPtr duration, long vorigin, long torigin, bool border_inc)
+        public static IntPtr[] TbigintValueTimeBoxes(IntPtr temp, long vsize, IntPtr duration, long vorigin, long torigin, bool border_inc, IntPtr zone)
         {
             IntPtr _cnt = Marshal.AllocHGlobal(sizeof(int));
             try
             {
-                IntPtr _p = SafeExecution<IntPtr>(() => Native.TbigintValueTimeBoxes(temp, vsize, duration, vorigin, torigin, border_inc, _cnt));
+                IntPtr _p = SafeExecution<IntPtr>(() => Native.TbigintValueTimeBoxes(temp, vsize, duration, vorigin, torigin, border_inc, zone, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
                 IntPtr[] _out = new IntPtr[_n];
                 for (int _i = 0; _i < _n; _i++)
@@ -6292,14 +6333,14 @@ namespace MEOS.NET.Functions
             finally { Marshal.FreeHGlobal(_cnt); }
         }
 
-        public static (IntPtr[], long[], long[]) TbigintValueTimeSplit(IntPtr temp, long vsize, IntPtr duration, long vorigin, long torigin, bool border_inc)
+        public static (IntPtr[], long[], long[]) TbigintValueTimeSplit(IntPtr temp, long vsize, IntPtr duration, long vorigin, long torigin, bool border_inc, IntPtr zone)
         {
             IntPtr _out_value_bins = Marshal.AllocHGlobal(IntPtr.Size);
             IntPtr _out_time_bins = Marshal.AllocHGlobal(IntPtr.Size);
             IntPtr _count_count = Marshal.AllocHGlobal(sizeof(int));
             try
             {
-                IntPtr _resultPtr = SafeExecution<IntPtr>(() => Native.TbigintValueTimeSplit(temp, vsize, duration, vorigin, torigin, border_inc, _out_value_bins, _out_time_bins, _count_count));
+                IntPtr _resultPtr = SafeExecution<IntPtr>(() => Native.TbigintValueTimeSplit(temp, vsize, duration, vorigin, torigin, border_inc, zone, _out_value_bins, _out_time_bins, _count_count));
                 int _n = Marshal.ReadInt32(_count_count);
                 IntPtr[] _resultArr = new IntPtr[_n];
                 for (int _i = 0; _i < _n; _i++)
@@ -6320,12 +6361,12 @@ namespace MEOS.NET.Functions
             }
         }
 
-        public static IntPtr[] TbigintboxTimeTiles(IntPtr bbox, IntPtr duration, long torigin, bool border_inc)
+        public static IntPtr[] TbigintboxTimeTiles(IntPtr bbox, IntPtr duration, long torigin, bool border_inc, IntPtr zone)
         {
             IntPtr _cnt = Marshal.AllocHGlobal(sizeof(int));
             try
             {
-                IntPtr _p = SafeExecution<IntPtr>(() => Native.TbigintboxTimeTiles(bbox, duration, torigin, border_inc, _cnt));
+                IntPtr _p = SafeExecution<IntPtr>(() => Native.TbigintboxTimeTiles(bbox, duration, torigin, border_inc, zone, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
                 IntPtr[] _out = new IntPtr[_n];
                 for (int _i = 0; _i < _n; _i++)
@@ -6350,12 +6391,12 @@ namespace MEOS.NET.Functions
             finally { Marshal.FreeHGlobal(_cnt); }
         }
 
-        public static IntPtr[] TbigintboxValueTimeTiles(IntPtr bbox, long vsize, IntPtr duration, long vorigin, long torigin, bool border_inc)
+        public static IntPtr[] TbigintboxValueTimeTiles(IntPtr bbox, long vsize, IntPtr duration, long vorigin, long torigin, bool border_inc, IntPtr zone)
         {
             IntPtr _cnt = Marshal.AllocHGlobal(sizeof(int));
             try
             {
-                IntPtr _p = SafeExecution<IntPtr>(() => Native.TbigintboxValueTimeTiles(bbox, vsize, duration, vorigin, torigin, border_inc, _cnt));
+                IntPtr _p = SafeExecution<IntPtr>(() => Native.TbigintboxValueTimeTiles(bbox, vsize, duration, vorigin, torigin, border_inc, zone, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
                 IntPtr[] _out = new IntPtr[_n];
                 for (int _i = 0; _i < _n; _i++)
@@ -6365,21 +6406,21 @@ namespace MEOS.NET.Functions
             finally { Marshal.FreeHGlobal(_cnt); }
         }
 
-        public static IntPtr TboxGetTimeTile(long t, IntPtr duration, long torigin)
-            => SafeExecution<IntPtr>(() => Native.TboxGetTimeTile(t, duration, torigin));
+        public static IntPtr TboxGetTimeTile(long t, IntPtr duration, long torigin, IntPtr zone)
+            => SafeExecution<IntPtr>(() => Native.TboxGetTimeTile(t, duration, torigin, zone));
 
         public static IntPtr TboxGetValueTile(double value, double vsize, double vorigin)
             => SafeExecution<IntPtr>(() => Native.TboxGetValueTile(value, vsize, vorigin));
 
-        public static IntPtr TboxGetValueTimeTile(double value, long t, double vsize, IntPtr duration, double vorigin, long torigin)
-            => SafeExecution<IntPtr>(() => Native.TboxGetValueTimeTile(value, t, vsize, duration, vorigin, torigin));
+        public static IntPtr TboxGetValueTimeTile(double value, long t, double vsize, IntPtr duration, double vorigin, long torigin, IntPtr zone)
+            => SafeExecution<IntPtr>(() => Native.TboxGetValueTimeTile(value, t, vsize, duration, vorigin, torigin, zone));
 
-        public static IntPtr[] TboxTimeTiles(IntPtr bbox, IntPtr duration, long torigin, bool border_inc)
+        public static IntPtr[] TboxTimeTiles(IntPtr bbox, IntPtr duration, long torigin, bool border_inc, IntPtr zone)
         {
             IntPtr _cnt = Marshal.AllocHGlobal(sizeof(int));
             try
             {
-                IntPtr _p = SafeExecution<IntPtr>(() => Native.TboxTimeTiles(bbox, duration, torigin, border_inc, _cnt));
+                IntPtr _p = SafeExecution<IntPtr>(() => Native.TboxTimeTiles(bbox, duration, torigin, border_inc, zone, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
                 IntPtr[] _out = new IntPtr[_n];
                 for (int _i = 0; _i < _n; _i++)
@@ -6389,12 +6430,12 @@ namespace MEOS.NET.Functions
             finally { Marshal.FreeHGlobal(_cnt); }
         }
 
-        public static IntPtr[] TfloatTimeBoxes(IntPtr temp, IntPtr duration, long torigin, bool border_inc)
+        public static IntPtr[] TfloatTimeBoxes(IntPtr temp, IntPtr duration, long torigin, bool border_inc, IntPtr zone)
         {
             IntPtr _cnt = Marshal.AllocHGlobal(sizeof(int));
             try
             {
-                IntPtr _p = SafeExecution<IntPtr>(() => Native.TfloatTimeBoxes(temp, duration, torigin, border_inc, _cnt));
+                IntPtr _p = SafeExecution<IntPtr>(() => Native.TfloatTimeBoxes(temp, duration, torigin, border_inc, zone, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
                 IntPtr[] _out = new IntPtr[_n];
                 for (int _i = 0; _i < _n; _i++)
@@ -6457,12 +6498,12 @@ namespace MEOS.NET.Functions
             }
         }
 
-        public static IntPtr[] TfloatValueTimeBoxes(IntPtr temp, double vsize, IntPtr duration, double vorigin, long torigin, bool border_inc)
+        public static IntPtr[] TfloatValueTimeBoxes(IntPtr temp, double vsize, IntPtr duration, double vorigin, long torigin, bool border_inc, IntPtr zone)
         {
             IntPtr _cnt = Marshal.AllocHGlobal(sizeof(int));
             try
             {
-                IntPtr _p = SafeExecution<IntPtr>(() => Native.TfloatValueTimeBoxes(temp, vsize, duration, vorigin, torigin, border_inc, _cnt));
+                IntPtr _p = SafeExecution<IntPtr>(() => Native.TfloatValueTimeBoxes(temp, vsize, duration, vorigin, torigin, border_inc, zone, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
                 IntPtr[] _out = new IntPtr[_n];
                 for (int _i = 0; _i < _n; _i++)
@@ -6472,14 +6513,14 @@ namespace MEOS.NET.Functions
             finally { Marshal.FreeHGlobal(_cnt); }
         }
 
-        public static (IntPtr[], double[], long[]) TfloatValueTimeSplit(IntPtr temp, double vsize, IntPtr duration, double vorigin, long torigin, bool border_inc)
+        public static (IntPtr[], double[], long[]) TfloatValueTimeSplit(IntPtr temp, double vsize, IntPtr duration, double vorigin, long torigin, bool border_inc, IntPtr zone)
         {
             IntPtr _out_value_bins = Marshal.AllocHGlobal(IntPtr.Size);
             IntPtr _out_time_bins = Marshal.AllocHGlobal(IntPtr.Size);
             IntPtr _count_count = Marshal.AllocHGlobal(sizeof(int));
             try
             {
-                IntPtr _resultPtr = SafeExecution<IntPtr>(() => Native.TfloatValueTimeSplit(temp, vsize, duration, vorigin, torigin, border_inc, _out_value_bins, _out_time_bins, _count_count));
+                IntPtr _resultPtr = SafeExecution<IntPtr>(() => Native.TfloatValueTimeSplit(temp, vsize, duration, vorigin, torigin, border_inc, zone, _out_value_bins, _out_time_bins, _count_count));
                 int _n = Marshal.ReadInt32(_count_count);
                 IntPtr[] _resultArr = new IntPtr[_n];
                 for (int _i = 0; _i < _n; _i++)
@@ -6500,12 +6541,12 @@ namespace MEOS.NET.Functions
             }
         }
 
-        public static IntPtr[] TfloatboxTimeTiles(IntPtr bbox, IntPtr duration, long torigin, bool border_inc)
+        public static IntPtr[] TfloatboxTimeTiles(IntPtr bbox, IntPtr duration, long torigin, bool border_inc, IntPtr zone)
         {
             IntPtr _cnt = Marshal.AllocHGlobal(sizeof(int));
             try
             {
-                IntPtr _p = SafeExecution<IntPtr>(() => Native.TfloatboxTimeTiles(bbox, duration, torigin, border_inc, _cnt));
+                IntPtr _p = SafeExecution<IntPtr>(() => Native.TfloatboxTimeTiles(bbox, duration, torigin, border_inc, zone, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
                 IntPtr[] _out = new IntPtr[_n];
                 for (int _i = 0; _i < _n; _i++)
@@ -6530,12 +6571,12 @@ namespace MEOS.NET.Functions
             finally { Marshal.FreeHGlobal(_cnt); }
         }
 
-        public static IntPtr[] TfloatboxValueTimeTiles(IntPtr bbox, double vsize, IntPtr duration, double vorigin, long torigin, bool border_inc)
+        public static IntPtr[] TfloatboxValueTimeTiles(IntPtr bbox, double vsize, IntPtr duration, double vorigin, long torigin, bool border_inc, IntPtr zone)
         {
             IntPtr _cnt = Marshal.AllocHGlobal(sizeof(int));
             try
             {
-                IntPtr _p = SafeExecution<IntPtr>(() => Native.TfloatboxValueTimeTiles(bbox, vsize, duration, vorigin, torigin, border_inc, _cnt));
+                IntPtr _p = SafeExecution<IntPtr>(() => Native.TfloatboxValueTimeTiles(bbox, vsize, duration, vorigin, torigin, border_inc, zone, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
                 IntPtr[] _out = new IntPtr[_n];
                 for (int _i = 0; _i < _n; _i++)
@@ -6545,12 +6586,12 @@ namespace MEOS.NET.Functions
             finally { Marshal.FreeHGlobal(_cnt); }
         }
 
-        public static IntPtr[] TintTimeBoxes(IntPtr temp, IntPtr duration, long torigin, bool border_inc)
+        public static IntPtr[] TintTimeBoxes(IntPtr temp, IntPtr duration, long torigin, bool border_inc, IntPtr zone)
         {
             IntPtr _cnt = Marshal.AllocHGlobal(sizeof(int));
             try
             {
-                IntPtr _p = SafeExecution<IntPtr>(() => Native.TintTimeBoxes(temp, duration, torigin, border_inc, _cnt));
+                IntPtr _p = SafeExecution<IntPtr>(() => Native.TintTimeBoxes(temp, duration, torigin, border_inc, zone, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
                 IntPtr[] _out = new IntPtr[_n];
                 for (int _i = 0; _i < _n; _i++)
@@ -6613,12 +6654,12 @@ namespace MEOS.NET.Functions
             }
         }
 
-        public static IntPtr[] TintValueTimeBoxes(IntPtr temp, int vsize, IntPtr duration, int vorigin, long torigin, bool border_inc)
+        public static IntPtr[] TintValueTimeBoxes(IntPtr temp, int vsize, IntPtr duration, int vorigin, long torigin, bool border_inc, IntPtr zone)
         {
             IntPtr _cnt = Marshal.AllocHGlobal(sizeof(int));
             try
             {
-                IntPtr _p = SafeExecution<IntPtr>(() => Native.TintValueTimeBoxes(temp, vsize, duration, vorigin, torigin, border_inc, _cnt));
+                IntPtr _p = SafeExecution<IntPtr>(() => Native.TintValueTimeBoxes(temp, vsize, duration, vorigin, torigin, border_inc, zone, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
                 IntPtr[] _out = new IntPtr[_n];
                 for (int _i = 0; _i < _n; _i++)
@@ -6628,14 +6669,14 @@ namespace MEOS.NET.Functions
             finally { Marshal.FreeHGlobal(_cnt); }
         }
 
-        public static (IntPtr[], int[], long[]) TintValueTimeSplit(IntPtr temp, int vsize, IntPtr duration, int vorigin, long torigin, bool border_inc)
+        public static (IntPtr[], int[], long[]) TintValueTimeSplit(IntPtr temp, int vsize, IntPtr duration, int vorigin, long torigin, bool border_inc, IntPtr zone)
         {
             IntPtr _out_value_bins = Marshal.AllocHGlobal(IntPtr.Size);
             IntPtr _out_time_bins = Marshal.AllocHGlobal(IntPtr.Size);
             IntPtr _count_count = Marshal.AllocHGlobal(sizeof(int));
             try
             {
-                IntPtr _resultPtr = SafeExecution<IntPtr>(() => Native.TintValueTimeSplit(temp, vsize, duration, vorigin, torigin, border_inc, _out_value_bins, _out_time_bins, _count_count));
+                IntPtr _resultPtr = SafeExecution<IntPtr>(() => Native.TintValueTimeSplit(temp, vsize, duration, vorigin, torigin, border_inc, zone, _out_value_bins, _out_time_bins, _count_count));
                 int _n = Marshal.ReadInt32(_count_count);
                 IntPtr[] _resultArr = new IntPtr[_n];
                 for (int _i = 0; _i < _n; _i++)
@@ -6656,12 +6697,12 @@ namespace MEOS.NET.Functions
             }
         }
 
-        public static IntPtr[] TintboxTimeTiles(IntPtr bbox, IntPtr duration, long torigin, bool border_inc)
+        public static IntPtr[] TintboxTimeTiles(IntPtr bbox, IntPtr duration, long torigin, bool border_inc, IntPtr zone)
         {
             IntPtr _cnt = Marshal.AllocHGlobal(sizeof(int));
             try
             {
-                IntPtr _p = SafeExecution<IntPtr>(() => Native.TintboxTimeTiles(bbox, duration, torigin, border_inc, _cnt));
+                IntPtr _p = SafeExecution<IntPtr>(() => Native.TintboxTimeTiles(bbox, duration, torigin, border_inc, zone, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
                 IntPtr[] _out = new IntPtr[_n];
                 for (int _i = 0; _i < _n; _i++)
@@ -6686,12 +6727,12 @@ namespace MEOS.NET.Functions
             finally { Marshal.FreeHGlobal(_cnt); }
         }
 
-        public static IntPtr[] TintboxValueTimeTiles(IntPtr bbox, int vsize, IntPtr duration, int vorigin, long torigin, bool border_inc)
+        public static IntPtr[] TintboxValueTimeTiles(IntPtr bbox, int vsize, IntPtr duration, int vorigin, long torigin, bool border_inc, IntPtr zone)
         {
             IntPtr _cnt = Marshal.AllocHGlobal(sizeof(int));
             try
             {
-                IntPtr _p = SafeExecution<IntPtr>(() => Native.TintboxValueTimeTiles(bbox, vsize, duration, vorigin, torigin, border_inc, _cnt));
+                IntPtr _p = SafeExecution<IntPtr>(() => Native.TintboxValueTimeTiles(bbox, vsize, duration, vorigin, torigin, border_inc, zone, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
                 IntPtr[] _out = new IntPtr[_n];
                 for (int _i = 0; _i < _n; _i++)

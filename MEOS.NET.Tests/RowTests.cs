@@ -69,7 +69,8 @@ namespace MEOS.NET.Tests
             TFloat t = TFloat.FromText("[1@2024-12-06, 2@2024-12-07, 3@2024-12-08]")!;
 
             List<TimeTFloat> rows = t.TimeSplit(Interval.In("1 day")!.Value,
-                new DateTime(2024, 12, 6, 0, 0, 0, DateTimeKind.Utc), true);
+                new DateTime(2024, 12, 6, 0, 0, 0, DateTimeKind.Utc), true,
+                Text.FromCstring("UTC")!);
 
             // The last instant is in the bin of its own day, so three pieces.
             Assert.AreEqual(3, rows.Count);

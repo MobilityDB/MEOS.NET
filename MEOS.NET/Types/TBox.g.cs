@@ -1402,15 +1402,15 @@ namespace MEOS.NET.Types
             }
         }
 
-        public List<IndexTBox> TimeTiles(Interval duration, DateTime torigin, bool border_inc)
+        public List<IndexTBox> TimeTiles(Interval duration, DateTime torigin, bool border_inc, Text zone)
         {
-            using var _held = MEOSHold.Of(this);
+            using var _held = MEOSHold.Of(this, zone);
 
             IntPtr _duration = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
             try
             {
                 Marshal.StructureToPtr(duration, _duration, false);
-                var _answered = Meos.TboxTimeTiles(this.Ptr, _duration, MEOSConvert.ToTimestampTz(torigin), border_inc);
+                var _answered = Meos.TboxTimeTiles(this.Ptr, _duration, MEOSConvert.ToTimestampTz(torigin), border_inc, zone.Ptr);
 
                 var _p0 = MEOSFactory.WrapTBoxBlock(_answered);
                 var _rows = new List<IndexTBox>(_p0.Length);
@@ -1427,15 +1427,15 @@ namespace MEOS.NET.Types
             }
         }
 
-        public TBox?[] TimeTilesBigint(Interval duration, DateTime torigin, bool border_inc)
+        public TBox?[] TimeTilesBigint(Interval duration, DateTime torigin, bool border_inc, Text zone)
         {
-            using var _held = MEOSHold.Of(this);
+            using var _held = MEOSHold.Of(this, zone);
 
             IntPtr _duration = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
             try
             {
                 Marshal.StructureToPtr(duration, _duration, false);
-                return MEOSFactory.WrapTBoxBlock(Meos.TbigintboxTimeTiles(this.Ptr, _duration, MEOSConvert.ToTimestampTz(torigin), border_inc));
+                return MEOSFactory.WrapTBoxBlock(Meos.TbigintboxTimeTiles(this.Ptr, _duration, MEOSConvert.ToTimestampTz(torigin), border_inc, zone.Ptr));
             }
             finally
             {
@@ -1443,15 +1443,15 @@ namespace MEOS.NET.Types
             }
         }
 
-        public TBox?[] TimeTilesFloat(Interval duration, DateTime torigin, bool border_inc)
+        public TBox?[] TimeTilesFloat(Interval duration, DateTime torigin, bool border_inc, Text zone)
         {
-            using var _held = MEOSHold.Of(this);
+            using var _held = MEOSHold.Of(this, zone);
 
             IntPtr _duration = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
             try
             {
                 Marshal.StructureToPtr(duration, _duration, false);
-                return MEOSFactory.WrapTBoxBlock(Meos.TfloatboxTimeTiles(this.Ptr, _duration, MEOSConvert.ToTimestampTz(torigin), border_inc));
+                return MEOSFactory.WrapTBoxBlock(Meos.TfloatboxTimeTiles(this.Ptr, _duration, MEOSConvert.ToTimestampTz(torigin), border_inc, zone.Ptr));
             }
             finally
             {
@@ -1459,15 +1459,15 @@ namespace MEOS.NET.Types
             }
         }
 
-        public TBox?[] TimeTilesInt(Interval duration, DateTime torigin, bool border_inc)
+        public TBox?[] TimeTilesInt(Interval duration, DateTime torigin, bool border_inc, Text zone)
         {
-            using var _held = MEOSHold.Of(this);
+            using var _held = MEOSHold.Of(this, zone);
 
             IntPtr _duration = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
             try
             {
                 Marshal.StructureToPtr(duration, _duration, false);
-                return MEOSFactory.WrapTBoxBlock(Meos.TintboxTimeTiles(this.Ptr, _duration, MEOSConvert.ToTimestampTz(torigin), border_inc));
+                return MEOSFactory.WrapTBoxBlock(Meos.TintboxTimeTiles(this.Ptr, _duration, MEOSConvert.ToTimestampTz(torigin), border_inc, zone.Ptr));
             }
             finally
             {
@@ -1565,15 +1565,15 @@ namespace MEOS.NET.Types
             return _rows;
         }
 
-        public List<IndexTBox> ValueTimeTilesBigint(long vsize, Interval duration, long vorigin, DateTime torigin, bool border_inc)
+        public List<IndexTBox> ValueTimeTilesBigint(long vsize, Interval duration, long vorigin, DateTime torigin, bool border_inc, Text zone)
         {
-            using var _held = MEOSHold.Of(this);
+            using var _held = MEOSHold.Of(this, zone);
 
             IntPtr _duration = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
             try
             {
                 Marshal.StructureToPtr(duration, _duration, false);
-                var _answered = Meos.TbigintboxValueTimeTiles(this.Ptr, vsize, _duration, vorigin, MEOSConvert.ToTimestampTz(torigin), border_inc);
+                var _answered = Meos.TbigintboxValueTimeTiles(this.Ptr, vsize, _duration, vorigin, MEOSConvert.ToTimestampTz(torigin), border_inc, zone.Ptr);
 
                 var _p0 = MEOSFactory.WrapTBoxBlock(_answered);
                 var _rows = new List<IndexTBox>(_p0.Length);
@@ -1590,15 +1590,15 @@ namespace MEOS.NET.Types
             }
         }
 
-        public List<IndexTBox> ValueTimeTilesFloat(double vsize, Interval duration, double vorigin, DateTime torigin, bool border_inc)
+        public List<IndexTBox> ValueTimeTilesFloat(double vsize, Interval duration, double vorigin, DateTime torigin, bool border_inc, Text zone)
         {
-            using var _held = MEOSHold.Of(this);
+            using var _held = MEOSHold.Of(this, zone);
 
             IntPtr _duration = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
             try
             {
                 Marshal.StructureToPtr(duration, _duration, false);
-                var _answered = Meos.TfloatboxValueTimeTiles(this.Ptr, vsize, _duration, vorigin, MEOSConvert.ToTimestampTz(torigin), border_inc);
+                var _answered = Meos.TfloatboxValueTimeTiles(this.Ptr, vsize, _duration, vorigin, MEOSConvert.ToTimestampTz(torigin), border_inc, zone.Ptr);
 
                 var _p0 = MEOSFactory.WrapTBoxBlock(_answered);
                 var _rows = new List<IndexTBox>(_p0.Length);
@@ -1615,15 +1615,15 @@ namespace MEOS.NET.Types
             }
         }
 
-        public List<IndexTBox> ValueTimeTilesInt(int vsize, Interval duration, int vorigin, DateTime torigin, bool border_inc)
+        public List<IndexTBox> ValueTimeTilesInt(int vsize, Interval duration, int vorigin, DateTime torigin, bool border_inc, Text zone)
         {
-            using var _held = MEOSHold.Of(this);
+            using var _held = MEOSHold.Of(this, zone);
 
             IntPtr _duration = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
             try
             {
                 Marshal.StructureToPtr(duration, _duration, false);
-                var _answered = Meos.TintboxValueTimeTiles(this.Ptr, vsize, _duration, vorigin, MEOSConvert.ToTimestampTz(torigin), border_inc);
+                var _answered = Meos.TintboxValueTimeTiles(this.Ptr, vsize, _duration, vorigin, MEOSConvert.ToTimestampTz(torigin), border_inc, zone.Ptr);
 
                 var _p0 = MEOSFactory.WrapTBoxBlock(_answered);
                 var _rows = new List<IndexTBox>(_p0.Length);
@@ -1808,13 +1808,15 @@ namespace MEOS.NET.Types
         public static TBox? FromTimestamptz(DateTime t)
             => MEOSFactory.WrapTBox(Meos.TimestamptzToTbox(MEOSConvert.ToTimestampTz(t)));
 
-        public static TBox? GetTimeTile(DateTime t, Interval duration, DateTime torigin)
+        public static TBox? GetTimeTile(DateTime t, Interval duration, DateTime torigin, Text zone)
         {
+            using var _held = MEOSHold.Of(zone);
+
             IntPtr _duration = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
             try
             {
                 Marshal.StructureToPtr(duration, _duration, false);
-                return MEOSFactory.WrapTBox(Meos.TboxGetTimeTile(MEOSConvert.ToTimestampTz(t), _duration, MEOSConvert.ToTimestampTz(torigin)));
+                return MEOSFactory.WrapTBox(Meos.TboxGetTimeTile(MEOSConvert.ToTimestampTz(t), _duration, MEOSConvert.ToTimestampTz(torigin), zone.Ptr));
             }
             finally
             {
@@ -1825,13 +1827,15 @@ namespace MEOS.NET.Types
         public static TBox? GetValueTile(double value, double vsize, double vorigin)
             => MEOSFactory.WrapTBox(Meos.TboxGetValueTile(value, vsize, vorigin));
 
-        public static TBox? GetValueTimeTile(double value, DateTime t, double vsize, Interval duration, double vorigin, DateTime torigin)
+        public static TBox? GetValueTimeTile(double value, DateTime t, double vsize, Interval duration, double vorigin, DateTime torigin, Text zone)
         {
+            using var _held = MEOSHold.Of(zone);
+
             IntPtr _duration = Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
             try
             {
                 Marshal.StructureToPtr(duration, _duration, false);
-                return MEOSFactory.WrapTBox(Meos.TboxGetValueTimeTile(value, MEOSConvert.ToTimestampTz(t), vsize, _duration, vorigin, MEOSConvert.ToTimestampTz(torigin)));
+                return MEOSFactory.WrapTBox(Meos.TboxGetValueTimeTile(value, MEOSConvert.ToTimestampTz(t), vsize, _duration, vorigin, MEOSConvert.ToTimestampTz(torigin), zone.Ptr));
             }
             finally
             {
