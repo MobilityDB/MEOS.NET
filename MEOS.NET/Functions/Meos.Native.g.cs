@@ -6921,7 +6921,7 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr TgeompointToTgeometry(IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "tpoint_as_mvtgeom", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr TpointAsMvtgeom(IntPtr temp, IntPtr bounds, int extent, int buffer, [MarshalAs(UnmanagedType.U1)] bool clip_geom, IntPtr timesarr, IntPtr count);
+            internal static partial IntPtr TpointAsMvtgeom(IntPtr temp, IntPtr bounds, int extent, int buffer, [MarshalAs(UnmanagedType.U1)] bool clip_geom, [MarshalAs(UnmanagedType.U1)] bool syncdist, IntPtr timesarr, IntPtr count);
 
             [LibraryImport(DllPath, EntryPoint = "tpoint_tfloat_to_geomeas", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
