@@ -45,7 +45,7 @@ namespace MEOS.NET.Tests
             TPoint trip = TGeomPoint.FromText(Trip)!;
             STBox bounds = STBox.FromText("STBOX XT(((0,0),(10,10)),[2000-01-01, 2000-01-04])")!;
 
-            GeomTimes? answer = trip.AsMVTGeom(bounds, 4096, 0, true);
+            GeomTimes? answer = trip.AsMVTGeom(bounds, 4096, 0, true, true);
 
             Assert.IsNotNull(answer);
             // The geometry is a GSERIALIZED the geometry functions read.
@@ -70,7 +70,7 @@ namespace MEOS.NET.Tests
             TPoint trip = TGeomPoint.FromText(Trip)!;
             STBox bounds = STBox.FromText("STBOX XT(((100,100),(110,110)),[2000-01-01, 2000-01-04])")!;
 
-            Assert.IsNull(trip.AsMVTGeom(bounds, 4096, 0, true));
+            Assert.IsNull(trip.AsMVTGeom(bounds, 4096, 0, true, true));
         }
     }
 }

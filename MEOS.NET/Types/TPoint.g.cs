@@ -64,11 +64,11 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TpointAngularDifference(this.Ptr));
         }
 
-        public GeomTimes? AsMVTGeom(STBox bounds, int extent, int buffer, bool clip_geom)
+        public GeomTimes? AsMVTGeom(STBox bounds, int extent, int buffer, bool clip_geom, bool syncdist)
         {
             using var _held = MEOSHold.Of(this, bounds);
 
-            var _answered = Meos.TpointAsMvtgeom(this.Ptr, bounds.Ptr, extent, buffer, clip_geom);
+            var _answered = Meos.TpointAsMvtgeom(this.Ptr, bounds.Ptr, extent, buffer, clip_geom, syncdist);
 
             if (_answered is null)
             {
