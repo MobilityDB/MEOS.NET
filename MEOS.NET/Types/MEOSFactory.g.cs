@@ -1333,6 +1333,58 @@ namespace MEOS.NET.Types
             return wrapped;
         }
 
+        /// <summary>The value at <paramref name="ptr"/> as the SpanStats
+        /// class the model gives its runtime type, owning it: the pointer is
+        /// a value a MEOS function answered and nothing else releases. A value
+        /// this layer already holds is read as another class by a C# cast,
+        /// never wrapped again: two owners of one value release it twice.</summary>
+        public static SpanStats? WrapSpanStats(IntPtr ptr)
+            => WrapSpanStats(ptr, null);
+
+        /// <summary>The value at <paramref name="ptr"/> as the SpanStats
+        /// class the model gives its runtime type, owned by
+        /// <paramref name="owner"/>, or by a new owner where none is
+        /// given.</summary>
+        internal static SpanStats? WrapSpanStats(IntPtr ptr, MEOSHandle? owner)
+        {
+            if (ptr == IntPtr.Zero)
+            {
+                return null;
+            }
+
+            return new SpanStats(ptr, owner);
+        }
+
+        /// <summary>Every element of a C array of SpanStats pointers, wrapped.</summary>
+        public static SpanStats?[] WrapSpanStatsArray(IntPtr[] ptrs)
+        {
+            SpanStats?[] wrapped = new SpanStats?[ptrs.Length];
+            for (int i = 0; i < ptrs.Length; i++)
+            {
+                wrapped[i] = WrapSpanStats(ptrs[i]);
+            }
+
+            return wrapped;
+        }
+
+        /// <summary>Every element of a C array of SpanStats values MEOS answers
+        /// one after another in one block, wrapped: each element is an address
+        /// inside the block, which is released once, with meos_free, when
+        /// no element holds it any more, so the elements share
+        /// one owner of it.</summary>
+        internal static SpanStats?[] WrapSpanStatsBlock(IntPtr[] ptrs)
+        {
+            MEOSHandle? owner = ptrs.Length > 0 && ptrs[0] != IntPtr.Zero
+                ? new MEOSHandle(ptrs[0], MEOSHandle.FreeWithMeos) : null;
+            SpanStats?[] wrapped = new SpanStats?[ptrs.Length];
+            for (int i = 0; i < ptrs.Length; i++)
+            {
+                wrapped[i] = WrapSpanStats(ptrs[i], owner);
+            }
+
+            return wrapped;
+        }
+
         /// <summary>The value at <paramref name="ptr"/> as the TBox
         /// class the model gives its runtime type, owning it: the pointer is
         /// a value a MEOS function answered and nothing else releases. A value
