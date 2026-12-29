@@ -461,6 +461,9 @@ namespace MEOS.NET.Functions
         public static IntPtr TpointLinearInterGeom(IntPtr temp, IntPtr gs, bool clip)
             => SafeExecution<IntPtr>(() => Native.TpointLinearInterGeom(temp, gs, clip));
 
+        public static IntPtr TpointLinearUnionBoundary(IntPtr temp, IntPtr gs, IntPtr flat)
+            => SafeExecution<IntPtr>(() => Native.TpointLinearUnionBoundary(temp, gs, flat));
+
         public static IntPtr TpointLinearInterGeomCtx(IntPtr temp, IntPtr ctx, bool clip)
             => SafeExecution<IntPtr>(() => Native.TpointLinearInterGeomCtx(temp, ctx, clip));
 

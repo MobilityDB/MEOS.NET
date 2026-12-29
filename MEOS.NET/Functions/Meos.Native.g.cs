@@ -11115,6 +11115,9 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "tpoint_linear_inter_geom", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TpointLinearInterGeom(IntPtr temp, IntPtr gs, [MarshalAs(UnmanagedType.U1)] bool clip);
 
+            [LibraryImport(DllPath, EntryPoint = "tpoint_linear_union_boundary", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr TpointLinearUnionBoundary(IntPtr temp, IntPtr gs, IntPtr flat);
+
             [LibraryImport(DllPath, EntryPoint = "tpoint_linear_inter_geom_ctx", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TpointLinearInterGeomCtx(IntPtr temp, IntPtr ctx, [MarshalAs(UnmanagedType.U1)] bool clip);
 
@@ -16159,7 +16162,7 @@ namespace MEOS.NET.Functions
             internal static partial int AddDateInt(int date, int days);
 
             [LibraryImport(DllPath, EntryPoint = "add_date_interval", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial int AddDateInterval(int date, IntPtr interv);
+            internal static partial long AddDateInterval(int date, IntPtr interv);
 
             [LibraryImport(DllPath, EntryPoint = "cmp_date_timestamp", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial int CmpDateTimestamp(int date, long ts);
@@ -16314,7 +16317,7 @@ namespace MEOS.NET.Functions
             internal static partial int MinusDateInt(int date, int days);
 
             [LibraryImport(DllPath, EntryPoint = "minus_date_interval", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial int MinusDateInterval(int date, IntPtr span);
+            internal static partial long MinusDateInterval(int date, IntPtr span);
 
             [LibraryImport(DllPath, EntryPoint = "ne_date_date", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]
