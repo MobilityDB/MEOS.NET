@@ -17,7 +17,7 @@ Do not edit.
 
 ## The flat surface — `tools/codegen.py`
 
-### parameter nullability — 4695
+### parameter nullability — 4696
 
 `shape.nullable` names the parameters a function accepts NULL for, and the catalog carries no field saying a parameter is required. A pointer parameter named in neither reaches the surface with its contract unstated: the wrapper takes it, and nothing says whether zero is an argument or a fault.
 
@@ -4190,6 +4190,7 @@ Do not edit.
 | tpoint_linear_inter_geom | temp, gs |
 | tpoint_linear_inter_geom_ctx | temp, ctx |
 | tpoint_linear_restrict_geom | temp, gs |
+| tpoint_linear_union_boundary | temp, gs, flat |
 | tpoint_make_simple | temp, count |
 | tpoint_minus_elevation | temp, s |
 | tpoint_speed | temp |
