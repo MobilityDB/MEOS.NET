@@ -17,7 +17,7 @@ Do not edit.
 
 ## The flat surface — `tools/codegen.py`
 
-### parameter nullability — 4701
+### parameter nullability — 4702
 
 `shape.nullable` names the parameters a function accepts NULL for, and the catalog carries no field saying a parameter is required. A pointer parameter named in neither reaches the surface with its contract unstated: the wrapper takes it, and nothing says whether zero is an argument or a fault.
 
@@ -2736,6 +2736,7 @@ Do not edit.
 | span_stats_deserialize | bytes |
 | span_stats_lengths | stats, count |
 | span_stats_make | spans |
+| span_stats_sel | stats, s |
 | span_stats_serialize | stats, size_out |
 | span_to_spanset | s |
 | span_to_tbox | s |

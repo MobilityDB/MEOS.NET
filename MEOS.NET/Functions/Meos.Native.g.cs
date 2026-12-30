@@ -2799,6 +2799,9 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "span_stats_make", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr SpanStatsMake(IntPtr spans, int count, int nbins);
 
+            [LibraryImport(DllPath, EntryPoint = "span_stats_sel", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial double SpanStatsSel(IntPtr stats, int oper, IntPtr s);
+
             [LibraryImport(DllPath, EntryPoint = "span_stats_serialize", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr SpanStatsSerialize(IntPtr stats, IntPtr size_out);
 

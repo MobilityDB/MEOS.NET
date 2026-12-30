@@ -3070,6 +3070,9 @@ namespace MEOS.NET.Functions
         public static IntPtr SpanStatsMake(IntPtr spans, int count, int nbins)
             => SafeExecution<IntPtr>(() => Native.SpanStatsMake(spans, count, nbins));
 
+        public static double SpanStatsSel(IntPtr stats, int oper, IntPtr s)
+            => SafeExecution<double>(() => Native.SpanStatsSel(stats, oper, s));
+
         public static IntPtr SpanStatsSerialize(IntPtr stats, IntPtr size_out)
             => SafeExecution<IntPtr>(() => Native.SpanStatsSerialize(stats, size_out));
 
