@@ -526,14 +526,14 @@ namespace MEOS.NET.Functions
         public static IntPtr GeomUnion2d(IntPtr gs1, IntPtr gs2)
             => SafeExecution<IntPtr>(() => Native.GeomUnion2d(gs1, gs2));
 
-        public static IntPtr LineInterpolatePoint(IntPtr gs, double distance_fraction, bool repeat)
-            => SafeExecution<IntPtr>(() => Native.LineInterpolatePoint(gs, distance_fraction, repeat));
+        public static IntPtr LineInterpolatePoint(IntPtr gs, double distance_fraction, bool repeat, bool spheroid)
+            => SafeExecution<IntPtr>(() => Native.LineInterpolatePoint(gs, distance_fraction, repeat, spheroid));
 
-        public static double LineLocatePoint(IntPtr gs1, IntPtr gs2)
-            => SafeExecution<double>(() => Native.LineLocatePoint(gs1, gs2));
+        public static double LineLocatePoint(IntPtr gs1, IntPtr gs2, bool spheroid)
+            => SafeExecution<double>(() => Native.LineLocatePoint(gs1, gs2, spheroid));
 
-        public static IntPtr LineSubstring(IntPtr gs, double origin, double to)
-            => SafeExecution<IntPtr>(() => Native.LineSubstring(gs, origin, to));
+        public static IntPtr LineSubstring(IntPtr gs, double origin, double to, bool spheroid)
+            => SafeExecution<IntPtr>(() => Native.LineSubstring(gs, origin, to, spheroid));
 
         public static bool GeoContains(IntPtr gs1, IntPtr gs2)
             => SafeExecution<bool>(() => Native.GeoContains(gs1, gs2));
@@ -1467,8 +1467,9 @@ namespace MEOS.NET.Functions
 
                 int _n = Marshal.ReadInt32(_count_count);
                 IntPtr __out_timesarr_arr = Marshal.ReadIntPtr(_out_timesarr);
-                long[] __out_timesarr_out = new long[_n];
-                Marshal.Copy(__out_timesarr_arr, __out_timesarr_out, 0, _n);
+                long[] __out_timesarr_out = new long[__out_timesarr_arr == IntPtr.Zero ? 0 : _n];
+                if (__out_timesarr_arr != IntPtr.Zero)
+                { Marshal.Copy(__out_timesarr_arr, __out_timesarr_out, 0, _n); }
                 return (_value, __out_timesarr_out);
             }
             finally
@@ -1553,8 +1554,8 @@ namespace MEOS.NET.Functions
                 for (int _i = 0; _i < _n; _i++)
                 { _resultArr[_i] = Marshal.ReadIntPtr(_resultPtr, _i * IntPtr.Size); }
                 IntPtr __out_values_arr = Marshal.ReadIntPtr(_out_values);
-                IntPtr[] __out_values_out = new IntPtr[_n];
-                for (int _i = 0; _i < _n; _i++)
+                IntPtr[] __out_values_out = new IntPtr[__out_values_arr == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < __out_values_out.Length; _i++)
                 { __out_values_out[_i] = Marshal.ReadIntPtr(__out_values_arr, _i * IntPtr.Size); }
                 return (_resultArr, __out_values_out);
             }
@@ -1599,14 +1600,17 @@ namespace MEOS.NET.Functions
                 double[] _resultArr = new double[_n];
                 Marshal.Copy(_resultPtr, _resultArr, 0, _n);
                 IntPtr __out_ycoords_arr = Marshal.ReadIntPtr(_out_ycoords);
-                double[] __out_ycoords_out = new double[_n];
-                Marshal.Copy(__out_ycoords_arr, __out_ycoords_out, 0, _n);
+                double[] __out_ycoords_out = new double[__out_ycoords_arr == IntPtr.Zero ? 0 : _n];
+                if (__out_ycoords_arr != IntPtr.Zero)
+                { Marshal.Copy(__out_ycoords_arr, __out_ycoords_out, 0, _n); }
                 IntPtr __out_zcoords_arr = Marshal.ReadIntPtr(_out_zcoords);
-                double[] __out_zcoords_out = new double[_n];
-                Marshal.Copy(__out_zcoords_arr, __out_zcoords_out, 0, _n);
+                double[] __out_zcoords_out = new double[__out_zcoords_arr == IntPtr.Zero ? 0 : _n];
+                if (__out_zcoords_arr != IntPtr.Zero)
+                { Marshal.Copy(__out_zcoords_arr, __out_zcoords_out, 0, _n); }
                 IntPtr __out_times_arr = Marshal.ReadIntPtr(_out_times);
-                long[] __out_times_out = new long[_n];
-                Marshal.Copy(__out_times_arr, __out_times_out, 0, _n);
+                long[] __out_times_out = new long[__out_times_arr == IntPtr.Zero ? 0 : _n];
+                if (__out_times_arr != IntPtr.Zero)
+                { Marshal.Copy(__out_times_arr, __out_times_out, 0, _n); }
                 return (_resultArr, __out_ycoords_out, __out_zcoords_out, __out_times_out);
             }
             finally
@@ -2466,8 +2470,8 @@ namespace MEOS.NET.Functions
                 int[] _resultArr = new int[_n];
                 Marshal.Copy(_resultPtr, _resultArr, 0, _n);
                 IntPtr __out_periods_arr = Marshal.ReadIntPtr(_out_periods);
-                IntPtr[] __out_periods_out = new IntPtr[_n];
-                for (int _i = 0; _i < _n; _i++)
+                IntPtr[] __out_periods_out = new IntPtr[__out_periods_arr == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < __out_periods_out.Length; _i++)
                 { __out_periods_out[_i] = Marshal.ReadIntPtr(__out_periods_arr, _i * IntPtr.Size); }
                 return (_resultArr, __out_periods_out);
             }
@@ -2489,8 +2493,8 @@ namespace MEOS.NET.Functions
                 int[] _resultArr = new int[_n];
                 Marshal.Copy(_resultPtr, _resultArr, 0, _n);
                 IntPtr __out_periods_arr = Marshal.ReadIntPtr(_out_periods);
-                IntPtr[] __out_periods_out = new IntPtr[_n];
-                for (int _i = 0; _i < _n; _i++)
+                IntPtr[] __out_periods_out = new IntPtr[__out_periods_arr == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < __out_periods_out.Length; _i++)
                 { __out_periods_out[_i] = Marshal.ReadIntPtr(__out_periods_arr, _i * IntPtr.Size); }
                 return (_resultArr, __out_periods_out);
             }
@@ -2512,8 +2516,8 @@ namespace MEOS.NET.Functions
                 int[] _resultArr = new int[_n];
                 Marshal.Copy(_resultPtr, _resultArr, 0, _n);
                 IntPtr __out_periods_arr = Marshal.ReadIntPtr(_out_periods);
-                IntPtr[] __out_periods_out = new IntPtr[_n];
-                for (int _i = 0; _i < _n; _i++)
+                IntPtr[] __out_periods_out = new IntPtr[__out_periods_arr == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < __out_periods_out.Length; _i++)
                 { __out_periods_out[_i] = Marshal.ReadIntPtr(__out_periods_arr, _i * IntPtr.Size); }
                 return (_resultArr, __out_periods_out);
             }
@@ -2535,8 +2539,8 @@ namespace MEOS.NET.Functions
                 int[] _resultArr = new int[_n];
                 Marshal.Copy(_resultPtr, _resultArr, 0, _n);
                 IntPtr __out_periods_arr = Marshal.ReadIntPtr(_out_periods);
-                IntPtr[] __out_periods_out = new IntPtr[_n];
-                for (int _i = 0; _i < _n; _i++)
+                IntPtr[] __out_periods_out = new IntPtr[__out_periods_arr == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < __out_periods_out.Length; _i++)
                 { __out_periods_out[_i] = Marshal.ReadIntPtr(__out_periods_arr, _i * IntPtr.Size); }
                 return (_resultArr, __out_periods_out);
             }
@@ -2558,8 +2562,8 @@ namespace MEOS.NET.Functions
                 int[] _resultArr = new int[_n];
                 Marshal.Copy(_resultPtr, _resultArr, 0, _n);
                 IntPtr __out_periods_arr = Marshal.ReadIntPtr(_out_periods);
-                IntPtr[] __out_periods_out = new IntPtr[_n];
-                for (int _i = 0; _i < _n; _i++)
+                IntPtr[] __out_periods_out = new IntPtr[__out_periods_arr == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < __out_periods_out.Length; _i++)
                 { __out_periods_out[_i] = Marshal.ReadIntPtr(__out_periods_arr, _i * IntPtr.Size); }
                 return (_resultArr, __out_periods_out);
             }
@@ -2581,8 +2585,8 @@ namespace MEOS.NET.Functions
                 int[] _resultArr = new int[_n];
                 Marshal.Copy(_resultPtr, _resultArr, 0, _n);
                 IntPtr __out_periods_arr = Marshal.ReadIntPtr(_out_periods);
-                IntPtr[] __out_periods_out = new IntPtr[_n];
-                for (int _i = 0; _i < _n; _i++)
+                IntPtr[] __out_periods_out = new IntPtr[__out_periods_arr == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < __out_periods_out.Length; _i++)
                 { __out_periods_out[_i] = Marshal.ReadIntPtr(__out_periods_arr, _i * IntPtr.Size); }
                 return (_resultArr, __out_periods_out);
             }
@@ -2689,8 +2693,9 @@ namespace MEOS.NET.Functions
                 for (int _i = 0; _i < _n; _i++)
                 { _resultArr[_i] = IntPtr.Add(_resultPtr, _i * 80); }
                 IntPtr __out_values_arr = Marshal.ReadIntPtr(_out_values);
-                double[] __out_values_out = new double[_n];
-                Marshal.Copy(__out_values_arr, __out_values_out, 0, _n);
+                double[] __out_values_out = new double[__out_values_arr == IntPtr.Zero ? 0 : _n];
+                if (__out_values_arr != IntPtr.Zero)
+                { Marshal.Copy(__out_values_arr, __out_values_out, 0, _n); }
                 return (_resultArr, __out_values_out);
             }
             finally
@@ -2778,8 +2783,8 @@ namespace MEOS.NET.Functions
                 for (int _i = 0; _i < _n; _i++)
                 { _resultArr[_i] = Marshal.ReadIntPtr(_resultPtr, _i * IntPtr.Size); }
                 IntPtr __out_space_bins_arr = Marshal.ReadIntPtr(_out_space_bins);
-                IntPtr[] __out_space_bins_out = new IntPtr[_n];
-                for (int _i = 0; _i < _n; _i++)
+                IntPtr[] __out_space_bins_out = new IntPtr[__out_space_bins_arr == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < __out_space_bins_out.Length; _i++)
                 { __out_space_bins_out[_i] = Marshal.ReadIntPtr(__out_space_bins_arr, _i * IntPtr.Size); }
                 return (_resultArr, __out_space_bins_out);
             }
@@ -2803,12 +2808,13 @@ namespace MEOS.NET.Functions
                 for (int _i = 0; _i < _n; _i++)
                 { _resultArr[_i] = Marshal.ReadIntPtr(_resultPtr, _i * IntPtr.Size); }
                 IntPtr __out_space_bins_arr = Marshal.ReadIntPtr(_out_space_bins);
-                IntPtr[] __out_space_bins_out = new IntPtr[_n];
-                for (int _i = 0; _i < _n; _i++)
+                IntPtr[] __out_space_bins_out = new IntPtr[__out_space_bins_arr == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < __out_space_bins_out.Length; _i++)
                 { __out_space_bins_out[_i] = Marshal.ReadIntPtr(__out_space_bins_arr, _i * IntPtr.Size); }
                 IntPtr __out_time_bins_arr = Marshal.ReadIntPtr(_out_time_bins);
-                long[] __out_time_bins_out = new long[_n];
-                Marshal.Copy(__out_time_bins_arr, __out_time_bins_out, 0, _n);
+                long[] __out_time_bins_out = new long[__out_time_bins_arr == IntPtr.Zero ? 0 : _n];
+                if (__out_time_bins_arr != IntPtr.Zero)
+                { Marshal.Copy(__out_time_bins_arr, __out_time_bins_out, 0, _n); }
                 return (_resultArr, __out_space_bins_out, __out_time_bins_out);
             }
             finally

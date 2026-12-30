@@ -1790,8 +1790,8 @@ namespace MEOS.NET.Functions
                 for (int _i = 0; _i < _n; _i++)
                 { _resultArr[_i] = Marshal.ReadIntPtr(_resultPtr, _i * IntPtr.Size); }
                 IntPtr __out_values_arr = Marshal.ReadIntPtr(_out_values);
-                ulong[] __out_values_out = new ulong[_n];
-                for (int _i = 0; _i < _n; _i++)
+                ulong[] __out_values_out = new ulong[__out_values_arr == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < __out_values_out.Length; _i++)
                 { __out_values_out[_i] = (ulong) Marshal.ReadInt64(__out_values_arr, _i * 8); }
                 return (_resultArr, __out_values_out);
             }
@@ -2378,8 +2378,8 @@ namespace MEOS.NET.Functions
                 for (int _i = 0; _i < _n; _i++)
                 { _resultArr[_i] = Marshal.ReadIntPtr(_resultPtr, _i * IntPtr.Size); }
                 IntPtr __out_bins_arr = Marshal.ReadIntPtr(_out_bins);
-                ulong[] __out_bins_out = new ulong[_n];
-                for (int _i = 0; _i < _n; _i++)
+                ulong[] __out_bins_out = new ulong[__out_bins_arr == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < __out_bins_out.Length; _i++)
                 { __out_bins_out[_i] = (ulong) Marshal.ReadInt64(__out_bins_arr, _i * 8); }
                 return (_resultArr, __out_bins_out);
             }
@@ -2421,12 +2421,13 @@ namespace MEOS.NET.Functions
                 for (int _i = 0; _i < _n; _i++)
                 { _resultArr[_i] = Marshal.ReadIntPtr(_resultPtr, _i * IntPtr.Size); }
                 IntPtr __out_value_bins_arr = Marshal.ReadIntPtr(_out_value_bins);
-                ulong[] __out_value_bins_out = new ulong[_n];
-                for (int _i = 0; _i < _n; _i++)
+                ulong[] __out_value_bins_out = new ulong[__out_value_bins_arr == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < __out_value_bins_out.Length; _i++)
                 { __out_value_bins_out[_i] = (ulong) Marshal.ReadInt64(__out_value_bins_arr, _i * 8); }
                 IntPtr __out_time_bins_arr = Marshal.ReadIntPtr(_out_time_bins);
-                long[] __out_time_bins_out = new long[_n];
-                Marshal.Copy(__out_time_bins_arr, __out_time_bins_out, 0, _n);
+                long[] __out_time_bins_out = new long[__out_time_bins_arr == IntPtr.Zero ? 0 : _n];
+                if (__out_time_bins_arr != IntPtr.Zero)
+                { Marshal.Copy(__out_time_bins_arr, __out_time_bins_out, 0, _n); }
                 return (_resultArr, __out_value_bins_out, __out_time_bins_out);
             }
             finally

@@ -190,8 +190,8 @@ namespace MEOS.NET.Functions
                 for (int _i = 0; _i < _n; _i++)
                 { _resultArr[_i] = Marshal.ReadIntPtr(_resultPtr, _i * IntPtr.Size); }
                 IntPtr __out_values_arr = Marshal.ReadIntPtr(_out_values);
-                IntPtr[] __out_values_out = new IntPtr[_n];
-                for (int _i = 0; _i < _n; _i++)
+                IntPtr[] __out_values_out = new IntPtr[__out_values_arr == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < __out_values_out.Length; _i++)
                 { __out_values_out[_i] = Marshal.ReadIntPtr(__out_values_arr, _i * IntPtr.Size); }
                 return (_resultArr, __out_values_out);
             }
@@ -214,8 +214,8 @@ namespace MEOS.NET.Functions
                 for (int _i = 0; _i < _n; _i++)
                 { _resultArr[_i] = Marshal.ReadIntPtr(_resultPtr, _i * IntPtr.Size); }
                 IntPtr __out_values_arr = Marshal.ReadIntPtr(_out_values);
-                IntPtr[] __out_values_out = new IntPtr[_n];
-                for (int _i = 0; _i < _n; _i++)
+                IntPtr[] __out_values_out = new IntPtr[__out_values_arr == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < __out_values_out.Length; _i++)
                 { __out_values_out[_i] = Marshal.ReadIntPtr(__out_values_arr, _i * IntPtr.Size); }
                 return (_resultArr, __out_values_out);
             }
@@ -313,8 +313,8 @@ namespace MEOS.NET.Functions
                 for (int _i = 0; _i < _n; _i++)
                 { _resultArr[_i] = Marshal.ReadIntPtr(_resultPtr, _i * IntPtr.Size); }
                 IntPtr __out_values_arr = Marshal.ReadIntPtr(_out_values);
-                IntPtr[] __out_values_out = new IntPtr[_n];
-                for (int _i = 0; _i < _n; _i++)
+                IntPtr[] __out_values_out = new IntPtr[__out_values_arr == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < __out_values_out.Length; _i++)
                 { __out_values_out[_i] = Marshal.ReadIntPtr(__out_values_arr, _i * IntPtr.Size); }
                 return (_resultArr, __out_values_out);
             }
@@ -337,8 +337,8 @@ namespace MEOS.NET.Functions
                 for (int _i = 0; _i < _n; _i++)
                 { _resultArr[_i] = Marshal.ReadIntPtr(_resultPtr, _i * IntPtr.Size); }
                 IntPtr __out_values_arr = Marshal.ReadIntPtr(_out_values);
-                IntPtr[] __out_values_out = new IntPtr[_n];
-                for (int _i = 0; _i < _n; _i++)
+                IntPtr[] __out_values_out = new IntPtr[__out_values_arr == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < __out_values_out.Length; _i++)
                 { __out_values_out[_i] = Marshal.ReadIntPtr(__out_values_arr, _i * IntPtr.Size); }
                 return (_resultArr, __out_values_out);
             }
@@ -821,8 +821,8 @@ namespace MEOS.NET.Functions
                 for (int _i = 0; _i < _n; _i++)
                 { _resultArr[_i] = Marshal.ReadIntPtr(_resultPtr, _i * IntPtr.Size); }
                 IntPtr __out_values_arr = Marshal.ReadIntPtr(_out_values);
-                IntPtr[] __out_values_out = new IntPtr[_n];
-                for (int _i = 0; _i < _n; _i++)
+                IntPtr[] __out_values_out = new IntPtr[__out_values_arr == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < __out_values_out.Length; _i++)
                 { __out_values_out[_i] = Marshal.ReadIntPtr(__out_values_arr, _i * IntPtr.Size); }
                 return (_resultArr, __out_values_out);
             }

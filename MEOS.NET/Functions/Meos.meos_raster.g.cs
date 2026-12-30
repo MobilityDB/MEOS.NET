@@ -395,8 +395,8 @@ namespace MEOS.NET.Functions
                 double[] _resultArr = new double[_n];
                 Marshal.Copy(_resultPtr, _resultArr, 0, _n);
                 IntPtr __out_nodata_arr = Marshal.ReadIntPtr(_out_nodata);
-                bool[] __out_nodata_out = new bool[_n];
-                for (int _i = 0; _i < _n; _i++)
+                bool[] __out_nodata_out = new bool[__out_nodata_arr == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < __out_nodata_out.Length; _i++)
                 { __out_nodata_out[_i] = Marshal.ReadByte(__out_nodata_arr, _i) != 0; }
                 return (_resultArr, __out_nodata_out);
             }

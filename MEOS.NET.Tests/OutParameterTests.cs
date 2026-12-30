@@ -176,5 +176,19 @@ namespace MEOS.NET.Tests
             Assert.AreEqual("POINT(1 0)", circle.Center!.AsText(6));
             Assert.AreEqual(1.0, circle.Radius);
         }
+
+        [TestMethod]
+        [DataRow("[Point(1 2)@2000-01-01, Point(3 4)@2000-01-02]", new double[0])]
+        [DataRow("[Point Z(1 2 3)@2000-01-01, Point Z(3 4 6)@2000-01-02]", new[] { 3.0, 6.0 })]
+        public void TheInstantsOfAPointAreParallelArrays(string text, double[] z)
+        {
+            // A point without Z has no z coordinates, as ExampleTPoint_Coords
+            // of GoMEOS's types/example_filled_arrays_test.go reads them.
+            var (x, y, zcoords, times) = TGeomPoint.FromText(text)!.Coords();
+            CollectionAssert.AreEqual(new[] { 1.0, 3.0 }, x);
+            CollectionAssert.AreEqual(new[] { 2.0, 4.0 }, y);
+            CollectionAssert.AreEqual(z, zcoords);
+            Assert.AreEqual(TimeSpan.FromDays(1), times[1] - times[0]);
+        }
     }
 }

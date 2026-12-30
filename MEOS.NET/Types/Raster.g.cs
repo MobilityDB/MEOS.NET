@@ -385,13 +385,13 @@ namespace MEOS.NET.Types
             return _rows;
         }
 
-        public (double[], bool[]) DumpValues(int band, bool exclude_nodata)
+        public double?[] DumpValues(int band, bool exclude_nodata)
         {
             using var _held = MEOSHold.Of(this);
 
             var _answered = Meos.RasterDumpValues(this.Ptr, band, exclude_nodata);
 
-            return (_answered.Item1, _answered.Item2);
+            return _answered.Item1.Select((v, i) => i < _answered.Item2.Length && _answered.Item2[i] ? (double?) null : v).ToArray();
         }
 
         public uint Hash()

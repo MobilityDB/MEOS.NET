@@ -894,23 +894,26 @@ def _emit_outputs_wrapper(f: dict) -> list[str]:
             lines.append("                for (int _i = 0; _i < _n; _i++)")
             lines.append("                { _resultArr[_i] = Marshal.ReadIntPtr(_resultPtr, _i * IntPtr.Size); }")
     for local, oa, elem, strategy in output_locals:
+        # An array MEOS leaves NULL, the z coordinates of a point without Z,
+        # is an empty one.
         lines.append(f"                IntPtr _{local}_arr = Marshal.ReadIntPtr({local});")
-        lines.append(f"                {elem}[] _{local}_out = new {elem}[_n];")
+        lines.append(f"                {elem}[] _{local}_out = new {elem}[_{local}_arr == IntPtr.Zero ? 0 : _n];")
         if strategy.startswith("StructArray:"):
             stride = strategy.split(":", 1)[1]
-            lines.append(f"                for (int _i = 0; _i < _n; _i++)")
+            lines.append(f"                for (int _i = 0; _i < _{local}_out.Length; _i++)")
             lines.append(f"                {{ _{local}_out[_i] = IntPtr.Add(_{local}_arr, _i * {stride}); }}")
         elif strategy.startswith("ScalarArray:"):
             size, reader = _SCALAR_ELEM_READER[strategy.split(":", 1)[1]]
             offset = "_i" if size == 1 else f"_i * {size}"
-            lines.append(f"                for (int _i = 0; _i < _n; _i++)")
+            lines.append(f"                for (int _i = 0; _i < _{local}_out.Length; _i++)")
             lines.append(f"                {{ _{local}_out[_i] = "
                          f"{reader.format(f'_{local}_arr', offset)}; }}")
         elif elem == "IntPtr":
-            lines.append(f"                for (int _i = 0; _i < _n; _i++)")
+            lines.append(f"                for (int _i = 0; _i < _{local}_out.Length; _i++)")
             lines.append(f"                {{ _{local}_out[_i] = Marshal.ReadIntPtr(_{local}_arr, _i * IntPtr.Size); }}")
         else:
-            lines.append(f"                Marshal.Copy(_{local}_arr, _{local}_out, 0, _n);")
+            lines.append(f"                if (_{local}_arr != IntPtr.Zero)")
+            lines.append(f"                {{ Marshal.Copy(_{local}_arr, _{local}_out, 0, _n); }}")
 
     # Build return expression.
     return_pieces: list[str] = []
