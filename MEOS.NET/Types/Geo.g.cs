@@ -261,6 +261,13 @@ namespace MEOS.NET.Types
             return Meos.GeoAsHexwkb(this.Ptr, variant);
         }
 
+        public string AsSvg(bool relative, int maxdd)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.GeoAsSvg(this.Ptr, relative, maxdd);
+        }
+
         public string AsText(int maxdd)
         {
             using var _held = MEOSHold.Of(this);

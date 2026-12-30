@@ -244,6 +244,25 @@ namespace MEOS.NET.Functions
             }
         }
 
+        public static string GeoAsSvg(IntPtr gs, bool relative, int maxdd)
+        {
+            nuint _size = 0;
+            IntPtr _p = SafeExecution<IntPtr>(() => Native.GeoAsSvg(gs, relative, maxdd, out _size));
+            if (_p == IntPtr.Zero)
+            {
+                return null!;
+            }
+
+            try
+            {
+                return Marshal.PtrToStringUTF8(_p, (int)_size - 1);
+            }
+            finally
+            {
+                Native.MeosFree(_p);
+            }
+        }
+
         public static string GeoAsText(IntPtr gs, int maxdd)
         {
             nuint _size = 0;

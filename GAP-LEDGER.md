@@ -17,7 +17,7 @@ Do not edit.
 
 ## The flat surface — `tools/codegen.py`
 
-### parameter nullability — 4700
+### parameter nullability — 4701
 
 `shape.nullable` names the parameters a function accepts NULL for, and the catalog carries no field saying a parameter is required. A pointer parameter named in neither reaches the surface with its contract unstated: the wrapper takes it, and nothing says whether zero is an argument or a fault.
 
@@ -1151,6 +1151,7 @@ Do not edit.
 | geo_as_geojson | gs, size_out |
 | geo_as_hexewkb | gs, size_out |
 | geo_as_hexwkb | gs, size_out |
+| geo_as_svg | gs, size_out |
 | geo_as_text | gs, size_out |
 | geo_as_wkb | gs, size |
 | geo_centroid | gs |
