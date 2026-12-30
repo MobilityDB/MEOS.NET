@@ -185,7 +185,7 @@ namespace MEOS.NET.Types
             {
                 if (maxt is not null) Marshal.StructureToPtr(maxt.Value, _maxt, false);
                 var _answer = MEOSFactory.WrapTemporal(Meos.TemporalAppendTinstant(this.Ptr, inst.Ptr, Meos.InterptypeFromString(interp), maxdist, _maxt, expand));
-                MEOSObject.Relinquish(this);
+                if (expand) MEOSObject.Relinquish(this);
                 return _answer;
             }
             finally
@@ -199,7 +199,7 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, seq);
 
             var _answer = MEOSFactory.WrapTemporal(Meos.TemporalAppendTsequence(this.Ptr, seq.Ptr, expand));
-            MEOSObject.Relinquish(this);
+            if (expand) MEOSObject.Relinquish(this);
             return _answer;
         }
 

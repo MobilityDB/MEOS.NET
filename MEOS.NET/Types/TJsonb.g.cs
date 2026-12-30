@@ -661,16 +661,14 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.ContainsTjsonbTjsonb(this.Ptr, temp2.Ptr));
         }
 
-        public Temporal? TjsonbInsert(Text[] keys, Jsonb newjb, bool after)
+        public Temporal? TjsonbInsert(Text?[] keys, Jsonb newjb, bool after)
         {
             using var _held = MEOSHold.Of([this, .. keys, newjb]);
-
-            MEOSConvert.RefuseNull(keys);
 
             IntPtr[] _keysValues = new IntPtr[keys.Length];
             for (int i = 0; i < keys.Length; i++)
             {
-                _keysValues[i] = keys[i].Ptr;
+                _keysValues[i] = keys[i]?.Ptr ?? IntPtr.Zero;
             }
 
             GCHandle _keys = GCHandle.Alloc(_keysValues, GCHandleType.Pinned);
