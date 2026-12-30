@@ -173,16 +173,14 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TjsonbDelete(this.Ptr, key.Ptr));
         }
 
-        public Temporal? DeleteArray(Text[] keys)
+        public Temporal? DeleteArray(Text?[] keys)
         {
             using var _held = MEOSHold.Of([this, .. keys]);
-
-            MEOSConvert.RefuseNull(keys);
 
             IntPtr[] _keysValues = new IntPtr[keys.Length];
             for (int i = 0; i < keys.Length; i++)
             {
-                _keysValues[i] = keys[i].Ptr;
+                _keysValues[i] = keys[i]?.Ptr ?? IntPtr.Zero;
             }
 
             GCHandle _keys = GCHandle.Alloc(_keysValues, GCHandleType.Pinned);
@@ -203,16 +201,14 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TjsonbDeleteIndex(this.Ptr, idx));
         }
 
-        public Temporal? DeletePath(Text[] path_elems)
+        public Temporal? DeletePath(Text?[] path_elems)
         {
             using var _held = MEOSHold.Of([this, .. path_elems]);
-
-            MEOSConvert.RefuseNull(path_elems);
 
             IntPtr[] _path_elemsValues = new IntPtr[path_elems.Length];
             for (int i = 0; i < path_elems.Length; i++)
             {
-                _path_elemsValues[i] = path_elems[i].Ptr;
+                _path_elemsValues[i] = path_elems[i]?.Ptr ?? IntPtr.Zero;
             }
 
             GCHandle _path_elems = GCHandle.Alloc(_path_elemsValues, GCHandleType.Pinned);
@@ -296,16 +292,14 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TjsonbExists(this.Ptr, key.Ptr));
         }
 
-        public Temporal? ExistsAll(Text[] keys)
+        public Temporal? ExistsAll(Text?[] keys)
         {
             using var _held = MEOSHold.Of([this, .. keys]);
-
-            MEOSConvert.RefuseNull(keys);
 
             IntPtr[] _keysValues = new IntPtr[keys.Length];
             for (int i = 0; i < keys.Length; i++)
             {
-                _keysValues[i] = keys[i].Ptr;
+                _keysValues[i] = keys[i]?.Ptr ?? IntPtr.Zero;
             }
 
             GCHandle _keys = GCHandle.Alloc(_keysValues, GCHandleType.Pinned);
@@ -319,16 +313,14 @@ namespace MEOS.NET.Types
             }
         }
 
-        public Temporal? ExistsAny(Text[] keys)
+        public Temporal? ExistsAny(Text?[] keys)
         {
             using var _held = MEOSHold.Of([this, .. keys]);
-
-            MEOSConvert.RefuseNull(keys);
 
             IntPtr[] _keysValues = new IntPtr[keys.Length];
             for (int i = 0; i < keys.Length; i++)
             {
-                _keysValues[i] = keys[i].Ptr;
+                _keysValues[i] = keys[i]?.Ptr ?? IntPtr.Zero;
             }
 
             GCHandle _keys = GCHandle.Alloc(_keysValues, GCHandleType.Pinned);
@@ -342,16 +334,14 @@ namespace MEOS.NET.Types
             }
         }
 
-        public Temporal? ExistsArray(Text[] keys, bool any)
+        public Temporal? ExistsArray(Text?[] keys, bool any)
         {
             using var _held = MEOSHold.Of([this, .. keys]);
-
-            MEOSConvert.RefuseNull(keys);
 
             IntPtr[] _keysValues = new IntPtr[keys.Length];
             for (int i = 0; i < keys.Length; i++)
             {
-                _keysValues[i] = keys[i].Ptr;
+                _keysValues[i] = keys[i]?.Ptr ?? IntPtr.Zero;
             }
 
             GCHandle _keys = GCHandle.Alloc(_keysValues, GCHandleType.Pinned);
@@ -365,16 +355,14 @@ namespace MEOS.NET.Types
             }
         }
 
-        public Temporal? ExtractPath(Text[] path_elems, string null_handle)
+        public Temporal? ExtractPath(Text?[] path_elems, string null_handle)
         {
             using var _held = MEOSHold.Of([this, .. path_elems]);
-
-            MEOSConvert.RefuseNull(path_elems);
 
             IntPtr[] _path_elemsValues = new IntPtr[path_elems.Length];
             for (int i = 0; i < path_elems.Length; i++)
             {
-                _path_elemsValues[i] = path_elems[i].Ptr;
+                _path_elemsValues[i] = path_elems[i]?.Ptr ?? IntPtr.Zero;
             }
 
             GCHandle _path_elems = GCHandle.Alloc(_path_elemsValues, GCHandleType.Pinned);
@@ -388,16 +376,14 @@ namespace MEOS.NET.Types
             }
         }
 
-        public Temporal? ExtractPathText(Text[] path_elems, string null_handle)
+        public Temporal? ExtractPathText(Text?[] path_elems, string null_handle)
         {
             using var _held = MEOSHold.Of([this, .. path_elems]);
-
-            MEOSConvert.RefuseNull(path_elems);
 
             IntPtr[] _path_elemsValues = new IntPtr[path_elems.Length];
             for (int i = 0; i < path_elems.Length; i++)
             {
-                _path_elemsValues[i] = path_elems[i].Ptr;
+                _path_elemsValues[i] = path_elems[i]?.Ptr ?? IntPtr.Zero;
             }
 
             GCHandle _path_elems = GCHandle.Alloc(_path_elemsValues, GCHandleType.Pinned);
@@ -495,16 +481,14 @@ namespace MEOS.NET.Types
             return Meos.SameTemporalTemporal(this.Ptr, temp2.Ptr);
         }
 
-        public Temporal? Set(Text[] keys, Jsonb newjb, bool create)
+        public Temporal? Set(Text?[] keys, Jsonb newjb, bool create)
         {
             using var _held = MEOSHold.Of([this, .. keys, newjb]);
-
-            MEOSConvert.RefuseNull(keys);
 
             IntPtr[] _keysValues = new IntPtr[keys.Length];
             for (int i = 0; i < keys.Length; i++)
             {
-                _keysValues[i] = keys[i].Ptr;
+                _keysValues[i] = keys[i]?.Ptr ?? IntPtr.Zero;
             }
 
             GCHandle _keys = GCHandle.Alloc(_keysValues, GCHandleType.Pinned);
@@ -518,16 +502,14 @@ namespace MEOS.NET.Types
             }
         }
 
-        public Temporal? SetLax(Text[] keys, Jsonb? newjb, bool create, Text null_handle)
+        public Temporal? SetLax(Text?[] keys, Jsonb? newjb, bool create, Text null_handle)
         {
             using var _held = MEOSHold.Of([this, .. keys, newjb, null_handle]);
-
-            MEOSConvert.RefuseNull(keys);
 
             IntPtr[] _keysValues = new IntPtr[keys.Length];
             for (int i = 0; i < keys.Length; i++)
             {
-                _keysValues[i] = keys[i].Ptr;
+                _keysValues[i] = keys[i]?.Ptr ?? IntPtr.Zero;
             }
 
             GCHandle _keys = GCHandle.Alloc(_keysValues, GCHandleType.Pinned);

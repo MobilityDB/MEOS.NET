@@ -103,16 +103,14 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSet(Meos.JsonbsetDelete(this.Ptr, key.Ptr));
         }
 
-        public Set? DeleteArray(Text[] keys)
+        public Set? DeleteArray(Text?[] keys)
         {
             using var _held = MEOSHold.Of([this, .. keys]);
-
-            MEOSConvert.RefuseNull(keys);
 
             IntPtr[] _keysValues = new IntPtr[keys.Length];
             for (int i = 0; i < keys.Length; i++)
             {
-                _keysValues[i] = keys[i].Ptr;
+                _keysValues[i] = keys[i]?.Ptr ?? IntPtr.Zero;
             }
 
             GCHandle _keys = GCHandle.Alloc(_keysValues, GCHandleType.Pinned);
@@ -133,16 +131,14 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSet(Meos.JsonbsetDeleteIndex(this.Ptr, idx));
         }
 
-        public Set? DeletePath(Text[] path_elems)
+        public Set? DeletePath(Text?[] path_elems)
         {
             using var _held = MEOSHold.Of([this, .. path_elems]);
-
-            MEOSConvert.RefuseNull(path_elems);
 
             IntPtr[] _path_elemsValues = new IntPtr[path_elems.Length];
             for (int i = 0; i < path_elems.Length; i++)
             {
-                _path_elemsValues[i] = path_elems[i].Ptr;
+                _path_elemsValues[i] = path_elems[i]?.Ptr ?? IntPtr.Zero;
             }
 
             GCHandle _path_elems = GCHandle.Alloc(_path_elemsValues, GCHandleType.Pinned);
@@ -170,16 +166,14 @@ namespace MEOS.NET.Types
             return Meos.JsonbsetExists(this.Ptr, key.Ptr);
         }
 
-        public bool[] ExistsArray(Text[] keys, bool any)
+        public bool[] ExistsArray(Text?[] keys, bool any)
         {
             using var _held = MEOSHold.Of([this, .. keys]);
-
-            MEOSConvert.RefuseNull(keys);
 
             IntPtr[] _keysValues = new IntPtr[keys.Length];
             for (int i = 0; i < keys.Length; i++)
             {
-                _keysValues[i] = keys[i].Ptr;
+                _keysValues[i] = keys[i]?.Ptr ?? IntPtr.Zero;
             }
 
             GCHandle _keys = GCHandle.Alloc(_keysValues, GCHandleType.Pinned);
@@ -193,16 +187,14 @@ namespace MEOS.NET.Types
             }
         }
 
-        public Set? ExtractPath(Text[] path_elems, string null_handle)
+        public Set? ExtractPath(Text?[] path_elems, string null_handle)
         {
             using var _held = MEOSHold.Of([this, .. path_elems]);
-
-            MEOSConvert.RefuseNull(path_elems);
 
             IntPtr[] _path_elemsValues = new IntPtr[path_elems.Length];
             for (int i = 0; i < path_elems.Length; i++)
             {
-                _path_elemsValues[i] = path_elems[i].Ptr;
+                _path_elemsValues[i] = path_elems[i]?.Ptr ?? IntPtr.Zero;
             }
 
             GCHandle _path_elems = GCHandle.Alloc(_path_elemsValues, GCHandleType.Pinned);
@@ -216,16 +208,14 @@ namespace MEOS.NET.Types
             }
         }
 
-        public Set? ExtractPathText(Text[] path_elems, string null_handle)
+        public Set? ExtractPathText(Text?[] path_elems, string null_handle)
         {
             using var _held = MEOSHold.Of([this, .. path_elems]);
-
-            MEOSConvert.RefuseNull(path_elems);
 
             IntPtr[] _path_elemsValues = new IntPtr[path_elems.Length];
             for (int i = 0; i < path_elems.Length; i++)
             {
-                _path_elemsValues[i] = path_elems[i].Ptr;
+                _path_elemsValues[i] = path_elems[i]?.Ptr ?? IntPtr.Zero;
             }
 
             GCHandle _path_elems = GCHandle.Alloc(_path_elemsValues, GCHandleType.Pinned);
@@ -239,16 +229,14 @@ namespace MEOS.NET.Types
             }
         }
 
-        public Set? Insert(Text[] path_elems, Jsonb newjb, bool after)
+        public Set? Insert(Text?[] path_elems, Jsonb newjb, bool after)
         {
             using var _held = MEOSHold.Of([this, .. path_elems, newjb]);
-
-            MEOSConvert.RefuseNull(path_elems);
 
             IntPtr[] _path_elemsValues = new IntPtr[path_elems.Length];
             for (int i = 0; i < path_elems.Length; i++)
             {
-                _path_elemsValues[i] = path_elems[i].Ptr;
+                _path_elemsValues[i] = path_elems[i]?.Ptr ?? IntPtr.Zero;
             }
 
             GCHandle _path_elems = GCHandle.Alloc(_path_elemsValues, GCHandleType.Pinned);
@@ -346,16 +334,14 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSet(Meos.JsonbsetPretty(this.Ptr));
         }
 
-        public Set? Set(Text[] keys, Jsonb newjb, bool create)
+        public Set? Set(Text?[] keys, Jsonb newjb, bool create)
         {
             using var _held = MEOSHold.Of([this, .. keys, newjb]);
-
-            MEOSConvert.RefuseNull(keys);
 
             IntPtr[] _keysValues = new IntPtr[keys.Length];
             for (int i = 0; i < keys.Length; i++)
             {
-                _keysValues[i] = keys[i].Ptr;
+                _keysValues[i] = keys[i]?.Ptr ?? IntPtr.Zero;
             }
 
             GCHandle _keys = GCHandle.Alloc(_keysValues, GCHandleType.Pinned);
@@ -369,16 +355,14 @@ namespace MEOS.NET.Types
             }
         }
 
-        public Set? SetLax(Text[] keys, Jsonb? newjb, bool create, Text null_handle)
+        public Set? SetLax(Text?[] keys, Jsonb? newjb, bool create, Text null_handle)
         {
             using var _held = MEOSHold.Of([this, .. keys, newjb, null_handle]);
-
-            MEOSConvert.RefuseNull(keys);
 
             IntPtr[] _keysValues = new IntPtr[keys.Length];
             for (int i = 0; i < keys.Length; i++)
             {
-                _keysValues[i] = keys[i].Ptr;
+                _keysValues[i] = keys[i]?.Ptr ?? IntPtr.Zero;
             }
 
             GCHandle _keys = GCHandle.Alloc(_keysValues, GCHandleType.Pinned);

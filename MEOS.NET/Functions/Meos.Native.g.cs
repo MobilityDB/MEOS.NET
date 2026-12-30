@@ -5455,6 +5455,30 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "ttext_tmin_transfn", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TtextTminTransfn(IntPtr state, IntPtr temp);
 
+            [LibraryImport(DllPath, EntryPoint = "temporal_stats_deserialize", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr TemporalStatsDeserialize(IntPtr bytes, ulong size);
+
+            [LibraryImport(DllPath, EntryPoint = "temporal_stats_free", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial void TemporalStatsFree(IntPtr stats);
+
+            [LibraryImport(DllPath, EntryPoint = "temporal_stats_joinsel", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial double TemporalStatsJoinsel(IntPtr stats1, int oper, IntPtr stats2);
+
+            [LibraryImport(DllPath, EntryPoint = "temporal_stats_make", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr TemporalStatsMake(IntPtr temparr, int count, int nbins);
+
+            [LibraryImport(DllPath, EntryPoint = "temporal_stats_sel", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial double TemporalStatsSel(IntPtr stats, int oper, IntPtr bbox);
+
+            [LibraryImport(DllPath, EntryPoint = "temporal_stats_serialize", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr TemporalStatsSerialize(IntPtr stats, IntPtr size_out);
+
+            [LibraryImport(DllPath, EntryPoint = "temporal_stats_time", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr TemporalStatsTime(IntPtr stats);
+
+            [LibraryImport(DllPath, EntryPoint = "temporal_stats_value", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr TemporalStatsValue(IntPtr stats);
+
             [LibraryImport(DllPath, EntryPoint = "temporal_douglas_peucker_simplify", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TemporalDouglasPeuckerSimplify(IntPtr temp, double dist, [MarshalAs(UnmanagedType.U1)] bool syncdist);
 

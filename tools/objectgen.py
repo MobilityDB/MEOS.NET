@@ -539,6 +539,9 @@ class Method:
         self.record: str | None = None
         # The arrays MEOS takes as NULL (`shape.nullable`), null in C# too.
         self.null_arrays: set[str] = set()
+        # The arrays MEOS reads a NULL element of (`params[].nullableElements`),
+        # whose elements may be null in C# too.
+        self.null_elements: set[str] = set()
         # (parameter name, block) for each rectangular array the method lays out
         # for MEOS row by row (#blocks_of).
         self.blocks: list[tuple[str, dict]] = []
@@ -1713,6 +1716,8 @@ class Generator:
         # rest agree — nothing in MEOS can see a shorter one, and it reads past
         # the end of it.
         null_arrays = nullable & counted.keys()
+        null_elements = {codegen.csharp_param_name(p["name"])
+                         for p in f["params"] if p.get("nullableElements")}
         count_of: dict[str, list[str]] = {}
         for a in input_arrays:
             count_of.setdefault(
@@ -1780,7 +1785,8 @@ class Generator:
                           else f".. {ident(pname)}")
                 element = self.m.class_for_ctype(pointee)
                 if element is not None:
-                    sig.append((f"{element}[]{opt}", pname))
+                    item = "?" if pname in null_elements else ""
+                    sig.append((f"{element}{item}[]{opt}", pname))
                     arrays.append((pname, element))
                     args.append(f"{scratch(pname)}.AddrOfPinnedObject()")
                     held.append(spread)
@@ -1891,6 +1897,7 @@ class Generator:
         method.blocks = list(blocks.items())
         method.held = held
         method.null_arrays = null_arrays
+        method.null_elements = null_elements
         names = [p["name"] for p in f.get("params") or []]
         for n in self.taken_params(f):
             i = names.index(n)
@@ -2535,7 +2542,10 @@ class Generator:
             ]
         for name in [n for n, _size in method.contiguous] + [n for n, _e in method.arrays]:
             # MobilityDB refuses a NULL element of an array, so the method refuses
-            # a null one before anything is allocated.
+            # a null one before anything is allocated, but where the catalog states
+            # that MEOS reads it: the value of a JSON object that is the JSON null.
+            if name in method.null_elements:
+                continue
             setup += [f"            MEOSConvert.RefuseNull({ident(name)});", ""]
         for name, struct in method.structs:
             if struct.endswith("?"):
@@ -2647,7 +2657,8 @@ class Generator:
                 f"            for (int i = 0; i < {length}; i++)",
                 "            {",
                 f"                {scratch(name)}Values{'!' if opt else ''}[i] = "
-                f"{ident(name)}{'!' if opt else ''}[i].Ptr;",
+                f"{ident(name)}{'!' if opt else ''}[i]"
+                + ("?.Ptr ?? IntPtr.Zero;" if name in method.null_elements else ".Ptr;"),
                 "            }",
                 "",
                 f"            GCHandle {scratch(name)} = "

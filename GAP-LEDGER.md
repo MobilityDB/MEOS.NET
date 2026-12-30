@@ -17,7 +17,7 @@ Do not edit.
 
 ## The flat surface — `tools/codegen.py`
 
-### parameter nullability — 4703
+### parameter nullability — 4710
 
 `shape.nullable` names the parameters a function accepts NULL for, and the catalog carries no field saying a parameter is required. A pointer parameter named in neither reaches the surface with its contract unstated: the wrapper takes it, and nothing says whether zero is an argument or a fault.
 
@@ -3331,6 +3331,13 @@ Do not edit.
 | temporal_start_sequence | temp |
 | temporal_start_timestamptz | temp |
 | temporal_start_value | temp |
+| temporal_stats_deserialize | bytes |
+| temporal_stats_joinsel | stats1, stats2 |
+| temporal_stats_make | temparr |
+| temporal_stats_sel | stats, bbox |
+| temporal_stats_serialize | stats, size_out |
+| temporal_stats_time | stats |
+| temporal_stats_value | stats |
 | temporal_stops | temp, minduration |
 | temporal_subtype | temp |
 | temporal_tcount_combinefn | state1, state2 |
@@ -4793,17 +4800,27 @@ The flat surface emits no wrapper for the function, so the layer has no signatur
 
 None in this run.
 
-### return needs a class — 0
+### return needs a class — 2
 
 The function answers a type no class stands for and no scalar, value struct or array rule reads, so there is nothing to hand back.
 
-None in this run.
+| class | member | what is missing |
+| --- | --- | --- |
+| Temporal | statsDeserialize | return TemporalStats * needs wrapping |
+| Temporal | statsMake | return TemporalStats * needs wrapping |
 
-### argument needs a class — 0
+### argument needs a class — 6
 
 The function takes a type no class stands for and no marshalling rule reads, so there is nothing for a caller to pass.
 
-None in this run.
+| class | member | what is missing |
+| --- | --- | --- |
+| Temporal | statsFree | argument stats of type TemporalStats * needs marshalling |
+| Temporal | statsJoinsel | argument stats1 of type TemporalStats * needs marshalling |
+| Temporal | statsSel | argument stats of type TemporalStats * needs marshalling |
+| Temporal | statsSerialize | argument stats of type TemporalStats * needs marshalling |
+| Temporal | statsTime | argument stats of type TemporalStats * needs marshalling |
+| Temporal | statsValue | argument stats of type TemporalStats * needs marshalling |
 
 ### overloads of one C# signature — 0
 
