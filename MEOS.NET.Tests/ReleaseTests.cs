@@ -230,5 +230,32 @@ namespace MEOS.NET.Tests
 
             Assert.AreEqual(before + 2 * Count, Released());
         }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        private static void AppendAndKeep(int count)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                Temporal seq = TFloat.FromText(Sequence)!;
+                Temporal inst = TFloat.FromText("30.0@2024-12-08")!;
+                Temporal appended = seq.AppendTinstant(inst, "linear", 0.0, null, false)!;
+                Assert.AreEqual(3, appended.NumInstants());
+                Assert.AreEqual(2, seq.NumInstants());
+            }
+        }
+
+        /// temporal_append_tinstant takes the sequence it is handed only with
+        /// expand true (`params[].ownershipWhen`), so with expand false the
+        /// sequence stays usable, and it, the instant and the answer are
+        /// released, once each.
+        [TestMethod]
+        public void AnArgumentLeftToTheCallerIsKept()
+        {
+            long before = Released();
+
+            AppendAndKeep(Count);
+
+            Assert.AreEqual(before + 3 * Count, Released());
+        }
     }
 }

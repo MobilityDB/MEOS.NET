@@ -7784,6 +7784,45 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "tspatial_extent_transfn", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TspatialExtentTransfn(IntPtr state, IntPtr temp);
 
+            [LibraryImport(DllPath, EntryPoint = "geo_stats_deserialize", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr GeoStatsDeserialize(IntPtr bytes, ulong size);
+
+            [LibraryImport(DllPath, EntryPoint = "geo_stats_free", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial void GeoStatsFree(IntPtr stats);
+
+            [LibraryImport(DllPath, EntryPoint = "geo_stats_joinsel", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial double GeoStatsJoinsel(IntPtr stats1, int oper, IntPtr stats2);
+
+            [LibraryImport(DllPath, EntryPoint = "geo_stats_make", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr GeoStatsMake(IntPtr geoarr, int count, int nbins);
+
+            [LibraryImport(DllPath, EntryPoint = "geo_stats_sel", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial double GeoStatsSel(IntPtr stats, int oper, IntPtr bbox);
+
+            [LibraryImport(DllPath, EntryPoint = "geo_stats_serialize", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr GeoStatsSerialize(IntPtr stats, IntPtr size_out);
+
+            [LibraryImport(DllPath, EntryPoint = "tspatial_stats_deserialize", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr TspatialStatsDeserialize(IntPtr bytes, ulong size);
+
+            [LibraryImport(DllPath, EntryPoint = "tspatial_stats_free", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial void TspatialStatsFree(IntPtr stats);
+
+            [LibraryImport(DllPath, EntryPoint = "tspatial_stats_histogram", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr TspatialStatsHistogram(IntPtr stats, IntPtr values, IntPtr count);
+
+            [LibraryImport(DllPath, EntryPoint = "tspatial_stats_joinsel", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial double TspatialStatsJoinsel(IntPtr space1, IntPtr time1, int oper, IntPtr space2, IntPtr time2);
+
+            [LibraryImport(DllPath, EntryPoint = "tspatial_stats_make", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr TspatialStatsMake(IntPtr temparr, int count, int nbins);
+
+            [LibraryImport(DllPath, EntryPoint = "tspatial_stats_sel", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial double TspatialStatsSel(IntPtr space, IntPtr time, int oper, IntPtr bbox);
+
+            [LibraryImport(DllPath, EntryPoint = "tspatial_stats_serialize", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr TspatialStatsSerialize(IntPtr stats, IntPtr size_out);
+
             [LibraryImport(DllPath, EntryPoint = "stbox_get_space_tile", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr StboxGetSpaceTile(IntPtr point, double xsize, double ysize, double zsize, IntPtr sorigin);
 

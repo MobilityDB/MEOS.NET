@@ -551,6 +551,9 @@ class Method:
         # The arguments the call takes (#TAKEN), whose owners give them up
         # after it: `this` for the receiver, else the parameter's name.
         self.taken: list[str] = []
+        # The bool parameter on which the call takes such an argument, for one
+        # it takes only where that parameter is true (`params[].ownershipWhen`).
+        self.taken_when: dict[str, str] = {}
         # The whole body, braces included, of a method no call template
         # spells, as an aggregate threads its transition over the values.
         self.lines: list[str] | None = None
@@ -1903,6 +1906,9 @@ class Generator:
             i = names.index(n)
             method.taken.append("this" if not static and i == at
                                 else ident(codegen.csharp_param_name(n)))
+            when = f["params"][i].get("ownershipWhen")
+            if when:
+                method.taken_when[method.taken[-1]] = ident(codegen.csharp_param_name(when))
         if method.taken and (method.out_params or method.length_out or "|>" in method.body):
             self.defer(cls, oo, "takes an argument, its answer read beside others",
                        f"{fname} takes an argument and its body reads more than its answer")
@@ -2739,11 +2745,17 @@ class Generator:
     @staticmethod
     def relinquishing(method: Method) -> list[str]:
         """The call of a method taking arguments (#TAKEN): its answer is read
-        first, then their owners give them up (#MEOSObject.Relinquish)."""
-        give_up = f"            MEOSObject.Relinquish({', '.join(method.taken)});"
+        first, then their owners give them up (#MEOSObject.Relinquish), an
+        argument taken only where a bool parameter is true (`taken_when`)
+        where it is: elsewhere the caller still holds it."""
+        always = [v for v in method.taken if v not in method.taken_when]
+        give_up = [f"            MEOSObject.Relinquish({', '.join(always)});"] if always else []
+        for when in dict.fromkeys(method.taken_when.values()):
+            values = ", ".join(v for v in method.taken if method.taken_when.get(v) == when)
+            give_up.append(f"            if ({when}) MEOSObject.Relinquish({values});")
         if method.ret == "void":
-            return [f"            {method.body};", give_up]
-        return [f"            var _answer = {method.body};", give_up,
+            return [f"            {method.body};", *give_up]
+        return [f"            var _answer = {method.body};", *give_up,
                 "            return _answer;"]
 
     # The portable spelling of each encoding the catalog's typeEncodings names,

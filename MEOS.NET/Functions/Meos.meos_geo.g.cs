@@ -2653,6 +2653,65 @@ namespace MEOS.NET.Functions
         public static IntPtr TspatialExtentTransfn(IntPtr state, IntPtr temp)
             => SafeExecution<IntPtr>(() => Native.TspatialExtentTransfn(state, temp));
 
+        public static IntPtr GeoStatsDeserialize(IntPtr bytes, ulong size)
+            => SafeExecution<IntPtr>(() => Native.GeoStatsDeserialize(bytes, size));
+
+        public static void GeoStatsFree(IntPtr stats)
+            => SafeExecution(() => Native.GeoStatsFree(stats));
+
+        public static double GeoStatsJoinsel(IntPtr stats1, int oper, IntPtr stats2)
+            => SafeExecution<double>(() => Native.GeoStatsJoinsel(stats1, oper, stats2));
+
+        public static IntPtr GeoStatsMake(IntPtr geoarr, int count, int nbins)
+            => SafeExecution<IntPtr>(() => Native.GeoStatsMake(geoarr, count, nbins));
+
+        public static double GeoStatsSel(IntPtr stats, int oper, IntPtr bbox)
+            => SafeExecution<double>(() => Native.GeoStatsSel(stats, oper, bbox));
+
+        public static IntPtr GeoStatsSerialize(IntPtr stats, IntPtr size_out)
+            => SafeExecution<IntPtr>(() => Native.GeoStatsSerialize(stats, size_out));
+
+        public static IntPtr TspatialStatsDeserialize(IntPtr bytes, ulong size)
+            => SafeExecution<IntPtr>(() => Native.TspatialStatsDeserialize(bytes, size));
+
+        public static void TspatialStatsFree(IntPtr stats)
+            => SafeExecution(() => Native.TspatialStatsFree(stats));
+
+        public static (IntPtr[], double[]) TspatialStatsHistogram(IntPtr stats)
+        {
+            IntPtr _out_values = Marshal.AllocHGlobal(IntPtr.Size);
+            IntPtr _count_count = Marshal.AllocHGlobal(sizeof(int));
+            try
+            {
+                IntPtr _resultPtr = SafeExecution<IntPtr>(() => Native.TspatialStatsHistogram(stats, _out_values, _count_count));
+                int _n = Marshal.ReadInt32(_count_count);
+                IntPtr[] _resultArr = new IntPtr[_n];
+                for (int _i = 0; _i < _n; _i++)
+                { _resultArr[_i] = IntPtr.Add(_resultPtr, _i * 80); }
+                IntPtr __out_values_arr = Marshal.ReadIntPtr(_out_values);
+                double[] __out_values_out = new double[_n];
+                Marshal.Copy(__out_values_arr, __out_values_out, 0, _n);
+                return (_resultArr, __out_values_out);
+            }
+            finally
+            {
+            Marshal.FreeHGlobal(_out_values);
+            Marshal.FreeHGlobal(_count_count);
+            }
+        }
+
+        public static double TspatialStatsJoinsel(IntPtr space1, IntPtr time1, int oper, IntPtr space2, IntPtr time2)
+            => SafeExecution<double>(() => Native.TspatialStatsJoinsel(space1, time1, oper, space2, time2));
+
+        public static IntPtr TspatialStatsMake(IntPtr temparr, int count, int nbins)
+            => SafeExecution<IntPtr>(() => Native.TspatialStatsMake(temparr, count, nbins));
+
+        public static double TspatialStatsSel(IntPtr space, IntPtr time, int oper, IntPtr bbox)
+            => SafeExecution<double>(() => Native.TspatialStatsSel(space, time, oper, bbox));
+
+        public static IntPtr TspatialStatsSerialize(IntPtr stats, IntPtr size_out)
+            => SafeExecution<IntPtr>(() => Native.TspatialStatsSerialize(stats, size_out));
+
         public static IntPtr StboxGetSpaceTile(IntPtr point, double xsize, double ysize, double zsize, IntPtr sorigin)
             => SafeExecution<IntPtr>(() => Native.StboxGetSpaceTile(point, xsize, ysize, zsize, sorigin));
 
