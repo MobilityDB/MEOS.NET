@@ -46,6 +46,18 @@ namespace MEOS.NET.Types
     {
         private const long TicksPerMicrosecond = TimeSpan.TicksPerMillisecond / 1000;
 
+        /// <summary>Refuses a null element of an array, a NULL element, with the
+        /// error MobilityDB raises for one. An array MEOS takes as NULL may be
+        /// null itself.</summary>
+        internal static void RefuseNull<T>(T[]? values)
+            where T : class
+        {
+            if (values is not null && Array.Exists(values, v => v is null))
+            {
+                throw new ArgumentException("null array element not allowed in this context");
+            }
+        }
+
         private static readonly int UnixEpochDayNumber =
             DateOnly.FromDateTime(DateTime.UnixEpoch).DayNumber;
 

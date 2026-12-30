@@ -418,6 +418,11 @@ namespace MEOS.NET.Types
             IntPtr _state = IntPtr.Zero;
             foreach (var _v in values)
             {
+                if (_v is null)
+                {
+                    continue;
+                }
+
                 _state = Meos.NpointUnionTransfn(_state, _v.Ptr);
             }
 

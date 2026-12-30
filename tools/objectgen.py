@@ -2282,6 +2282,12 @@ class Generator:
                 "            IntPtr _state = IntPtr.Zero;",
                 "            foreach (var _v in values)",
                 "            {",
+                # A null value is a NULL row, which an aggregate of MobilityDB skips
+                "                if (_v is null)",
+                "                {",
+                "                    continue;",
+                "                }",
+                "",
                 f"                _state = {call};",
                 "            }",
                 "",
@@ -2527,6 +2533,10 @@ class Generator:
                 "            }",
                 "",
             ]
+        for name in [n for n, _size in method.contiguous] + [n for n, _e in method.arrays]:
+            # MobilityDB refuses a NULL element of an array, so the method refuses
+            # a null one before anything is allocated.
+            setup += [f"            MEOSConvert.RefuseNull({ident(name)});", ""]
         for name, struct in method.structs:
             if struct.endswith("?"):
                 # A null value struct reaches MEOS as no block at all; freeing
@@ -3281,6 +3291,18 @@ namespace {NAMESPACE}
     public static class MEOSConvert
     {{
         private const long TicksPerMicrosecond = TimeSpan.TicksPerMillisecond / 1000;
+
+        /// <summary>Refuses a null element of an array, a NULL element, with the
+        /// error MobilityDB raises for one. An array MEOS takes as NULL may be
+        /// null itself.</summary>
+        internal static void RefuseNull<T>(T[]? values)
+            where T : class
+        {{
+            if (values is not null && Array.Exists(values, v => v is null))
+            {{
+                throw new ArgumentException("null array element not allowed in this context");
+            }}
+        }}
 
         private static readonly int UnixEpochDayNumber =
             DateOnly.FromDateTime(DateTime.UnixEpoch).DayNumber;

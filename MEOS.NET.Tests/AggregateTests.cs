@@ -71,6 +71,17 @@ namespace MEOS.NET.Tests
         }
 
         [TestMethod]
+        public void ANullValueIsARowTheAggregateSkips()
+        {
+            Raster[] tiles = Tiles();
+            BandStats stats = Raster.SummaryStatsAgg(
+                new[] { null!, tiles[0], null!, tiles[1] }, 1, true)!;
+
+            Assert.AreEqual(8, stats.Count());
+            Assert.AreEqual(16.0, stats.Sum());
+        }
+
+        [TestMethod]
         public void AnAggregateOverNoValuesIsNull()
         {
             Assert.IsNull(Raster.RasterUnion(Array.Empty<Raster>(), 1, "MEAN"));

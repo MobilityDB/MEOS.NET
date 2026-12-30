@@ -107,6 +107,8 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of([this, .. keys]);
 
+            MEOSConvert.RefuseNull(keys);
+
             IntPtr[] _keysValues = new IntPtr[keys.Length];
             for (int i = 0; i < keys.Length; i++)
             {
@@ -134,6 +136,8 @@ namespace MEOS.NET.Types
         public Set? DeletePath(Text[] path_elems)
         {
             using var _held = MEOSHold.Of([this, .. path_elems]);
+
+            MEOSConvert.RefuseNull(path_elems);
 
             IntPtr[] _path_elemsValues = new IntPtr[path_elems.Length];
             for (int i = 0; i < path_elems.Length; i++)
@@ -170,6 +174,8 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of([this, .. keys]);
 
+            MEOSConvert.RefuseNull(keys);
+
             IntPtr[] _keysValues = new IntPtr[keys.Length];
             for (int i = 0; i < keys.Length; i++)
             {
@@ -190,6 +196,8 @@ namespace MEOS.NET.Types
         public Set? ExtractPath(Text[] path_elems, string null_handle)
         {
             using var _held = MEOSHold.Of([this, .. path_elems]);
+
+            MEOSConvert.RefuseNull(path_elems);
 
             IntPtr[] _path_elemsValues = new IntPtr[path_elems.Length];
             for (int i = 0; i < path_elems.Length; i++)
@@ -212,6 +220,8 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of([this, .. path_elems]);
 
+            MEOSConvert.RefuseNull(path_elems);
+
             IntPtr[] _path_elemsValues = new IntPtr[path_elems.Length];
             for (int i = 0; i < path_elems.Length; i++)
             {
@@ -232,6 +242,8 @@ namespace MEOS.NET.Types
         public Set? Insert(Text[] path_elems, Jsonb newjb, bool after)
         {
             using var _held = MEOSHold.Of([this, .. path_elems, newjb]);
+
+            MEOSConvert.RefuseNull(path_elems);
 
             IntPtr[] _path_elemsValues = new IntPtr[path_elems.Length];
             for (int i = 0; i < path_elems.Length; i++)
@@ -338,6 +350,8 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of([this, .. keys, newjb]);
 
+            MEOSConvert.RefuseNull(keys);
+
             IntPtr[] _keysValues = new IntPtr[keys.Length];
             for (int i = 0; i < keys.Length; i++)
             {
@@ -358,6 +372,8 @@ namespace MEOS.NET.Types
         public Set? SetLax(Text[] keys, Jsonb? newjb, bool create, Text null_handle)
         {
             using var _held = MEOSHold.Of([this, .. keys, newjb, null_handle]);
+
+            MEOSConvert.RefuseNull(keys);
 
             IntPtr[] _keysValues = new IntPtr[keys.Length];
             for (int i = 0; i < keys.Length; i++)
@@ -479,6 +495,8 @@ namespace MEOS.NET.Types
         public static JsonbSet? Make(Jsonb[] values)
         {
             using var _held = MEOSHold.Of([.. values]);
+
+            MEOSConvert.RefuseNull(values);
 
             IntPtr[] _valuesValues = new IntPtr[values.Length];
             for (int i = 0; i < values.Length; i++)

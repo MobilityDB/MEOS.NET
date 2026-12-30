@@ -114,6 +114,8 @@ namespace MEOS.NET.Types
                     "ids and boxes are read in step, so they hold the same number of elements.");
             }
 
+            MEOSConvert.RefuseNull(boxes);
+
             IntPtr _boxes = Marshal.AllocHGlobal(24 * Math.Max(boxes.Length, 1));
             byte[] _boxesValue = new byte[24];
             for (int i = 0; i < boxes.Length; i++)
@@ -143,6 +145,8 @@ namespace MEOS.NET.Types
                 throw new ArgumentException(
                     "ids and boxes are read in step, so they hold the same number of elements.");
             }
+
+            MEOSConvert.RefuseNull(boxes);
 
             IntPtr _boxes = Marshal.AllocHGlobal(80 * Math.Max(boxes.Length, 1));
             byte[] _boxesValue = new byte[80];
@@ -174,6 +178,8 @@ namespace MEOS.NET.Types
                     "ids and boxes are read in step, so they hold the same number of elements.");
             }
 
+            MEOSConvert.RefuseNull(boxes);
+
             IntPtr _boxes = Marshal.AllocHGlobal(56 * Math.Max(boxes.Length, 1));
             byte[] _boxesValue = new byte[56];
             for (int i = 0; i < boxes.Length; i++)
@@ -203,6 +209,8 @@ namespace MEOS.NET.Types
                 throw new ArgumentException(
                     "ids and boxes are read in step, so they hold the same number of elements.");
             }
+
+            MEOSConvert.RefuseNull(boxes);
 
             IntPtr _boxes = Marshal.AllocHGlobal(88 * Math.Max(boxes.Length, 1));
             byte[] _boxesValue = new byte[88];

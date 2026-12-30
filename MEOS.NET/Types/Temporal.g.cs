@@ -1404,6 +1404,8 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of([.. temparr]);
 
+            MEOSConvert.RefuseNull(temparr);
+
             IntPtr[] _temparrValues = new IntPtr[temparr.Length];
             for (int i = 0; i < temparr.Length; i++)
             {

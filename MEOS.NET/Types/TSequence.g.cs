@@ -47,6 +47,8 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of([.. instants]);
 
+            MEOSConvert.RefuseNull(instants);
+
             IntPtr[] _instantsValues = new IntPtr[instants.Length];
             for (int i = 0; i < instants.Length; i++)
             {

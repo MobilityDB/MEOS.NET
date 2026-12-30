@@ -47,6 +47,8 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of([.. sequences]);
 
+            MEOSConvert.RefuseNull(sequences);
+
             IntPtr[] _sequencesValues = new IntPtr[sequences.Length];
             for (int i = 0; i < sequences.Length; i++)
             {
@@ -67,6 +69,8 @@ namespace MEOS.NET.Types
         public static Temporal? MakeGaps(Temporal[] instants, string interp, Interval? maxt, double maxdist)
         {
             using var _held = MEOSHold.Of([.. instants]);
+
+            MEOSConvert.RefuseNull(instants);
 
             IntPtr _maxt = maxt is null ? IntPtr.Zero : Marshal.AllocHGlobal(Marshal.SizeOf<Interval>());
             IntPtr[] _instantsValues = new IntPtr[instants.Length];

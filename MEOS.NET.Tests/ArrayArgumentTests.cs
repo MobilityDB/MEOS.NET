@@ -51,6 +51,25 @@ namespace MEOS.NET.Tests
         }
 
         [TestMethod]
+        public void ANullElementIsRefusedBeforeTheCall()
+        {
+            // MobilityDB refuses a NULL element of an array, one of pointers and
+            // one of values laid end to end alike.
+            Geo point = Geo.FromText("POINT(1 1)", 0)!;
+            Span span = IntSpan.FromText("[0, 1)")!;
+            foreach (Action call in new Action[]
+            {
+                () => GeomSet.Make(new[] { point, null! }),
+                () => Geo.CollectGarray(new[] { null!, point }),
+                () => SpanSet.Make(new[] { span, null! }),
+            })
+            {
+                ArgumentException refused = Assert.ThrowsException<ArgumentException>(call);
+                Assert.AreEqual("null array element not allowed in this context", refused.Message);
+            }
+        }
+
+        [TestMethod]
         public void AJsonbIsQueriedWithAnArrayOfKeysWhoseLengthIsNotNamedCount()
         {
             // `jsonb_exists_array(jb, text **keys_elems, int keys_len, bool any)`

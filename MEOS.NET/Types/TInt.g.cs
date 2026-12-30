@@ -1106,6 +1106,11 @@ namespace MEOS.NET.Types
                 IntPtr _state = IntPtr.Zero;
                 foreach (var _v in values)
                 {
+                    if (_v is null)
+                    {
+                        continue;
+                    }
+
                     _state = Meos.TemporalAppTinstTransfn(_state, _v.Ptr, Meos.InterptypeFromString(interp), maxdist, _maxt);
                 }
 
@@ -1124,6 +1129,11 @@ namespace MEOS.NET.Types
             IntPtr _state = IntPtr.Zero;
             foreach (var _v in values)
             {
+                if (_v is null)
+                {
+                    continue;
+                }
+
                 _state = Meos.TemporalAppTseqTransfn(_state, _v.Ptr);
             }
 
@@ -1137,6 +1147,11 @@ namespace MEOS.NET.Types
             IntPtr _state = IntPtr.Zero;
             foreach (var _v in values)
             {
+                if (_v is null)
+                {
+                    continue;
+                }
+
                 _state = Meos.TnumberExtentTransfn(_state, _v.Ptr);
             }
 
@@ -1163,6 +1178,11 @@ namespace MEOS.NET.Types
             IntPtr _state = IntPtr.Zero;
             foreach (var _v in values)
             {
+                if (_v is null)
+                {
+                    continue;
+                }
+
                 _state = Meos.TemporalMergeTransfn(_state, _v.Ptr);
             }
 
@@ -1176,6 +1196,11 @@ namespace MEOS.NET.Types
             IntPtr _state = IntPtr.Zero;
             foreach (var _v in values)
             {
+                if (_v is null)
+                {
+                    continue;
+                }
+
                 _state = Meos.TnumberTavgTransfn(_state, _v.Ptr);
             }
 
@@ -1189,6 +1214,11 @@ namespace MEOS.NET.Types
             IntPtr _state = IntPtr.Zero;
             foreach (var _v in values)
             {
+                if (_v is null)
+                {
+                    continue;
+                }
+
                 _state = Meos.TemporalTcountTransfn(_state, _v.Ptr);
             }
 
@@ -1209,6 +1239,11 @@ namespace MEOS.NET.Types
             IntPtr _state = IntPtr.Zero;
             foreach (var _v in values)
             {
+                if (_v is null)
+                {
+                    continue;
+                }
+
                 _state = Meos.TintTmaxTransfn(_state, _v.Ptr);
             }
 
@@ -1222,6 +1257,11 @@ namespace MEOS.NET.Types
             IntPtr _state = IntPtr.Zero;
             foreach (var _v in values)
             {
+                if (_v is null)
+                {
+                    continue;
+                }
+
                 _state = Meos.TintTminTransfn(_state, _v.Ptr);
             }
 
@@ -1242,6 +1282,11 @@ namespace MEOS.NET.Types
             IntPtr _state = IntPtr.Zero;
             foreach (var _v in values)
             {
+                if (_v is null)
+                {
+                    continue;
+                }
+
                 _state = Meos.TintTsumTransfn(_state, _v.Ptr);
             }
 
@@ -1259,6 +1304,11 @@ namespace MEOS.NET.Types
                 IntPtr _state = IntPtr.Zero;
                 foreach (var _v in values)
                 {
+                    if (_v is null)
+                    {
+                        continue;
+                    }
+
                     _state = Meos.TnumberWavgTransfn(_state, _v.Ptr, _interv);
                 }
 
@@ -1281,6 +1331,11 @@ namespace MEOS.NET.Types
                 IntPtr _state = IntPtr.Zero;
                 foreach (var _v in values)
                 {
+                    if (_v is null)
+                    {
+                        continue;
+                    }
+
                     _state = Meos.TemporalWcountTransfn(_state, _v.Ptr, _interv);
                 }
 
@@ -1303,6 +1358,11 @@ namespace MEOS.NET.Types
                 IntPtr _state = IntPtr.Zero;
                 foreach (var _v in values)
                 {
+                    if (_v is null)
+                    {
+                        continue;
+                    }
+
                     _state = Meos.TintWmaxTransfn(_state, _v.Ptr, _interv);
                 }
 
@@ -1325,6 +1385,11 @@ namespace MEOS.NET.Types
                 IntPtr _state = IntPtr.Zero;
                 foreach (var _v in values)
                 {
+                    if (_v is null)
+                    {
+                        continue;
+                    }
+
                     _state = Meos.TintWminTransfn(_state, _v.Ptr, _interv);
                 }
 
@@ -1347,6 +1412,11 @@ namespace MEOS.NET.Types
                 IntPtr _state = IntPtr.Zero;
                 foreach (var _v in values)
                 {
+                    if (_v is null)
+                    {
+                        continue;
+                    }
+
                     _state = Meos.TintWsumTransfn(_state, _v.Ptr, _interv);
                 }
 

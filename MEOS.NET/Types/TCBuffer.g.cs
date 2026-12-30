@@ -1499,6 +1499,11 @@ namespace MEOS.NET.Types
                 IntPtr _state = IntPtr.Zero;
                 foreach (var _v in values)
                 {
+                    if (_v is null)
+                    {
+                        continue;
+                    }
+
                     _state = Meos.TemporalAppTinstTransfn(_state, _v.Ptr, Meos.InterptypeFromString(interp), maxdist, _maxt);
                 }
 
@@ -1517,6 +1522,11 @@ namespace MEOS.NET.Types
             IntPtr _state = IntPtr.Zero;
             foreach (var _v in values)
             {
+                if (_v is null)
+                {
+                    continue;
+                }
+
                 _state = Meos.TemporalAppTseqTransfn(_state, _v.Ptr);
             }
 
@@ -1530,6 +1540,11 @@ namespace MEOS.NET.Types
             IntPtr _state = IntPtr.Zero;
             foreach (var _v in values)
             {
+                if (_v is null)
+                {
+                    continue;
+                }
+
                 _state = Meos.TspatialExtentTransfn(_state, _v.Ptr);
             }
 
@@ -1565,6 +1580,11 @@ namespace MEOS.NET.Types
             IntPtr _state = IntPtr.Zero;
             foreach (var _v in values)
             {
+                if (_v is null)
+                {
+                    continue;
+                }
+
                 _state = Meos.TemporalMergeTransfn(_state, _v.Ptr);
             }
 
@@ -1578,6 +1598,11 @@ namespace MEOS.NET.Types
             IntPtr _state = IntPtr.Zero;
             foreach (var _v in values)
             {
+                if (_v is null)
+                {
+                    continue;
+                }
+
                 _state = Meos.TemporalTcountTransfn(_state, _v.Ptr);
             }
 
@@ -1595,6 +1620,11 @@ namespace MEOS.NET.Types
                 IntPtr _state = IntPtr.Zero;
                 foreach (var _v in values)
                 {
+                    if (_v is null)
+                    {
+                        continue;
+                    }
+
                     _state = Meos.TemporalWcountTransfn(_state, _v.Ptr, _interv);
                 }
 

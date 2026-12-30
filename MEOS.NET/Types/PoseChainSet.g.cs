@@ -181,6 +181,8 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of([.. values]);
 
+            MEOSConvert.RefuseNull(values);
+
             IntPtr[] _valuesValues = new IntPtr[values.Length];
             for (int i = 0; i < values.Length; i++)
             {
