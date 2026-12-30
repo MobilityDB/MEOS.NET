@@ -3053,6 +3053,9 @@ namespace MEOS.NET.Functions
         public static void SpanStatsFree(IntPtr stats)
             => SafeExecution(() => Native.SpanStatsFree(stats));
 
+        public static double SpanStatsJoinsel(IntPtr stats1, int oper, IntPtr stats2)
+            => SafeExecution<double>(() => Native.SpanStatsJoinsel(stats1, oper, stats2));
+
         public static double[] SpanStatsLengths(IntPtr stats)
         {
             IntPtr _cnt = Marshal.AllocHGlobal(sizeof(int));
