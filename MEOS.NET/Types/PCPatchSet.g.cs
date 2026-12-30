@@ -51,21 +51,21 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return Meos.ContainedSetSet(this.Ptr, s2.Ptr);
+            return Meos.ContainedSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Contains(PCPatch pa)
         {
             using var _held = MEOSHold.Of(this, pa);
 
-            return Meos.ContainsSetPcpatch(this.Ptr, pa.Ptr);
+            return Meos.ContainsSetPcpatch(this.Ptr, pa?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Contains(PCPatchSet s2)
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return Meos.ContainsSetSet(this.Ptr, s2.Ptr);
+            return Meos.ContainsSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero);
         }
 
         public PCPatch? EndValue()
@@ -79,35 +79,35 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, pa);
 
-            return MEOSFactory.WrapSet(Meos.IntersectionSetPcpatch(this.Ptr, pa.Ptr));
+            return MEOSFactory.WrapSet(Meos.IntersectionSetPcpatch(this.Ptr, pa?.Ptr ?? IntPtr.Zero));
         }
 
         public Set? Intersection(PCPatchSet s2)
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return MEOSFactory.WrapSet(Meos.IntersectionSetSet(this.Ptr, s2.Ptr));
+            return MEOSFactory.WrapSet(Meos.IntersectionSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero));
         }
 
         public Set? Minus(PCPatch pa)
         {
             using var _held = MEOSHold.Of(this, pa);
 
-            return MEOSFactory.WrapSet(Meos.MinusSetPcpatch(this.Ptr, pa.Ptr));
+            return MEOSFactory.WrapSet(Meos.MinusSetPcpatch(this.Ptr, pa?.Ptr ?? IntPtr.Zero));
         }
 
         public Set? Minus(PCPatchSet s2)
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return MEOSFactory.WrapSet(Meos.MinusSetSet(this.Ptr, s2.Ptr));
+            return MEOSFactory.WrapSet(Meos.MinusSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero));
         }
 
         public bool Overlaps(PCPatchSet s2)
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return Meos.OverlapsSetSet(this.Ptr, s2.Ptr);
+            return Meos.OverlapsSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero);
         }
 
         public PCPatch? StartValue()
@@ -121,14 +121,14 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, pa);
 
-            return MEOSFactory.WrapSet(Meos.UnionSetPcpatch(this.Ptr, pa.Ptr));
+            return MEOSFactory.WrapSet(Meos.UnionSetPcpatch(this.Ptr, pa?.Ptr ?? IntPtr.Zero));
         }
 
         public Set? Union(PCPatchSet s2)
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return MEOSFactory.WrapSet(Meos.UnionSetSet(this.Ptr, s2.Ptr));
+            return MEOSFactory.WrapSet(Meos.UnionSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero));
         }
 
         public PCPatch? ValueN(int n)

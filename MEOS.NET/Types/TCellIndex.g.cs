@@ -47,7 +47,7 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, bbox);
 
-            return MEOSFactory.WrapTemporal(Meos.TcellindexAtStbox(this.Ptr, bbox.Ptr, border_inc));
+            return MEOSFactory.WrapTemporal(Meos.TcellindexAtStbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero, border_inc));
         }
 
         public Temporal? CellArea()
@@ -96,7 +96,7 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, bbox);
 
-            return MEOSFactory.WrapTemporal(Meos.TcellindexMinusStbox(this.Ptr, bbox.Ptr, border_inc));
+            return MEOSFactory.WrapTemporal(Meos.TcellindexMinusStbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero, border_inc));
         }
 
     }

@@ -59,7 +59,7 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, stats2);
 
-            return Meos.SpanStatsJoinsel(this.Ptr, Meos.MeosoperFromString(oper), stats2.Ptr);
+            return Meos.SpanStatsJoinsel(this.Ptr, Meos.MeosoperFromString(oper), stats2?.Ptr ?? IntPtr.Zero);
         }
 
         public double[] Lengths()
@@ -73,7 +73,7 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.SpanStatsSel(this.Ptr, Meos.MeosoperFromString(oper), s.Ptr);
+            return Meos.SpanStatsSel(this.Ptr, Meos.MeosoperFromString(oper), s?.Ptr ?? IntPtr.Zero);
         }
 
         public byte[]? Serialize()

@@ -72,28 +72,28 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of([this, time1, space2, time2]);
 
-            return Meos.TspatialStatsJoinsel(this.Ptr, time1.Ptr, Meos.MeosoperFromString(oper), space2.Ptr, time2.Ptr);
+            return Meos.TspatialStatsJoinsel(this.Ptr, time1?.Ptr ?? IntPtr.Zero, Meos.MeosoperFromString(oper), space2?.Ptr ?? IntPtr.Zero, time2?.Ptr ?? IntPtr.Zero);
         }
 
         public double JoinselGeo(string oper, NDStats stats2)
         {
             using var _held = MEOSHold.Of(this, stats2);
 
-            return Meos.GeoStatsJoinsel(this.Ptr, Meos.MeosoperFromString(oper), stats2.Ptr);
+            return Meos.GeoStatsJoinsel(this.Ptr, Meos.MeosoperFromString(oper), stats2?.Ptr ?? IntPtr.Zero);
         }
 
         public double Sel(TemporalStats time, string oper, STBox bbox)
         {
             using var _held = MEOSHold.Of(this, time, bbox);
 
-            return Meos.TspatialStatsSel(this.Ptr, time.Ptr, Meos.MeosoperFromString(oper), bbox.Ptr);
+            return Meos.TspatialStatsSel(this.Ptr, time?.Ptr ?? IntPtr.Zero, Meos.MeosoperFromString(oper), bbox?.Ptr ?? IntPtr.Zero);
         }
 
         public double SelGeo(string oper, STBox bbox)
         {
             using var _held = MEOSHold.Of(this, bbox);
 
-            return Meos.GeoStatsSel(this.Ptr, Meos.MeosoperFromString(oper), bbox.Ptr);
+            return Meos.GeoStatsSel(this.Ptr, Meos.MeosoperFromString(oper), bbox?.Ptr ?? IntPtr.Zero);
         }
 
         public byte[]? Serialize()

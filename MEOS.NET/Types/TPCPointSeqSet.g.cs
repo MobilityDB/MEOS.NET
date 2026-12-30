@@ -47,7 +47,7 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(pt, ss);
 
-            return (TPCPointSeqSet?) MEOSFactory.WrapTemporal(Meos.TpcpointseqsetFromBaseTstzspanset(pt.Ptr, ss.Ptr, Meos.InterptypeFromString(interp)));
+            return (TPCPointSeqSet?) MEOSFactory.WrapTemporal(Meos.TpcpointseqsetFromBaseTstzspanset(pt?.Ptr ?? IntPtr.Zero, ss?.Ptr ?? IntPtr.Zero, Meos.InterptypeFromString(interp)));
         }
 
     }

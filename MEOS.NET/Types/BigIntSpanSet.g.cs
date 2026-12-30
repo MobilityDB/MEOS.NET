@@ -54,14 +54,14 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.AdjacentSpansetSpan(this.Ptr, s.Ptr);
+            return Meos.AdjacentSpansetSpan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Adjacent(BigIntSpanSet ss2)
         {
             using var _held = MEOSHold.Of(this, ss2);
 
-            return Meos.AdjacentSpansetSpanset(this.Ptr, ss2.Ptr);
+            return Meos.AdjacentSpansetSpanset(this.Ptr, ss2?.Ptr ?? IntPtr.Zero);
         }
 
         public Span?[] Bins(long vsize, long vorigin, bool border_inc)
@@ -75,14 +75,14 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.ContainedSpansetSpan(this.Ptr, s.Ptr);
+            return Meos.ContainedSpansetSpan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Contained(BigIntSpanSet ss2)
         {
             using var _held = MEOSHold.Of(this, ss2);
 
-            return Meos.ContainedSpansetSpanset(this.Ptr, ss2.Ptr);
+            return Meos.ContainedSpansetSpanset(this.Ptr, ss2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Contains(long i)
@@ -96,28 +96,28 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.ContainsSpansetSpan(this.Ptr, s.Ptr);
+            return Meos.ContainsSpansetSpan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Contains(BigIntSpanSet ss2)
         {
             using var _held = MEOSHold.Of(this, ss2);
 
-            return Meos.ContainsSpansetSpanset(this.Ptr, ss2.Ptr);
+            return Meos.ContainsSpansetSpanset(this.Ptr, ss2?.Ptr ?? IntPtr.Zero);
         }
 
         public long Distance(BigIntSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.DistanceBigintspansetBigintspan(this.Ptr, s.Ptr);
+            return Meos.DistanceBigintspansetBigintspan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public long Distance(BigIntSpanSet ss2)
         {
             using var _held = MEOSHold.Of(this, ss2);
 
-            return Meos.DistanceBigintspansetBigintspanset(this.Ptr, ss2.Ptr);
+            return Meos.DistanceBigintspansetBigintspanset(this.Ptr, ss2?.Ptr ?? IntPtr.Zero);
         }
 
         public long Distance(long i)
@@ -138,21 +138,21 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, set);
 
-            return MEOSFactory.WrapSpanSet(Meos.IntersectionSpansetSet(this.Ptr, set.Ptr));
+            return MEOSFactory.WrapSpanSet(Meos.IntersectionSpansetSet(this.Ptr, set?.Ptr ?? IntPtr.Zero));
         }
 
         public SpanSet? Intersection(BigIntSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return MEOSFactory.WrapSpanSet(Meos.IntersectionSpansetSpan(this.Ptr, s.Ptr));
+            return MEOSFactory.WrapSpanSet(Meos.IntersectionSpansetSpan(this.Ptr, s?.Ptr ?? IntPtr.Zero));
         }
 
         public SpanSet? Intersection(BigIntSpanSet ss2)
         {
             using var _held = MEOSHold.Of(this, ss2);
 
-            return MEOSFactory.WrapSpanSet(Meos.IntersectionSpansetSpanset(this.Ptr, ss2.Ptr));
+            return MEOSFactory.WrapSpanSet(Meos.IntersectionSpansetSpanset(this.Ptr, ss2?.Ptr ?? IntPtr.Zero));
         }
 
         public bool Left(long i)
@@ -166,14 +166,14 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.LeftSpansetSpan(this.Ptr, s.Ptr);
+            return Meos.LeftSpansetSpan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Left(BigIntSpanSet ss2)
         {
             using var _held = MEOSHold.Of(this, ss2);
 
-            return Meos.LeftSpansetSpanset(this.Ptr, ss2.Ptr);
+            return Meos.LeftSpansetSpanset(this.Ptr, ss2?.Ptr ?? IntPtr.Zero);
         }
 
         public long Lower()
@@ -194,35 +194,35 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, set);
 
-            return MEOSFactory.WrapSpanSet(Meos.MinusSpansetSet(this.Ptr, set.Ptr));
+            return MEOSFactory.WrapSpanSet(Meos.MinusSpansetSet(this.Ptr, set?.Ptr ?? IntPtr.Zero));
         }
 
         public SpanSet? Minus(BigIntSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return MEOSFactory.WrapSpanSet(Meos.MinusSpansetSpan(this.Ptr, s.Ptr));
+            return MEOSFactory.WrapSpanSet(Meos.MinusSpansetSpan(this.Ptr, s?.Ptr ?? IntPtr.Zero));
         }
 
         public SpanSet? Minus(BigIntSpanSet ss2)
         {
             using var _held = MEOSHold.Of(this, ss2);
 
-            return MEOSFactory.WrapSpanSet(Meos.MinusSpansetSpanset(this.Ptr, ss2.Ptr));
+            return MEOSFactory.WrapSpanSet(Meos.MinusSpansetSpanset(this.Ptr, ss2?.Ptr ?? IntPtr.Zero));
         }
 
         public bool Overlaps(BigIntSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.OverlapsSpansetSpan(this.Ptr, s.Ptr);
+            return Meos.OverlapsSpansetSpan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overlaps(BigIntSpanSet ss2)
         {
             using var _held = MEOSHold.Of(this, ss2);
 
-            return Meos.OverlapsSpansetSpanset(this.Ptr, ss2.Ptr);
+            return Meos.OverlapsSpansetSpanset(this.Ptr, ss2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overleft(long i)
@@ -236,14 +236,14 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.OverleftSpansetSpan(this.Ptr, s.Ptr);
+            return Meos.OverleftSpansetSpan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overleft(BigIntSpanSet ss2)
         {
             using var _held = MEOSHold.Of(this, ss2);
 
-            return Meos.OverleftSpansetSpanset(this.Ptr, ss2.Ptr);
+            return Meos.OverleftSpansetSpanset(this.Ptr, ss2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overright(long i)
@@ -257,14 +257,14 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.OverrightSpansetSpan(this.Ptr, s.Ptr);
+            return Meos.OverrightSpansetSpan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overright(BigIntSpanSet ss2)
         {
             using var _held = MEOSHold.Of(this, ss2);
 
-            return Meos.OverrightSpansetSpanset(this.Ptr, ss2.Ptr);
+            return Meos.OverrightSpansetSpanset(this.Ptr, ss2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Right(long i)
@@ -278,14 +278,14 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.RightSpansetSpan(this.Ptr, s.Ptr);
+            return Meos.RightSpansetSpan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Right(BigIntSpanSet ss2)
         {
             using var _held = MEOSHold.Of(this, ss2);
 
-            return Meos.RightSpansetSpanset(this.Ptr, ss2.Ptr);
+            return Meos.RightSpansetSpanset(this.Ptr, ss2?.Ptr ?? IntPtr.Zero);
         }
 
         public SpanSet? Scale(long width)
@@ -320,21 +320,21 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, set);
 
-            return MEOSFactory.WrapSpanSet(Meos.UnionSpansetSet(this.Ptr, set.Ptr));
+            return MEOSFactory.WrapSpanSet(Meos.UnionSpansetSet(this.Ptr, set?.Ptr ?? IntPtr.Zero));
         }
 
         public SpanSet? Union(BigIntSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return MEOSFactory.WrapSpanSet(Meos.UnionSpansetSpan(this.Ptr, s.Ptr));
+            return MEOSFactory.WrapSpanSet(Meos.UnionSpansetSpan(this.Ptr, s?.Ptr ?? IntPtr.Zero));
         }
 
         public SpanSet? Union(BigIntSpanSet ss2)
         {
             using var _held = MEOSHold.Of(this, ss2);
 
-            return MEOSFactory.WrapSpanSet(Meos.UnionSpansetSpanset(this.Ptr, ss2.Ptr));
+            return MEOSFactory.WrapSpanSet(Meos.UnionSpansetSpanset(this.Ptr, ss2?.Ptr ?? IntPtr.Zero));
         }
 
         public long Upper()
@@ -361,21 +361,21 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(ss);
 
-            return (BigIntSpanSet?) MEOSFactory.WrapSpanSet(Meos.MinusBigintSpanset(i, ss.Ptr));
+            return (BigIntSpanSet?) MEOSFactory.WrapSpanSet(Meos.MinusBigintSpanset(i, ss?.Ptr ?? IntPtr.Zero));
         }
 
         public static bool Overleft(long i, SpanSet ss)
         {
             using var _held = MEOSHold.Of(ss);
 
-            return Meos.OverleftBigintSpanset(i, ss.Ptr);
+            return Meos.OverleftBigintSpanset(i, ss?.Ptr ?? IntPtr.Zero);
         }
 
         public static bool Overright(long i, SpanSet ss)
         {
             using var _held = MEOSHold.Of(ss);
 
-            return Meos.OverrightBigintSpanset(i, ss.Ptr);
+            return Meos.OverrightBigintSpanset(i, ss?.Ptr ?? IntPtr.Zero);
         }
 
     }

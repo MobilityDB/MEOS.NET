@@ -47,14 +47,14 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(s);
 
-            return (TQuadbinSeq?) MEOSFactory.WrapTemporal(Meos.TquadbinseqFromBaseTstzset(value.value, s.Ptr));
+            return (TQuadbinSeq?) MEOSFactory.WrapTemporal(Meos.TquadbinseqFromBaseTstzset(value.value, s?.Ptr ?? IntPtr.Zero));
         }
 
         public static TQuadbinSeq? FromBaseTstzspan(Quadbin value, Span s)
         {
             using var _held = MEOSHold.Of(s);
 
-            return (TQuadbinSeq?) MEOSFactory.WrapTemporal(Meos.TquadbinseqFromBaseTstzspan(value.value, s.Ptr));
+            return (TQuadbinSeq?) MEOSFactory.WrapTemporal(Meos.TquadbinseqFromBaseTstzspan(value.value, s?.Ptr ?? IntPtr.Zero));
         }
 
         public static TQuadbinSeq? Make(Quadbin[] values, long[] times, bool lower_inc, bool upper_inc)

@@ -51,28 +51,28 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return Meos.ContainedSetSet(this.Ptr, s2.Ptr);
+            return Meos.ContainedSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Contains(Pose pose)
         {
             using var _held = MEOSHold.Of(this, pose);
 
-            return Meos.ContainsSetPose(this.Ptr, pose.Ptr);
+            return Meos.ContainsSetPose(this.Ptr, pose?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Contains(PoseSet s2)
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return Meos.ContainsSetSet(this.Ptr, s2.Ptr);
+            return Meos.ContainsSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero);
         }
 
         public double Distance(PoseSet s2)
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return Meos.DistancePosesetPoseset(this.Ptr, s2.Ptr);
+            return Meos.DistancePosesetPoseset(this.Ptr, s2?.Ptr ?? IntPtr.Zero);
         }
 
         public Pose? EndValue()
@@ -86,35 +86,35 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, pose);
 
-            return MEOSFactory.WrapSet(Meos.IntersectionSetPose(this.Ptr, pose.Ptr));
+            return MEOSFactory.WrapSet(Meos.IntersectionSetPose(this.Ptr, pose?.Ptr ?? IntPtr.Zero));
         }
 
         public Set? Intersection(PoseSet s2)
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return MEOSFactory.WrapSet(Meos.IntersectionSetSet(this.Ptr, s2.Ptr));
+            return MEOSFactory.WrapSet(Meos.IntersectionSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero));
         }
 
         public Set? Minus(Pose pose)
         {
             using var _held = MEOSHold.Of(this, pose);
 
-            return MEOSFactory.WrapSet(Meos.MinusSetPose(this.Ptr, pose.Ptr));
+            return MEOSFactory.WrapSet(Meos.MinusSetPose(this.Ptr, pose?.Ptr ?? IntPtr.Zero));
         }
 
         public Set? Minus(PoseSet s2)
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return MEOSFactory.WrapSet(Meos.MinusSetSet(this.Ptr, s2.Ptr));
+            return MEOSFactory.WrapSet(Meos.MinusSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero));
         }
 
         public bool Overlaps(PoseSet s2)
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return Meos.OverlapsSetSet(this.Ptr, s2.Ptr);
+            return Meos.OverlapsSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero);
         }
 
         public Pose? StartValue()
@@ -128,14 +128,14 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, pose);
 
-            return MEOSFactory.WrapSet(Meos.UnionSetPose(this.Ptr, pose.Ptr));
+            return MEOSFactory.WrapSet(Meos.UnionSetPose(this.Ptr, pose?.Ptr ?? IntPtr.Zero));
         }
 
         public Set? Union(PoseSet s2)
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return MEOSFactory.WrapSet(Meos.UnionSetSet(this.Ptr, s2.Ptr));
+            return MEOSFactory.WrapSet(Meos.UnionSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero));
         }
 
         public Pose? ValueN(int n)

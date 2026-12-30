@@ -75,7 +75,7 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(schema);
 
-            Meos.MeosPcSchemaRegister(pcid, schema.Ptr);
+            Meos.MeosPcSchemaRegister(pcid, schema?.Ptr ?? IntPtr.Zero);
         }
 
         public static bool RegisterDims(uint pcid, int srid, string compression, PCDimensionSpec[] dims)
@@ -101,7 +101,7 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(schema);
 
-            Meos.MeosPcSchemaRegisterXml(pcid, schema.Ptr, xml_text);
+            Meos.MeosPcSchemaRegisterXml(pcid, schema?.Ptr ?? IntPtr.Zero, xml_text);
         }
 
         public static int? SRID(uint pcid)

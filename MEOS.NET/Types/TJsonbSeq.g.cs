@@ -47,14 +47,14 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(jsonb, s);
 
-            return (TJsonbSeq?) MEOSFactory.WrapTemporal(Meos.TjsonbseqFromBaseTstzset(jsonb.Ptr, s.Ptr));
+            return (TJsonbSeq?) MEOSFactory.WrapTemporal(Meos.TjsonbseqFromBaseTstzset(jsonb?.Ptr ?? IntPtr.Zero, s?.Ptr ?? IntPtr.Zero));
         }
 
         public static TJsonbSeq? FromBaseTstzspan(Jsonb jsonb, Span sp)
         {
             using var _held = MEOSHold.Of(jsonb, sp);
 
-            return (TJsonbSeq?) MEOSFactory.WrapTemporal(Meos.TjsonbseqFromBaseTstzspan(jsonb.Ptr, sp.Ptr));
+            return (TJsonbSeq?) MEOSFactory.WrapTemporal(Meos.TjsonbseqFromBaseTstzspan(jsonb?.Ptr ?? IntPtr.Zero, sp?.Ptr ?? IntPtr.Zero));
         }
 
     }

@@ -54,7 +54,7 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(jsonb);
 
-            return (TJsonbInst?) MEOSFactory.WrapTemporal(Meos.TjsonbinstMake(jsonb.Ptr, MEOSConvert.ToTimestampTz(t)));
+            return (TJsonbInst?) MEOSFactory.WrapTemporal(Meos.TjsonbinstMake(jsonb?.Ptr ?? IntPtr.Zero, MEOSConvert.ToTimestampTz(t)));
         }
 
     }

@@ -58,7 +58,7 @@ namespace MEOS.NET.Types
             GCHandle _sequences = GCHandle.Alloc(_sequencesValues, GCHandleType.Pinned);
             try
             {
-                return (TRGeometrySeqSet?) MEOSFactory.WrapTemporal(Meos.TrgeometryseqsetMake(geom.Ptr, _sequences.AddrOfPinnedObject(), sequences.Length, normalize));
+                return (TRGeometrySeqSet?) MEOSFactory.WrapTemporal(Meos.TrgeometryseqsetMake(geom?.Ptr ?? IntPtr.Zero, _sequences.AddrOfPinnedObject(), sequences.Length, normalize));
             }
             finally
             {
@@ -83,7 +83,7 @@ namespace MEOS.NET.Types
             try
             {
                 if (maxt is not null) Marshal.StructureToPtr(maxt.Value, _maxt, false);
-                return MEOSFactory.WrapTemporal(Meos.TrgeometryseqsetMakeGaps(geom.Ptr, _instants.AddrOfPinnedObject(), instants.Length, Meos.InterptypeFromString(interp), _maxt, maxdist));
+                return MEOSFactory.WrapTemporal(Meos.TrgeometryseqsetMakeGaps(geom?.Ptr ?? IntPtr.Zero, _instants.AddrOfPinnedObject(), instants.Length, Meos.InterptypeFromString(interp), _maxt, maxdist));
             }
             finally
             {

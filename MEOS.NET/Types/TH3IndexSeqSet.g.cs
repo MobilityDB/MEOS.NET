@@ -47,7 +47,7 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(ss);
 
-            return (TH3IndexSeqSet?) MEOSFactory.WrapTemporal(Meos.Th3indexseqsetFromBaseTstzspanset(value.value, ss.Ptr));
+            return (TH3IndexSeqSet?) MEOSFactory.WrapTemporal(Meos.Th3indexseqsetFromBaseTstzspanset(value.value, ss?.Ptr ?? IntPtr.Zero));
         }
 
         public static TH3IndexSeqSet? Make(Temporal[] sequences)

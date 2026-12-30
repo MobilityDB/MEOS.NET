@@ -47,14 +47,14 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(s);
 
-            return (TH3IndexSeq?) MEOSFactory.WrapTemporal(Meos.Th3indexseqFromBaseTstzset(value.value, s.Ptr));
+            return (TH3IndexSeq?) MEOSFactory.WrapTemporal(Meos.Th3indexseqFromBaseTstzset(value.value, s?.Ptr ?? IntPtr.Zero));
         }
 
         public static TH3IndexSeq? FromBaseTstzspan(H3Index value, Span s)
         {
             using var _held = MEOSHold.Of(s);
 
-            return (TH3IndexSeq?) MEOSFactory.WrapTemporal(Meos.Th3indexseqFromBaseTstzspan(value.value, s.Ptr));
+            return (TH3IndexSeq?) MEOSFactory.WrapTemporal(Meos.Th3indexseqFromBaseTstzspan(value.value, s?.Ptr ?? IntPtr.Zero));
         }
 
         public static TH3IndexSeq? Make(H3Index[] values, long[] times, bool lower_inc, bool upper_inc)

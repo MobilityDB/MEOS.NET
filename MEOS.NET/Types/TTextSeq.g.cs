@@ -47,14 +47,14 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(txt, s);
 
-            return (TTextSeq?) MEOSFactory.WrapTemporal(Meos.TtextseqFromBaseTstzset(txt.Ptr, s.Ptr));
+            return (TTextSeq?) MEOSFactory.WrapTemporal(Meos.TtextseqFromBaseTstzset(txt?.Ptr ?? IntPtr.Zero, s?.Ptr ?? IntPtr.Zero));
         }
 
         public static TTextSeq? FromBaseTstzspan(Text txt, Span s)
         {
             using var _held = MEOSHold.Of(txt, s);
 
-            return (TTextSeq?) MEOSFactory.WrapTemporal(Meos.TtextseqFromBaseTstzspan(txt.Ptr, s.Ptr));
+            return (TTextSeq?) MEOSFactory.WrapTemporal(Meos.TtextseqFromBaseTstzspan(txt?.Ptr ?? IntPtr.Zero, s?.Ptr ?? IntPtr.Zero));
         }
 
     }

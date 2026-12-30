@@ -59,49 +59,49 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, bbox);
 
-            return Meos.RtreeInsertSpan(this.Ptr, bbox.Ptr, id);
+            return Meos.RtreeInsertSpan(this.Ptr, bbox?.Ptr ?? IntPtr.Zero, id);
         }
 
         public bool InsertStbox(STBox bbox, long id)
         {
             using var _held = MEOSHold.Of(this, bbox);
 
-            return Meos.RtreeInsertStbox(this.Ptr, bbox.Ptr, id);
+            return Meos.RtreeInsertStbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero, id);
         }
 
         public bool InsertTbox(TBox bbox, long id)
         {
             using var _held = MEOSHold.Of(this, bbox);
 
-            return Meos.RtreeInsertTbox(this.Ptr, bbox.Ptr, id);
+            return Meos.RtreeInsertTbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero, id);
         }
 
         public bool InsertTemporal(Temporal temp, long id)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.RtreeInsertTemporal(this.Ptr, temp.Ptr, id);
+            return Meos.RtreeInsertTemporal(this.Ptr, temp?.Ptr ?? IntPtr.Zero, id);
         }
 
         public bool InsertTemporalSplit(Temporal temp, long id, int maxboxes)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.RtreeInsertTemporalSplit(this.Ptr, temp.Ptr, id, maxboxes);
+            return Meos.RtreeInsertTemporalSplit(this.Ptr, temp?.Ptr ?? IntPtr.Zero, id, maxboxes);
         }
 
         public bool InsertTpcbox(TPCBox bbox, long id)
         {
             using var _held = MEOSHold.Of(this, bbox);
 
-            return Meos.RtreeInsertTpcbox(this.Ptr, bbox.Ptr, id);
+            return Meos.RtreeInsertTpcbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero, id);
         }
 
         public int Join(RTree rtree2, string op, MeosArray result)
         {
             using var _held = MEOSHold.Of(this, rtree2, result);
 
-            return Meos.RtreeJoin(this.Ptr, rtree2.Ptr, Meos.IndexsearchopFromString(op), result.Ptr);
+            return Meos.RtreeJoin(this.Ptr, rtree2?.Ptr ?? IntPtr.Zero, Meos.IndexsearchopFromString(op), result?.Ptr ?? IntPtr.Zero);
         }
 
         public bool LoadSpan(Span[] boxes, long[] ids)
@@ -250,42 +250,42 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, query, result);
 
-            return Meos.RtreeSearchSpan(this.Ptr, Meos.IndexsearchopFromString(op), query.Ptr, result.Ptr);
+            return Meos.RtreeSearchSpan(this.Ptr, Meos.IndexsearchopFromString(op), query?.Ptr ?? IntPtr.Zero, result?.Ptr ?? IntPtr.Zero);
         }
 
         public int SearchStbox(string op, STBox query, MeosArray result)
         {
             using var _held = MEOSHold.Of(this, query, result);
 
-            return Meos.RtreeSearchStbox(this.Ptr, Meos.IndexsearchopFromString(op), query.Ptr, result.Ptr);
+            return Meos.RtreeSearchStbox(this.Ptr, Meos.IndexsearchopFromString(op), query?.Ptr ?? IntPtr.Zero, result?.Ptr ?? IntPtr.Zero);
         }
 
         public int SearchTbox(string op, TBox query, MeosArray result)
         {
             using var _held = MEOSHold.Of(this, query, result);
 
-            return Meos.RtreeSearchTbox(this.Ptr, Meos.IndexsearchopFromString(op), query.Ptr, result.Ptr);
+            return Meos.RtreeSearchTbox(this.Ptr, Meos.IndexsearchopFromString(op), query?.Ptr ?? IntPtr.Zero, result?.Ptr ?? IntPtr.Zero);
         }
 
         public int SearchTemporal(string op, Temporal temp, MeosArray result)
         {
             using var _held = MEOSHold.Of(this, temp, result);
 
-            return Meos.RtreeSearchTemporal(this.Ptr, Meos.IndexsearchopFromString(op), temp.Ptr, result.Ptr);
+            return Meos.RtreeSearchTemporal(this.Ptr, Meos.IndexsearchopFromString(op), temp?.Ptr ?? IntPtr.Zero, result?.Ptr ?? IntPtr.Zero);
         }
 
         public int SearchTemporalDedup(string op, Temporal temp, int maxboxes, MeosArray result)
         {
             using var _held = MEOSHold.Of(this, temp, result);
 
-            return Meos.RtreeSearchTemporalDedup(this.Ptr, Meos.IndexsearchopFromString(op), temp.Ptr, maxboxes, result.Ptr);
+            return Meos.RtreeSearchTemporalDedup(this.Ptr, Meos.IndexsearchopFromString(op), temp?.Ptr ?? IntPtr.Zero, maxboxes, result?.Ptr ?? IntPtr.Zero);
         }
 
         public int SearchTpcbox(string op, TPCBox query, MeosArray result)
         {
             using var _held = MEOSHold.Of(this, query, result);
 
-            return Meos.RtreeSearchTpcbox(this.Ptr, Meos.IndexsearchopFromString(op), query.Ptr, result.Ptr);
+            return Meos.RtreeSearchTpcbox(this.Ptr, Meos.IndexsearchopFromString(op), query?.Ptr ?? IntPtr.Zero, result?.Ptr ?? IntPtr.Zero);
         }
 
         public static RTree? CreateBigintspan()

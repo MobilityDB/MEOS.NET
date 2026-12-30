@@ -51,28 +51,28 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, txt);
 
-            return MEOSFactory.WrapSet(Meos.TextcatTextsetText(this.Ptr, txt.Ptr));
+            return MEOSFactory.WrapSet(Meos.TextcatTextsetText(this.Ptr, txt?.Ptr ?? IntPtr.Zero));
         }
 
         public bool Contained(TextSet s2)
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return Meos.ContainedSetSet(this.Ptr, s2.Ptr);
+            return Meos.ContainedSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Contains(Text t)
         {
             using var _held = MEOSHold.Of(this, t);
 
-            return Meos.ContainsSetText(this.Ptr, t.Ptr);
+            return Meos.ContainsSetText(this.Ptr, t?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Contains(TextSet s2)
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return Meos.ContainsSetSet(this.Ptr, s2.Ptr);
+            return Meos.ContainsSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero);
         }
 
         public Text? EndValue()
@@ -93,28 +93,28 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, txt);
 
-            return MEOSFactory.WrapSet(Meos.IntersectionSetText(this.Ptr, txt.Ptr));
+            return MEOSFactory.WrapSet(Meos.IntersectionSetText(this.Ptr, txt?.Ptr ?? IntPtr.Zero));
         }
 
         public Set? Intersection(TextSet s2)
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return MEOSFactory.WrapSet(Meos.IntersectionSetSet(this.Ptr, s2.Ptr));
+            return MEOSFactory.WrapSet(Meos.IntersectionSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero));
         }
 
         public bool Left(Text txt)
         {
             using var _held = MEOSHold.Of(this, txt);
 
-            return Meos.LeftSetText(this.Ptr, txt.Ptr);
+            return Meos.LeftSetText(this.Ptr, txt?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Left(TextSet s2)
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return Meos.LeftSetSet(this.Ptr, s2.Ptr);
+            return Meos.LeftSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero);
         }
 
         public Set? Lower()
@@ -128,63 +128,63 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, txt);
 
-            return MEOSFactory.WrapSet(Meos.MinusSetText(this.Ptr, txt.Ptr));
+            return MEOSFactory.WrapSet(Meos.MinusSetText(this.Ptr, txt?.Ptr ?? IntPtr.Zero));
         }
 
         public Set? Minus(TextSet s2)
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return MEOSFactory.WrapSet(Meos.MinusSetSet(this.Ptr, s2.Ptr));
+            return MEOSFactory.WrapSet(Meos.MinusSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero));
         }
 
         public bool Overlaps(TextSet s2)
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return Meos.OverlapsSetSet(this.Ptr, s2.Ptr);
+            return Meos.OverlapsSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overleft(Text txt)
         {
             using var _held = MEOSHold.Of(this, txt);
 
-            return Meos.OverleftSetText(this.Ptr, txt.Ptr);
+            return Meos.OverleftSetText(this.Ptr, txt?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overleft(TextSet s2)
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return Meos.OverleftSetSet(this.Ptr, s2.Ptr);
+            return Meos.OverleftSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overright(Text txt)
         {
             using var _held = MEOSHold.Of(this, txt);
 
-            return Meos.OverrightSetText(this.Ptr, txt.Ptr);
+            return Meos.OverrightSetText(this.Ptr, txt?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overright(TextSet s2)
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return Meos.OverrightSetSet(this.Ptr, s2.Ptr);
+            return Meos.OverrightSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Right(Text txt)
         {
             using var _held = MEOSHold.Of(this, txt);
 
-            return Meos.RightSetText(this.Ptr, txt.Ptr);
+            return Meos.RightSetText(this.Ptr, txt?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Right(TextSet s2)
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return Meos.RightSetSet(this.Ptr, s2.Ptr);
+            return Meos.RightSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero);
         }
 
         public Text? StartValue()
@@ -205,14 +205,14 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, txt);
 
-            return MEOSFactory.WrapSet(Meos.UnionSetText(this.Ptr, txt.Ptr));
+            return MEOSFactory.WrapSet(Meos.UnionSetText(this.Ptr, txt?.Ptr ?? IntPtr.Zero));
         }
 
         public Set? Union(TextSet s2)
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return MEOSFactory.WrapSet(Meos.UnionSetSet(this.Ptr, s2.Ptr));
+            return MEOSFactory.WrapSet(Meos.UnionSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero));
         }
 
         public Set? Upper()

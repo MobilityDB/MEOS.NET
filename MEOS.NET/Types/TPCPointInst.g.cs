@@ -54,7 +54,7 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(pt);
 
-            return (TPCPointInst?) MEOSFactory.WrapTemporal(Meos.TpcpointinstMake(pt.Ptr, MEOSConvert.ToTimestampTz(t)));
+            return (TPCPointInst?) MEOSFactory.WrapTemporal(Meos.TpcpointinstMake(pt?.Ptr ?? IntPtr.Zero, MEOSConvert.ToTimestampTz(t)));
         }
 
     }

@@ -72,35 +72,35 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, jb);
 
-            return MEOSFactory.WrapSet(Meos.ConcatJsonbsetJsonb(this.Ptr, jb.Ptr));
+            return MEOSFactory.WrapSet(Meos.ConcatJsonbsetJsonb(this.Ptr, jb?.Ptr ?? IntPtr.Zero));
         }
 
         public bool Contained(JsonbSet s2)
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return Meos.ContainedSetSet(this.Ptr, s2.Ptr);
+            return Meos.ContainedSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Contains(Jsonb jb)
         {
             using var _held = MEOSHold.Of(this, jb);
 
-            return Meos.ContainsSetJsonb(this.Ptr, jb.Ptr);
+            return Meos.ContainsSetJsonb(this.Ptr, jb?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Contains(JsonbSet s2)
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return Meos.ContainsSetSet(this.Ptr, s2.Ptr);
+            return Meos.ContainsSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero);
         }
 
         public Set? Delete(Text key)
         {
             using var _held = MEOSHold.Of(this, key);
 
-            return MEOSFactory.WrapSet(Meos.JsonbsetDelete(this.Ptr, key.Ptr));
+            return MEOSFactory.WrapSet(Meos.JsonbsetDelete(this.Ptr, key?.Ptr ?? IntPtr.Zero));
         }
 
         public Set? DeleteArray(Text?[] keys)
@@ -163,7 +163,7 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, key);
 
-            return Meos.JsonbsetExists(this.Ptr, key.Ptr);
+            return Meos.JsonbsetExists(this.Ptr, key?.Ptr ?? IntPtr.Zero);
         }
 
         public bool[] ExistsArray(Text?[] keys, bool any)
@@ -242,7 +242,7 @@ namespace MEOS.NET.Types
             GCHandle _path_elems = GCHandle.Alloc(_path_elemsValues, GCHandleType.Pinned);
             try
             {
-                return MEOSFactory.WrapSet(Meos.JsonbsetInsert(this.Ptr, _path_elems.AddrOfPinnedObject(), path_elems.Length, newjb.Ptr, after));
+                return MEOSFactory.WrapSet(Meos.JsonbsetInsert(this.Ptr, _path_elems.AddrOfPinnedObject(), path_elems.Length, newjb?.Ptr ?? IntPtr.Zero, after));
             }
             finally
             {
@@ -254,77 +254,77 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, jb);
 
-            return MEOSFactory.WrapSet(Meos.IntersectionSetJsonb(this.Ptr, jb.Ptr));
+            return MEOSFactory.WrapSet(Meos.IntersectionSetJsonb(this.Ptr, jb?.Ptr ?? IntPtr.Zero));
         }
 
         public Set? Intersection(JsonbSet s2)
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return MEOSFactory.WrapSet(Meos.IntersectionSetSet(this.Ptr, s2.Ptr));
+            return MEOSFactory.WrapSet(Meos.IntersectionSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero));
         }
 
         public Set? Minus(Jsonb jb)
         {
             using var _held = MEOSHold.Of(this, jb);
 
-            return MEOSFactory.WrapSet(Meos.MinusSetJsonb(this.Ptr, jb.Ptr));
+            return MEOSFactory.WrapSet(Meos.MinusSetJsonb(this.Ptr, jb?.Ptr ?? IntPtr.Zero));
         }
 
         public Set? Minus(JsonbSet s2)
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return MEOSFactory.WrapSet(Meos.MinusSetSet(this.Ptr, s2.Ptr));
+            return MEOSFactory.WrapSet(Meos.MinusSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero));
         }
 
         public Set? ObjectField(Text key, string null_handle)
         {
             using var _held = MEOSHold.Of(this, key);
 
-            return MEOSFactory.WrapSet(Meos.JsonbsetObjectField(this.Ptr, key.Ptr, Meos.NullhandletypeFromString(null_handle)));
+            return MEOSFactory.WrapSet(Meos.JsonbsetObjectField(this.Ptr, key?.Ptr ?? IntPtr.Zero, Meos.NullhandletypeFromString(null_handle)));
         }
 
         public Set? ObjectFieldText(Text key, string null_handle)
         {
             using var _held = MEOSHold.Of(this, key);
 
-            return MEOSFactory.WrapSet(Meos.JsonbsetObjectFieldText(this.Ptr, key.Ptr, Meos.NullhandletypeFromString(null_handle)));
+            return MEOSFactory.WrapSet(Meos.JsonbsetObjectFieldText(this.Ptr, key?.Ptr ?? IntPtr.Zero, Meos.NullhandletypeFromString(null_handle)));
         }
 
         public bool Overlaps(JsonbSet s2)
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return Meos.OverlapsSetSet(this.Ptr, s2.Ptr);
+            return Meos.OverlapsSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool[] PathExists(JsonPath jp, Jsonb vars, bool silent, bool tz)
         {
             using var _held = MEOSHold.Of(this, jp, vars);
 
-            return Meos.JsonbsetPathExists(this.Ptr, jp.Ptr, vars.Ptr, silent, tz);
+            return Meos.JsonbsetPathExists(this.Ptr, jp?.Ptr ?? IntPtr.Zero, vars?.Ptr ?? IntPtr.Zero, silent, tz);
         }
 
         public bool[] PathMatch(JsonPath jp, Jsonb vars, bool silent, bool tz)
         {
             using var _held = MEOSHold.Of(this, jp, vars);
 
-            return Meos.JsonbsetPathMatch(this.Ptr, jp.Ptr, vars.Ptr, silent, tz);
+            return Meos.JsonbsetPathMatch(this.Ptr, jp?.Ptr ?? IntPtr.Zero, vars?.Ptr ?? IntPtr.Zero, silent, tz);
         }
 
         public Set? PathQueryArray(JsonPath jp, Jsonb vars, bool silent, bool tz)
         {
             using var _held = MEOSHold.Of(this, jp, vars);
 
-            return MEOSFactory.WrapSet(Meos.JsonbsetPathQueryArray(this.Ptr, jp.Ptr, vars.Ptr, silent, tz));
+            return MEOSFactory.WrapSet(Meos.JsonbsetPathQueryArray(this.Ptr, jp?.Ptr ?? IntPtr.Zero, vars?.Ptr ?? IntPtr.Zero, silent, tz));
         }
 
         public Set? PathQueryFirst(JsonPath jp, Jsonb vars, bool silent, bool tz)
         {
             using var _held = MEOSHold.Of(this, jp, vars);
 
-            return MEOSFactory.WrapSet(Meos.JsonbsetPathQueryFirst(this.Ptr, jp.Ptr, vars.Ptr, silent, tz));
+            return MEOSFactory.WrapSet(Meos.JsonbsetPathQueryFirst(this.Ptr, jp?.Ptr ?? IntPtr.Zero, vars?.Ptr ?? IntPtr.Zero, silent, tz));
         }
 
         public Set? Pretty()
@@ -347,7 +347,7 @@ namespace MEOS.NET.Types
             GCHandle _keys = GCHandle.Alloc(_keysValues, GCHandleType.Pinned);
             try
             {
-                return MEOSFactory.WrapSet(Meos.JsonbsetSet(this.Ptr, _keys.AddrOfPinnedObject(), keys.Length, newjb.Ptr, create));
+                return MEOSFactory.WrapSet(Meos.JsonbsetSet(this.Ptr, _keys.AddrOfPinnedObject(), keys.Length, newjb?.Ptr ?? IntPtr.Zero, create));
             }
             finally
             {
@@ -368,7 +368,7 @@ namespace MEOS.NET.Types
             GCHandle _keys = GCHandle.Alloc(_keysValues, GCHandleType.Pinned);
             try
             {
-                return MEOSFactory.WrapSet(Meos.JsonbsetSetLax(this.Ptr, _keys.AddrOfPinnedObject(), keys.Length, newjb?.Ptr ?? IntPtr.Zero, create, null_handle.Ptr));
+                return MEOSFactory.WrapSet(Meos.JsonbsetSetLax(this.Ptr, _keys.AddrOfPinnedObject(), keys.Length, newjb?.Ptr ?? IntPtr.Zero, create, null_handle?.Ptr ?? IntPtr.Zero));
             }
             finally
             {
@@ -436,14 +436,14 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, jb);
 
-            return MEOSFactory.WrapSet(Meos.UnionSetJsonb(this.Ptr, jb.Ptr));
+            return MEOSFactory.WrapSet(Meos.UnionSetJsonb(this.Ptr, jb?.Ptr ?? IntPtr.Zero));
         }
 
         public Set? Union(JsonbSet s2)
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return MEOSFactory.WrapSet(Meos.UnionSetSet(this.Ptr, s2.Ptr));
+            return MEOSFactory.WrapSet(Meos.UnionSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero));
         }
 
         public Jsonb? ValueN(int n)

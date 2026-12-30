@@ -85,7 +85,8 @@ states no release of (`MeosArray`, `PCSchema`, `Raster`) gets an owner releasing
 - A null element of an array of objects is a NULL, which a method refuses before the call with the
   error MobilityDB raises for one, `null array element not allowed in this context`
   (`MEOSConvert.RefuseNull`); the method of an aggregate skips a null value, as an aggregate skips
-  a NULL row.
+  a NULL row. A null given for an argument is a NULL as well: MEOS answers its error for an
+  argument it needs, and reads one whose NULL has a meaning (`shape.nullable`).
 - A struct, a byte buffer or a block of structs MEOS answers is copied into .NET and released at
   once (`MEOSConvert.ToStruct`, `ToStructArray`).
 

@@ -51,70 +51,70 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return Meos.ContainedSetSet(this.Ptr, s2.Ptr);
+            return Meos.ContainedSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Contains(GeomSet s2)
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return Meos.ContainsSetSet(this.Ptr, s2.Ptr);
+            return Meos.ContainsSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Contains(Geometry gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.ContainsSetGeo(this.Ptr, gs.Ptr);
+            return Meos.ContainsSetGeo(this.Ptr, gs?.Ptr ?? IntPtr.Zero);
         }
 
         public double? Distance(GeomSet s2, bool spheroid)
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return Meos.DistanceGeosetGeoset(this.Ptr, s2.Ptr, spheroid) switch { < 0 => (double?) null, var _answered => _answered };
+            return Meos.DistanceGeosetGeoset(this.Ptr, s2?.Ptr ?? IntPtr.Zero, spheroid) switch { < 0 => (double?) null, var _answered => _answered };
         }
 
         public double? Distance(Geometry gs, bool spheroid)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.DistanceSetGeo(this.Ptr, gs.Ptr, spheroid) switch { < 0 => (double?) null, var _answered => _answered };
+            return Meos.DistanceSetGeo(this.Ptr, gs?.Ptr ?? IntPtr.Zero, spheroid) switch { < 0 => (double?) null, var _answered => _answered };
         }
 
         public Set? Intersection(GeomSet s2)
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return MEOSFactory.WrapSet(Meos.IntersectionSetSet(this.Ptr, s2.Ptr));
+            return MEOSFactory.WrapSet(Meos.IntersectionSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero));
         }
 
         public Set? Intersection(Geometry gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return MEOSFactory.WrapSet(Meos.IntersectionSetGeo(this.Ptr, gs.Ptr));
+            return MEOSFactory.WrapSet(Meos.IntersectionSetGeo(this.Ptr, gs?.Ptr ?? IntPtr.Zero));
         }
 
         public Set? Minus(GeomSet s2)
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return MEOSFactory.WrapSet(Meos.MinusSetSet(this.Ptr, s2.Ptr));
+            return MEOSFactory.WrapSet(Meos.MinusSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero));
         }
 
         public Set? Minus(Geometry gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return MEOSFactory.WrapSet(Meos.MinusSetGeo(this.Ptr, gs.Ptr));
+            return MEOSFactory.WrapSet(Meos.MinusSetGeo(this.Ptr, gs?.Ptr ?? IntPtr.Zero));
         }
 
         public bool Overlaps(GeomSet s2)
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return Meos.OverlapsSetSet(this.Ptr, s2.Ptr);
+            return Meos.OverlapsSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero);
         }
 
         public Set? ToGeogset()
@@ -128,14 +128,14 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return MEOSFactory.WrapSet(Meos.UnionSetSet(this.Ptr, s2.Ptr));
+            return MEOSFactory.WrapSet(Meos.UnionSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero));
         }
 
         public Set? Union(Geometry gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return MEOSFactory.WrapSet(Meos.UnionSetGeo(this.Ptr, gs.Ptr));
+            return MEOSFactory.WrapSet(Meos.UnionSetGeo(this.Ptr, gs?.Ptr ?? IntPtr.Zero));
         }
 
         public static Set? FromEWKB(byte[] wkb)

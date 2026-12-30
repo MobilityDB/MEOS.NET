@@ -58,7 +58,7 @@ namespace MEOS.NET.Types
             GCHandle _instants = GCHandle.Alloc(_instantsValues, GCHandleType.Pinned);
             try
             {
-                return (TRGeometrySeq?) MEOSFactory.WrapTemporal(Meos.TrgeometryseqMake(geom.Ptr, _instants.AddrOfPinnedObject(), instants.Length, lower_inc, upper_inc, Meos.InterptypeFromString(interp), normalize));
+                return (TRGeometrySeq?) MEOSFactory.WrapTemporal(Meos.TrgeometryseqMake(geom?.Ptr ?? IntPtr.Zero, _instants.AddrOfPinnedObject(), instants.Length, lower_inc, upper_inc, Meos.InterptypeFromString(interp), normalize));
             }
             finally
             {
