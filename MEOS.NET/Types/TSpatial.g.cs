@@ -47,42 +47,42 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, bbox);
 
-            return Meos.AboveTspatialStbox(this.Ptr, bbox.Ptr);
+            return Meos.AboveTspatialStbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Above(TSpatial temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.AboveTspatialTspatial(this.Ptr, temp2.Ptr);
+            return Meos.AboveTspatialTspatial(this.Ptr, temp2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Adjacent(STBox bbox)
         {
             using var _held = MEOSHold.Of(this, bbox);
 
-            return Meos.AdjacentTspatialStbox(this.Ptr, bbox.Ptr);
+            return Meos.AdjacentTspatialStbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Adjacent(TSpatial temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.AdjacentTspatialTspatial(this.Ptr, temp2.Ptr);
+            return Meos.AdjacentTspatialTspatial(this.Ptr, temp2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool After(STBox bbox)
         {
             using var _held = MEOSHold.Of(this, bbox);
 
-            return Meos.AfterTspatialStbox(this.Ptr, bbox.Ptr);
+            return Meos.AfterTspatialStbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero);
         }
 
         public bool After(TSpatial temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.AfterTspatialTspatial(this.Ptr, temp2.Ptr);
+            return Meos.AfterTspatialTspatial(this.Ptr, temp2?.Ptr ?? IntPtr.Zero);
         }
 
         public byte[]? AsEWKB(byte variant)
@@ -140,238 +140,238 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, bbox);
 
-            return Meos.BackTspatialStbox(this.Ptr, bbox.Ptr);
+            return Meos.BackTspatialStbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Back(TSpatial temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.BackTspatialTspatial(this.Ptr, temp2.Ptr);
+            return Meos.BackTspatialTspatial(this.Ptr, temp2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Before(STBox bbox)
         {
             using var _held = MEOSHold.Of(this, bbox);
 
-            return Meos.BeforeTspatialStbox(this.Ptr, bbox.Ptr);
+            return Meos.BeforeTspatialStbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Before(TSpatial temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.BeforeTspatialTspatial(this.Ptr, temp2.Ptr);
+            return Meos.BeforeTspatialTspatial(this.Ptr, temp2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Below(STBox bbox)
         {
             using var _held = MEOSHold.Of(this, bbox);
 
-            return Meos.BelowTspatialStbox(this.Ptr, bbox.Ptr);
+            return Meos.BelowTspatialStbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Below(TSpatial temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.BelowTspatialTspatial(this.Ptr, temp2.Ptr);
+            return Meos.BelowTspatialTspatial(this.Ptr, temp2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Contained(STBox bbox)
         {
             using var _held = MEOSHold.Of(this, bbox);
 
-            return Meos.ContainedTspatialStbox(this.Ptr, bbox.Ptr);
+            return Meos.ContainedTspatialStbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Contained(TSpatial temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.ContainedTspatialTspatial(this.Ptr, temp2.Ptr);
+            return Meos.ContainedTspatialTspatial(this.Ptr, temp2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Contains(STBox bbox)
         {
             using var _held = MEOSHold.Of(this, bbox);
 
-            return Meos.ContainsTspatialStbox(this.Ptr, bbox.Ptr);
+            return Meos.ContainsTspatialStbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Contains(TSpatial temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.ContainsTspatialTspatial(this.Ptr, temp2.Ptr);
+            return Meos.ContainsTspatialTspatial(this.Ptr, temp2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Front(STBox bbox)
         {
             using var _held = MEOSHold.Of(this, bbox);
 
-            return Meos.FrontTspatialStbox(this.Ptr, bbox.Ptr);
+            return Meos.FrontTspatialStbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Front(TSpatial temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.FrontTspatialTspatial(this.Ptr, temp2.Ptr);
+            return Meos.FrontTspatialTspatial(this.Ptr, temp2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Left(STBox bbox)
         {
             using var _held = MEOSHold.Of(this, bbox);
 
-            return Meos.LeftTspatialStbox(this.Ptr, bbox.Ptr);
+            return Meos.LeftTspatialStbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Left(TSpatial temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.LeftTspatialTspatial(this.Ptr, temp2.Ptr);
+            return Meos.LeftTspatialTspatial(this.Ptr, temp2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overabove(STBox bbox)
         {
             using var _held = MEOSHold.Of(this, bbox);
 
-            return Meos.OveraboveTspatialStbox(this.Ptr, bbox.Ptr);
+            return Meos.OveraboveTspatialStbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overabove(TSpatial temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.OveraboveTspatialTspatial(this.Ptr, temp2.Ptr);
+            return Meos.OveraboveTspatialTspatial(this.Ptr, temp2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overafter(STBox bbox)
         {
             using var _held = MEOSHold.Of(this, bbox);
 
-            return Meos.OverafterTspatialStbox(this.Ptr, bbox.Ptr);
+            return Meos.OverafterTspatialStbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overafter(TSpatial temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.OverafterTspatialTspatial(this.Ptr, temp2.Ptr);
+            return Meos.OverafterTspatialTspatial(this.Ptr, temp2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overback(STBox bbox)
         {
             using var _held = MEOSHold.Of(this, bbox);
 
-            return Meos.OverbackTspatialStbox(this.Ptr, bbox.Ptr);
+            return Meos.OverbackTspatialStbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overback(TSpatial temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.OverbackTspatialTspatial(this.Ptr, temp2.Ptr);
+            return Meos.OverbackTspatialTspatial(this.Ptr, temp2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overbefore(STBox bbox)
         {
             using var _held = MEOSHold.Of(this, bbox);
 
-            return Meos.OverbeforeTspatialStbox(this.Ptr, bbox.Ptr);
+            return Meos.OverbeforeTspatialStbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overbefore(TSpatial temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.OverbeforeTspatialTspatial(this.Ptr, temp2.Ptr);
+            return Meos.OverbeforeTspatialTspatial(this.Ptr, temp2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overbelow(STBox bbox)
         {
             using var _held = MEOSHold.Of(this, bbox);
 
-            return Meos.OverbelowTspatialStbox(this.Ptr, bbox.Ptr);
+            return Meos.OverbelowTspatialStbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overbelow(TSpatial temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.OverbelowTspatialTspatial(this.Ptr, temp2.Ptr);
+            return Meos.OverbelowTspatialTspatial(this.Ptr, temp2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overfront(STBox bbox)
         {
             using var _held = MEOSHold.Of(this, bbox);
 
-            return Meos.OverfrontTspatialStbox(this.Ptr, bbox.Ptr);
+            return Meos.OverfrontTspatialStbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overfront(TSpatial temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.OverfrontTspatialTspatial(this.Ptr, temp2.Ptr);
+            return Meos.OverfrontTspatialTspatial(this.Ptr, temp2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overlaps(STBox bbox)
         {
             using var _held = MEOSHold.Of(this, bbox);
 
-            return Meos.OverlapsTspatialStbox(this.Ptr, bbox.Ptr);
+            return Meos.OverlapsTspatialStbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overlaps(TSpatial temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.OverlapsTspatialTspatial(this.Ptr, temp2.Ptr);
+            return Meos.OverlapsTspatialTspatial(this.Ptr, temp2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overleft(STBox bbox)
         {
             using var _held = MEOSHold.Of(this, bbox);
 
-            return Meos.OverleftTspatialStbox(this.Ptr, bbox.Ptr);
+            return Meos.OverleftTspatialStbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overleft(TSpatial temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.OverleftTspatialTspatial(this.Ptr, temp2.Ptr);
+            return Meos.OverleftTspatialTspatial(this.Ptr, temp2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overright(STBox bbox)
         {
             using var _held = MEOSHold.Of(this, bbox);
 
-            return Meos.OverrightTspatialStbox(this.Ptr, bbox.Ptr);
+            return Meos.OverrightTspatialStbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overright(TSpatial temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.OverrightTspatialTspatial(this.Ptr, temp2.Ptr);
+            return Meos.OverrightTspatialTspatial(this.Ptr, temp2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Right(STBox bbox)
         {
             using var _held = MEOSHold.Of(this, bbox);
 
-            return Meos.RightTspatialStbox(this.Ptr, bbox.Ptr);
+            return Meos.RightTspatialStbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Right(TSpatial temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.RightTspatialTspatial(this.Ptr, temp2.Ptr);
+            return Meos.RightTspatialTspatial(this.Ptr, temp2?.Ptr ?? IntPtr.Zero);
         }
 
         public int SRID()
@@ -385,14 +385,14 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, bbox);
 
-            return Meos.SameTspatialStbox(this.Ptr, bbox.Ptr);
+            return Meos.SameTspatialStbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Same(TSpatial temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
 
-            return Meos.SameTspatialTspatial(this.Ptr, temp2.Ptr);
+            return Meos.SameTspatialTspatial(this.Ptr, temp2?.Ptr ?? IntPtr.Zero);
         }
 
         public Temporal? SetSRID(int srid)

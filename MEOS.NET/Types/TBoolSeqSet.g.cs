@@ -47,7 +47,7 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(ss);
 
-            return (TBoolSeqSet?) MEOSFactory.WrapTemporal(Meos.TboolseqsetFromBaseTstzspanset(b, ss.Ptr));
+            return (TBoolSeqSet?) MEOSFactory.WrapTemporal(Meos.TboolseqsetFromBaseTstzspanset(b, ss?.Ptr ?? IntPtr.Zero));
         }
 
     }

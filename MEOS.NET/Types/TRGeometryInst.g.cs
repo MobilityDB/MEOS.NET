@@ -54,7 +54,7 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(geom, pose);
 
-            return (TRGeometryInst?) MEOSFactory.WrapTemporal(Meos.TrgeometryinstMake(geom.Ptr, pose.Ptr, MEOSConvert.ToTimestampTz(t)));
+            return (TRGeometryInst?) MEOSFactory.WrapTemporal(Meos.TrgeometryinstMake(geom?.Ptr ?? IntPtr.Zero, pose?.Ptr ?? IntPtr.Zero, MEOSConvert.ToTimestampTz(t)));
         }
 
     }

@@ -51,28 +51,28 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return Meos.ContainedSetSet(this.Ptr, s2.Ptr);
+            return Meos.ContainedSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Contains(NPoint np)
         {
             using var _held = MEOSHold.Of(this, np);
 
-            return Meos.ContainsSetNpoint(this.Ptr, np.Ptr);
+            return Meos.ContainsSetNpoint(this.Ptr, np?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Contains(NPointSet s2)
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return Meos.ContainsSetSet(this.Ptr, s2.Ptr);
+            return Meos.ContainsSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero);
         }
 
         public double Distance(NPointSet s2)
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return Meos.DistanceNpointsetNpointset(this.Ptr, s2.Ptr);
+            return Meos.DistanceNpointsetNpointset(this.Ptr, s2?.Ptr ?? IntPtr.Zero);
         }
 
         public NPoint? EndValue()
@@ -86,35 +86,35 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, np);
 
-            return MEOSFactory.WrapSet(Meos.IntersectionSetNpoint(this.Ptr, np.Ptr));
+            return MEOSFactory.WrapSet(Meos.IntersectionSetNpoint(this.Ptr, np?.Ptr ?? IntPtr.Zero));
         }
 
         public Set? Intersection(NPointSet s2)
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return MEOSFactory.WrapSet(Meos.IntersectionSetSet(this.Ptr, s2.Ptr));
+            return MEOSFactory.WrapSet(Meos.IntersectionSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero));
         }
 
         public Set? Minus(NPoint np)
         {
             using var _held = MEOSHold.Of(this, np);
 
-            return MEOSFactory.WrapSet(Meos.MinusSetNpoint(this.Ptr, np.Ptr));
+            return MEOSFactory.WrapSet(Meos.MinusSetNpoint(this.Ptr, np?.Ptr ?? IntPtr.Zero));
         }
 
         public Set? Minus(NPointSet s2)
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return MEOSFactory.WrapSet(Meos.MinusSetSet(this.Ptr, s2.Ptr));
+            return MEOSFactory.WrapSet(Meos.MinusSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero));
         }
 
         public bool Overlaps(NPointSet s2)
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return Meos.OverlapsSetSet(this.Ptr, s2.Ptr);
+            return Meos.OverlapsSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero);
         }
 
         public Set? Routes()
@@ -135,14 +135,14 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, np);
 
-            return MEOSFactory.WrapSet(Meos.UnionSetNpoint(this.Ptr, np.Ptr));
+            return MEOSFactory.WrapSet(Meos.UnionSetNpoint(this.Ptr, np?.Ptr ?? IntPtr.Zero));
         }
 
         public Set? Union(NPointSet s2)
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return MEOSFactory.WrapSet(Meos.UnionSetSet(this.Ptr, s2.Ptr));
+            return MEOSFactory.WrapSet(Meos.UnionSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero));
         }
 
         public NPoint? ValueN(int n)

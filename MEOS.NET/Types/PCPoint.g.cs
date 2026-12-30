@@ -51,28 +51,28 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.AlwaysEqPcpointTpcpoint(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
+            return Meos.AlwaysEqPcpointTpcpoint(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public int? ANotEqual(TPCPoint temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.AlwaysNePcpointTpcpoint(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
+            return Meos.AlwaysNePcpointTpcpoint(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public int? AlwaysEqual(TPCPoint temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.AlwaysEqPcpointTpcpoint(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
+            return Meos.AlwaysEqPcpointTpcpoint(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public int? AlwaysNotEqual(TPCPoint temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.AlwaysNePcpointTpcpoint(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
+            return Meos.AlwaysNePcpointTpcpoint(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public byte[]? AsBinary(byte variant)
@@ -123,14 +123,14 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, pt2);
 
-            return Meos.PcpointCmp(this.Ptr, pt2.Ptr);
+            return Meos.PcpointCmp(this.Ptr, pt2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Contained(PCPointSet s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.ContainedPcpointSet(this.Ptr, s.Ptr);
+            return Meos.ContainedPcpointSet(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public PCPoint? Copy()
@@ -144,42 +144,42 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.EverEqPcpointTpcpoint(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
+            return Meos.EverEqPcpointTpcpoint(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public int? ENotEqual(TPCPoint temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.EverNePcpointTpcpoint(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
+            return Meos.EverNePcpointTpcpoint(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public bool Eq(PCPoint pt2)
         {
             using var _held = MEOSHold.Of(this, pt2);
 
-            return Meos.PcpointEq(this.Ptr, pt2.Ptr);
+            return Meos.PcpointEq(this.Ptr, pt2?.Ptr ?? IntPtr.Zero);
         }
 
         public int? EverEqual(TPCPoint temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.EverEqPcpointTpcpoint(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
+            return Meos.EverEqPcpointTpcpoint(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public int? EverNotEqual(TPCPoint temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.EverNePcpointTpcpoint(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
+            return Meos.EverNePcpointTpcpoint(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public bool Ge(PCPoint pt2)
         {
             using var _held = MEOSHold.Of(this, pt2);
 
-            return Meos.PcpointGe(this.Ptr, pt2.Ptr);
+            return Meos.PcpointGe(this.Ptr, pt2?.Ptr ?? IntPtr.Zero);
         }
 
         public double? GetDim(string name)
@@ -273,7 +273,7 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, pt2);
 
-            return Meos.PcpointGt(this.Ptr, pt2.Ptr);
+            return Meos.PcpointGt(this.Ptr, pt2?.Ptr ?? IntPtr.Zero);
         }
 
         public uint Hash()
@@ -294,21 +294,21 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return MEOSFactory.WrapSet(Meos.IntersectionPcpointSet(this.Ptr, s.Ptr));
+            return MEOSFactory.WrapSet(Meos.IntersectionPcpointSet(this.Ptr, s?.Ptr ?? IntPtr.Zero));
         }
 
         public bool Le(PCPoint pt2)
         {
             using var _held = MEOSHold.Of(this, pt2);
 
-            return Meos.PcpointLe(this.Ptr, pt2.Ptr);
+            return Meos.PcpointLe(this.Ptr, pt2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Lt(PCPoint pt2)
         {
             using var _held = MEOSHold.Of(this, pt2);
 
-            return Meos.PcpointLt(this.Ptr, pt2.Ptr);
+            return Meos.PcpointLt(this.Ptr, pt2?.Ptr ?? IntPtr.Zero);
         }
 
         public int MemSize()
@@ -322,42 +322,42 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return MEOSFactory.WrapSet(Meos.MinusPcpointSet(this.Ptr, s.Ptr));
+            return MEOSFactory.WrapSet(Meos.MinusPcpointSet(this.Ptr, s?.Ptr ?? IntPtr.Zero));
         }
 
         public bool Ne(PCPoint pt2)
         {
             using var _held = MEOSHold.Of(this, pt2);
 
-            return Meos.PcpointNe(this.Ptr, pt2.Ptr);
+            return Meos.PcpointNe(this.Ptr, pt2?.Ptr ?? IntPtr.Zero);
         }
 
         public Temporal? TEqual(TPCPoint temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return MEOSFactory.WrapTemporal(Meos.TeqPcpointTpcpoint(this.Ptr, temp.Ptr));
+            return MEOSFactory.WrapTemporal(Meos.TeqPcpointTpcpoint(this.Ptr, temp?.Ptr ?? IntPtr.Zero));
         }
 
         public Temporal? TNotEqual(TPCPoint temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return MEOSFactory.WrapTemporal(Meos.TnePcpointTpcpoint(this.Ptr, temp.Ptr));
+            return MEOSFactory.WrapTemporal(Meos.TnePcpointTpcpoint(this.Ptr, temp?.Ptr ?? IntPtr.Zero));
         }
 
         public Temporal? TemporalEqual(TPCPoint temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return MEOSFactory.WrapTemporal(Meos.TeqPcpointTpcpoint(this.Ptr, temp.Ptr));
+            return MEOSFactory.WrapTemporal(Meos.TeqPcpointTpcpoint(this.Ptr, temp?.Ptr ?? IntPtr.Zero));
         }
 
         public Temporal? TemporalNotEqual(TPCPoint temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return MEOSFactory.WrapTemporal(Meos.TnePcpointTpcpoint(this.Ptr, temp.Ptr));
+            return MEOSFactory.WrapTemporal(Meos.TnePcpointTpcpoint(this.Ptr, temp?.Ptr ?? IntPtr.Zero));
         }
 
         public Set? ToSet()
@@ -385,7 +385,7 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return MEOSFactory.WrapSet(Meos.UnionPcpointSet(this.Ptr, s.Ptr));
+            return MEOSFactory.WrapSet(Meos.UnionPcpointSet(this.Ptr, s?.Ptr ?? IntPtr.Zero));
         }
 
         public static PCPoint? FromBinary(byte[] wkb)
@@ -432,7 +432,7 @@ namespace MEOS.NET.Types
                     continue;
                 }
 
-                _state = Meos.PcpointUnionTransfn(_state, _v.Ptr);
+                _state = Meos.PcpointUnionTransfn(_state, _v?.Ptr ?? IntPtr.Zero);
             }
 
             return MEOSFactory.WrapSet(Meos.SetUnionFinalfn(_state));

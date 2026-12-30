@@ -139,7 +139,7 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, ns2);
 
-            return Meos.NsegmentCmp(this.Ptr, ns2.Ptr);
+            return Meos.NsegmentCmp(this.Ptr, ns2?.Ptr ?? IntPtr.Zero);
         }
 
         public NSegment? Copy()
@@ -160,21 +160,21 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, ns2);
 
-            return Meos.NsegmentEq(this.Ptr, ns2.Ptr);
+            return Meos.NsegmentEq(this.Ptr, ns2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Ge(NSegment ns2)
         {
             using var _held = MEOSHold.Of(this, ns2);
 
-            return Meos.NsegmentGe(this.Ptr, ns2.Ptr);
+            return Meos.NsegmentGe(this.Ptr, ns2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Gt(NSegment ns2)
         {
             using var _held = MEOSHold.Of(this, ns2);
 
-            return Meos.NsegmentGt(this.Ptr, ns2.Ptr);
+            return Meos.NsegmentGt(this.Ptr, ns2?.Ptr ?? IntPtr.Zero);
         }
 
         public uint Hash()
@@ -195,21 +195,21 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, ns2);
 
-            return Meos.NsegmentLe(this.Ptr, ns2.Ptr);
+            return Meos.NsegmentLe(this.Ptr, ns2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Lt(NSegment ns2)
         {
             using var _held = MEOSHold.Of(this, ns2);
 
-            return Meos.NsegmentLt(this.Ptr, ns2.Ptr);
+            return Meos.NsegmentLt(this.Ptr, ns2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Ne(NSegment ns2)
         {
             using var _held = MEOSHold.Of(this, ns2);
 
-            return Meos.NsegmentNe(this.Ptr, ns2.Ptr);
+            return Meos.NsegmentNe(this.Ptr, ns2?.Ptr ?? IntPtr.Zero);
         }
 
         public NSegment? Round(int maxdd)

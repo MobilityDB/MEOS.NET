@@ -47,7 +47,7 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(txt, ss);
 
-            return (TTextSeqSet?) MEOSFactory.WrapTemporal(Meos.TtextseqsetFromBaseTstzspanset(txt.Ptr, ss.Ptr));
+            return (TTextSeqSet?) MEOSFactory.WrapTemporal(Meos.TtextseqsetFromBaseTstzspanset(txt?.Ptr ?? IntPtr.Zero, ss?.Ptr ?? IntPtr.Zero));
         }
 
     }

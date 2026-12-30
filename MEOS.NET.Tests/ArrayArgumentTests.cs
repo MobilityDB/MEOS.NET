@@ -23,6 +23,7 @@
  *
  *****************************************************************************/
 
+using MEOS.NET.Exceptions;
 using MEOS.NET.Types;
 
 namespace MEOS.NET.Tests
@@ -69,6 +70,19 @@ namespace MEOS.NET.Tests
                 ArgumentException refused = Assert.ThrowsException<ArgumentException>(call);
                 Assert.AreEqual("null array element not allowed in this context", refused.Message);
             }
+        }
+
+        [TestMethod]
+        public void ANullArgumentIsPassedToMeosAsNull()
+        {
+            // MEOS answers its error for a value it needs, unlike the element that
+            // #ANullElementIsRefusedBeforeTheCall refuses, and reads the one of a merge.
+            Temporal value = TInt.FromText("1@2000-01-01")!;
+
+            MeosException refused = Assert.ThrowsException<MeosInvalidArgException>(() => value.Eq(null!));
+
+            StringAssert.Contains(refused.Message, "Null pointer not allowed");
+            Assert.IsTrue(value.Merge(null)!.Eq(value));
         }
 
         [TestMethod]

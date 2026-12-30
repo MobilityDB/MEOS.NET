@@ -47,7 +47,7 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(jsonb, ss);
 
-            return (TJsonbSeqSet?) MEOSFactory.WrapTemporal(Meos.TjsonbseqsetFromBaseTstzspanset(jsonb.Ptr, ss.Ptr));
+            return (TJsonbSeqSet?) MEOSFactory.WrapTemporal(Meos.TjsonbseqsetFromBaseTstzspanset(jsonb?.Ptr ?? IntPtr.Zero, ss?.Ptr ?? IntPtr.Zero));
         }
 
     }

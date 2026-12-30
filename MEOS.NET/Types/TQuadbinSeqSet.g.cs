@@ -47,7 +47,7 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(ss);
 
-            return (TQuadbinSeqSet?) MEOSFactory.WrapTemporal(Meos.TquadbinseqsetFromBaseTstzspanset(value.value, ss.Ptr));
+            return (TQuadbinSeqSet?) MEOSFactory.WrapTemporal(Meos.TquadbinseqsetFromBaseTstzspanset(value.value, ss?.Ptr ?? IntPtr.Zero));
         }
 
         public static TQuadbinSeqSet? Make(Temporal[] sequences)

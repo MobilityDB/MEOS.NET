@@ -47,7 +47,7 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(ss);
 
-            return (TS2CellSeqSet?) MEOSFactory.WrapTemporal(Meos.Ts2cellseqsetFromBaseTstzspanset(value.value, ss.Ptr));
+            return (TS2CellSeqSet?) MEOSFactory.WrapTemporal(Meos.Ts2cellseqsetFromBaseTstzspanset(value.value, ss?.Ptr ?? IntPtr.Zero));
         }
 
         public static TS2CellSeqSet? Make(Temporal[] sequences)

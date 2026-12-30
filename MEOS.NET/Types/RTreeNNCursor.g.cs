@@ -74,28 +74,28 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(rtree, query);
 
-            return MEOSObject.Keeping(MEOSFactory.WrapRTreeNNCursor(Meos.RtreeNnCursorOpenSpan(rtree.Ptr, query.Ptr)), [rtree]);
+            return MEOSObject.Keeping(MEOSFactory.WrapRTreeNNCursor(Meos.RtreeNnCursorOpenSpan(rtree?.Ptr ?? IntPtr.Zero, query?.Ptr ?? IntPtr.Zero)), [rtree]);
         }
 
         public static RTreeNNCursor? OpenStbox(RTree rtree, STBox query)
         {
             using var _held = MEOSHold.Of(rtree, query);
 
-            return MEOSObject.Keeping(MEOSFactory.WrapRTreeNNCursor(Meos.RtreeNnCursorOpenStbox(rtree.Ptr, query.Ptr)), [rtree]);
+            return MEOSObject.Keeping(MEOSFactory.WrapRTreeNNCursor(Meos.RtreeNnCursorOpenStbox(rtree?.Ptr ?? IntPtr.Zero, query?.Ptr ?? IntPtr.Zero)), [rtree]);
         }
 
         public static RTreeNNCursor? OpenTbox(RTree rtree, TBox query)
         {
             using var _held = MEOSHold.Of(rtree, query);
 
-            return MEOSObject.Keeping(MEOSFactory.WrapRTreeNNCursor(Meos.RtreeNnCursorOpenTbox(rtree.Ptr, query.Ptr)), [rtree]);
+            return MEOSObject.Keeping(MEOSFactory.WrapRTreeNNCursor(Meos.RtreeNnCursorOpenTbox(rtree?.Ptr ?? IntPtr.Zero, query?.Ptr ?? IntPtr.Zero)), [rtree]);
         }
 
         public static RTreeNNCursor? OpenTpcbox(RTree rtree, TPCBox query)
         {
             using var _held = MEOSHold.Of(rtree, query);
 
-            return MEOSObject.Keeping(MEOSFactory.WrapRTreeNNCursor(Meos.RtreeNnCursorOpenTpcbox(rtree.Ptr, query.Ptr)), [rtree]);
+            return MEOSObject.Keeping(MEOSFactory.WrapRTreeNNCursor(Meos.RtreeNnCursorOpenTpcbox(rtree?.Ptr ?? IntPtr.Zero, query?.Ptr ?? IntPtr.Zero)), [rtree]);
         }
 
     }

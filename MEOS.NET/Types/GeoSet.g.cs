@@ -47,21 +47,21 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.ContainsSetGeo(this.Ptr, gs.Ptr);
+            return Meos.ContainsSetGeo(this.Ptr, gs?.Ptr ?? IntPtr.Zero);
         }
 
         public double? Distance(GeoSet s2, bool spheroid)
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return Meos.DistanceGeosetGeoset(this.Ptr, s2.Ptr, spheroid) switch { < 0 => (double?) null, var _answered => _answered };
+            return Meos.DistanceGeosetGeoset(this.Ptr, s2?.Ptr ?? IntPtr.Zero, spheroid) switch { < 0 => (double?) null, var _answered => _answered };
         }
 
         public double? Distance(Geo gs, bool spheroid)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.DistanceSetGeo(this.Ptr, gs.Ptr, spheroid) switch { < 0 => (double?) null, var _answered => _answered };
+            return Meos.DistanceSetGeo(this.Ptr, gs?.Ptr ?? IntPtr.Zero, spheroid) switch { < 0 => (double?) null, var _answered => _answered };
         }
 
         public Geo? EndValue()
@@ -75,14 +75,14 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return MEOSFactory.WrapSet(Meos.IntersectionSetGeo(this.Ptr, gs.Ptr));
+            return MEOSFactory.WrapSet(Meos.IntersectionSetGeo(this.Ptr, gs?.Ptr ?? IntPtr.Zero));
         }
 
         public Set? Minus(Geo gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return MEOSFactory.WrapSet(Meos.MinusSetGeo(this.Ptr, gs.Ptr));
+            return MEOSFactory.WrapSet(Meos.MinusSetGeo(this.Ptr, gs?.Ptr ?? IntPtr.Zero));
         }
 
         public Geo? StartValue()
@@ -103,7 +103,7 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return MEOSFactory.WrapSet(Meos.UnionSetGeo(this.Ptr, gs.Ptr));
+            return MEOSFactory.WrapSet(Meos.UnionSetGeo(this.Ptr, gs?.Ptr ?? IntPtr.Zero));
         }
 
         public Geo? ValueN(int n)

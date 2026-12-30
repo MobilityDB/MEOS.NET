@@ -51,21 +51,21 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return Meos.ContainedSetSet(this.Ptr, s2.Ptr);
+            return Meos.ContainedSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Contains(PCPoint pt)
         {
             using var _held = MEOSHold.Of(this, pt);
 
-            return Meos.ContainsSetPcpoint(this.Ptr, pt.Ptr);
+            return Meos.ContainsSetPcpoint(this.Ptr, pt?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Contains(PCPointSet s2)
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return Meos.ContainsSetSet(this.Ptr, s2.Ptr);
+            return Meos.ContainsSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero);
         }
 
         public PCPoint? EndValue()
@@ -79,35 +79,35 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, pt);
 
-            return MEOSFactory.WrapSet(Meos.IntersectionSetPcpoint(this.Ptr, pt.Ptr));
+            return MEOSFactory.WrapSet(Meos.IntersectionSetPcpoint(this.Ptr, pt?.Ptr ?? IntPtr.Zero));
         }
 
         public Set? Intersection(PCPointSet s2)
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return MEOSFactory.WrapSet(Meos.IntersectionSetSet(this.Ptr, s2.Ptr));
+            return MEOSFactory.WrapSet(Meos.IntersectionSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero));
         }
 
         public Set? Minus(PCPoint pt)
         {
             using var _held = MEOSHold.Of(this, pt);
 
-            return MEOSFactory.WrapSet(Meos.MinusSetPcpoint(this.Ptr, pt.Ptr));
+            return MEOSFactory.WrapSet(Meos.MinusSetPcpoint(this.Ptr, pt?.Ptr ?? IntPtr.Zero));
         }
 
         public Set? Minus(PCPointSet s2)
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return MEOSFactory.WrapSet(Meos.MinusSetSet(this.Ptr, s2.Ptr));
+            return MEOSFactory.WrapSet(Meos.MinusSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero));
         }
 
         public bool Overlaps(PCPointSet s2)
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return Meos.OverlapsSetSet(this.Ptr, s2.Ptr);
+            return Meos.OverlapsSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero);
         }
 
         public PCPoint? StartValue()
@@ -121,14 +121,14 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, pt);
 
-            return MEOSFactory.WrapSet(Meos.UnionSetPcpoint(this.Ptr, pt.Ptr));
+            return MEOSFactory.WrapSet(Meos.UnionSetPcpoint(this.Ptr, pt?.Ptr ?? IntPtr.Zero));
         }
 
         public Set? Union(PCPointSet s2)
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return MEOSFactory.WrapSet(Meos.UnionSetSet(this.Ptr, s2.Ptr));
+            return MEOSFactory.WrapSet(Meos.UnionSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero));
         }
 
         public PCPoint? ValueN(int n)

@@ -51,182 +51,182 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.AlwaysOverlapsTboxTnumber(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
+            return Meos.AlwaysOverlapsTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public int? AOverlaps(TBigInt temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.AlwaysOverlapsTboxTnumber(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
+            return Meos.AlwaysOverlapsTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public int? AOverlaps(TFloat temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.AlwaysOverlapsTboxTnumber(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
+            return Meos.AlwaysOverlapsTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public int? AOverlaps(TInt temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.AlwaysOverlapsTboxTnumber(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
+            return Meos.AlwaysOverlapsTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public bool Adjacent(TBox box2)
         {
             using var _held = MEOSHold.Of(this, box2);
 
-            return Meos.AdjacentTboxTbox(this.Ptr, box2.Ptr);
+            return Meos.AdjacentTboxTbox(this.Ptr, box2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Adjacent(Span s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.AdjacentTboxNumspan(this.Ptr, s.Ptr);
+            return Meos.AdjacentTboxNumspan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Adjacent(TsTzSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.AdjacentTboxTstzspan(this.Ptr, s.Ptr);
+            return Meos.AdjacentTboxTstzspan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Adjacent(TsTzSpanSet ss)
         {
             using var _held = MEOSHold.Of(this, ss);
 
-            return Meos.AdjacentTboxTstzspanset(this.Ptr, ss.Ptr);
+            return Meos.AdjacentTboxTstzspanset(this.Ptr, ss?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Adjacent(TNumber temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.AdjacentTboxTnumber(this.Ptr, temp.Ptr);
+            return Meos.AdjacentTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Adjacent(BigIntSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.AdjacentTboxNumspan(this.Ptr, s.Ptr);
+            return Meos.AdjacentTboxNumspan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Adjacent(FloatSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.AdjacentTboxNumspan(this.Ptr, s.Ptr);
+            return Meos.AdjacentTboxNumspan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Adjacent(IntSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.AdjacentTboxNumspan(this.Ptr, s.Ptr);
+            return Meos.AdjacentTboxNumspan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Adjacent(TBigInt temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.AdjacentTboxTnumber(this.Ptr, temp.Ptr);
+            return Meos.AdjacentTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Adjacent(TFloat temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.AdjacentTboxTnumber(this.Ptr, temp.Ptr);
+            return Meos.AdjacentTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Adjacent(TInt temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.AdjacentTboxTnumber(this.Ptr, temp.Ptr);
+            return Meos.AdjacentTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero);
         }
 
         public bool After(TBox box2)
         {
             using var _held = MEOSHold.Of(this, box2);
 
-            return Meos.AfterTboxTbox(this.Ptr, box2.Ptr);
+            return Meos.AfterTboxTbox(this.Ptr, box2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool After(TsTzSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.AfterTboxTstzspan(this.Ptr, s.Ptr);
+            return Meos.AfterTboxTstzspan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public bool After(TsTzSpanSet ss)
         {
             using var _held = MEOSHold.Of(this, ss);
 
-            return Meos.AfterTboxTstzspanset(this.Ptr, ss.Ptr);
+            return Meos.AfterTboxTstzspanset(this.Ptr, ss?.Ptr ?? IntPtr.Zero);
         }
 
         public bool After(TNumber temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.AfterTboxTnumber(this.Ptr, temp.Ptr);
+            return Meos.AfterTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero);
         }
 
         public bool After(TBigInt temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.AfterTboxTnumber(this.Ptr, temp.Ptr);
+            return Meos.AfterTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero);
         }
 
         public bool After(TFloat temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.AfterTboxTnumber(this.Ptr, temp.Ptr);
+            return Meos.AfterTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero);
         }
 
         public bool After(TInt temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.AfterTboxTnumber(this.Ptr, temp.Ptr);
+            return Meos.AfterTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero);
         }
 
         public int? AlwaysOverlaps(TNumber temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.AlwaysOverlapsTboxTnumber(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
+            return Meos.AlwaysOverlapsTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public int? AlwaysOverlaps(TBigInt temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.AlwaysOverlapsTboxTnumber(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
+            return Meos.AlwaysOverlapsTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public int? AlwaysOverlaps(TFloat temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.AlwaysOverlapsTboxTnumber(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
+            return Meos.AlwaysOverlapsTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public int? AlwaysOverlaps(TInt temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.AlwaysOverlapsTboxTnumber(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
+            return Meos.AlwaysOverlapsTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public byte[]? AsBinary(byte variant)
@@ -277,210 +277,210 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, box2);
 
-            return Meos.BeforeTboxTbox(this.Ptr, box2.Ptr);
+            return Meos.BeforeTboxTbox(this.Ptr, box2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Before(TsTzSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.BeforeTboxTstzspan(this.Ptr, s.Ptr);
+            return Meos.BeforeTboxTstzspan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Before(TsTzSpanSet ss)
         {
             using var _held = MEOSHold.Of(this, ss);
 
-            return Meos.BeforeTboxTstzspanset(this.Ptr, ss.Ptr);
+            return Meos.BeforeTboxTstzspanset(this.Ptr, ss?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Before(TNumber temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.BeforeTboxTnumber(this.Ptr, temp.Ptr);
+            return Meos.BeforeTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Before(TBigInt temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.BeforeTboxTnumber(this.Ptr, temp.Ptr);
+            return Meos.BeforeTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Before(TFloat temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.BeforeTboxTnumber(this.Ptr, temp.Ptr);
+            return Meos.BeforeTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Before(TInt temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.BeforeTboxTnumber(this.Ptr, temp.Ptr);
+            return Meos.BeforeTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero);
         }
 
         public int Cmp(TBox box2)
         {
             using var _held = MEOSHold.Of(this, box2);
 
-            return Meos.TboxCmp(this.Ptr, box2.Ptr);
+            return Meos.TboxCmp(this.Ptr, box2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Contained(TBox box2)
         {
             using var _held = MEOSHold.Of(this, box2);
 
-            return Meos.ContainedTboxTbox(this.Ptr, box2.Ptr);
+            return Meos.ContainedTboxTbox(this.Ptr, box2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Contained(Span s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.ContainedTboxNumspan(this.Ptr, s.Ptr);
+            return Meos.ContainedTboxNumspan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Contained(TsTzSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.ContainedTboxTstzspan(this.Ptr, s.Ptr);
+            return Meos.ContainedTboxTstzspan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Contained(TsTzSpanSet ss)
         {
             using var _held = MEOSHold.Of(this, ss);
 
-            return Meos.ContainedTboxTstzspanset(this.Ptr, ss.Ptr);
+            return Meos.ContainedTboxTstzspanset(this.Ptr, ss?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Contained(TNumber temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.ContainedTboxTnumber(this.Ptr, temp.Ptr);
+            return Meos.ContainedTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Contained(BigIntSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.ContainedTboxNumspan(this.Ptr, s.Ptr);
+            return Meos.ContainedTboxNumspan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Contained(FloatSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.ContainedTboxNumspan(this.Ptr, s.Ptr);
+            return Meos.ContainedTboxNumspan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Contained(IntSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.ContainedTboxNumspan(this.Ptr, s.Ptr);
+            return Meos.ContainedTboxNumspan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Contained(TBigInt temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.ContainedTboxTnumber(this.Ptr, temp.Ptr);
+            return Meos.ContainedTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Contained(TFloat temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.ContainedTboxTnumber(this.Ptr, temp.Ptr);
+            return Meos.ContainedTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Contained(TInt temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.ContainedTboxTnumber(this.Ptr, temp.Ptr);
+            return Meos.ContainedTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Contains(TBox box2)
         {
             using var _held = MEOSHold.Of(this, box2);
 
-            return Meos.ContainsTboxTbox(this.Ptr, box2.Ptr);
+            return Meos.ContainsTboxTbox(this.Ptr, box2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Contains(Span s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.ContainsTboxNumspan(this.Ptr, s.Ptr);
+            return Meos.ContainsTboxNumspan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Contains(TsTzSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.ContainsTboxTstzspan(this.Ptr, s.Ptr);
+            return Meos.ContainsTboxTstzspan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Contains(TsTzSpanSet ss)
         {
             using var _held = MEOSHold.Of(this, ss);
 
-            return Meos.ContainsTboxTstzspanset(this.Ptr, ss.Ptr);
+            return Meos.ContainsTboxTstzspanset(this.Ptr, ss?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Contains(TNumber temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.ContainsTboxTnumber(this.Ptr, temp.Ptr);
+            return Meos.ContainsTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Contains(BigIntSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.ContainsTboxNumspan(this.Ptr, s.Ptr);
+            return Meos.ContainsTboxNumspan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Contains(FloatSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.ContainsTboxNumspan(this.Ptr, s.Ptr);
+            return Meos.ContainsTboxNumspan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Contains(IntSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.ContainsTboxNumspan(this.Ptr, s.Ptr);
+            return Meos.ContainsTboxNumspan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Contains(TBigInt temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.ContainsTboxTnumber(this.Ptr, temp.Ptr);
+            return Meos.ContainsTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Contains(TFloat temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.ContainsTboxTnumber(this.Ptr, temp.Ptr);
+            return Meos.ContainsTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Contains(TInt temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.ContainsTboxTnumber(this.Ptr, temp.Ptr);
+            return Meos.ContainsTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero);
         }
 
         public TBox? Copy()
@@ -494,63 +494,63 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.EverOverlapsTboxTnumber(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
+            return Meos.EverOverlapsTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public int? EOverlaps(TBigInt temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.EverOverlapsTboxTnumber(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
+            return Meos.EverOverlapsTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public int? EOverlaps(TFloat temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.EverOverlapsTboxTnumber(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
+            return Meos.EverOverlapsTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public int? EOverlaps(TInt temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.EverOverlapsTboxTnumber(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
+            return Meos.EverOverlapsTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public bool Eq(TBox box2)
         {
             using var _held = MEOSHold.Of(this, box2);
 
-            return Meos.TboxEq(this.Ptr, box2.Ptr);
+            return Meos.TboxEq(this.Ptr, box2?.Ptr ?? IntPtr.Zero);
         }
 
         public int? EverOverlaps(TNumber temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.EverOverlapsTboxTnumber(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
+            return Meos.EverOverlapsTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public int? EverOverlaps(TBigInt temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.EverOverlapsTboxTnumber(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
+            return Meos.EverOverlapsTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public int? EverOverlaps(TFloat temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.EverOverlapsTboxTnumber(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
+            return Meos.EverOverlapsTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public int? EverOverlaps(TInt temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.EverOverlapsTboxTnumber(this.Ptr, temp.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
+            return Meos.EverOverlapsTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public TBox? ExpandBigint(long i)
@@ -594,14 +594,14 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, box2);
 
-            return Meos.TboxGe(this.Ptr, box2.Ptr);
+            return Meos.TboxGe(this.Ptr, box2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Gt(TBox box2)
         {
             using var _held = MEOSHold.Of(this, box2);
 
-            return Meos.TboxGt(this.Ptr, box2.Ptr);
+            return Meos.TboxGt(this.Ptr, box2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool HasT()
@@ -636,462 +636,462 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, box2);
 
-            return MEOSFactory.WrapTBox(Meos.IntersectionTboxTbox(this.Ptr, box2.Ptr));
+            return MEOSFactory.WrapTBox(Meos.IntersectionTboxTbox(this.Ptr, box2?.Ptr ?? IntPtr.Zero));
         }
 
         public bool Le(TBox box2)
         {
             using var _held = MEOSHold.Of(this, box2);
 
-            return Meos.TboxLe(this.Ptr, box2.Ptr);
+            return Meos.TboxLe(this.Ptr, box2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Left(TBox box2)
         {
             using var _held = MEOSHold.Of(this, box2);
 
-            return Meos.LeftTboxTbox(this.Ptr, box2.Ptr);
+            return Meos.LeftTboxTbox(this.Ptr, box2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Left(Span s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.LeftTboxNumspan(this.Ptr, s.Ptr);
+            return Meos.LeftTboxNumspan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Left(TNumber temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.LeftTboxTnumber(this.Ptr, temp.Ptr);
+            return Meos.LeftTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Left(BigIntSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.LeftTboxNumspan(this.Ptr, s.Ptr);
+            return Meos.LeftTboxNumspan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Left(FloatSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.LeftTboxNumspan(this.Ptr, s.Ptr);
+            return Meos.LeftTboxNumspan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Left(IntSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.LeftTboxNumspan(this.Ptr, s.Ptr);
+            return Meos.LeftTboxNumspan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Left(TBigInt temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.LeftTboxTnumber(this.Ptr, temp.Ptr);
+            return Meos.LeftTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Left(TFloat temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.LeftTboxTnumber(this.Ptr, temp.Ptr);
+            return Meos.LeftTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Left(TInt temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.LeftTboxTnumber(this.Ptr, temp.Ptr);
+            return Meos.LeftTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Lt(TBox box2)
         {
             using var _held = MEOSHold.Of(this, box2);
 
-            return Meos.TboxLt(this.Ptr, box2.Ptr);
+            return Meos.TboxLt(this.Ptr, box2?.Ptr ?? IntPtr.Zero);
         }
 
         public double? Nad(TBox box2)
         {
             using var _held = MEOSHold.Of(this, box2);
 
-            return Meos.NadTboxTbox(this.Ptr, box2.Ptr) switch { < 0 => (double?) null, var _answered => _answered };
+            return Meos.NadTboxTbox(this.Ptr, box2?.Ptr ?? IntPtr.Zero) switch { < 0 => (double?) null, var _answered => _answered };
         }
 
         public bool Ne(TBox box2)
         {
             using var _held = MEOSHold.Of(this, box2);
 
-            return Meos.TboxNe(this.Ptr, box2.Ptr);
+            return Meos.TboxNe(this.Ptr, box2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overafter(TBox box2)
         {
             using var _held = MEOSHold.Of(this, box2);
 
-            return Meos.OverafterTboxTbox(this.Ptr, box2.Ptr);
+            return Meos.OverafterTboxTbox(this.Ptr, box2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overafter(TsTzSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.OverafterTboxTstzspan(this.Ptr, s.Ptr);
+            return Meos.OverafterTboxTstzspan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overafter(TsTzSpanSet ss)
         {
             using var _held = MEOSHold.Of(this, ss);
 
-            return Meos.OverafterTboxTstzspanset(this.Ptr, ss.Ptr);
+            return Meos.OverafterTboxTstzspanset(this.Ptr, ss?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overafter(TNumber temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.OverafterTboxTnumber(this.Ptr, temp.Ptr);
+            return Meos.OverafterTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overafter(TBigInt temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.OverafterTboxTnumber(this.Ptr, temp.Ptr);
+            return Meos.OverafterTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overafter(TFloat temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.OverafterTboxTnumber(this.Ptr, temp.Ptr);
+            return Meos.OverafterTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overafter(TInt temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.OverafterTboxTnumber(this.Ptr, temp.Ptr);
+            return Meos.OverafterTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overbefore(TBox box2)
         {
             using var _held = MEOSHold.Of(this, box2);
 
-            return Meos.OverbeforeTboxTbox(this.Ptr, box2.Ptr);
+            return Meos.OverbeforeTboxTbox(this.Ptr, box2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overbefore(TsTzSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.OverbeforeTboxTstzspan(this.Ptr, s.Ptr);
+            return Meos.OverbeforeTboxTstzspan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overbefore(TsTzSpanSet ss)
         {
             using var _held = MEOSHold.Of(this, ss);
 
-            return Meos.OverbeforeTboxTstzspanset(this.Ptr, ss.Ptr);
+            return Meos.OverbeforeTboxTstzspanset(this.Ptr, ss?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overbefore(TNumber temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.OverbeforeTboxTnumber(this.Ptr, temp.Ptr);
+            return Meos.OverbeforeTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overbefore(TBigInt temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.OverbeforeTboxTnumber(this.Ptr, temp.Ptr);
+            return Meos.OverbeforeTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overbefore(TFloat temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.OverbeforeTboxTnumber(this.Ptr, temp.Ptr);
+            return Meos.OverbeforeTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overbefore(TInt temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.OverbeforeTboxTnumber(this.Ptr, temp.Ptr);
+            return Meos.OverbeforeTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overlaps(TBox box2)
         {
             using var _held = MEOSHold.Of(this, box2);
 
-            return Meos.OverlapsTboxTbox(this.Ptr, box2.Ptr);
+            return Meos.OverlapsTboxTbox(this.Ptr, box2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overlaps(Span s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.OverlapsTboxNumspan(this.Ptr, s.Ptr);
+            return Meos.OverlapsTboxNumspan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overlaps(TsTzSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.OverlapsTboxTstzspan(this.Ptr, s.Ptr);
+            return Meos.OverlapsTboxTstzspan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overlaps(TsTzSpanSet ss)
         {
             using var _held = MEOSHold.Of(this, ss);
 
-            return Meos.OverlapsTboxTstzspanset(this.Ptr, ss.Ptr);
+            return Meos.OverlapsTboxTstzspanset(this.Ptr, ss?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overlaps(TNumber temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.OverlapsTboxTnumber(this.Ptr, temp.Ptr);
+            return Meos.OverlapsTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overlaps(BigIntSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.OverlapsTboxNumspan(this.Ptr, s.Ptr);
+            return Meos.OverlapsTboxNumspan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overlaps(FloatSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.OverlapsTboxNumspan(this.Ptr, s.Ptr);
+            return Meos.OverlapsTboxNumspan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overlaps(IntSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.OverlapsTboxNumspan(this.Ptr, s.Ptr);
+            return Meos.OverlapsTboxNumspan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overlaps(TBigInt temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.OverlapsTboxTnumber(this.Ptr, temp.Ptr);
+            return Meos.OverlapsTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overlaps(TFloat temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.OverlapsTboxTnumber(this.Ptr, temp.Ptr);
+            return Meos.OverlapsTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overlaps(TInt temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.OverlapsTboxTnumber(this.Ptr, temp.Ptr);
+            return Meos.OverlapsTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overleft(TBox box2)
         {
             using var _held = MEOSHold.Of(this, box2);
 
-            return Meos.OverleftTboxTbox(this.Ptr, box2.Ptr);
+            return Meos.OverleftTboxTbox(this.Ptr, box2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overleft(Span s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.OverleftTboxNumspan(this.Ptr, s.Ptr);
+            return Meos.OverleftTboxNumspan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overleft(TNumber temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.OverleftTboxTnumber(this.Ptr, temp.Ptr);
+            return Meos.OverleftTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overleft(BigIntSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.OverleftTboxNumspan(this.Ptr, s.Ptr);
+            return Meos.OverleftTboxNumspan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overleft(FloatSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.OverleftTboxNumspan(this.Ptr, s.Ptr);
+            return Meos.OverleftTboxNumspan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overleft(IntSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.OverleftTboxNumspan(this.Ptr, s.Ptr);
+            return Meos.OverleftTboxNumspan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overleft(TBigInt temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.OverleftTboxTnumber(this.Ptr, temp.Ptr);
+            return Meos.OverleftTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overleft(TFloat temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.OverleftTboxTnumber(this.Ptr, temp.Ptr);
+            return Meos.OverleftTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overleft(TInt temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.OverleftTboxTnumber(this.Ptr, temp.Ptr);
+            return Meos.OverleftTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overright(TBox box2)
         {
             using var _held = MEOSHold.Of(this, box2);
 
-            return Meos.OverrightTboxTbox(this.Ptr, box2.Ptr);
+            return Meos.OverrightTboxTbox(this.Ptr, box2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overright(Span s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.OverrightTboxNumspan(this.Ptr, s.Ptr);
+            return Meos.OverrightTboxNumspan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overright(TNumber temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.OverrightTboxTnumber(this.Ptr, temp.Ptr);
+            return Meos.OverrightTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overright(BigIntSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.OverrightTboxNumspan(this.Ptr, s.Ptr);
+            return Meos.OverrightTboxNumspan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overright(FloatSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.OverrightTboxNumspan(this.Ptr, s.Ptr);
+            return Meos.OverrightTboxNumspan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overright(IntSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.OverrightTboxNumspan(this.Ptr, s.Ptr);
+            return Meos.OverrightTboxNumspan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overright(TBigInt temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.OverrightTboxTnumber(this.Ptr, temp.Ptr);
+            return Meos.OverrightTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overright(TFloat temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.OverrightTboxTnumber(this.Ptr, temp.Ptr);
+            return Meos.OverrightTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Overright(TInt temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.OverrightTboxTnumber(this.Ptr, temp.Ptr);
+            return Meos.OverrightTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Right(TBox box2)
         {
             using var _held = MEOSHold.Of(this, box2);
 
-            return Meos.RightTboxTbox(this.Ptr, box2.Ptr);
+            return Meos.RightTboxTbox(this.Ptr, box2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Right(Span s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.RightTboxNumspan(this.Ptr, s.Ptr);
+            return Meos.RightTboxNumspan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Right(TNumber temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.RightTboxTnumber(this.Ptr, temp.Ptr);
+            return Meos.RightTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Right(BigIntSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.RightTboxNumspan(this.Ptr, s.Ptr);
+            return Meos.RightTboxNumspan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Right(FloatSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.RightTboxNumspan(this.Ptr, s.Ptr);
+            return Meos.RightTboxNumspan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Right(IntSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.RightTboxNumspan(this.Ptr, s.Ptr);
+            return Meos.RightTboxNumspan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Right(TBigInt temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.RightTboxTnumber(this.Ptr, temp.Ptr);
+            return Meos.RightTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Right(TFloat temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.RightTboxTnumber(this.Ptr, temp.Ptr);
+            return Meos.RightTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Right(TInt temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.RightTboxTnumber(this.Ptr, temp.Ptr);
+            return Meos.RightTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero);
         }
 
         public TBox? Round(int maxdd)
@@ -1105,77 +1105,77 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, box2);
 
-            return Meos.SameTboxTbox(this.Ptr, box2.Ptr);
+            return Meos.SameTboxTbox(this.Ptr, box2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Same(Span s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.SameTboxNumspan(this.Ptr, s.Ptr);
+            return Meos.SameTboxNumspan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Same(TsTzSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.SameTboxTstzspan(this.Ptr, s.Ptr);
+            return Meos.SameTboxTstzspan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Same(TsTzSpanSet ss)
         {
             using var _held = MEOSHold.Of(this, ss);
 
-            return Meos.SameTboxTstzspanset(this.Ptr, ss.Ptr);
+            return Meos.SameTboxTstzspanset(this.Ptr, ss?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Same(TNumber temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.SameTboxTnumber(this.Ptr, temp.Ptr);
+            return Meos.SameTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Same(BigIntSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.SameTboxNumspan(this.Ptr, s.Ptr);
+            return Meos.SameTboxNumspan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Same(FloatSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.SameTboxNumspan(this.Ptr, s.Ptr);
+            return Meos.SameTboxNumspan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Same(IntSpan s)
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return Meos.SameTboxNumspan(this.Ptr, s.Ptr);
+            return Meos.SameTboxNumspan(this.Ptr, s?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Same(TBigInt temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.SameTboxTnumber(this.Ptr, temp.Ptr);
+            return Meos.SameTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Same(TFloat temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.SameTboxTnumber(this.Ptr, temp.Ptr);
+            return Meos.SameTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Same(TInt temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
-            return Meos.SameTboxTnumber(this.Ptr, temp.Ptr);
+            return Meos.SameTboxTnumber(this.Ptr, temp?.Ptr ?? IntPtr.Zero);
         }
 
         public TBox? ScaleTime(Interval duration)
@@ -1410,7 +1410,7 @@ namespace MEOS.NET.Types
             try
             {
                 Marshal.StructureToPtr(duration, _duration, false);
-                var _answered = Meos.TboxTimeTiles(this.Ptr, _duration, MEOSConvert.ToTimestampTz(torigin), border_inc, zone.Ptr);
+                var _answered = Meos.TboxTimeTiles(this.Ptr, _duration, MEOSConvert.ToTimestampTz(torigin), border_inc, zone?.Ptr ?? IntPtr.Zero);
 
                 var _p0 = MEOSFactory.WrapTBoxBlock(_answered);
                 var _rows = new List<IndexTBox>(_p0.Length);
@@ -1435,7 +1435,7 @@ namespace MEOS.NET.Types
             try
             {
                 Marshal.StructureToPtr(duration, _duration, false);
-                return MEOSFactory.WrapTBoxBlock(Meos.TbigintboxTimeTiles(this.Ptr, _duration, MEOSConvert.ToTimestampTz(torigin), border_inc, zone.Ptr));
+                return MEOSFactory.WrapTBoxBlock(Meos.TbigintboxTimeTiles(this.Ptr, _duration, MEOSConvert.ToTimestampTz(torigin), border_inc, zone?.Ptr ?? IntPtr.Zero));
             }
             finally
             {
@@ -1451,7 +1451,7 @@ namespace MEOS.NET.Types
             try
             {
                 Marshal.StructureToPtr(duration, _duration, false);
-                return MEOSFactory.WrapTBoxBlock(Meos.TfloatboxTimeTiles(this.Ptr, _duration, MEOSConvert.ToTimestampTz(torigin), border_inc, zone.Ptr));
+                return MEOSFactory.WrapTBoxBlock(Meos.TfloatboxTimeTiles(this.Ptr, _duration, MEOSConvert.ToTimestampTz(torigin), border_inc, zone?.Ptr ?? IntPtr.Zero));
             }
             finally
             {
@@ -1467,7 +1467,7 @@ namespace MEOS.NET.Types
             try
             {
                 Marshal.StructureToPtr(duration, _duration, false);
-                return MEOSFactory.WrapTBoxBlock(Meos.TintboxTimeTiles(this.Ptr, _duration, MEOSConvert.ToTimestampTz(torigin), border_inc, zone.Ptr));
+                return MEOSFactory.WrapTBoxBlock(Meos.TintboxTimeTiles(this.Ptr, _duration, MEOSConvert.ToTimestampTz(torigin), border_inc, zone?.Ptr ?? IntPtr.Zero));
             }
             finally
             {
@@ -1514,7 +1514,7 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, box2);
 
-            return MEOSFactory.WrapTBox(Meos.UnionTboxTbox(this.Ptr, box2.Ptr, strict));
+            return MEOSFactory.WrapTBox(Meos.UnionTboxTbox(this.Ptr, box2?.Ptr ?? IntPtr.Zero, strict));
         }
 
         public List<IndexTBox> ValueTilesBigint(long vsize, long vorigin, bool border_inc)
@@ -1573,7 +1573,7 @@ namespace MEOS.NET.Types
             try
             {
                 Marshal.StructureToPtr(duration, _duration, false);
-                var _answered = Meos.TbigintboxValueTimeTiles(this.Ptr, vsize, _duration, vorigin, MEOSConvert.ToTimestampTz(torigin), border_inc, zone.Ptr);
+                var _answered = Meos.TbigintboxValueTimeTiles(this.Ptr, vsize, _duration, vorigin, MEOSConvert.ToTimestampTz(torigin), border_inc, zone?.Ptr ?? IntPtr.Zero);
 
                 var _p0 = MEOSFactory.WrapTBoxBlock(_answered);
                 var _rows = new List<IndexTBox>(_p0.Length);
@@ -1598,7 +1598,7 @@ namespace MEOS.NET.Types
             try
             {
                 Marshal.StructureToPtr(duration, _duration, false);
-                var _answered = Meos.TfloatboxValueTimeTiles(this.Ptr, vsize, _duration, vorigin, MEOSConvert.ToTimestampTz(torigin), border_inc, zone.Ptr);
+                var _answered = Meos.TfloatboxValueTimeTiles(this.Ptr, vsize, _duration, vorigin, MEOSConvert.ToTimestampTz(torigin), border_inc, zone?.Ptr ?? IntPtr.Zero);
 
                 var _p0 = MEOSFactory.WrapTBoxBlock(_answered);
                 var _rows = new List<IndexTBox>(_p0.Length);
@@ -1623,7 +1623,7 @@ namespace MEOS.NET.Types
             try
             {
                 Marshal.StructureToPtr(duration, _duration, false);
-                var _answered = Meos.TintboxValueTimeTiles(this.Ptr, vsize, _duration, vorigin, MEOSConvert.ToTimestampTz(torigin), border_inc, zone.Ptr);
+                var _answered = Meos.TintboxValueTimeTiles(this.Ptr, vsize, _duration, vorigin, MEOSConvert.ToTimestampTz(torigin), border_inc, zone?.Ptr ?? IntPtr.Zero);
 
                 var _p0 = MEOSFactory.WrapTBoxBlock(_answered);
                 var _rows = new List<IndexTBox>(_p0.Length);
@@ -1732,7 +1732,7 @@ namespace MEOS.NET.Types
                     continue;
                 }
 
-                _state = Meos.TboxExtentTransfn(_state, _v.Ptr);
+                _state = Meos.TboxExtentTransfn(_state, _v?.Ptr ?? IntPtr.Zero);
             }
 
             return MEOSFactory.WrapTBox(_state);
@@ -1748,7 +1748,7 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(s);
 
-            return MEOSFactory.WrapTBox(Meos.BigintTstzspanToTbox(i, s.Ptr));
+            return MEOSFactory.WrapTBox(Meos.BigintTstzspanToTbox(i, s?.Ptr ?? IntPtr.Zero));
         }
 
         public static TBox? FromBinary(byte[] wkb)
@@ -1774,7 +1774,7 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(s);
 
-            return MEOSFactory.WrapTBox(Meos.FloatTstzspanToTbox(d, s.Ptr));
+            return MEOSFactory.WrapTBox(Meos.FloatTstzspanToTbox(d, s?.Ptr ?? IntPtr.Zero));
         }
 
         public static TBox? FromHexWKB(string hexwkb)
@@ -1790,21 +1790,21 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(s);
 
-            return MEOSFactory.WrapTBox(Meos.IntTstzspanToTbox(i, s.Ptr));
+            return MEOSFactory.WrapTBox(Meos.IntTstzspanToTbox(i, s?.Ptr ?? IntPtr.Zero));
         }
 
         public static TBox? FromNumspanTimestamptz(Span span, DateTime t)
         {
             using var _held = MEOSHold.Of(span);
 
-            return MEOSFactory.WrapTBox(Meos.NumspanTimestamptzToTbox(span.Ptr, MEOSConvert.ToTimestampTz(t)));
+            return MEOSFactory.WrapTBox(Meos.NumspanTimestamptzToTbox(span?.Ptr ?? IntPtr.Zero, MEOSConvert.ToTimestampTz(t)));
         }
 
         public static TBox? FromNumspanTstzspan(Span s, Span p)
         {
             using var _held = MEOSHold.Of(s, p);
 
-            return MEOSFactory.WrapTBox(Meos.NumspanTstzspanToTbox(s.Ptr, p.Ptr));
+            return MEOSFactory.WrapTBox(Meos.NumspanTstzspanToTbox(s?.Ptr ?? IntPtr.Zero, p?.Ptr ?? IntPtr.Zero));
         }
 
         public static TBox? FromText(string str)
@@ -1821,7 +1821,7 @@ namespace MEOS.NET.Types
             try
             {
                 Marshal.StructureToPtr(duration, _duration, false);
-                return MEOSFactory.WrapTBox(Meos.TboxGetTimeTile(MEOSConvert.ToTimestampTz(t), _duration, MEOSConvert.ToTimestampTz(torigin), zone.Ptr));
+                return MEOSFactory.WrapTBox(Meos.TboxGetTimeTile(MEOSConvert.ToTimestampTz(t), _duration, MEOSConvert.ToTimestampTz(torigin), zone?.Ptr ?? IntPtr.Zero));
             }
             finally
             {
@@ -1840,7 +1840,7 @@ namespace MEOS.NET.Types
             try
             {
                 Marshal.StructureToPtr(duration, _duration, false);
-                return MEOSFactory.WrapTBox(Meos.TboxGetValueTimeTile(value, MEOSConvert.ToTimestampTz(t), vsize, _duration, vorigin, MEOSConvert.ToTimestampTz(torigin), zone.Ptr));
+                return MEOSFactory.WrapTBox(Meos.TboxGetValueTimeTile(value, MEOSConvert.ToTimestampTz(t), vsize, _duration, vorigin, MEOSConvert.ToTimestampTz(torigin), zone?.Ptr ?? IntPtr.Zero));
             }
             finally
             {

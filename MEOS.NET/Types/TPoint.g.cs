@@ -47,14 +47,14 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.AtouchesTpointGeo(this.Ptr, gs.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
+            return Meos.AtouchesTpointGeo(this.Ptr, gs?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public int? AlwaysTouches(Geo gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.AtouchesTpointGeo(this.Ptr, gs.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
+            return Meos.AtouchesTpointGeo(this.Ptr, gs?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public Temporal? AngularDifference()
@@ -68,7 +68,7 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, bounds);
 
-            var _answered = Meos.TpointAsMvtgeom(this.Ptr, bounds.Ptr, extent, buffer, clip_geom, syncdist);
+            var _answered = Meos.TpointAsMvtgeom(this.Ptr, bounds?.Ptr ?? IntPtr.Zero, extent, buffer, clip_geom, syncdist);
 
             if (_answered is null)
             {
@@ -84,7 +84,7 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return MEOSFactory.WrapTemporal(Meos.TpointAtElevation(this.Ptr, s.Ptr));
+            return MEOSFactory.WrapTemporal(Meos.TpointAtElevation(this.Ptr, s?.Ptr ?? IntPtr.Zero));
         }
 
         public Temporal? Azimuth()
@@ -98,7 +98,7 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return MEOSFactory.WrapTemporal(Meos.BearingTpointPoint(this.Ptr, gs.Ptr));
+            return MEOSFactory.WrapTemporal(Meos.BearingTpointPoint(this.Ptr, gs?.Ptr ?? IntPtr.Zero));
         }
 
         public (double[], double[], double[], DateTime[]) Coords()
@@ -141,14 +141,14 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.EtouchesTpointGeo(this.Ptr, gs.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
+            return Meos.EtouchesTpointGeo(this.Ptr, gs?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public int? EverTouches(Geo gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
-            return Meos.EtouchesTpointGeo(this.Ptr, gs.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
+            return Meos.EtouchesTpointGeo(this.Ptr, gs?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public Temporal? GetX()
@@ -197,7 +197,7 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, s);
 
-            return MEOSFactory.WrapTemporal(Meos.TpointMinusElevation(this.Ptr, s.Ptr));
+            return MEOSFactory.WrapTemporal(Meos.TpointMinusElevation(this.Ptr, s?.Ptr ?? IntPtr.Zero));
         }
 
         public Temporal? Speed(bool spheroid)
@@ -214,7 +214,7 @@ namespace MEOS.NET.Types
             IntPtr _result = Marshal.AllocHGlobal(8);
             try
             {
-                if (!Meos.TpointTfloatToGeomeas(this.Ptr, measure.Ptr, segmentize, _result))
+                if (!Meos.TpointTfloatToGeomeas(this.Ptr, measure?.Ptr ?? IntPtr.Zero, segmentize, _result))
                 {
                     return null;
                 }
@@ -252,42 +252,42 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(gs, temp);
 
-            return (TPoint?) MEOSFactory.WrapTemporal(Meos.TpointFromBaseTemp(gs.Ptr, temp.Ptr));
+            return (TPoint?) MEOSFactory.WrapTemporal(Meos.TpointFromBaseTemp(gs?.Ptr ?? IntPtr.Zero, temp?.Ptr ?? IntPtr.Zero));
         }
 
         public new static TPoint? FromBaseTstzset(Geo gs, Set s)
         {
             using var _held = MEOSHold.Of(gs, s);
 
-            return (TPoint?) MEOSFactory.WrapTemporal(Meos.TpointseqFromBaseTstzset(gs.Ptr, s.Ptr));
+            return (TPoint?) MEOSFactory.WrapTemporal(Meos.TpointseqFromBaseTstzset(gs?.Ptr ?? IntPtr.Zero, s?.Ptr ?? IntPtr.Zero));
         }
 
         public new static TPoint? FromBaseTstzspan(Geo gs, Span s, string interp)
         {
             using var _held = MEOSHold.Of(gs, s);
 
-            return (TPoint?) MEOSFactory.WrapTemporal(Meos.TpointseqFromBaseTstzspan(gs.Ptr, s.Ptr, Meos.InterptypeFromString(interp)));
+            return (TPoint?) MEOSFactory.WrapTemporal(Meos.TpointseqFromBaseTstzspan(gs?.Ptr ?? IntPtr.Zero, s?.Ptr ?? IntPtr.Zero, Meos.InterptypeFromString(interp)));
         }
 
         public new static TPoint? FromBaseTstzspanset(Geo gs, SpanSet ss, string interp)
         {
             using var _held = MEOSHold.Of(gs, ss);
 
-            return (TPoint?) MEOSFactory.WrapTemporal(Meos.TpointseqsetFromBaseTstzspanset(gs.Ptr, ss.Ptr, Meos.InterptypeFromString(interp)));
+            return (TPoint?) MEOSFactory.WrapTemporal(Meos.TpointseqsetFromBaseTstzspanset(gs?.Ptr ?? IntPtr.Zero, ss?.Ptr ?? IntPtr.Zero, Meos.InterptypeFromString(interp)));
         }
 
         public static TPoint? FromGeomeas(Geo gs)
         {
             using var _held = MEOSHold.Of(gs);
 
-            return (TPoint?) MEOSFactory.WrapTemporal(Meos.GeomeasToTpoint(gs.Ptr));
+            return (TPoint?) MEOSFactory.WrapTemporal(Meos.GeomeasToTpoint(gs?.Ptr ?? IntPtr.Zero));
         }
 
         public new static TPoint? Make(Geo gs, DateTime t)
         {
             using var _held = MEOSHold.Of(gs);
 
-            return (TPoint?) MEOSFactory.WrapTemporal(Meos.TpointinstMake(gs.Ptr, MEOSConvert.ToTimestampTz(t)));
+            return (TPoint?) MEOSFactory.WrapTemporal(Meos.TpointinstMake(gs?.Ptr ?? IntPtr.Zero, MEOSConvert.ToTimestampTz(t)));
         }
 
         public static Temporal? MakeCoords(double[] xcoords, double[] ycoords, double[]? zcoords, long[] times, int srid, bool geodetic, bool lower_inc, bool upper_inc, string interp, bool normalize)

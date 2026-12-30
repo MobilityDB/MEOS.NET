@@ -51,21 +51,21 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, th3idx);
 
-            return Meos.AlwaysEqH3indexsetTh3index(this.Ptr, th3idx.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
+            return Meos.AlwaysEqH3indexsetTh3index(this.Ptr, th3idx?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public int? AlwaysEqual(TH3Index th3idx)
         {
             using var _held = MEOSHold.Of(this, th3idx);
 
-            return Meos.AlwaysEqH3indexsetTh3index(this.Ptr, th3idx.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
+            return Meos.AlwaysEqH3indexsetTh3index(this.Ptr, th3idx?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public bool Contained(H3IndexSet s2)
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return Meos.ContainedSetSet(this.Ptr, s2.Ptr);
+            return Meos.ContainedSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Contains(H3Index cell)
@@ -79,7 +79,7 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return Meos.ContainsSetSet(this.Ptr, s2.Ptr);
+            return Meos.ContainsSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero);
         }
 
         public Set? CoverCells(int resolution)
@@ -93,7 +93,7 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, th3idx);
 
-            return Meos.EverEqH3indexsetTh3index(this.Ptr, th3idx.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
+            return Meos.EverEqH3indexsetTh3index(this.Ptr, th3idx?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public H3Index EndValue()
@@ -107,7 +107,7 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, th3idx);
 
-            return Meos.EverEqH3indexsetTh3index(this.Ptr, th3idx.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
+            return Meos.EverEqH3indexsetTh3index(this.Ptr, th3idx?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public Set? GridDisk(int k)
@@ -128,7 +128,7 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return MEOSFactory.WrapSet(Meos.IntersectionSetSet(this.Ptr, s2.Ptr));
+            return MEOSFactory.WrapSet(Meos.IntersectionSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero));
         }
 
         public Set? Minus(H3Index cell)
@@ -142,14 +142,14 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return MEOSFactory.WrapSet(Meos.MinusSetSet(this.Ptr, s2.Ptr));
+            return MEOSFactory.WrapSet(Meos.MinusSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero));
         }
 
         public bool Overlaps(H3IndexSet s2)
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return Meos.OverlapsSetSet(this.Ptr, s2.Ptr);
+            return Meos.OverlapsSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero);
         }
 
         public H3Index StartValue()
@@ -170,7 +170,7 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return MEOSFactory.WrapSet(Meos.UnionSetSet(this.Ptr, s2.Ptr));
+            return MEOSFactory.WrapSet(Meos.UnionSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero));
         }
 
         public H3Index? ValueN(int n)
@@ -229,7 +229,7 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(s);
 
-            return (H3IndexSet?) MEOSFactory.WrapSet(Meos.MinusH3indexSet(cell.value, s.Ptr));
+            return (H3IndexSet?) MEOSFactory.WrapSet(Meos.MinusH3indexSet(cell.value, s?.Ptr ?? IntPtr.Zero));
         }
 
     }

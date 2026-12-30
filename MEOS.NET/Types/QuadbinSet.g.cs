@@ -51,14 +51,14 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, tqb);
 
-            return Meos.AlwaysEqQuadbinsetTquadbin(this.Ptr, tqb.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
+            return Meos.AlwaysEqQuadbinsetTquadbin(this.Ptr, tqb?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public int? AlwaysEqual(TQuadbin tqb)
         {
             using var _held = MEOSHold.Of(this, tqb);
 
-            return Meos.AlwaysEqQuadbinsetTquadbin(this.Ptr, tqb.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
+            return Meos.AlwaysEqQuadbinsetTquadbin(this.Ptr, tqb?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public Set? CompactCells()
@@ -72,7 +72,7 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return Meos.ContainedSetSet(this.Ptr, s2.Ptr);
+            return Meos.ContainedSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Contains(Quadbin cell)
@@ -86,7 +86,7 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return Meos.ContainsSetSet(this.Ptr, s2.Ptr);
+            return Meos.ContainsSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero);
         }
 
         public Set? CoverCells(int resolution)
@@ -100,7 +100,7 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, tqb);
 
-            return Meos.EverEqQuadbinsetTquadbin(this.Ptr, tqb.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
+            return Meos.EverEqQuadbinsetTquadbin(this.Ptr, tqb?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public Quadbin EndValue()
@@ -114,7 +114,7 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, tqb);
 
-            return Meos.EverEqQuadbinsetTquadbin(this.Ptr, tqb.Ptr) switch { < 0 => (int?) null, var _answered => _answered };
+            return Meos.EverEqQuadbinsetTquadbin(this.Ptr, tqb?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public Set? GridDisk(int k)
@@ -135,7 +135,7 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return MEOSFactory.WrapSet(Meos.IntersectionSetSet(this.Ptr, s2.Ptr));
+            return MEOSFactory.WrapSet(Meos.IntersectionSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero));
         }
 
         public Set? Minus(Quadbin cell)
@@ -149,14 +149,14 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return MEOSFactory.WrapSet(Meos.MinusSetSet(this.Ptr, s2.Ptr));
+            return MEOSFactory.WrapSet(Meos.MinusSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero));
         }
 
         public bool Overlaps(QuadbinSet s2)
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return Meos.OverlapsSetSet(this.Ptr, s2.Ptr);
+            return Meos.OverlapsSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero);
         }
 
         public Quadbin StartValue()
@@ -184,7 +184,7 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, s2);
 
-            return MEOSFactory.WrapSet(Meos.UnionSetSet(this.Ptr, s2.Ptr));
+            return MEOSFactory.WrapSet(Meos.UnionSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero));
         }
 
         public Quadbin? ValueN(int n)
@@ -243,7 +243,7 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(s);
 
-            return (QuadbinSet?) MEOSFactory.WrapSet(Meos.MinusQuadbinSet(cell.value, s.Ptr));
+            return (QuadbinSet?) MEOSFactory.WrapSet(Meos.MinusQuadbinSet(cell.value, s?.Ptr ?? IntPtr.Zero));
         }
 
     }

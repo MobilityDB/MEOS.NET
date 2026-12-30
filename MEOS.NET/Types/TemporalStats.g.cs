@@ -52,14 +52,14 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, stats2);
 
-            return Meos.TemporalStatsJoinsel(this.Ptr, Meos.MeosoperFromString(oper), stats2.Ptr);
+            return Meos.TemporalStatsJoinsel(this.Ptr, Meos.MeosoperFromString(oper), stats2?.Ptr ?? IntPtr.Zero);
         }
 
         public double Sel(string oper, TBox bbox)
         {
             using var _held = MEOSHold.Of(this, bbox);
 
-            return Meos.TemporalStatsSel(this.Ptr, Meos.MeosoperFromString(oper), bbox.Ptr);
+            return Meos.TemporalStatsSel(this.Ptr, Meos.MeosoperFromString(oper), bbox?.Ptr ?? IntPtr.Zero);
         }
 
         public byte[]? Serialize()

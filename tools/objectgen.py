@@ -1440,7 +1440,9 @@ class Generator:
             return ("string", name)
         cls = self.m.class_for_ctype(c)
         if cls and cs_type == "IntPtr":
-            return (cls, f"{name}.Ptr")
+            # A null value is a null pointer: MEOS answers its error for an argument
+            # it needs, and reads one whose NULL has a meaning (`shape.nullable`).
+            return (cls, f"{name}?.Ptr ?? IntPtr.Zero")
         # An UNTYPED pointer stays untyped: MEOS states nothing about what it
         # points at, so the layer states nothing either and the caller hands
         # over the pointer of the value it means — the `Ptr` every wrapped
@@ -1848,17 +1850,16 @@ class Generator:
                 typed = refined
             arg = mapped[1]
             # A parameter the catalog states MEOS accepts as NULL
-            # (`shape.nullable`, from its @nullable) takes null, as
-            # #nullableParam of MEOS.js's codegen/ObjectGenerator.ts reads it: a
+            # (`shape.nullable`, from its @nullable) is typed to take null, as
+            # #nullableParam of MEOS.js's codegen/ObjectGenerator.ts types it: a
             # class passes a null pointer, a value struct no block.
             is_struct = arg == scratch(pname) and self.value_struct(c_by_name.get(pname, ""))
-            if pname in nullable and (arg == f"{pname}.Ptr" or is_struct):
+            is_handle = arg == f"{pname}?.Ptr ?? IntPtr.Zero"
+            if pname in nullable and (is_handle or is_struct):
                 typed += "?"
-                if not is_struct:
-                    arg = f"{pname}?.Ptr ?? IntPtr.Zero"
             sig.append((typed, pname))
             args.append(arg)
-            if arg in (f"{pname}.Ptr", f"{pname}?.Ptr ?? IntPtr.Zero"):
+            if is_handle:
                 held.append(ident(pname))
             if is_struct:
                 structs.append((pname, typed))
@@ -2290,7 +2291,7 @@ class Generator:
             answer = ret[1].replace("$", f"Meos.{codegen.public_name(final)}(_state)" if final else "_state")
             method = Method(pascal(name), ret[0], params, answer, True)
             method.held = [".. values"] + [
-                ident(pname) for (_t, a), pname in mapped[1:] if a == f"{ident(pname)}.Ptr"]
+                ident(pname) for (_t, a), pname in mapped[1:] if a == f"{ident(pname)}?.Ptr ?? IntPtr.Zero"]
             loop = [
                 "            IntPtr _state = IntPtr.Zero;",
                 "            foreach (var _v in values)",

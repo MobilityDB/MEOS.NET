@@ -125,7 +125,7 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, rq2);
 
-            return Meos.RaquetCmp(this.Ptr, rq2.Ptr);
+            return Meos.RaquetCmp(this.Ptr, rq2?.Ptr ?? IntPtr.Zero);
         }
 
         public RaQuet? Copy()
@@ -139,21 +139,21 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, rq2);
 
-            return Meos.RaquetEq(this.Ptr, rq2.Ptr);
+            return Meos.RaquetEq(this.Ptr, rq2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Ge(RaQuet rq2)
         {
             using var _held = MEOSHold.Of(this, rq2);
 
-            return Meos.RaquetGe(this.Ptr, rq2.Ptr);
+            return Meos.RaquetGe(this.Ptr, rq2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Gt(RaQuet rq2)
         {
             using var _held = MEOSHold.Of(this, rq2);
 
-            return Meos.RaquetGt(this.Ptr, rq2.Ptr);
+            return Meos.RaquetGt(this.Ptr, rq2?.Ptr ?? IntPtr.Zero);
         }
 
         public uint Hash()
@@ -181,14 +181,14 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, rq2);
 
-            return Meos.RaquetLe(this.Ptr, rq2.Ptr);
+            return Meos.RaquetLe(this.Ptr, rq2?.Ptr ?? IntPtr.Zero);
         }
 
         public bool Lt(RaQuet rq2)
         {
             using var _held = MEOSHold.Of(this, rq2);
 
-            return Meos.RaquetLt(this.Ptr, rq2.Ptr);
+            return Meos.RaquetLt(this.Ptr, rq2?.Ptr ?? IntPtr.Zero);
         }
 
         public int MemSize()
@@ -202,7 +202,7 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of(this, rq2);
 
-            return Meos.RaquetNe(this.Ptr, rq2.Ptr);
+            return Meos.RaquetNe(this.Ptr, rq2?.Ptr ?? IntPtr.Zero);
         }
 
         public byte[]? Pixels()
