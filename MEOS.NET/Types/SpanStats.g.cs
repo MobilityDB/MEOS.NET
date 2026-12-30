@@ -55,6 +55,13 @@ namespace MEOS.NET.Types
             this.Dispose();
         }
 
+        public double Joinsel(string oper, SpanStats stats2)
+        {
+            using var _held = MEOSHold.Of(this, stats2);
+
+            return Meos.SpanStatsJoinsel(this.Ptr, Meos.MeosoperFromString(oper), stats2.Ptr);
+        }
+
         public double[] Lengths()
         {
             using var _held = MEOSHold.Of(this);

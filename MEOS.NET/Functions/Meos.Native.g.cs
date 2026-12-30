@@ -2793,6 +2793,9 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "span_stats_free", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial void SpanStatsFree(IntPtr stats);
 
+            [LibraryImport(DllPath, EntryPoint = "span_stats_joinsel", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial double SpanStatsJoinsel(IntPtr stats1, int oper, IntPtr stats2);
+
             [LibraryImport(DllPath, EntryPoint = "span_stats_lengths", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr SpanStatsLengths(IntPtr stats, IntPtr count);
 
