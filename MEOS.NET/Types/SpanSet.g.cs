@@ -485,6 +485,11 @@ namespace MEOS.NET.Types
             IntPtr _state = IntPtr.Zero;
             foreach (var _v in values)
             {
+                if (_v is null)
+                {
+                    continue;
+                }
+
                 _state = Meos.SpansetExtentTransfn(_state, _v.Ptr);
             }
 
@@ -511,6 +516,8 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of([.. spans]);
 
+            MEOSConvert.RefuseNull(spans);
+
             IntPtr _spans = Marshal.AllocHGlobal(24 * Math.Max(spans.Length, 1));
             byte[] _spansValue = new byte[24];
             for (int i = 0; i < spans.Length; i++)
@@ -536,6 +543,11 @@ namespace MEOS.NET.Types
             IntPtr _state = IntPtr.Zero;
             foreach (var _v in values)
             {
+                if (_v is null)
+                {
+                    continue;
+                }
+
                 _state = Meos.SpansetUnionTransfn(_state, _v.Ptr);
             }
 
@@ -549,6 +561,11 @@ namespace MEOS.NET.Types
             IntPtr _state = IntPtr.Zero;
             foreach (var _v in values)
             {
+                if (_v is null)
+                {
+                    continue;
+                }
+
                 _state = Meos.TstzspansetTcountTransfn(_state, _v.Ptr);
             }
 

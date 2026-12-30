@@ -510,6 +510,8 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of([.. poses]);
 
+            MEOSConvert.RefuseNull(poses);
+
             IntPtr[] _posesValues = new IntPtr[poses.Length];
             for (int i = 0; i < poses.Length; i++)
             {
@@ -534,6 +536,11 @@ namespace MEOS.NET.Types
             IntPtr _state = IntPtr.Zero;
             foreach (var _v in values)
             {
+                if (_v is null)
+                {
+                    continue;
+                }
+
                 _state = Meos.PosechainUnionTransfn(_state, _v.Ptr);
             }
 

@@ -261,6 +261,13 @@ namespace MEOS.NET.Types
             return Meos.GeoAsHexwkb(this.Ptr, variant);
         }
 
+        public string AsSvg(bool relative, int maxdd)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.GeoAsSvg(this.Ptr, relative, maxdd);
+        }
+
         public string AsText(int maxdd)
         {
             using var _held = MEOSHold.Of(this);
@@ -943,6 +950,8 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of([.. geoms]);
 
+            MEOSConvert.RefuseNull(geoms);
+
             IntPtr[] _geomsValues = new IntPtr[geoms.Length];
             for (int i = 0; i < geoms.Length; i++)
             {
@@ -963,6 +972,8 @@ namespace MEOS.NET.Types
         public static Geo?[] ClusterIntersecting(Geo[] geoms)
         {
             using var _held = MEOSHold.Of([.. geoms]);
+
+            MEOSConvert.RefuseNull(geoms);
 
             IntPtr[] _geomsValues = new IntPtr[geoms.Length];
             for (int i = 0; i < geoms.Length; i++)
@@ -985,6 +996,8 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of([.. geoms]);
 
+            MEOSConvert.RefuseNull(geoms);
+
             IntPtr[] _geomsValues = new IntPtr[geoms.Length];
             for (int i = 0; i < geoms.Length; i++)
             {
@@ -1006,6 +1019,8 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of([.. geoms]);
 
+            MEOSConvert.RefuseNull(geoms);
+
             IntPtr[] _geomsValues = new IntPtr[geoms.Length];
             for (int i = 0; i < geoms.Length; i++)
             {
@@ -1026,6 +1041,8 @@ namespace MEOS.NET.Types
         public static Geo? CollectGarray(Geo[] gsarr)
         {
             using var _held = MEOSHold.Of([.. gsarr]);
+
+            MEOSConvert.RefuseNull(gsarr);
 
             IntPtr[] _gsarrValues = new IntPtr[gsarr.Length];
             for (int i = 0; i < gsarr.Length; i++)
@@ -1067,6 +1084,8 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of([.. gsarr]);
 
+            MEOSConvert.RefuseNull(gsarr);
+
             IntPtr[] _gsarrValues = new IntPtr[gsarr.Length];
             for (int i = 0; i < gsarr.Length; i++)
             {
@@ -1091,6 +1110,11 @@ namespace MEOS.NET.Types
             IntPtr _state = IntPtr.Zero;
             foreach (var _v in values)
             {
+                if (_v is null)
+                {
+                    continue;
+                }
+
                 _state = Meos.GeoUnionTransfn(_state, _v.Ptr);
             }
 

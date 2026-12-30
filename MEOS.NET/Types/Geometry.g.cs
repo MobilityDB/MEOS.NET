@@ -1458,6 +1458,8 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of([.. gsarr]);
 
+            MEOSConvert.RefuseNull(gsarr);
+
             IntPtr[] _gsarrValues = new IntPtr[gsarr.Length];
             for (int i = 0; i < gsarr.Length; i++)
             {
@@ -1481,6 +1483,8 @@ namespace MEOS.NET.Types
         public static Geometry? FromCbufferarr(CBuffer[] cbarr)
         {
             using var _held = MEOSHold.Of([.. cbarr]);
+
+            MEOSConvert.RefuseNull(cbarr);
 
             IntPtr[] _cbarrValues = new IntPtr[cbarr.Length];
             for (int i = 0; i < cbarr.Length; i++)

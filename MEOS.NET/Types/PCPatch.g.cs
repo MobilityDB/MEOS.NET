@@ -366,6 +366,8 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of([.. points]);
 
+            MEOSConvert.RefuseNull(points);
+
             IntPtr[] _pointsValues = new IntPtr[points.Length];
             for (int i = 0; i < points.Length; i++)
             {
@@ -403,6 +405,11 @@ namespace MEOS.NET.Types
             IntPtr _state = IntPtr.Zero;
             foreach (var _v in values)
             {
+                if (_v is null)
+                {
+                    continue;
+                }
+
                 _state = Meos.PcpatchUnionTransfn(_state, _v.Ptr);
             }
 

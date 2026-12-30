@@ -5991,6 +5991,9 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "geo_as_hexwkb", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr GeoAsHexwkb(IntPtr gs, byte variant, out nuint size_out);
 
+            [LibraryImport(DllPath, EntryPoint = "geo_as_svg", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr GeoAsSvg(IntPtr gs, [MarshalAs(UnmanagedType.U1)] bool relative, int maxdd, out nuint size_out);
+
             [LibraryImport(DllPath, EntryPoint = "geo_as_text", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr GeoAsText(IntPtr gs, int maxdd, out nuint size_out);
 

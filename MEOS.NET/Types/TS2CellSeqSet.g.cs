@@ -54,6 +54,8 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of([.. sequences]);
 
+            MEOSConvert.RefuseNull(sequences);
+
             IntPtr[] _sequencesValues = new IntPtr[sequences.Length];
             for (int i = 0; i < sequences.Length; i++)
             {

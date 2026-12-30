@@ -109,6 +109,8 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of([.. spans]);
 
+            MEOSConvert.RefuseNull(spans);
+
             IntPtr _spans = Marshal.AllocHGlobal(24 * Math.Max(spans.Length, 1));
             byte[] _spansValue = new byte[24];
             for (int i = 0; i < spans.Length; i++)

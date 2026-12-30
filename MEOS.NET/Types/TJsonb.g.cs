@@ -177,6 +177,8 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of([this, .. keys]);
 
+            MEOSConvert.RefuseNull(keys);
+
             IntPtr[] _keysValues = new IntPtr[keys.Length];
             for (int i = 0; i < keys.Length; i++)
             {
@@ -204,6 +206,8 @@ namespace MEOS.NET.Types
         public Temporal? DeletePath(Text[] path_elems)
         {
             using var _held = MEOSHold.Of([this, .. path_elems]);
+
+            MEOSConvert.RefuseNull(path_elems);
 
             IntPtr[] _path_elemsValues = new IntPtr[path_elems.Length];
             for (int i = 0; i < path_elems.Length; i++)
@@ -296,6 +300,8 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of([this, .. keys]);
 
+            MEOSConvert.RefuseNull(keys);
+
             IntPtr[] _keysValues = new IntPtr[keys.Length];
             for (int i = 0; i < keys.Length; i++)
             {
@@ -316,6 +322,8 @@ namespace MEOS.NET.Types
         public Temporal? ExistsAny(Text[] keys)
         {
             using var _held = MEOSHold.Of([this, .. keys]);
+
+            MEOSConvert.RefuseNull(keys);
 
             IntPtr[] _keysValues = new IntPtr[keys.Length];
             for (int i = 0; i < keys.Length; i++)
@@ -338,6 +346,8 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of([this, .. keys]);
 
+            MEOSConvert.RefuseNull(keys);
+
             IntPtr[] _keysValues = new IntPtr[keys.Length];
             for (int i = 0; i < keys.Length; i++)
             {
@@ -359,6 +369,8 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of([this, .. path_elems]);
 
+            MEOSConvert.RefuseNull(path_elems);
+
             IntPtr[] _path_elemsValues = new IntPtr[path_elems.Length];
             for (int i = 0; i < path_elems.Length; i++)
             {
@@ -379,6 +391,8 @@ namespace MEOS.NET.Types
         public Temporal? ExtractPathText(Text[] path_elems, string null_handle)
         {
             using var _held = MEOSHold.Of([this, .. path_elems]);
+
+            MEOSConvert.RefuseNull(path_elems);
 
             IntPtr[] _path_elemsValues = new IntPtr[path_elems.Length];
             for (int i = 0; i < path_elems.Length; i++)
@@ -485,6 +499,8 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of([this, .. keys, newjb]);
 
+            MEOSConvert.RefuseNull(keys);
+
             IntPtr[] _keysValues = new IntPtr[keys.Length];
             for (int i = 0; i < keys.Length; i++)
             {
@@ -505,6 +521,8 @@ namespace MEOS.NET.Types
         public Temporal? SetLax(Text[] keys, Jsonb? newjb, bool create, Text null_handle)
         {
             using var _held = MEOSHold.Of([this, .. keys, newjb, null_handle]);
+
+            MEOSConvert.RefuseNull(keys);
 
             IntPtr[] _keysValues = new IntPtr[keys.Length];
             for (int i = 0; i < keys.Length; i++)
@@ -664,6 +682,8 @@ namespace MEOS.NET.Types
         public Temporal? TjsonbInsert(Text[] keys, Jsonb newjb, bool after)
         {
             using var _held = MEOSHold.Of([this, .. keys, newjb]);
+
+            MEOSConvert.RefuseNull(keys);
 
             IntPtr[] _keysValues = new IntPtr[keys.Length];
             for (int i = 0; i < keys.Length; i++)
@@ -834,6 +854,11 @@ namespace MEOS.NET.Types
                 IntPtr _state = IntPtr.Zero;
                 foreach (var _v in values)
                 {
+                    if (_v is null)
+                    {
+                        continue;
+                    }
+
                     _state = Meos.TemporalAppTinstTransfn(_state, _v.Ptr, Meos.InterptypeFromString(interp), maxdist, _maxt);
                 }
 
@@ -852,6 +877,11 @@ namespace MEOS.NET.Types
             IntPtr _state = IntPtr.Zero;
             foreach (var _v in values)
             {
+                if (_v is null)
+                {
+                    continue;
+                }
+
                 _state = Meos.TemporalAppTseqTransfn(_state, _v.Ptr);
             }
 
@@ -865,6 +895,11 @@ namespace MEOS.NET.Types
             IntPtr _state = IntPtr.Zero;
             foreach (var _v in values)
             {
+                if (_v is null)
+                {
+                    continue;
+                }
+
                 _state = Meos.TemporalExtentTransfn(_state, _v.Ptr);
             }
 
@@ -891,6 +926,11 @@ namespace MEOS.NET.Types
             IntPtr _state = IntPtr.Zero;
             foreach (var _v in values)
             {
+                if (_v is null)
+                {
+                    continue;
+                }
+
                 _state = Meos.TemporalMergeTransfn(_state, _v.Ptr);
             }
 
@@ -904,6 +944,11 @@ namespace MEOS.NET.Types
             IntPtr _state = IntPtr.Zero;
             foreach (var _v in values)
             {
+                if (_v is null)
+                {
+                    continue;
+                }
+
                 _state = Meos.TemporalTcountTransfn(_state, _v.Ptr);
             }
 
@@ -921,6 +966,11 @@ namespace MEOS.NET.Types
                 IntPtr _state = IntPtr.Zero;
                 foreach (var _v in values)
                 {
+                    if (_v is null)
+                    {
+                        continue;
+                    }
+
                     _state = Meos.TemporalWcountTransfn(_state, _v.Ptr, _interv);
                 }
 

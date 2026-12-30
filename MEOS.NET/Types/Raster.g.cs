@@ -112,6 +112,8 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of([this, .. options ?? []]);
 
+            MEOSConvert.RefuseNull(options);
+
             IntPtr[]? _optionsValues = options is null ? null : new IntPtr[options.Length];
             for (int i = 0; i < (options?.Length ?? 0); i++)
             {
@@ -157,6 +159,8 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of([this, .. options ?? []]);
 
+            MEOSConvert.RefuseNull(options);
+
             IntPtr[]? _optionsValues = options is null ? null : new IntPtr[options.Length];
             for (int i = 0; i < (options?.Length ?? 0); i++)
             {
@@ -195,6 +199,8 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of([this, .. options ?? []]);
 
+            MEOSConvert.RefuseNull(options);
+
             IntPtr[]? _optionsValues = options is null ? null : new IntPtr[options.Length];
             for (int i = 0; i < (options?.Length ?? 0); i++)
             {
@@ -232,6 +238,8 @@ namespace MEOS.NET.Types
         public byte[]? AsTIFF(Text[]? options, int srid)
         {
             using var _held = MEOSHold.Of([this, .. options ?? []]);
+
+            MEOSConvert.RefuseNull(options);
 
             IntPtr[]? _optionsValues = options is null ? null : new IntPtr[options.Length];
             for (int i = 0; i < (options?.Length ?? 0); i++)
@@ -692,6 +700,8 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of([traj, .. rqarr, vspan]);
 
+            MEOSConvert.RefuseNull(rqarr);
+
             IntPtr[] _rqarrValues = new IntPtr[rqarr.Length];
             for (int i = 0; i < rqarr.Length; i++)
             {
@@ -718,6 +728,10 @@ namespace MEOS.NET.Types
                 throw new ArgumentException(
                     "rqarr and spans are read in step, so they hold the same number of elements.");
             }
+
+            MEOSConvert.RefuseNull(spans);
+
+            MEOSConvert.RefuseNull(rqarr);
 
             IntPtr _spans = Marshal.AllocHGlobal(24 * Math.Max(spans.Length, 1));
             byte[] _spansValue = new byte[24];
@@ -769,6 +783,10 @@ namespace MEOS.NET.Types
                     "rasts and spans are read in step, so they hold the same number of elements.");
             }
 
+            MEOSConvert.RefuseNull(spans);
+
+            MEOSConvert.RefuseNull(rasts);
+
             IntPtr _spans = Marshal.AllocHGlobal(24 * Math.Max(spans.Length, 1));
             byte[] _spansValue = new byte[24];
             for (int i = 0; i < spans.Length; i++)
@@ -806,6 +824,8 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of([traj, .. rqarr, vspan]);
 
+            MEOSConvert.RefuseNull(rqarr);
+
             IntPtr[] _rqarrValues = new IntPtr[rqarr.Length];
             for (int i = 0; i < rqarr.Length; i++)
             {
@@ -832,6 +852,10 @@ namespace MEOS.NET.Types
                 throw new ArgumentException(
                     "rqarr and spans are read in step, so they hold the same number of elements.");
             }
+
+            MEOSConvert.RefuseNull(spans);
+
+            MEOSConvert.RefuseNull(rqarr);
 
             IntPtr _spans = Marshal.AllocHGlobal(24 * Math.Max(spans.Length, 1));
             byte[] _spansValue = new byte[24];
@@ -883,6 +907,10 @@ namespace MEOS.NET.Types
                     "rasts and spans are read in step, so they hold the same number of elements.");
             }
 
+            MEOSConvert.RefuseNull(spans);
+
+            MEOSConvert.RefuseNull(rasts);
+
             IntPtr _spans = Marshal.AllocHGlobal(24 * Math.Max(spans.Length, 1));
             byte[] _spansValue = new byte[24];
             for (int i = 0; i < spans.Length; i++)
@@ -933,6 +961,10 @@ namespace MEOS.NET.Types
                     "rasts and spans are read in step, so they hold the same number of elements.");
             }
 
+            MEOSConvert.RefuseNull(spans);
+
+            MEOSConvert.RefuseNull(rasts);
+
             IntPtr _spans = Marshal.AllocHGlobal(24 * Math.Max(spans.Length, 1));
             byte[] _spansValue = new byte[24];
             for (int i = 0; i < spans.Length; i++)
@@ -977,6 +1009,8 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of([traj, .. rqarr, vspan]);
 
+            MEOSConvert.RefuseNull(rqarr);
+
             IntPtr[] _rqarrValues = new IntPtr[rqarr.Length];
             for (int i = 0; i < rqarr.Length; i++)
             {
@@ -1003,6 +1037,10 @@ namespace MEOS.NET.Types
                 throw new ArgumentException(
                     "rqarr and spans are read in step, so they hold the same number of elements.");
             }
+
+            MEOSConvert.RefuseNull(spans);
+
+            MEOSConvert.RefuseNull(rqarr);
 
             IntPtr _spans = Marshal.AllocHGlobal(24 * Math.Max(spans.Length, 1));
             byte[] _spansValue = new byte[24];
@@ -1054,6 +1092,10 @@ namespace MEOS.NET.Types
                     "rasts and spans are read in step, so they hold the same number of elements.");
             }
 
+            MEOSConvert.RefuseNull(spans);
+
+            MEOSConvert.RefuseNull(rasts);
+
             IntPtr _spans = Marshal.AllocHGlobal(24 * Math.Max(spans.Length, 1));
             byte[] _spansValue = new byte[24];
             for (int i = 0; i < spans.Length; i++)
@@ -1091,6 +1133,8 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of([traj, .. rqarr, vspan]);
 
+            MEOSConvert.RefuseNull(rqarr);
+
             IntPtr[] _rqarrValues = new IntPtr[rqarr.Length];
             for (int i = 0; i < rqarr.Length; i++)
             {
@@ -1117,6 +1161,10 @@ namespace MEOS.NET.Types
                 throw new ArgumentException(
                     "rqarr and spans are read in step, so they hold the same number of elements.");
             }
+
+            MEOSConvert.RefuseNull(spans);
+
+            MEOSConvert.RefuseNull(rqarr);
 
             IntPtr _spans = Marshal.AllocHGlobal(24 * Math.Max(spans.Length, 1));
             byte[] _spansValue = new byte[24];
@@ -1167,6 +1215,10 @@ namespace MEOS.NET.Types
                 throw new ArgumentException(
                     "rasts and spans are read in step, so they hold the same number of elements.");
             }
+
+            MEOSConvert.RefuseNull(spans);
+
+            MEOSConvert.RefuseNull(rasts);
 
             IntPtr _spans = Marshal.AllocHGlobal(24 * Math.Max(spans.Length, 1));
             byte[] _spansValue = new byte[24];
@@ -1263,6 +1315,10 @@ namespace MEOS.NET.Types
                     "rasts and spans are read in step, so they hold the same number of elements.");
             }
 
+            MEOSConvert.RefuseNull(spans);
+
+            MEOSConvert.RefuseNull(rasts);
+
             IntPtr _spans = Marshal.AllocHGlobal(24 * Math.Max(spans.Length, 1));
             byte[] _spansValue = new byte[24];
             for (int i = 0; i < spans.Length; i++)
@@ -1296,6 +1352,11 @@ namespace MEOS.NET.Types
             IntPtr _state = IntPtr.Zero;
             foreach (var _v in values)
             {
+                if (_v is null)
+                {
+                    continue;
+                }
+
                 _state = Meos.RasterUnionTransfn(_state, _v.Ptr, band, uniontype);
             }
 
@@ -1309,6 +1370,11 @@ namespace MEOS.NET.Types
             IntPtr _state = IntPtr.Zero;
             foreach (var _v in values)
             {
+                if (_v is null)
+                {
+                    continue;
+                }
+
                 _state = Meos.RasterSameAlignmentTransfn(_state, _v.Ptr);
             }
 
@@ -1329,6 +1395,11 @@ namespace MEOS.NET.Types
             IntPtr _state = IntPtr.Zero;
             foreach (var _v in values)
             {
+                if (_v is null)
+                {
+                    continue;
+                }
+
                 _state = Meos.RasterSummaryStatsTransfn(_state, _v.Ptr, band, exclude_nodata);
             }
 
@@ -1345,6 +1416,8 @@ namespace MEOS.NET.Types
         public static Temporal? TileAtValueArray(Temporal traj, RaQuet[] rqarr, Span vspan)
         {
             using var _held = MEOSHold.Of([traj, .. rqarr, vspan]);
+
+            MEOSConvert.RefuseNull(rqarr);
 
             IntPtr[] _rqarrValues = new IntPtr[rqarr.Length];
             for (int i = 0; i < rqarr.Length; i++)
@@ -1372,6 +1445,10 @@ namespace MEOS.NET.Types
                 throw new ArgumentException(
                     "rqarr and spans are read in step, so they hold the same number of elements.");
             }
+
+            MEOSConvert.RefuseNull(spans);
+
+            MEOSConvert.RefuseNull(rqarr);
 
             IntPtr _spans = Marshal.AllocHGlobal(24 * Math.Max(spans.Length, 1));
             byte[] _spansValue = new byte[24];
@@ -1410,6 +1487,8 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of([traj, .. rqarr, vspan]);
 
+            MEOSConvert.RefuseNull(rqarr);
+
             IntPtr[] _rqarrValues = new IntPtr[rqarr.Length];
             for (int i = 0; i < rqarr.Length; i++)
             {
@@ -1436,6 +1515,10 @@ namespace MEOS.NET.Types
                 throw new ArgumentException(
                     "rqarr and spans are read in step, so they hold the same number of elements.");
             }
+
+            MEOSConvert.RefuseNull(spans);
+
+            MEOSConvert.RefuseNull(rqarr);
 
             IntPtr _spans = Marshal.AllocHGlobal(24 * Math.Max(spans.Length, 1));
             byte[] _spansValue = new byte[24];
@@ -1473,6 +1556,8 @@ namespace MEOS.NET.Types
         public static Temporal? TileValueArray(Temporal traj, RaQuet[] rqarr)
         {
             using var _held = MEOSHold.Of([traj, .. rqarr]);
+
+            MEOSConvert.RefuseNull(rqarr);
 
             IntPtr[] _rqarrValues = new IntPtr[rqarr.Length];
             for (int i = 0; i < rqarr.Length; i++)
@@ -1515,6 +1600,10 @@ namespace MEOS.NET.Types
                 throw new ArgumentException(
                     "rqarr and spans are read in step, so they hold the same number of elements.");
             }
+
+            MEOSConvert.RefuseNull(spans);
+
+            MEOSConvert.RefuseNull(rqarr);
 
             IntPtr _spans = Marshal.AllocHGlobal(24 * Math.Max(spans.Length, 1));
             byte[] _spansValue = new byte[24];
@@ -1565,6 +1654,10 @@ namespace MEOS.NET.Types
                 throw new ArgumentException(
                     "rasts and spans are read in step, so they hold the same number of elements.");
             }
+
+            MEOSConvert.RefuseNull(spans);
+
+            MEOSConvert.RefuseNull(rasts);
 
             IntPtr _spans = Marshal.AllocHGlobal(24 * Math.Max(spans.Length, 1));
             byte[] _spansValue = new byte[24];

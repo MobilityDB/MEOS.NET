@@ -188,6 +188,8 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of([.. values]);
 
+            MEOSConvert.RefuseNull(values);
+
             IntPtr _values = Marshal.AllocHGlobal(16 * Math.Max(values.Length, 1));
             byte[] _valuesValue = new byte[16];
             for (int i = 0; i < values.Length; i++)

@@ -770,6 +770,8 @@ namespace MEOS.NET.Types
         {
             using var _held = MEOSHold.Of([.. gsarr]);
 
+            MEOSConvert.RefuseNull(gsarr);
+
             IntPtr[] _gsarrValues = new IntPtr[gsarr.Length];
             for (int i = 0; i < gsarr.Length; i++)
             {
