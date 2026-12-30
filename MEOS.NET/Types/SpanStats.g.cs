@@ -62,6 +62,13 @@ namespace MEOS.NET.Types
             return Meos.SpanStatsLengths(this.Ptr);
         }
 
+        public double Sel(string oper, Span s)
+        {
+            using var _held = MEOSHold.Of(this, s);
+
+            return Meos.SpanStatsSel(this.Ptr, Meos.MeosoperFromString(oper), s.Ptr);
+        }
+
         public byte[]? Serialize()
         {
             using var _held = MEOSHold.Of(this);
