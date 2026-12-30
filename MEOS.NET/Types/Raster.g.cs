@@ -108,16 +108,14 @@ namespace MEOS.NET.Types
             return Meos.RasterAsCoveragejson(this.Ptr);
         }
 
-        public byte[]? AsGdal(string format, Text[]? options, int srid)
+        public byte[]? AsGdal(string format, Text?[]? options, int srid)
         {
             using var _held = MEOSHold.Of([this, .. options ?? []]);
-
-            MEOSConvert.RefuseNull(options);
 
             IntPtr[]? _optionsValues = options is null ? null : new IntPtr[options.Length];
             for (int i = 0; i < (options?.Length ?? 0); i++)
             {
-                _optionsValues![i] = options![i].Ptr;
+                _optionsValues![i] = options![i]?.Ptr ?? IntPtr.Zero;
             }
 
             GCHandle _options = GCHandle.Alloc(_optionsValues, GCHandleType.Pinned);
@@ -155,16 +153,14 @@ namespace MEOS.NET.Types
             return Meos.RasterAsHexwkb(this.Ptr, variant);
         }
 
-        public byte[]? AsJPEG(Text[]? options)
+        public byte[]? AsJPEG(Text?[]? options)
         {
             using var _held = MEOSHold.Of([this, .. options ?? []]);
-
-            MEOSConvert.RefuseNull(options);
 
             IntPtr[]? _optionsValues = options is null ? null : new IntPtr[options.Length];
             for (int i = 0; i < (options?.Length ?? 0); i++)
             {
-                _optionsValues![i] = options![i].Ptr;
+                _optionsValues![i] = options![i]?.Ptr ?? IntPtr.Zero;
             }
 
             GCHandle _options = GCHandle.Alloc(_optionsValues, GCHandleType.Pinned);
@@ -195,16 +191,14 @@ namespace MEOS.NET.Types
             }
         }
 
-        public byte[]? AsPNG(Text[]? options)
+        public byte[]? AsPNG(Text?[]? options)
         {
             using var _held = MEOSHold.Of([this, .. options ?? []]);
-
-            MEOSConvert.RefuseNull(options);
 
             IntPtr[]? _optionsValues = options is null ? null : new IntPtr[options.Length];
             for (int i = 0; i < (options?.Length ?? 0); i++)
             {
-                _optionsValues![i] = options![i].Ptr;
+                _optionsValues![i] = options![i]?.Ptr ?? IntPtr.Zero;
             }
 
             GCHandle _options = GCHandle.Alloc(_optionsValues, GCHandleType.Pinned);
@@ -235,16 +229,14 @@ namespace MEOS.NET.Types
             }
         }
 
-        public byte[]? AsTIFF(Text[]? options, int srid)
+        public byte[]? AsTIFF(Text?[]? options, int srid)
         {
             using var _held = MEOSHold.Of([this, .. options ?? []]);
-
-            MEOSConvert.RefuseNull(options);
 
             IntPtr[]? _optionsValues = options is null ? null : new IntPtr[options.Length];
             for (int i = 0; i < (options?.Length ?? 0); i++)
             {
-                _optionsValues![i] = options![i].Ptr;
+                _optionsValues![i] = options![i]?.Ptr ?? IntPtr.Zero;
             }
 
             GCHandle _options = GCHandle.Alloc(_optionsValues, GCHandleType.Pinned);

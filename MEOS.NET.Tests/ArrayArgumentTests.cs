@@ -62,11 +62,23 @@ namespace MEOS.NET.Tests
                 () => GeomSet.Make(new[] { point, null! }),
                 () => Geo.CollectGarray(new[] { null!, point }),
                 () => SpanSet.Make(new[] { span, null! }),
+                () => Jsonb.MakeTwoArg(new[] { Text.FromCstring("a")!, null! },
+                    new[] { Text.FromCstring("1"), Text.FromCstring("2") }),
             })
             {
                 ArgumentException refused = Assert.ThrowsException<ArgumentException>(call);
                 Assert.AreEqual("null array element not allowed in this context", refused.Message);
             }
+        }
+
+        [TestMethod]
+        public void ANullValueOfAnObjectIsTheJsonNull()
+        {
+            Text[] keys = { Text.FromCstring("a")!, Text.FromCstring("b")! };
+
+            Jsonb made = Jsonb.MakeTwoArg(keys, new[] { Text.FromCstring("1"), null })!;
+
+            Assert.AreEqual(Jsonb.FromText("{\"a\": \"1\", \"b\": null}")!.ToString(), made.ToString());
         }
 
         [TestMethod]

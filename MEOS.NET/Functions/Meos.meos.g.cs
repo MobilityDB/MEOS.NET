@@ -6095,6 +6095,30 @@ namespace MEOS.NET.Functions
         public static IntPtr TtextTminTransfn(IntPtr state, IntPtr temp)
             => SafeExecution<IntPtr>(() => Native.TtextTminTransfn(state, temp));
 
+        public static IntPtr TemporalStatsDeserialize(IntPtr bytes, ulong size)
+            => SafeExecution<IntPtr>(() => Native.TemporalStatsDeserialize(bytes, size));
+
+        public static void TemporalStatsFree(IntPtr stats)
+            => SafeExecution(() => Native.TemporalStatsFree(stats));
+
+        public static double TemporalStatsJoinsel(IntPtr stats1, int oper, IntPtr stats2)
+            => SafeExecution<double>(() => Native.TemporalStatsJoinsel(stats1, oper, stats2));
+
+        public static IntPtr TemporalStatsMake(IntPtr temparr, int count, int nbins)
+            => SafeExecution<IntPtr>(() => Native.TemporalStatsMake(temparr, count, nbins));
+
+        public static double TemporalStatsSel(IntPtr stats, int oper, IntPtr bbox)
+            => SafeExecution<double>(() => Native.TemporalStatsSel(stats, oper, bbox));
+
+        public static IntPtr TemporalStatsSerialize(IntPtr stats, IntPtr size_out)
+            => SafeExecution<IntPtr>(() => Native.TemporalStatsSerialize(stats, size_out));
+
+        public static IntPtr TemporalStatsTime(IntPtr stats)
+            => SafeExecution<IntPtr>(() => Native.TemporalStatsTime(stats));
+
+        public static IntPtr TemporalStatsValue(IntPtr stats)
+            => SafeExecution<IntPtr>(() => Native.TemporalStatsValue(stats));
+
         public static IntPtr TemporalDouglasPeuckerSimplify(IntPtr temp, double dist, bool syncdist)
             => SafeExecution<IntPtr>(() => Native.TemporalDouglasPeuckerSimplify(temp, dist, syncdist));
 
