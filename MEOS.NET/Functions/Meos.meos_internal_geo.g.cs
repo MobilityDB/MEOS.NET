@@ -377,6 +377,9 @@ namespace MEOS.NET.Functions
         public static IntPtr TgeometryseqsetIn(string str)
             => SafeExecution<IntPtr>(() => Native.TgeometryseqsetIn(str));
 
+        public static IntPtr TspatialToGeomeasIntl(IntPtr temp)
+            => SafeExecution<IntPtr>(() => Native.TspatialToGeomeasIntl(temp));
+
         public static bool TpointTfloatToGeomeasIntl(IntPtr tpoint, IntPtr meas, bool segmentize, IntPtr result)
             => SafeExecution<bool>(() => Native.TpointTfloatToGeomeasIntl(tpoint, meas, segmentize, result));
 

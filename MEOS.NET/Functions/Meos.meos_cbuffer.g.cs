@@ -460,6 +460,9 @@ namespace MEOS.NET.Functions
         public static IntPtr TcbufferToTfloat(IntPtr temp)
             => SafeExecution<IntPtr>(() => Native.TcbufferToTfloat(temp));
 
+        public static IntPtr TcbufferToGeomeas(IntPtr temp)
+            => SafeExecution<IntPtr>(() => Native.TcbufferToGeomeas(temp));
+
         public static IntPtr TcbufferToTgeompoint(IntPtr temp)
             => SafeExecution<IntPtr>(() => Native.TcbufferToTgeompoint(temp));
 

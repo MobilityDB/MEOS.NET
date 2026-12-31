@@ -17,7 +17,7 @@ Do not edit.
 
 ## The flat surface — `tools/codegen.py`
 
-### parameter nullability — 4725
+### parameter nullability — 4728
 
 `shape.nullable` names the parameters a function accepts NULL for, and the catalog carries no field saying a parameter is required. A pointer parameter named in neither reaches the surface with its contract unstated: the wrapper takes it, and nothing says whether zero is an argument or a fault.
 
@@ -3105,6 +3105,7 @@ Do not edit.
 | tcbuffer_rotate_z | temp |
 | tcbuffer_space_time_volume | temp |
 | tcbuffer_start_value | temp |
+| tcbuffer_to_geomeas | temp |
 | tcbuffer_to_tfloat | temp |
 | tcbuffer_to_tgeogpoint | temp |
 | tcbuffer_to_tgeompoint | temp |
@@ -3577,6 +3578,7 @@ Do not edit.
 | tgeo_stboxes | temp, count |
 | tgeo_stboxes_intl | temp, count |
 | tgeo_time_boxes | temp, duration, zone, count |
+| tgeo_to_geomeas | temp |
 | tgeo_tpoint | temp |
 | tgeo_translate | temp |
 | tgeo_transscale | temp |
@@ -4572,6 +4574,7 @@ Do not edit.
 | tspatial_stats_make | temparr |
 | tspatial_stats_sel | space, time, bbox |
 | tspatial_stats_serialize | stats, size_out |
+| tspatial_to_geomeas_intl | temp |
 | tspatial_to_stbox | temp |
 | tspatial_transform | temp |
 | tspatial_transform_pipeline | temp, pipelinestr |

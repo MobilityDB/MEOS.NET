@@ -6984,6 +6984,9 @@ namespace MEOS.NET.Functions
             [return: MarshalAs(UnmanagedType.U1)]
             internal static partial bool TpointTfloatToGeomeas(IntPtr tpoint, IntPtr measure, [MarshalAs(UnmanagedType.U1)] bool segmentize, IntPtr result);
 
+            [LibraryImport(DllPath, EntryPoint = "tgeo_to_geomeas", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr TgeoToGeomeas(IntPtr temp);
+
             [LibraryImport(DllPath, EntryPoint = "tpoint_to_geomeas", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TpointToGeomeas(IntPtr tpoint, [MarshalAs(UnmanagedType.U1)] bool segmentize);
 
@@ -8133,6 +8136,9 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "tcbuffer_to_tfloat", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TcbufferToTfloat(IntPtr temp);
+
+            [LibraryImport(DllPath, EntryPoint = "tcbuffer_to_geomeas", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr TcbufferToGeomeas(IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "tcbuffer_to_tgeompoint", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TcbufferToTgeompoint(IntPtr temp);
@@ -11122,6 +11128,9 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "tgeometryseqset_in", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TgeometryseqsetIn(string str);
+
+            [LibraryImport(DllPath, EntryPoint = "tspatial_to_geomeas_intl", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr TspatialToGeomeasIntl(IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "tpoint_tfloat_to_geomeas_intl", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]

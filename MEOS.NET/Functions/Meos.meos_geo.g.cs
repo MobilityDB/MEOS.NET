@@ -1522,6 +1522,9 @@ namespace MEOS.NET.Functions
         public static bool TpointTfloatToGeomeas(IntPtr tpoint, IntPtr measure, bool segmentize, IntPtr result)
             => SafeExecution<bool>(() => Native.TpointTfloatToGeomeas(tpoint, measure, segmentize, result));
 
+        public static IntPtr TgeoToGeomeas(IntPtr temp)
+            => SafeExecution<IntPtr>(() => Native.TgeoToGeomeas(temp));
+
         public static IntPtr TpointToGeomeas(IntPtr tpoint, bool segmentize)
             => SafeExecution<IntPtr>(() => Native.TpointToGeomeas(tpoint, segmentize));
 
