@@ -598,6 +598,13 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.Th3indexToTgeogpoint(this.Ptr));
         }
 
+        public Temporal? ToTgeometry()
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.Th3indexToTgeometry(this.Ptr));
+        }
+
         public Temporal? ToTgeompoint()
         {
             using var _held = MEOSHold.Of(this);

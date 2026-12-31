@@ -755,6 +755,12 @@ namespace MEOS.NET.Functions
         public static IntPtr GeosetToGeo(IntPtr s)
             => SafeExecution<IntPtr>(() => Native.GeosetToGeo(s));
 
+        public static IntPtr SpatialsetToGeom(IntPtr s)
+            => SafeExecution<IntPtr>(() => Native.SpatialsetToGeom(s));
+
+        public static IntPtr SpatialsetToGeog(IntPtr s)
+            => SafeExecution<IntPtr>(() => Native.SpatialsetToGeog(s));
+
         public static IntPtr GeomsetToGeogset(IntPtr s)
             => SafeExecution<IntPtr>(() => Native.GeomsetToGeogset(s));
 

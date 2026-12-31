@@ -436,6 +436,9 @@ namespace MEOS.NET.Functions
         public static IntPtr TquadbinToTgeogpoint(IntPtr temp)
             => SafeExecution<IntPtr>(() => Native.TquadbinToTgeogpoint(temp));
 
+        public static IntPtr TquadbinToTgeography(IntPtr temp)
+            => SafeExecution<IntPtr>(() => Native.TquadbinToTgeography(temp));
+
         public static IntPtr TquadbinAtValue(IntPtr temp, ulong cell)
             => SafeExecution<IntPtr>(() => Native.TquadbinAtValue(temp, cell));
 

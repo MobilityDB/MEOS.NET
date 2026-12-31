@@ -528,6 +528,13 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TquadbinToTgeogpoint(this.Ptr));
         }
 
+        public Temporal? ToTgeography()
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.TquadbinToTgeography(this.Ptr));
+        }
+
         public List<QuadbinTsTzSpanSet> Unnest()
         {
             using var _held = MEOSHold.Of(this);

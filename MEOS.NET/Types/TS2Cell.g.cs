@@ -465,6 +465,13 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.Ts2cellToTbigint(this.Ptr));
         }
 
+        public Temporal? ToTgeometry()
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.Ts2cellToTgeometry(this.Ptr));
+        }
+
         public Temporal? ToTgeompoint()
         {
             using var _held = MEOSHold.Of(this);

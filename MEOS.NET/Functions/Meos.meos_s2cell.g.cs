@@ -424,6 +424,9 @@ namespace MEOS.NET.Functions
         public static IntPtr Ts2cellToTgeompoint(IntPtr temp)
             => SafeExecution<IntPtr>(() => Native.Ts2cellToTgeompoint(temp));
 
+        public static IntPtr Ts2cellToTgeometry(IntPtr temp)
+            => SafeExecution<IntPtr>(() => Native.Ts2cellToTgeometry(temp));
+
         public static IntPtr TgeogpointToTs2cell(IntPtr temp, int resolution, bool border_inc)
             => SafeExecution<IntPtr>(() => Native.TgeogpointToTs2cell(temp, resolution, border_inc));
 
