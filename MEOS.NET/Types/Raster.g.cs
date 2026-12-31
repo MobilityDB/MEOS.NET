@@ -38,10 +38,10 @@ namespace MEOS.NET.Types
     public class Raster : Value
     {
         /// <summary>The value at <paramref name="ptr"/>, owned by
-        /// <paramref name="owner"/>, or by an owner that releases nothing
-        /// where none is given: the catalog states no release of it.</summary>
+        /// <paramref name="owner"/>, or by a new owner releasing it with
+        /// <c>meos_free</c> where none is given.</summary>
         internal Raster(IntPtr ptr, MEOSHandle? owner = null)
-            : base(ptr, owner ?? MEOSHandle.Unreleased(ptr)) { }
+            : base(ptr, owner ?? new MEOSHandle(ptr, static p => Meos.MeosFree(p))) { }
 
         public Raster? Add(double d)
         {
