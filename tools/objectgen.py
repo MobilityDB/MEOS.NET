@@ -406,14 +406,20 @@ class Model:
     def release_of(self, cls: str) -> str | None:
         """The release the catalog states for a value of the class: the one
         `release` every function answering one value of its C type states
-        (#release_by_ctype), a releaser's name, or None where it
-        states none or no single one."""
+        (#release_by_ctype), a releaser's name, or, of the several that families
+        of values state (`tspatial_stats_free` and `geo_stats_free` of an
+        NDStats), the `free` member of the class, as meos-rs reads it; None
+        where it states none."""
         ct = self.ctype.get(cls)
         if ct is None:
             return None
         if ct in TEMPORAL_STRUCTS:
             ct = "Temporal"
         stated = self.release_by_ctype.get(ct) or set()
+        if len(stated) > 1:
+            stated = stated & {e["function"] for e in
+                               self.idl["objectModel"]["classes"][cls].get("methods") or []
+                               if e["ooName"] == "free"}
         return next(iter(stated)) if len(stated) == 1 else None
 
     def ancestors(self, cls: str) -> list[str]:

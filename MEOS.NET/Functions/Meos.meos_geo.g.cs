@@ -150,21 +150,35 @@ namespace MEOS.NET.Functions
         public static IntPtr GeoAsEwkb(IntPtr gs, byte variant, IntPtr size)
             => SafeExecution<IntPtr>(() => Native.GeoAsEwkb(gs, variant, size));
 
-        public static byte[] GeoarrAsEwkt(IntPtr geoarr, int count, int maxdd)
+        public static string[] GeoarrAsEwkt(IntPtr geoarr, int count, int maxdd)
         {
             IntPtr _p = SafeExecution<IntPtr>(() => Native.GeoarrAsEwkt(geoarr, count, maxdd));
             int _n = count;
-            byte[] _out = new byte[_n];
-            Marshal.Copy(_p, _out, 0, _n);
+            string[] _out = new string[_p == IntPtr.Zero ? 0 : _n];
+            for (int _i = 0; _i < _out.Length; _i++)
+            {
+                IntPtr _text = Marshal.ReadIntPtr(_p, _i * IntPtr.Size);
+                _out[_i] = Marshal.PtrToStringUTF8(_text)!;
+                Native.MeosFree(_text);
+            }
+
+            Native.MeosFree(_p);
             return _out;
         }
 
-        public static byte[] GeoarrAsText(IntPtr geoarr, int count, int maxdd)
+        public static string[] GeoarrAsText(IntPtr geoarr, int count, int maxdd)
         {
             IntPtr _p = SafeExecution<IntPtr>(() => Native.GeoarrAsText(geoarr, count, maxdd));
             int _n = count;
-            byte[] _out = new byte[_n];
-            Marshal.Copy(_p, _out, 0, _n);
+            string[] _out = new string[_p == IntPtr.Zero ? 0 : _n];
+            for (int _i = 0; _i < _out.Length; _i++)
+            {
+                IntPtr _text = Marshal.ReadIntPtr(_p, _i * IntPtr.Size);
+                _out[_i] = Marshal.PtrToStringUTF8(_text)!;
+                Native.MeosFree(_text);
+            }
+
+            Native.MeosFree(_p);
             return _out;
         }
 
@@ -473,9 +487,11 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _p = SafeExecution<IntPtr>(() => Native.GeoPointarr(gs, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
-                IntPtr[] _out = new IntPtr[_n];
-                for (int _i = 0; _i < _n; _i++)
+                IntPtr[] _out = new IntPtr[_p == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < _out.Length; _i++)
                 { _out[_i] = Marshal.ReadIntPtr(_p, _i * IntPtr.Size); }
+
+                Native.MeosFree(_p);
                 return _out;
             }
             finally { Marshal.FreeHGlobal(_cnt); }
@@ -582,8 +598,8 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _p = SafeExecution<IntPtr>(() => Native.GeoStboxes(gs, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
-                IntPtr[] _out = new IntPtr[_n];
-                for (int _i = 0; _i < _n; _i++)
+                IntPtr[] _out = new IntPtr[_p == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < _out.Length; _i++)
                 { _out[_i] = IntPtr.Add(_p, _i * 80); }
                 return _out;
             }
@@ -597,8 +613,8 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _p = SafeExecution<IntPtr>(() => Native.GeoMergeEachNStboxes(gs, elem_count, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
-                IntPtr[] _out = new IntPtr[_n];
-                for (int _i = 0; _i < _n; _i++)
+                IntPtr[] _out = new IntPtr[_p == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < _out.Length; _i++)
                 { _out[_i] = IntPtr.Add(_p, _i * 80); }
                 return _out;
             }
@@ -612,8 +628,8 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _p = SafeExecution<IntPtr>(() => Native.GeoMergeNStboxes(gs, box_count, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
-                IntPtr[] _out = new IntPtr[_n];
-                for (int _i = 0; _i < _n; _i++)
+                IntPtr[] _out = new IntPtr[_p == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < _out.Length; _i++)
                 { _out[_i] = IntPtr.Add(_p, _i * 80); }
                 return _out;
             }
@@ -627,8 +643,8 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _p = SafeExecution<IntPtr>(() => Native.GeoMergeQueryStboxes(gs, query, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
-                IntPtr[] _out = new IntPtr[_n];
-                for (int _i = 0; _i < _n; _i++)
+                IntPtr[] _out = new IntPtr[_p == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < _out.Length; _i++)
                 { _out[_i] = IntPtr.Add(_p, _i * 80); }
                 return _out;
             }
@@ -642,8 +658,8 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _p = SafeExecution<IntPtr>(() => Native.GeoSplitEachNStboxes(gs, elem_count, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
-                IntPtr[] _out = new IntPtr[_n];
-                for (int _i = 0; _i < _n; _i++)
+                IntPtr[] _out = new IntPtr[_p == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < _out.Length; _i++)
                 { _out[_i] = IntPtr.Add(_p, _i * 80); }
                 return _out;
             }
@@ -657,8 +673,8 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _p = SafeExecution<IntPtr>(() => Native.GeoSplitNStboxes(gs, box_count, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
-                IntPtr[] _out = new IntPtr[_n];
-                for (int _i = 0; _i < _n; _i++)
+                IntPtr[] _out = new IntPtr[_p == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < _out.Length; _i++)
                 { _out[_i] = IntPtr.Add(_p, _i * 80); }
                 return _out;
             }
@@ -783,9 +799,11 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _p = SafeExecution<IntPtr>(() => Native.GeosetValues(s, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
-                IntPtr[] _out = new IntPtr[_n];
-                for (int _i = 0; _i < _n; _i++)
+                IntPtr[] _out = new IntPtr[_p == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < _out.Length; _i++)
                 { _out[_i] = Marshal.ReadIntPtr(_p, _i * IntPtr.Size); }
+
+                Native.MeosFree(_p);
                 return _out;
             }
             finally { Marshal.FreeHGlobal(_cnt); }
@@ -1048,8 +1066,8 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _p = SafeExecution<IntPtr>(() => Native.StboxQuadSplit(bbox, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
-                IntPtr[] _out = new IntPtr[_n];
-                for (int _i = 0; _i < _n; _i++)
+                IntPtr[] _out = new IntPtr[_p == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < _out.Length; _i++)
                 { _out[_i] = IntPtr.Add(_p, _i * 80); }
                 return _out;
             }
@@ -1072,8 +1090,8 @@ namespace MEOS.NET.Functions
         {
             IntPtr _p = SafeExecution<IntPtr>(() => Native.StboxarrRound(boxarr, count, maxdd));
             int _n = count;
-            IntPtr[] _out = new IntPtr[_n];
-            for (int _i = 0; _i < _n; _i++)
+            IntPtr[] _out = new IntPtr[_p == IntPtr.Zero ? 0 : _n];
+            for (int _i = 0; _i < _out.Length; _i++)
             { _out[_i] = IntPtr.Add(_p, _i * 80); }
             return _out;
         }
@@ -1375,21 +1393,35 @@ namespace MEOS.NET.Functions
             }
         }
 
-        public static byte[] TspatialarrAsEwkt(IntPtr temparr, int count, int maxdd)
+        public static string[] TspatialarrAsEwkt(IntPtr temparr, int count, int maxdd)
         {
             IntPtr _p = SafeExecution<IntPtr>(() => Native.TspatialarrAsEwkt(temparr, count, maxdd));
             int _n = count;
-            byte[] _out = new byte[_n];
-            Marshal.Copy(_p, _out, 0, _n);
+            string[] _out = new string[_p == IntPtr.Zero ? 0 : _n];
+            for (int _i = 0; _i < _out.Length; _i++)
+            {
+                IntPtr _text = Marshal.ReadIntPtr(_p, _i * IntPtr.Size);
+                _out[_i] = Marshal.PtrToStringUTF8(_text)!;
+                Native.MeosFree(_text);
+            }
+
+            Native.MeosFree(_p);
             return _out;
         }
 
-        public static byte[] TspatialarrAsText(IntPtr temparr, int count, int maxdd)
+        public static string[] TspatialarrAsText(IntPtr temparr, int count, int maxdd)
         {
             IntPtr _p = SafeExecution<IntPtr>(() => Native.TspatialarrAsText(temparr, count, maxdd));
             int _n = count;
-            byte[] _out = new byte[_n];
-            Marshal.Copy(_p, _out, 0, _n);
+            string[] _out = new string[_p == IntPtr.Zero ? 0 : _n];
+            for (int _i = 0; _i < _out.Length; _i++)
+            {
+                IntPtr _text = Marshal.ReadIntPtr(_p, _i * IntPtr.Size);
+                _out[_i] = Marshal.PtrToStringUTF8(_text)!;
+                Native.MeosFree(_text);
+            }
+
+            Native.MeosFree(_p);
             return _out;
         }
 
@@ -1476,6 +1508,8 @@ namespace MEOS.NET.Functions
                 long[] __out_timesarr_out = new long[__out_timesarr_arr == IntPtr.Zero ? 0 : _n];
                 if (__out_timesarr_arr != IntPtr.Zero)
                 { Marshal.Copy(__out_timesarr_arr, __out_timesarr_out, 0, _n); }
+
+                Native.MeosFree(__out_timesarr_arr);
                 return (_value, __out_timesarr_out);
             }
             finally
@@ -1540,9 +1574,11 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _p = SafeExecution<IntPtr>(() => Native.TgeoValues(temp, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
-                IntPtr[] _out = new IntPtr[_n];
-                for (int _i = 0; _i < _n; _i++)
+                IntPtr[] _out = new IntPtr[_p == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < _out.Length; _i++)
                 { _out[_i] = Marshal.ReadIntPtr(_p, _i * IntPtr.Size); }
+
+                Native.MeosFree(_p);
                 return _out;
             }
             finally { Marshal.FreeHGlobal(_cnt); }
@@ -1556,13 +1592,17 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _resultPtr = SafeExecution<IntPtr>(() => Native.TgeoUnnest(temp, _out_values, _count_count));
                 int _n = Marshal.ReadInt32(_count_count);
-                IntPtr[] _resultArr = new IntPtr[_n];
-                for (int _i = 0; _i < _n; _i++)
+                IntPtr[] _resultArr = new IntPtr[_resultPtr == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < _resultArr.Length; _i++)
                 { _resultArr[_i] = Marshal.ReadIntPtr(_resultPtr, _i * IntPtr.Size); }
+
+                Native.MeosFree(_resultPtr);
                 IntPtr __out_values_arr = Marshal.ReadIntPtr(_out_values);
                 IntPtr[] __out_values_out = new IntPtr[__out_values_arr == IntPtr.Zero ? 0 : _n];
                 for (int _i = 0; _i < __out_values_out.Length; _i++)
                 { __out_values_out[_i] = Marshal.ReadIntPtr(__out_values_arr, _i * IntPtr.Size); }
+
+                Native.MeosFree(__out_values_arr);
                 return (_resultArr, __out_values_out);
             }
             finally
@@ -1603,20 +1643,29 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _resultPtr = SafeExecution<IntPtr>(() => Native.TpointCoords(temp, _out_ycoords, _out_zcoords, _out_times, _count_count));
                 int _n = Marshal.ReadInt32(_count_count);
-                double[] _resultArr = new double[_n];
-                Marshal.Copy(_resultPtr, _resultArr, 0, _n);
+                double[] _resultArr = new double[_resultPtr == IntPtr.Zero ? 0 : _n];
+                if (_resultPtr != IntPtr.Zero)
+                { Marshal.Copy(_resultPtr, _resultArr, 0, _n); }
+
+                Native.MeosFree(_resultPtr);
                 IntPtr __out_ycoords_arr = Marshal.ReadIntPtr(_out_ycoords);
                 double[] __out_ycoords_out = new double[__out_ycoords_arr == IntPtr.Zero ? 0 : _n];
                 if (__out_ycoords_arr != IntPtr.Zero)
                 { Marshal.Copy(__out_ycoords_arr, __out_ycoords_out, 0, _n); }
+
+                Native.MeosFree(__out_ycoords_arr);
                 IntPtr __out_zcoords_arr = Marshal.ReadIntPtr(_out_zcoords);
                 double[] __out_zcoords_out = new double[__out_zcoords_arr == IntPtr.Zero ? 0 : _n];
                 if (__out_zcoords_arr != IntPtr.Zero)
                 { Marshal.Copy(__out_zcoords_arr, __out_zcoords_out, 0, _n); }
+
+                Native.MeosFree(__out_zcoords_arr);
                 IntPtr __out_times_arr = Marshal.ReadIntPtr(_out_times);
                 long[] __out_times_out = new long[__out_times_arr == IntPtr.Zero ? 0 : _n];
                 if (__out_times_arr != IntPtr.Zero)
                 { Marshal.Copy(__out_times_arr, __out_times_out, 0, _n); }
+
+                Native.MeosFree(__out_times_arr);
                 return (_resultArr, __out_ycoords_out, __out_zcoords_out, __out_times_out);
             }
             finally
@@ -1689,9 +1738,11 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _p = SafeExecution<IntPtr>(() => Native.TpointMakeSimple(temp, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
-                IntPtr[] _out = new IntPtr[_n];
-                for (int _i = 0; _i < _n; _i++)
+                IntPtr[] _out = new IntPtr[_p == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < _out.Length; _i++)
                 { _out[_i] = Marshal.ReadIntPtr(_p, _i * IntPtr.Size); }
+
+                Native.MeosFree(_p);
                 return _out;
             }
             finally { Marshal.FreeHGlobal(_cnt); }
@@ -1806,8 +1857,8 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _p = SafeExecution<IntPtr>(() => Native.TgeoStboxes(temp, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
-                IntPtr[] _out = new IntPtr[_n];
-                for (int _i = 0; _i < _n; _i++)
+                IntPtr[] _out = new IntPtr[_p == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < _out.Length; _i++)
                 { _out[_i] = IntPtr.Add(_p, _i * 80); }
                 return _out;
             }
@@ -1821,8 +1872,8 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _p = SafeExecution<IntPtr>(() => Native.TgeoSpaceBoxes(temp, xsize, ysize, zsize, sorigin, bitmatrix, border_inc, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
-                IntPtr[] _out = new IntPtr[_n];
-                for (int _i = 0; _i < _n; _i++)
+                IntPtr[] _out = new IntPtr[_p == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < _out.Length; _i++)
                 { _out[_i] = IntPtr.Add(_p, _i * 80); }
                 return _out;
             }
@@ -1836,8 +1887,8 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _p = SafeExecution<IntPtr>(() => Native.TgeoTimeBoxes(temp, duration, torigin, bitmatrix, border_inc, zone, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
-                IntPtr[] _out = new IntPtr[_n];
-                for (int _i = 0; _i < _n; _i++)
+                IntPtr[] _out = new IntPtr[_p == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < _out.Length; _i++)
                 { _out[_i] = IntPtr.Add(_p, _i * 80); }
                 return _out;
             }
@@ -1851,8 +1902,8 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _p = SafeExecution<IntPtr>(() => Native.TgeoSpaceTimeBoxes(temp, xsize, ysize, zsize, duration, sorigin, torigin, bitmatrix, border_inc, zone, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
-                IntPtr[] _out = new IntPtr[_n];
-                for (int _i = 0; _i < _n; _i++)
+                IntPtr[] _out = new IntPtr[_p == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < _out.Length; _i++)
                 { _out[_i] = IntPtr.Add(_p, _i * 80); }
                 return _out;
             }
@@ -1866,8 +1917,8 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _p = SafeExecution<IntPtr>(() => Native.TgeoMergeEachNStboxes(temp, elem_count, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
-                IntPtr[] _out = new IntPtr[_n];
-                for (int _i = 0; _i < _n; _i++)
+                IntPtr[] _out = new IntPtr[_p == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < _out.Length; _i++)
                 { _out[_i] = IntPtr.Add(_p, _i * 80); }
                 return _out;
             }
@@ -1881,8 +1932,8 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _p = SafeExecution<IntPtr>(() => Native.TgeoMergeNStboxes(temp, box_count, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
-                IntPtr[] _out = new IntPtr[_n];
-                for (int _i = 0; _i < _n; _i++)
+                IntPtr[] _out = new IntPtr[_p == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < _out.Length; _i++)
                 { _out[_i] = IntPtr.Add(_p, _i * 80); }
                 return _out;
             }
@@ -1896,8 +1947,8 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _p = SafeExecution<IntPtr>(() => Native.TgeoMergeQueryStboxes(temp, query, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
-                IntPtr[] _out = new IntPtr[_n];
-                for (int _i = 0; _i < _n; _i++)
+                IntPtr[] _out = new IntPtr[_p == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < _out.Length; _i++)
                 { _out[_i] = IntPtr.Add(_p, _i * 80); }
                 return _out;
             }
@@ -1911,8 +1962,8 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _p = SafeExecution<IntPtr>(() => Native.TgeoSplitEachNStboxes(temp, elem_count, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
-                IntPtr[] _out = new IntPtr[_n];
-                for (int _i = 0; _i < _n; _i++)
+                IntPtr[] _out = new IntPtr[_p == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < _out.Length; _i++)
                 { _out[_i] = IntPtr.Add(_p, _i * 80); }
                 return _out;
             }
@@ -1926,8 +1977,8 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _p = SafeExecution<IntPtr>(() => Native.TgeoSplitNStboxes(temp, box_count, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
-                IntPtr[] _out = new IntPtr[_n];
-                for (int _i = 0; _i < _n; _i++)
+                IntPtr[] _out = new IntPtr[_p == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < _out.Length; _i++)
                 { _out[_i] = IntPtr.Add(_p, _i * 80); }
                 return _out;
             }
@@ -2304,8 +2355,11 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _p = SafeExecution<IntPtr>(() => Native.EdwithinTgeoarrTgeoarr(arr1, count1, arr2, count2, dist, spheroid, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
-                int[] _out = new int[_n];
-                Marshal.Copy(_p, _out, 0, _n);
+                int[] _out = new int[_p == IntPtr.Zero ? 0 : _n];
+                if (_p != IntPtr.Zero)
+                { Marshal.Copy(_p, _out, 0, _n); }
+
+                Native.MeosFree(_p);
                 return _out;
             }
             finally { Marshal.FreeHGlobal(_cnt); }
@@ -2318,8 +2372,11 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _p = SafeExecution<IntPtr>(() => Native.AdwithinTgeoarrTgeoarr(arr1, count1, arr2, count2, dist, spheroid, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
-                int[] _out = new int[_n];
-                Marshal.Copy(_p, _out, 0, _n);
+                int[] _out = new int[_p == IntPtr.Zero ? 0 : _n];
+                if (_p != IntPtr.Zero)
+                { Marshal.Copy(_p, _out, 0, _n); }
+
+                Native.MeosFree(_p);
                 return _out;
             }
             finally { Marshal.FreeHGlobal(_cnt); }
@@ -2332,8 +2389,11 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _p = SafeExecution<IntPtr>(() => Native.EintersectsTgeoarrTgeoarr(arr1, count1, arr2, count2, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
-                int[] _out = new int[_n];
-                Marshal.Copy(_p, _out, 0, _n);
+                int[] _out = new int[_p == IntPtr.Zero ? 0 : _n];
+                if (_p != IntPtr.Zero)
+                { Marshal.Copy(_p, _out, 0, _n); }
+
+                Native.MeosFree(_p);
                 return _out;
             }
             finally { Marshal.FreeHGlobal(_cnt); }
@@ -2346,8 +2406,11 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _p = SafeExecution<IntPtr>(() => Native.AintersectsTgeoarrTgeoarr(arr1, count1, arr2, count2, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
-                int[] _out = new int[_n];
-                Marshal.Copy(_p, _out, 0, _n);
+                int[] _out = new int[_p == IntPtr.Zero ? 0 : _n];
+                if (_p != IntPtr.Zero)
+                { Marshal.Copy(_p, _out, 0, _n); }
+
+                Native.MeosFree(_p);
                 return _out;
             }
             finally { Marshal.FreeHGlobal(_cnt); }
@@ -2360,8 +2423,11 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _p = SafeExecution<IntPtr>(() => Native.EtouchesTgeoarrTgeoarr(arr1, count1, arr2, count2, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
-                int[] _out = new int[_n];
-                Marshal.Copy(_p, _out, 0, _n);
+                int[] _out = new int[_p == IntPtr.Zero ? 0 : _n];
+                if (_p != IntPtr.Zero)
+                { Marshal.Copy(_p, _out, 0, _n); }
+
+                Native.MeosFree(_p);
                 return _out;
             }
             finally { Marshal.FreeHGlobal(_cnt); }
@@ -2374,8 +2440,11 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _p = SafeExecution<IntPtr>(() => Native.AtouchesTgeoarrTgeoarr(arr1, count1, arr2, count2, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
-                int[] _out = new int[_n];
-                Marshal.Copy(_p, _out, 0, _n);
+                int[] _out = new int[_p == IntPtr.Zero ? 0 : _n];
+                if (_p != IntPtr.Zero)
+                { Marshal.Copy(_p, _out, 0, _n); }
+
+                Native.MeosFree(_p);
                 return _out;
             }
             finally { Marshal.FreeHGlobal(_cnt); }
@@ -2388,8 +2457,11 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _p = SafeExecution<IntPtr>(() => Native.EcontainsTgeoarrTgeoarr(arr1, count1, arr2, count2, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
-                int[] _out = new int[_n];
-                Marshal.Copy(_p, _out, 0, _n);
+                int[] _out = new int[_p == IntPtr.Zero ? 0 : _n];
+                if (_p != IntPtr.Zero)
+                { Marshal.Copy(_p, _out, 0, _n); }
+
+                Native.MeosFree(_p);
                 return _out;
             }
             finally { Marshal.FreeHGlobal(_cnt); }
@@ -2402,8 +2474,11 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _p = SafeExecution<IntPtr>(() => Native.AcontainsTgeoarrTgeoarr(arr1, count1, arr2, count2, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
-                int[] _out = new int[_n];
-                Marshal.Copy(_p, _out, 0, _n);
+                int[] _out = new int[_p == IntPtr.Zero ? 0 : _n];
+                if (_p != IntPtr.Zero)
+                { Marshal.Copy(_p, _out, 0, _n); }
+
+                Native.MeosFree(_p);
                 return _out;
             }
             finally { Marshal.FreeHGlobal(_cnt); }
@@ -2416,8 +2491,11 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _p = SafeExecution<IntPtr>(() => Native.EcoversTgeoarrTgeoarr(arr1, count1, arr2, count2, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
-                int[] _out = new int[_n];
-                Marshal.Copy(_p, _out, 0, _n);
+                int[] _out = new int[_p == IntPtr.Zero ? 0 : _n];
+                if (_p != IntPtr.Zero)
+                { Marshal.Copy(_p, _out, 0, _n); }
+
+                Native.MeosFree(_p);
                 return _out;
             }
             finally { Marshal.FreeHGlobal(_cnt); }
@@ -2430,8 +2508,11 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _p = SafeExecution<IntPtr>(() => Native.AcoversTgeoarrTgeoarr(arr1, count1, arr2, count2, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
-                int[] _out = new int[_n];
-                Marshal.Copy(_p, _out, 0, _n);
+                int[] _out = new int[_p == IntPtr.Zero ? 0 : _n];
+                if (_p != IntPtr.Zero)
+                { Marshal.Copy(_p, _out, 0, _n); }
+
+                Native.MeosFree(_p);
                 return _out;
             }
             finally { Marshal.FreeHGlobal(_cnt); }
@@ -2444,8 +2525,11 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _p = SafeExecution<IntPtr>(() => Native.EdisjointTgeoarrTgeoarr(arr1, count1, arr2, count2, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
-                int[] _out = new int[_n];
-                Marshal.Copy(_p, _out, 0, _n);
+                int[] _out = new int[_p == IntPtr.Zero ? 0 : _n];
+                if (_p != IntPtr.Zero)
+                { Marshal.Copy(_p, _out, 0, _n); }
+
+                Native.MeosFree(_p);
                 return _out;
             }
             finally { Marshal.FreeHGlobal(_cnt); }
@@ -2458,8 +2542,11 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _p = SafeExecution<IntPtr>(() => Native.AdisjointTgeoarrTgeoarr(arr1, count1, arr2, count2, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
-                int[] _out = new int[_n];
-                Marshal.Copy(_p, _out, 0, _n);
+                int[] _out = new int[_p == IntPtr.Zero ? 0 : _n];
+                if (_p != IntPtr.Zero)
+                { Marshal.Copy(_p, _out, 0, _n); }
+
+                Native.MeosFree(_p);
                 return _out;
             }
             finally { Marshal.FreeHGlobal(_cnt); }
@@ -2473,12 +2560,17 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _resultPtr = SafeExecution<IntPtr>(() => Native.TdwithinTgeoarrTgeoarr(arr1, count1, arr2, count2, dist, spheroid, _count_count, _out_periods));
                 int _n = Marshal.ReadInt32(_count_count);
-                int[] _resultArr = new int[_n];
-                Marshal.Copy(_resultPtr, _resultArr, 0, _n);
+                int[] _resultArr = new int[_resultPtr == IntPtr.Zero ? 0 : _n];
+                if (_resultPtr != IntPtr.Zero)
+                { Marshal.Copy(_resultPtr, _resultArr, 0, _n); }
+
+                Native.MeosFree(_resultPtr);
                 IntPtr __out_periods_arr = Marshal.ReadIntPtr(_out_periods);
                 IntPtr[] __out_periods_out = new IntPtr[__out_periods_arr == IntPtr.Zero ? 0 : _n];
                 for (int _i = 0; _i < __out_periods_out.Length; _i++)
                 { __out_periods_out[_i] = Marshal.ReadIntPtr(__out_periods_arr, _i * IntPtr.Size); }
+
+                Native.MeosFree(__out_periods_arr);
                 return (_resultArr, __out_periods_out);
             }
             finally
@@ -2496,12 +2588,17 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _resultPtr = SafeExecution<IntPtr>(() => Native.TintersectsTgeoarrTgeoarr(arr1, count1, arr2, count2, _count_count, _out_periods));
                 int _n = Marshal.ReadInt32(_count_count);
-                int[] _resultArr = new int[_n];
-                Marshal.Copy(_resultPtr, _resultArr, 0, _n);
+                int[] _resultArr = new int[_resultPtr == IntPtr.Zero ? 0 : _n];
+                if (_resultPtr != IntPtr.Zero)
+                { Marshal.Copy(_resultPtr, _resultArr, 0, _n); }
+
+                Native.MeosFree(_resultPtr);
                 IntPtr __out_periods_arr = Marshal.ReadIntPtr(_out_periods);
                 IntPtr[] __out_periods_out = new IntPtr[__out_periods_arr == IntPtr.Zero ? 0 : _n];
                 for (int _i = 0; _i < __out_periods_out.Length; _i++)
                 { __out_periods_out[_i] = Marshal.ReadIntPtr(__out_periods_arr, _i * IntPtr.Size); }
+
+                Native.MeosFree(__out_periods_arr);
                 return (_resultArr, __out_periods_out);
             }
             finally
@@ -2519,12 +2616,17 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _resultPtr = SafeExecution<IntPtr>(() => Native.TtouchesTgeoarrTgeoarr(arr1, count1, arr2, count2, _count_count, _out_periods));
                 int _n = Marshal.ReadInt32(_count_count);
-                int[] _resultArr = new int[_n];
-                Marshal.Copy(_resultPtr, _resultArr, 0, _n);
+                int[] _resultArr = new int[_resultPtr == IntPtr.Zero ? 0 : _n];
+                if (_resultPtr != IntPtr.Zero)
+                { Marshal.Copy(_resultPtr, _resultArr, 0, _n); }
+
+                Native.MeosFree(_resultPtr);
                 IntPtr __out_periods_arr = Marshal.ReadIntPtr(_out_periods);
                 IntPtr[] __out_periods_out = new IntPtr[__out_periods_arr == IntPtr.Zero ? 0 : _n];
                 for (int _i = 0; _i < __out_periods_out.Length; _i++)
                 { __out_periods_out[_i] = Marshal.ReadIntPtr(__out_periods_arr, _i * IntPtr.Size); }
+
+                Native.MeosFree(__out_periods_arr);
                 return (_resultArr, __out_periods_out);
             }
             finally
@@ -2542,12 +2644,17 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _resultPtr = SafeExecution<IntPtr>(() => Native.TcontainsTgeoarrTgeoarr(arr1, count1, arr2, count2, _count_count, _out_periods));
                 int _n = Marshal.ReadInt32(_count_count);
-                int[] _resultArr = new int[_n];
-                Marshal.Copy(_resultPtr, _resultArr, 0, _n);
+                int[] _resultArr = new int[_resultPtr == IntPtr.Zero ? 0 : _n];
+                if (_resultPtr != IntPtr.Zero)
+                { Marshal.Copy(_resultPtr, _resultArr, 0, _n); }
+
+                Native.MeosFree(_resultPtr);
                 IntPtr __out_periods_arr = Marshal.ReadIntPtr(_out_periods);
                 IntPtr[] __out_periods_out = new IntPtr[__out_periods_arr == IntPtr.Zero ? 0 : _n];
                 for (int _i = 0; _i < __out_periods_out.Length; _i++)
                 { __out_periods_out[_i] = Marshal.ReadIntPtr(__out_periods_arr, _i * IntPtr.Size); }
+
+                Native.MeosFree(__out_periods_arr);
                 return (_resultArr, __out_periods_out);
             }
             finally
@@ -2565,12 +2672,17 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _resultPtr = SafeExecution<IntPtr>(() => Native.TcoversTgeoarrTgeoarr(arr1, count1, arr2, count2, _count_count, _out_periods));
                 int _n = Marshal.ReadInt32(_count_count);
-                int[] _resultArr = new int[_n];
-                Marshal.Copy(_resultPtr, _resultArr, 0, _n);
+                int[] _resultArr = new int[_resultPtr == IntPtr.Zero ? 0 : _n];
+                if (_resultPtr != IntPtr.Zero)
+                { Marshal.Copy(_resultPtr, _resultArr, 0, _n); }
+
+                Native.MeosFree(_resultPtr);
                 IntPtr __out_periods_arr = Marshal.ReadIntPtr(_out_periods);
                 IntPtr[] __out_periods_out = new IntPtr[__out_periods_arr == IntPtr.Zero ? 0 : _n];
                 for (int _i = 0; _i < __out_periods_out.Length; _i++)
                 { __out_periods_out[_i] = Marshal.ReadIntPtr(__out_periods_arr, _i * IntPtr.Size); }
+
+                Native.MeosFree(__out_periods_arr);
                 return (_resultArr, __out_periods_out);
             }
             finally
@@ -2588,12 +2700,17 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _resultPtr = SafeExecution<IntPtr>(() => Native.TdisjointTgeoarrTgeoarr(arr1, count1, arr2, count2, _count_count, _out_periods));
                 int _n = Marshal.ReadInt32(_count_count);
-                int[] _resultArr = new int[_n];
-                Marshal.Copy(_resultPtr, _resultArr, 0, _n);
+                int[] _resultArr = new int[_resultPtr == IntPtr.Zero ? 0 : _n];
+                if (_resultPtr != IntPtr.Zero)
+                { Marshal.Copy(_resultPtr, _resultArr, 0, _n); }
+
+                Native.MeosFree(_resultPtr);
                 IntPtr __out_periods_arr = Marshal.ReadIntPtr(_out_periods);
                 IntPtr[] __out_periods_out = new IntPtr[__out_periods_arr == IntPtr.Zero ? 0 : _n];
                 for (int _i = 0; _i < __out_periods_out.Length; _i++)
                 { __out_periods_out[_i] = Marshal.ReadIntPtr(__out_periods_arr, _i * IntPtr.Size); }
+
+                Native.MeosFree(__out_periods_arr);
                 return (_resultArr, __out_periods_out);
             }
             finally
@@ -2695,13 +2812,15 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _resultPtr = SafeExecution<IntPtr>(() => Native.TspatialStatsHistogram(stats, _out_values, _count_count));
                 int _n = Marshal.ReadInt32(_count_count);
-                IntPtr[] _resultArr = new IntPtr[_n];
-                for (int _i = 0; _i < _n; _i++)
+                IntPtr[] _resultArr = new IntPtr[_resultPtr == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < _resultArr.Length; _i++)
                 { _resultArr[_i] = IntPtr.Add(_resultPtr, _i * 80); }
                 IntPtr __out_values_arr = Marshal.ReadIntPtr(_out_values);
                 double[] __out_values_out = new double[__out_values_arr == IntPtr.Zero ? 0 : _n];
                 if (__out_values_arr != IntPtr.Zero)
                 { Marshal.Copy(__out_values_arr, __out_values_out, 0, _n); }
+
+                Native.MeosFree(__out_values_arr);
                 return (_resultArr, __out_values_out);
             }
             finally
@@ -2739,8 +2858,8 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _p = SafeExecution<IntPtr>(() => Native.StboxSpaceTiles(bounds, xsize, ysize, zsize, sorigin, border_inc, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
-                IntPtr[] _out = new IntPtr[_n];
-                for (int _i = 0; _i < _n; _i++)
+                IntPtr[] _out = new IntPtr[_p == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < _out.Length; _i++)
                 { _out[_i] = IntPtr.Add(_p, _i * 80); }
                 return _out;
             }
@@ -2754,8 +2873,8 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _p = SafeExecution<IntPtr>(() => Native.StboxSpaceTimeTiles(bounds, xsize, ysize, zsize, duration, sorigin, torigin, border_inc, zone, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
-                IntPtr[] _out = new IntPtr[_n];
-                for (int _i = 0; _i < _n; _i++)
+                IntPtr[] _out = new IntPtr[_p == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < _out.Length; _i++)
                 { _out[_i] = IntPtr.Add(_p, _i * 80); }
                 return _out;
             }
@@ -2769,8 +2888,8 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _p = SafeExecution<IntPtr>(() => Native.StboxTimeTiles(bounds, duration, torigin, border_inc, zone, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
-                IntPtr[] _out = new IntPtr[_n];
-                for (int _i = 0; _i < _n; _i++)
+                IntPtr[] _out = new IntPtr[_p == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < _out.Length; _i++)
                 { _out[_i] = IntPtr.Add(_p, _i * 80); }
                 return _out;
             }
@@ -2785,13 +2904,17 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _resultPtr = SafeExecution<IntPtr>(() => Native.TgeoSpaceSplit(temp, xsize, ysize, zsize, sorigin, bitmatrix, border_inc, _out_space_bins, _count_count));
                 int _n = Marshal.ReadInt32(_count_count);
-                IntPtr[] _resultArr = new IntPtr[_n];
-                for (int _i = 0; _i < _n; _i++)
+                IntPtr[] _resultArr = new IntPtr[_resultPtr == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < _resultArr.Length; _i++)
                 { _resultArr[_i] = Marshal.ReadIntPtr(_resultPtr, _i * IntPtr.Size); }
+
+                Native.MeosFree(_resultPtr);
                 IntPtr __out_space_bins_arr = Marshal.ReadIntPtr(_out_space_bins);
                 IntPtr[] __out_space_bins_out = new IntPtr[__out_space_bins_arr == IntPtr.Zero ? 0 : _n];
                 for (int _i = 0; _i < __out_space_bins_out.Length; _i++)
                 { __out_space_bins_out[_i] = Marshal.ReadIntPtr(__out_space_bins_arr, _i * IntPtr.Size); }
+
+                Native.MeosFree(__out_space_bins_arr);
                 return (_resultArr, __out_space_bins_out);
             }
             finally
@@ -2810,17 +2933,23 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _resultPtr = SafeExecution<IntPtr>(() => Native.TgeoSpaceTimeSplit(temp, xsize, ysize, zsize, duration, sorigin, torigin, bitmatrix, border_inc, zone, _out_space_bins, _out_time_bins, _count_count));
                 int _n = Marshal.ReadInt32(_count_count);
-                IntPtr[] _resultArr = new IntPtr[_n];
-                for (int _i = 0; _i < _n; _i++)
+                IntPtr[] _resultArr = new IntPtr[_resultPtr == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < _resultArr.Length; _i++)
                 { _resultArr[_i] = Marshal.ReadIntPtr(_resultPtr, _i * IntPtr.Size); }
+
+                Native.MeosFree(_resultPtr);
                 IntPtr __out_space_bins_arr = Marshal.ReadIntPtr(_out_space_bins);
                 IntPtr[] __out_space_bins_out = new IntPtr[__out_space_bins_arr == IntPtr.Zero ? 0 : _n];
                 for (int _i = 0; _i < __out_space_bins_out.Length; _i++)
                 { __out_space_bins_out[_i] = Marshal.ReadIntPtr(__out_space_bins_arr, _i * IntPtr.Size); }
+
+                Native.MeosFree(__out_space_bins_arr);
                 IntPtr __out_time_bins_arr = Marshal.ReadIntPtr(_out_time_bins);
                 long[] __out_time_bins_out = new long[__out_time_bins_arr == IntPtr.Zero ? 0 : _n];
                 if (__out_time_bins_arr != IntPtr.Zero)
                 { Marshal.Copy(__out_time_bins_arr, __out_time_bins_out, 0, _n); }
+
+                Native.MeosFree(__out_time_bins_arr);
                 return (_resultArr, __out_space_bins_out, __out_time_bins_out);
             }
             finally
@@ -2838,8 +2967,11 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _p = SafeExecution<IntPtr>(() => Native.GeoClusterKmeans(geoms, ngeoms, k, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
-                int[] _out = new int[_n];
-                Marshal.Copy(_p, _out, 0, _n);
+                int[] _out = new int[_p == IntPtr.Zero ? 0 : _n];
+                if (_p != IntPtr.Zero)
+                { Marshal.Copy(_p, _out, 0, _n); }
+
+                Native.MeosFree(_p);
                 return _out;
             }
             finally { Marshal.FreeHGlobal(_cnt); }
@@ -2852,9 +2984,11 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _p = SafeExecution<IntPtr>(() => Native.GeoClusterDbscan(geoms, ngeoms, tolerance, minpoints, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
-                uint[] _out = new uint[_n];
-                for (int _i = 0; _i < _n; _i++)
+                uint[] _out = new uint[_p == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < _out.Length; _i++)
                 { _out[_i] = (uint) Marshal.ReadInt32(_p, _i * 4); }
+
+                Native.MeosFree(_p);
                 return _out;
             }
             finally { Marshal.FreeHGlobal(_cnt); }
@@ -2867,9 +3001,11 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _p = SafeExecution<IntPtr>(() => Native.GeoClusterIntersecting(geoms, ngeoms, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
-                IntPtr[] _out = new IntPtr[_n];
-                for (int _i = 0; _i < _n; _i++)
+                IntPtr[] _out = new IntPtr[_p == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < _out.Length; _i++)
                 { _out[_i] = Marshal.ReadIntPtr(_p, _i * IntPtr.Size); }
+
+                Native.MeosFree(_p);
                 return _out;
             }
             finally { Marshal.FreeHGlobal(_cnt); }
@@ -2882,9 +3018,11 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _p = SafeExecution<IntPtr>(() => Native.GeoClusterWithin(geoms, ngeoms, tolerance, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
-                IntPtr[] _out = new IntPtr[_n];
-                for (int _i = 0; _i < _n; _i++)
+                IntPtr[] _out = new IntPtr[_p == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < _out.Length; _i++)
                 { _out[_i] = Marshal.ReadIntPtr(_p, _i * IntPtr.Size); }
+
+                Native.MeosFree(_p);
                 return _out;
             }
             finally { Marshal.FreeHGlobal(_cnt); }
