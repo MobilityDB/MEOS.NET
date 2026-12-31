@@ -376,8 +376,8 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _p = SafeExecution<IntPtr>(() => Native.RasterDumpAsPolygons(rast, band, exclude_nodata, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
-                IntPtr[] _out = new IntPtr[_n];
-                for (int _i = 0; _i < _n; _i++)
+                IntPtr[] _out = new IntPtr[_p == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < _out.Length; _i++)
                 { _out[_i] = IntPtr.Add(_p, _i * 16); }
                 return _out;
             }
@@ -392,12 +392,17 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _resultPtr = SafeExecution<IntPtr>(() => Native.RasterDumpValues(rast, band, exclude_nodata, _out_nodata, _count_count));
                 int _n = Marshal.ReadInt32(_count_count);
-                double[] _resultArr = new double[_n];
-                Marshal.Copy(_resultPtr, _resultArr, 0, _n);
+                double[] _resultArr = new double[_resultPtr == IntPtr.Zero ? 0 : _n];
+                if (_resultPtr != IntPtr.Zero)
+                { Marshal.Copy(_resultPtr, _resultArr, 0, _n); }
+
+                Native.MeosFree(_resultPtr);
                 IntPtr __out_nodata_arr = Marshal.ReadIntPtr(_out_nodata);
                 bool[] __out_nodata_out = new bool[__out_nodata_arr == IntPtr.Zero ? 0 : _n];
                 for (int _i = 0; _i < __out_nodata_out.Length; _i++)
                 { __out_nodata_out[_i] = Marshal.ReadByte(__out_nodata_arr, _i) != 0; }
+
+                Native.MeosFree(__out_nodata_arr);
                 return (_resultArr, __out_nodata_out);
             }
             finally
@@ -414,8 +419,8 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _p = SafeExecution<IntPtr>(() => Native.RasterPixelAsPoints(rast, band, exclude_nodata, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
-                IntPtr[] _out = new IntPtr[_n];
-                for (int _i = 0; _i < _n; _i++)
+                IntPtr[] _out = new IntPtr[_p == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < _out.Length; _i++)
                 { _out[_i] = IntPtr.Add(_p, _i * 32); }
                 return _out;
             }
@@ -432,8 +437,8 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _p = SafeExecution<IntPtr>(() => Native.RasterValueCount(rast, band, exclude_nodata, searchvalues, nsearch, roundto, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
-                IntPtr[] _out = new IntPtr[_n];
-                for (int _i = 0; _i < _n; _i++)
+                IntPtr[] _out = new IntPtr[_p == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < _out.Length; _i++)
                 { _out[_i] = IntPtr.Add(_p, _i * 24); }
                 return _out;
             }

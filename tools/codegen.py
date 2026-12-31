@@ -716,7 +716,8 @@ def _csharp_array_element(canonical: str, where: str) -> tuple[str, str]:
 
     ``marshal_strategy`` is ``"Marshal.Copy"`` for primitives we can copy
     straight back, ``"IntPtrArray"`` for arrays of opaque pointers that we
-    surface as ``IntPtr[]`` for the high-level surface to wrap, or
+    surface as ``IntPtr[]`` for the high-level surface to wrap,
+    ``"StringArray"`` for the texts of a ``char **``, or
     ``"ByteBuffer"`` for ``uint8_t *`` WKB-style returns.
 
     The function is called both for a function's array return type (where
@@ -734,6 +735,9 @@ def _csharp_array_element(canonical: str, where: str) -> tuple[str, str]:
         if stars >= 2:
             return ("IntPtr", "IntPtrArray")
         raise UnmappedType(canonical, f"{where} (array element)")
+    if base == "char" and stars >= 2:
+        # An array of texts, `char **`: each element is the address of one.
+        return ("string", "StringArray")
     elem = scalar_cs(base, f"{where} (array element)")
     if elem in _MARSHAL_ELEM:
         return (elem, "Marshal.Copy")
@@ -748,6 +752,44 @@ def _csharp_array_element(canonical: str, where: str) -> tuple[str, str]:
         # as a pointer reads the first eight bytes of the value itself.
         return ("IntPtr", f"StructArray:{struct_layout(base)[0]}")
     return ("IntPtr", "IntPtrArray")
+
+
+def _emit_array_copy(indent: str, ptr: str, out: str, elem: str, strategy: str,
+                     owned: bool) -> list[str]:
+    """The lines reading the `_n` elements at `ptr` into a new array `out`, by the
+    strategy of #_csharp_array_element, and releasing what has then been read.
+
+    An array MEOS leaves NULL, the z coordinates of a point without Z, is an empty
+    one. An array the caller owns (`ownership` `caller` in the catalog) is released
+    with meos_free once its elements are copied, and each text of an array of texts
+    with it. The elements of an array of structs are addresses inside the block, so
+    the object layer releases it when no element holds it any more
+    (MEOSFactory.Wrap<Class>Block)."""
+    release = "Native.MeosFree"
+    lines = [f"{indent}{elem}[] {out} = new {elem}[{ptr} == IntPtr.Zero ? 0 : _n];"]
+    loop = f"{indent}for (int _i = 0; _i < {out}.Length; _i++)"
+    if strategy == "Marshal.Copy":
+        lines += [f"{indent}if ({ptr} != IntPtr.Zero)",
+                  f"{indent}{{ Marshal.Copy({ptr}, {out}, 0, _n); }}"]
+    elif strategy.startswith("StructArray:"):
+        stride = strategy.split(":", 1)[1]
+        return lines + [loop, f"{indent}{{ {out}[_i] = IntPtr.Add({ptr}, _i * {stride}); }}"]
+    elif strategy.startswith("ScalarArray:"):
+        size, reader = _SCALAR_ELEM_READER[strategy.split(":", 1)[1]]
+        offset = "_i" if size == 1 else f"_i * {size}"
+        lines += [loop, f"{indent}{{ {out}[_i] = {reader.format(ptr, offset)}; }}"]
+    elif strategy == "StringArray":
+        lines += [loop, f"{indent}{{",
+                  f"{indent}    IntPtr _text = Marshal.ReadIntPtr({ptr}, _i * IntPtr.Size);",
+                  f"{indent}    {out}[_i] = Marshal.PtrToStringUTF8(_text)!;"]
+        if owned:
+            lines.append(f"{indent}    {release}(_text);")
+        lines.append(f"{indent}}}")
+    else:
+        lines += [loop, f"{indent}{{ {out}[_i] = Marshal.ReadIntPtr({ptr}, _i * IntPtr.Size); }}"]
+    if owned:
+        lines += ["", f"{indent}{release}({ptr});"]
+    return lines
 
 
 def _emit_outputs_wrapper(f: dict) -> list[str]:
@@ -877,43 +919,13 @@ def _emit_outputs_wrapper(f: dict) -> list[str]:
     lines.append(f"                int _n = Marshal.ReadInt32(_count_{count_param});")
     if array_ret:
         ret_elem, ret_strategy = _csharp_array_element(f["returnType"]["canonical"], f"{name} return")
-        lines.append(f"                {ret_elem}[] _resultArr = new {ret_elem}[_n];")
-        if ret_strategy == "Marshal.Copy":
-            lines.append("                Marshal.Copy(_resultPtr, _resultArr, 0, _n);")
-        elif ret_strategy.startswith("StructArray:"):
-            stride = ret_strategy.split(":", 1)[1]
-            lines.append("                for (int _i = 0; _i < _n; _i++)")
-            lines.append(f"                {{ _resultArr[_i] = IntPtr.Add(_resultPtr, _i * {stride}); }}")
-        elif ret_strategy.startswith("ScalarArray:"):
-            size, reader = _SCALAR_ELEM_READER[ret_strategy.split(":", 1)[1]]
-            offset = "_i" if size == 1 else f"_i * {size}"
-            lines.append("                for (int _i = 0; _i < _n; _i++)")
-            lines.append(f"                {{ _resultArr[_i] = "
-                         f"{reader.format('_resultPtr', offset)}; }}")
-        else:
-            lines.append("                for (int _i = 0; _i < _n; _i++)")
-            lines.append("                { _resultArr[_i] = Marshal.ReadIntPtr(_resultPtr, _i * IntPtr.Size); }")
-    for local, oa, elem, strategy in output_locals:
-        # An array MEOS leaves NULL, the z coordinates of a point without Z,
-        # is an empty one.
+        lines += _emit_array_copy(" " * 16, "_resultPtr", "_resultArr", ret_elem,
+                                  ret_strategy, f.get("ownership") == "caller")
+    for local, _oa, elem, strategy in output_locals:
+        # The arrays a function fills are the caller's, as the one it answers.
         lines.append(f"                IntPtr _{local}_arr = Marshal.ReadIntPtr({local});")
-        lines.append(f"                {elem}[] _{local}_out = new {elem}[_{local}_arr == IntPtr.Zero ? 0 : _n];")
-        if strategy.startswith("StructArray:"):
-            stride = strategy.split(":", 1)[1]
-            lines.append(f"                for (int _i = 0; _i < _{local}_out.Length; _i++)")
-            lines.append(f"                {{ _{local}_out[_i] = IntPtr.Add(_{local}_arr, _i * {stride}); }}")
-        elif strategy.startswith("ScalarArray:"):
-            size, reader = _SCALAR_ELEM_READER[strategy.split(":", 1)[1]]
-            offset = "_i" if size == 1 else f"_i * {size}"
-            lines.append(f"                for (int _i = 0; _i < _{local}_out.Length; _i++)")
-            lines.append(f"                {{ _{local}_out[_i] = "
-                         f"{reader.format(f'_{local}_arr', offset)}; }}")
-        elif elem == "IntPtr":
-            lines.append(f"                for (int _i = 0; _i < _{local}_out.Length; _i++)")
-            lines.append(f"                {{ _{local}_out[_i] = Marshal.ReadIntPtr(_{local}_arr, _i * IntPtr.Size); }}")
-        else:
-            lines.append(f"                if (_{local}_arr != IntPtr.Zero)")
-            lines.append(f"                {{ Marshal.Copy(_{local}_arr, _{local}_out, 0, _n); }}")
+        lines += _emit_array_copy(" " * 16, f"_{local}_arr", f"_{local}_out", elem,
+                                  strategy, f.get("ownership") == "caller")
 
     # Build return expression.
     return_pieces: list[str] = []
@@ -950,21 +962,8 @@ def _emit_array_return_wrapper(f: dict, ext_params: str, ext_args: str) -> list[
     ret_type = f"{elem}[]"
 
     def _copy(indent: str) -> list[str]:
-        out = [f"{indent}{elem}[] _out = new {elem}[_n];"]
-        if strategy == "Marshal.Copy":
-            out.append(f"{indent}Marshal.Copy(_p, _out, 0, _n);")
-        elif strategy.startswith("StructArray:"):
-            stride = strategy.split(":", 1)[1]
-            out.append(f"{indent}for (int _i = 0; _i < _n; _i++)")
-            out.append(f"{indent}{{ _out[_i] = IntPtr.Add(_p, _i * {stride}); }}")
-        elif strategy.startswith("ScalarArray:"):
-            size, reader = _SCALAR_ELEM_READER[strategy.split(":", 1)[1]]
-            offset = "_i" if size == 1 else f"_i * {size}"
-            out.append(f"{indent}for (int _i = 0; _i < _n; _i++)")
-            out.append(f"{indent}{{ _out[_i] = {reader.format('_p', offset)}; }}")
-        else:
-            out.append(f"{indent}for (int _i = 0; _i < _n; _i++)")
-            out.append(f"{indent}{{ _out[_i] = Marshal.ReadIntPtr(_p, _i * IntPtr.Size); }}")
+        out = _emit_array_copy(indent, "_p", "_out", elem, strategy,
+                               f.get("ownership") == "caller")
         out.append(f"{indent}return _out;")
         return out
 

@@ -113,21 +113,35 @@ namespace MEOS.NET.Functions
             }
         }
 
-        public static byte[] NpointarrAsEwkt(IntPtr nparr, int count, int maxdd)
+        public static string[] NpointarrAsEwkt(IntPtr nparr, int count, int maxdd)
         {
             IntPtr _p = SafeExecution<IntPtr>(() => Native.NpointarrAsEwkt(nparr, count, maxdd));
             int _n = count;
-            byte[] _out = new byte[_n];
-            Marshal.Copy(_p, _out, 0, _n);
+            string[] _out = new string[_p == IntPtr.Zero ? 0 : _n];
+            for (int _i = 0; _i < _out.Length; _i++)
+            {
+                IntPtr _text = Marshal.ReadIntPtr(_p, _i * IntPtr.Size);
+                _out[_i] = Marshal.PtrToStringUTF8(_text)!;
+                Native.MeosFree(_text);
+            }
+
+            Native.MeosFree(_p);
             return _out;
         }
 
-        public static byte[] NpointarrAsText(IntPtr nparr, int count, int maxdd)
+        public static string[] NpointarrAsText(IntPtr nparr, int count, int maxdd)
         {
             IntPtr _p = SafeExecution<IntPtr>(() => Native.NpointarrAsText(nparr, count, maxdd));
             int _n = count;
-            byte[] _out = new byte[_n];
-            Marshal.Copy(_p, _out, 0, _n);
+            string[] _out = new string[_p == IntPtr.Zero ? 0 : _n];
+            for (int _i = 0; _i < _out.Length; _i++)
+            {
+                IntPtr _text = Marshal.ReadIntPtr(_p, _i * IntPtr.Size);
+                _out[_i] = Marshal.PtrToStringUTF8(_text)!;
+                Native.MeosFree(_text);
+            }
+
+            Native.MeosFree(_p);
             return _out;
         }
 
@@ -444,9 +458,11 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _p = SafeExecution<IntPtr>(() => Native.NpointsetValues(s, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
-                IntPtr[] _out = new IntPtr[_n];
-                for (int _i = 0; _i < _n; _i++)
+                IntPtr[] _out = new IntPtr[_p == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < _out.Length; _i++)
                 { _out[_i] = Marshal.ReadIntPtr(_p, _i * IntPtr.Size); }
+
+                Native.MeosFree(_p);
                 return _out;
             }
             finally { Marshal.FreeHGlobal(_cnt); }
@@ -528,9 +544,11 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _p = SafeExecution<IntPtr>(() => Native.TnpointPositions(temp, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
-                IntPtr[] _out = new IntPtr[_n];
-                for (int _i = 0; _i < _n; _i++)
+                IntPtr[] _out = new IntPtr[_p == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < _out.Length; _i++)
                 { _out[_i] = Marshal.ReadIntPtr(_p, _i * IntPtr.Size); }
+
+                Native.MeosFree(_p);
                 return _out;
             }
             finally { Marshal.FreeHGlobal(_cnt); }
@@ -567,9 +585,11 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _p = SafeExecution<IntPtr>(() => Native.TnpointValues(temp, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
-                IntPtr[] _out = new IntPtr[_n];
-                for (int _i = 0; _i < _n; _i++)
+                IntPtr[] _out = new IntPtr[_p == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < _out.Length; _i++)
                 { _out[_i] = Marshal.ReadIntPtr(_p, _i * IntPtr.Size); }
+
+                Native.MeosFree(_p);
                 return _out;
             }
             finally { Marshal.FreeHGlobal(_cnt); }
@@ -583,13 +603,17 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _resultPtr = SafeExecution<IntPtr>(() => Native.TnpointUnnest(temp, _out_values, _count_count));
                 int _n = Marshal.ReadInt32(_count_count);
-                IntPtr[] _resultArr = new IntPtr[_n];
-                for (int _i = 0; _i < _n; _i++)
+                IntPtr[] _resultArr = new IntPtr[_resultPtr == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < _resultArr.Length; _i++)
                 { _resultArr[_i] = Marshal.ReadIntPtr(_resultPtr, _i * IntPtr.Size); }
+
+                Native.MeosFree(_resultPtr);
                 IntPtr __out_values_arr = Marshal.ReadIntPtr(_out_values);
                 IntPtr[] __out_values_out = new IntPtr[__out_values_arr == IntPtr.Zero ? 0 : _n];
                 for (int _i = 0; _i < __out_values_out.Length; _i++)
                 { __out_values_out[_i] = Marshal.ReadIntPtr(__out_values_arr, _i * IntPtr.Size); }
+
+                Native.MeosFree(__out_values_arr);
                 return (_resultArr, __out_values_out);
             }
             finally

@@ -220,9 +220,11 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _p = SafeExecution<IntPtr>(() => Native.Th3indexValues(temp, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
-                ulong[] _out = new ulong[_n];
-                for (int _i = 0; _i < _n; _i++)
+                ulong[] _out = new ulong[_p == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < _out.Length; _i++)
                 { _out[_i] = (ulong) Marshal.ReadInt64(_p, _i * 8); }
+
+                Native.MeosFree(_p);
                 return _out;
             }
             finally { Marshal.FreeHGlobal(_cnt); }
@@ -236,13 +238,17 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _resultPtr = SafeExecution<IntPtr>(() => Native.Th3indexUnnest(temp, _out_values, _count_count));
                 int _n = Marshal.ReadInt32(_count_count);
-                IntPtr[] _resultArr = new IntPtr[_n];
-                for (int _i = 0; _i < _n; _i++)
+                IntPtr[] _resultArr = new IntPtr[_resultPtr == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < _resultArr.Length; _i++)
                 { _resultArr[_i] = Marshal.ReadIntPtr(_resultPtr, _i * IntPtr.Size); }
+
+                Native.MeosFree(_resultPtr);
                 IntPtr __out_values_arr = Marshal.ReadIntPtr(_out_values);
                 ulong[] __out_values_out = new ulong[__out_values_arr == IntPtr.Zero ? 0 : _n];
                 for (int _i = 0; _i < __out_values_out.Length; _i++)
                 { __out_values_out[_i] = (ulong) Marshal.ReadInt64(__out_values_arr, _i * 8); }
+
+                Native.MeosFree(__out_values_arr);
                 return (_resultArr, __out_values_out);
             }
             finally
@@ -353,13 +359,17 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _resultPtr = SafeExecution<IntPtr>(() => Native.TgeogpointH3indexSplit(temp, resolution, border_inc, _out_cells, _count_count));
                 int _n = Marshal.ReadInt32(_count_count);
-                IntPtr[] _resultArr = new IntPtr[_n];
-                for (int _i = 0; _i < _n; _i++)
+                IntPtr[] _resultArr = new IntPtr[_resultPtr == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < _resultArr.Length; _i++)
                 { _resultArr[_i] = Marshal.ReadIntPtr(_resultPtr, _i * IntPtr.Size); }
+
+                Native.MeosFree(_resultPtr);
                 IntPtr __out_cells_arr = Marshal.ReadIntPtr(_out_cells);
                 ulong[] __out_cells_out = new ulong[__out_cells_arr == IntPtr.Zero ? 0 : _n];
                 for (int _i = 0; _i < __out_cells_out.Length; _i++)
                 { __out_cells_out[_i] = (ulong) Marshal.ReadInt64(__out_cells_arr, _i * 8); }
+
+                Native.MeosFree(__out_cells_arr);
                 return (_resultArr, __out_cells_out);
             }
             finally
@@ -377,13 +387,17 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _resultPtr = SafeExecution<IntPtr>(() => Native.TgeompointH3indexSplit(temp, resolution, border_inc, _out_cells, _count_count));
                 int _n = Marshal.ReadInt32(_count_count);
-                IntPtr[] _resultArr = new IntPtr[_n];
-                for (int _i = 0; _i < _n; _i++)
+                IntPtr[] _resultArr = new IntPtr[_resultPtr == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < _resultArr.Length; _i++)
                 { _resultArr[_i] = Marshal.ReadIntPtr(_resultPtr, _i * IntPtr.Size); }
+
+                Native.MeosFree(_resultPtr);
                 IntPtr __out_cells_arr = Marshal.ReadIntPtr(_out_cells);
                 ulong[] __out_cells_out = new ulong[__out_cells_arr == IntPtr.Zero ? 0 : _n];
                 for (int _i = 0; _i < __out_cells_out.Length; _i++)
                 { __out_cells_out[_i] = (ulong) Marshal.ReadInt64(__out_cells_arr, _i * 8); }
+
+                Native.MeosFree(__out_cells_arr);
                 return (_resultArr, __out_cells_out);
             }
             finally
@@ -427,9 +441,11 @@ namespace MEOS.NET.Functions
             {
                 IntPtr _p = SafeExecution<IntPtr>(() => Native.H3indexsetValues(s, _cnt));
                 int _n = Marshal.ReadInt32(_cnt);
-                ulong[] _out = new ulong[_n];
-                for (int _i = 0; _i < _n; _i++)
+                ulong[] _out = new ulong[_p == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < _out.Length; _i++)
                 { _out[_i] = (ulong) Marshal.ReadInt64(_p, _i * 8); }
+
+                Native.MeosFree(_p);
                 return _out;
             }
             finally { Marshal.FreeHGlobal(_cnt); }
