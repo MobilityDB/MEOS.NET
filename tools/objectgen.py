@@ -570,7 +570,7 @@ class Method:
         return bool(self.structs or self.arrays or self.scalar_arrays
                     or self.contiguous or self.written or self.blocks or self.out_params
                     or self.length_out or self.parallel or self.rows is not None
-                    or (self.ret.startswith("(") and self.ret.rstrip("?").endswith(")")))
+                    or "|>" in self.body)
 
 
 # The C# language's implicit numeric conversions (C# spec, section "Implicit
@@ -941,11 +941,22 @@ class Generator:
 
     def map_tuple_return(self, f: dict, wrapper_ret: str) -> tuple[str, str] | None:
         """The C# type and the reader of a call answering SEVERAL arrays: its
-        items (#tuple_items), read off what the call answered."""
+        items (#tuple_items), read off what the call answered. An array
+        flagging the absent elements of the first (`arrayShape.nulls`: the
+        nodata pixels of dumpValues) is read into it, a flagged element null."""
         items = self.tuple_items(f, wrapper_ret)
         if items is None:
             return None
         types, readers, nullable = items
+        flags = {(s.get("arrayShape") or {}).get("nulls")
+                 for s in f.get("sqlSignatures") or []} - {None}
+        outputs = [a["param"] for a in (f.get("shape") or {}).get("outputArrays") or []]
+        if flags and outputs == [*flags] and is_scalar(types[0][:-2]) and not nullable:
+            element = types[0][:-2]
+            value, flag = (r.replace("$", "_answered") for r in readers)
+            return (f"{element}?[]",
+                    f"$|>{value}.Select((v, i) => i < {flag}.Length && {flag}[i] "
+                    f"? ({element}?) null : v).ToArray()")
         # The body evaluates the call once and reads each item off it, so the
         # template carries the two halves apart: the call, then the reads.
         reads = f"({', '.join(r.replace('$', '_answered') for r in readers)})"
@@ -1702,6 +1713,18 @@ class Generator:
                        f"return {clean(f['returnType']['canonical'])} needs wrapping")
             return None
         ret_type, ret_expr = ret
+        if (entry.get("record") and not result_outs and wrapper_ret.startswith("(")
+                and "|>" in ret_expr):
+            # The arrays the catalog names a record of are that record, each
+            # keyed by the parameter MEOS fills it through (#answered_record).
+            types, readers, absent = self.tuple_items(f, wrapper_ret)
+            keys = [""] + [codegen.csharp_param_name(a["param"])
+                           for a in f["shape"]["outputArrays"]]
+            rec, made = self.answered_record(entry, {
+                k: (t, r.replace("$", "_answered"))
+                for k, t, r in zip(keys, types, readers)})
+            ret_type = rec + ("?" if absent else "")
+            ret_expr = f"$|>{'_answered is null ? null : ' if absent else ''}{made}"
         if f.get("ownership") == "borrowed" and "MEOSFactory.Wrap" in ret_expr:
             # The catalog states MEOS keeps the answer (`ownership` borrowed):
             # a value of this layer is one its owner releases, so it stays in

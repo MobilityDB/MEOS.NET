@@ -6248,13 +6248,13 @@ namespace MEOS.NET.Functions
             internal static partial IntPtr GeomUnion2d(IntPtr gs1, IntPtr gs2);
 
             [LibraryImport(DllPath, EntryPoint = "line_interpolate_point", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr LineInterpolatePoint(IntPtr gs, double distance_fraction, [MarshalAs(UnmanagedType.U1)] bool repeat);
+            internal static partial IntPtr LineInterpolatePoint(IntPtr gs, double distance_fraction, [MarshalAs(UnmanagedType.U1)] bool repeat, [MarshalAs(UnmanagedType.U1)] bool spheroid);
 
             [LibraryImport(DllPath, EntryPoint = "line_locate_point", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial double LineLocatePoint(IntPtr gs1, IntPtr gs2);
+            internal static partial double LineLocatePoint(IntPtr gs1, IntPtr gs2, [MarshalAs(UnmanagedType.U1)] bool spheroid);
 
             [LibraryImport(DllPath, EntryPoint = "line_substring", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr LineSubstring(IntPtr gs, double origin, double to);
+            internal static partial IntPtr LineSubstring(IntPtr gs, double origin, double to, [MarshalAs(UnmanagedType.U1)] bool spheroid);
 
             [LibraryImport(DllPath, EntryPoint = "geo_contains", StringMarshalling = StringMarshalling.Utf8)]
             [return: MarshalAs(UnmanagedType.U1)]

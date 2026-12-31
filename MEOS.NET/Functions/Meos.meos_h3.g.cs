@@ -240,8 +240,8 @@ namespace MEOS.NET.Functions
                 for (int _i = 0; _i < _n; _i++)
                 { _resultArr[_i] = Marshal.ReadIntPtr(_resultPtr, _i * IntPtr.Size); }
                 IntPtr __out_values_arr = Marshal.ReadIntPtr(_out_values);
-                ulong[] __out_values_out = new ulong[_n];
-                for (int _i = 0; _i < _n; _i++)
+                ulong[] __out_values_out = new ulong[__out_values_arr == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < __out_values_out.Length; _i++)
                 { __out_values_out[_i] = (ulong) Marshal.ReadInt64(__out_values_arr, _i * 8); }
                 return (_resultArr, __out_values_out);
             }
@@ -357,8 +357,8 @@ namespace MEOS.NET.Functions
                 for (int _i = 0; _i < _n; _i++)
                 { _resultArr[_i] = Marshal.ReadIntPtr(_resultPtr, _i * IntPtr.Size); }
                 IntPtr __out_cells_arr = Marshal.ReadIntPtr(_out_cells);
-                ulong[] __out_cells_out = new ulong[_n];
-                for (int _i = 0; _i < _n; _i++)
+                ulong[] __out_cells_out = new ulong[__out_cells_arr == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < __out_cells_out.Length; _i++)
                 { __out_cells_out[_i] = (ulong) Marshal.ReadInt64(__out_cells_arr, _i * 8); }
                 return (_resultArr, __out_cells_out);
             }
@@ -381,8 +381,8 @@ namespace MEOS.NET.Functions
                 for (int _i = 0; _i < _n; _i++)
                 { _resultArr[_i] = Marshal.ReadIntPtr(_resultPtr, _i * IntPtr.Size); }
                 IntPtr __out_cells_arr = Marshal.ReadIntPtr(_out_cells);
-                ulong[] __out_cells_out = new ulong[_n];
-                for (int _i = 0; _i < _n; _i++)
+                ulong[] __out_cells_out = new ulong[__out_cells_arr == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < __out_cells_out.Length; _i++)
                 { __out_cells_out[_i] = (ulong) Marshal.ReadInt64(__out_cells_arr, _i * 8); }
                 return (_resultArr, __out_cells_out);
             }

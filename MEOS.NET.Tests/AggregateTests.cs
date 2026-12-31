@@ -50,11 +50,8 @@ namespace MEOS.NET.Tests
             Raster union = Raster.RasterUnion(Tiles(), 1, "MEAN")!;
 
             // {{1,1,NULL},{1,2,3},{NULL,3,3}}
-            var (values, nodata) = union.DumpValues(1, true);
-            CollectionAssert.AreEqual(
-                new[] { false, false, true, false, false, false, true, false, false }, nodata);
-            CollectionAssert.AreEqual(new[] { 1.0, 1, 1, 2, 3, 3, 3 },
-                values.Where((_v, i) => !nodata[i]).ToArray());
+            CollectionAssert.AreEqual(new double?[] { 1, 1, null, 1, 2, 3, null, 3, 3 },
+                union.DumpValues(1, true));
         }
 
         [TestMethod]
