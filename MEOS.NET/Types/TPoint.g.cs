@@ -101,13 +101,13 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.BearingTpointPoint(this.Ptr, gs?.Ptr ?? IntPtr.Zero));
         }
 
-        public (double[], double[], double[], DateTime[]) Coords()
+        public PointCoords Coords()
         {
             using var _held = MEOSHold.Of(this);
 
             var _answered = Meos.TpointCoords(this.Ptr);
 
-            return (_answered.Item1, _answered.Item2, _answered.Item3, MEOSConvert.ToDateTimeArray(_answered.Item4));
+            return new PointCoords(_answered.Item1, _answered.Item2, _answered.Item3, MEOSConvert.ToDateTimeArray(_answered.Item4));
         }
 
         public Temporal? CumulativeLength(bool spheroid)
