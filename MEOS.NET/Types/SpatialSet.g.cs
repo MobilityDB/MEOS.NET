@@ -108,6 +108,20 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSet(Meos.SpatialsetSetSrid(this.Ptr, srid));
         }
 
+        public Geo? ToGeog()
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapGeo(Meos.SpatialsetToGeog(this.Ptr));
+        }
+
+        public Geo? ToGeom()
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapGeo(Meos.SpatialsetToGeom(this.Ptr));
+        }
+
         public STBox? ToStbox()
         {
             using var _held = MEOSHold.Of(this);

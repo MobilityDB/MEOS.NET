@@ -399,6 +399,9 @@ namespace MEOS.NET.Functions
         public static IntPtr Th3indexToTgeompoint(IntPtr temp)
             => SafeExecution<IntPtr>(() => Native.Th3indexToTgeompoint(temp));
 
+        public static IntPtr Th3indexToTgeometry(IntPtr temp)
+            => SafeExecution<IntPtr>(() => Native.Th3indexToTgeometry(temp));
+
         public static IntPtr H3indexToSet(ulong cell)
             => SafeExecution<IntPtr>(() => Native.H3indexToSet(cell));
 

@@ -17,7 +17,7 @@ Do not edit.
 
 ## The flat surface — `tools/codegen.py`
 
-### parameter nullability — 4720
+### parameter nullability — 4725
 
 `shape.nullable` names the parameters a function accepts NULL for, and the catalog carries no field saying a parameter is required. A pointer parameter named in neither reaches the surface with its contract unstated: the wrapper takes it, and nothing says whether zero is an argument or a fault.
 
@@ -2798,6 +2798,8 @@ Do not edit.
 | spatialset_set_srid | s |
 | spatialset_set_stbox | set, result |
 | spatialset_srid | s |
+| spatialset_to_geog | s |
+| spatialset_to_geom | s |
 | spatialset_to_stbox | s |
 | spatialset_transform | s |
 | spatialset_transform_pipeline | s, pipelinestr |
@@ -3701,6 +3703,7 @@ Do not edit.
 | th3index_start_value | temp |
 | th3index_to_tbigint | temp |
 | th3index_to_tgeogpoint | temp |
+| th3index_to_tgeometry | temp |
 | th3index_to_tgeompoint | temp |
 | th3index_unnest | temp, values, count |
 | th3index_value | temp |
@@ -4332,6 +4335,7 @@ Do not edit.
 | tquadbin_start_value | temp |
 | tquadbin_to_tbigint | temp |
 | tquadbin_to_tgeogpoint | temp |
+| tquadbin_to_tgeography | temp |
 | tquadbin_unnest | temp, values, count |
 | tquadbin_value | temp |
 | tquadbin_value_at_timestamptz | temp, result |
@@ -4415,6 +4419,7 @@ Do not edit.
 | ts2cell_minus_value | temp |
 | ts2cell_start_value | temp |
 | ts2cell_to_tbigint | temp |
+| ts2cell_to_tgeometry | temp |
 | ts2cell_to_tgeompoint | temp |
 | ts2cell_unnest | temp, values, count |
 | ts2cell_value | temp |

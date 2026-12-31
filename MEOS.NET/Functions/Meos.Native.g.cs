@@ -6348,6 +6348,12 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "geoset_to_geo", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr GeosetToGeo(IntPtr s);
 
+            [LibraryImport(DllPath, EntryPoint = "spatialset_to_geom", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr SpatialsetToGeom(IntPtr s);
+
+            [LibraryImport(DllPath, EntryPoint = "spatialset_to_geog", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr SpatialsetToGeog(IntPtr s);
+
             [LibraryImport(DllPath, EntryPoint = "geomset_to_geogset", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr GeomsetToGeogset(IntPtr s);
 
@@ -8852,6 +8858,9 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "th3index_to_tgeompoint", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr Th3indexToTgeompoint(IntPtr temp);
+
+            [LibraryImport(DllPath, EntryPoint = "th3index_to_tgeometry", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr Th3indexToTgeometry(IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "h3index_to_set", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr H3indexToSet(ulong cell);
@@ -14929,6 +14938,9 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "tquadbin_to_tgeogpoint", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TquadbinToTgeogpoint(IntPtr temp);
 
+            [LibraryImport(DllPath, EntryPoint = "tquadbin_to_tgeography", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr TquadbinToTgeography(IntPtr temp);
+
             [LibraryImport(DllPath, EntryPoint = "tquadbin_at_value", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TquadbinAtValue(IntPtr temp, ulong cell);
 
@@ -16138,6 +16150,9 @@ namespace MEOS.NET.Functions
 
             [LibraryImport(DllPath, EntryPoint = "ts2cell_to_tgeompoint", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr Ts2cellToTgeompoint(IntPtr temp);
+
+            [LibraryImport(DllPath, EntryPoint = "ts2cell_to_tgeometry", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr Ts2cellToTgeometry(IntPtr temp);
 
             [LibraryImport(DllPath, EntryPoint = "tgeogpoint_to_ts2cell", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TgeogpointToTs2cell(IntPtr temp, int resolution, [MarshalAs(UnmanagedType.U1)] bool border_inc);
