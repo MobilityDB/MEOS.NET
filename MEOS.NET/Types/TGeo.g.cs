@@ -803,6 +803,13 @@ namespace MEOS.NET.Types
             }
         }
 
+        public Geo? ToGeomeas()
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapGeo(Meos.TgeoToGeomeas(this.Ptr));
+        }
+
         public Temporal? Translate(double deltax, double deltay, double deltaz)
         {
             using var _held = MEOSHold.Of(this);

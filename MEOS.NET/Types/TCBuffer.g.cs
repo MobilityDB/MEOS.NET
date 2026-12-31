@@ -1382,6 +1382,13 @@ namespace MEOS.NET.Types
             }
         }
 
+        public Geo? ToGeomeas()
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapGeo(Meos.TcbufferToGeomeas(this.Ptr));
+        }
+
         public Temporal? ToTfloat()
         {
             using var _held = MEOSHold.Of(this);
