@@ -184,11 +184,11 @@ namespace MEOS.NET.Tests
         {
             // A point without Z has no z coordinates, as ExampleTPoint_Coords
             // of GoMEOS's types/example_filled_arrays_test.go reads them.
-            var (x, y, zcoords, times) = TGeomPoint.FromText(text)!.Coords();
-            CollectionAssert.AreEqual(new[] { 1.0, 3.0 }, x);
-            CollectionAssert.AreEqual(new[] { 2.0, 4.0 }, y);
-            CollectionAssert.AreEqual(z, zcoords);
-            Assert.AreEqual(TimeSpan.FromDays(1), times[1] - times[0]);
+            PointCoords coords = TGeomPoint.FromText(text)!.Coords();
+            CollectionAssert.AreEqual(new[] { 1.0, 3.0 }, coords.Xcoords);
+            CollectionAssert.AreEqual(new[] { 2.0, 4.0 }, coords.Ycoords);
+            CollectionAssert.AreEqual(z, coords.Zcoords);
+            Assert.AreEqual(TimeSpan.FromDays(1), coords.Times[1] - coords.Times[0]);
         }
     }
 }

@@ -59,13 +59,13 @@ namespace MEOS.NET.Types
             MEOSObject.Relinquish(this);
         }
 
-        public (STBox?[], double[]) Histogram()
+        public HistogramCells Histogram()
         {
             using var _held = MEOSHold.Of(this);
 
             var _answered = Meos.TspatialStatsHistogram(this.Ptr);
 
-            return (MEOSFactory.WrapSTBoxBlock(_answered.Item1), _answered.Item2);
+            return new HistogramCells(MEOSFactory.WrapSTBoxBlock(_answered.Item1), _answered.Item2);
         }
 
         public double Joinsel(TemporalStats time1, string oper, NDStats space2, TemporalStats time2)
