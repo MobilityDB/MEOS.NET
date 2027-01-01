@@ -25,9 +25,17 @@
 
 #nullable enable
 
-namespace MEOS.NET.Types
+using System.Runtime.InteropServices;
+
+using MEOS.NET.Structures;
+
+namespace MEOS.NET.Functions
 {
-    /// <summary>The cells of the histogram of spatial statistics as parallel arrays: the box of each cell and its value.</summary>
-    [System.CodeDom.Compiler.GeneratedCode("MEOS.NET.ObjectGen", "0.1.0")]
-    public readonly record struct HistogramCells(STBox?[] Boxes, double[] Values);
+    /// <summary>The MEOS functions and constants <c>stats_state.h</c> declares.</summary>
+    public static partial class Meos
+    {
+        /// <summary><c>STATS_DEFAULT_NBINS</c></summary>
+        public const int STATS_DEFAULT_NBINS = 100;
+
+    }
 }
