@@ -43,6 +43,20 @@ namespace MEOS.NET.Types
         internal TCellIndex(IntPtr ptr, MEOSHandle? owner = null)
             : base(ptr, owner ?? new MEOSHandle(ptr, static p => Meos.MeosFree(p))) { }
 
+        public int? AOverlaps(STBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.AlwaysOverlapsTcellindexStbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
+        }
+
+        public int? AlwaysOverlaps(STBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.AlwaysOverlapsTcellindexStbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
+        }
+
         public Temporal? AtStbox(STBox bbox, bool border_inc)
         {
             using var _held = MEOSHold.Of(this, bbox);
@@ -76,6 +90,20 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this);
 
             return MEOSFactory.WrapTemporal(Meos.TcellindexCellToPoint(this.Ptr));
+        }
+
+        public int? EOverlaps(STBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.EverOverlapsTcellindexStbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
+        }
+
+        public int? EverOverlaps(STBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.EverOverlapsTcellindexStbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public Temporal? GetResolution()

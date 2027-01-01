@@ -61,7 +61,7 @@ namespace MEOS.NET.Types
             return Meos.AlwaysOverlapsStboxTcbuffer(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int? AOverlaps(TQuadbin temp)
+        public int? AOverlaps(TCellIndex temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
@@ -122,6 +122,27 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.AlwaysOverlapsStboxTgeo(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
+        }
+
+        public int? AOverlaps(TH3Index temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AlwaysOverlapsStboxTcellindex(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
+        }
+
+        public int? AOverlaps(TQuadbin temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AlwaysOverlapsStboxTcellindex(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
+        }
+
+        public int? AOverlaps(TS2Cell temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AlwaysOverlapsStboxTcellindex(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public bool Above(STBox box2)
@@ -460,7 +481,7 @@ namespace MEOS.NET.Types
             return Meos.AlwaysOverlapsStboxTcbuffer(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int? AlwaysOverlaps(TQuadbin temp)
+        public int? AlwaysOverlaps(TCellIndex temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
@@ -521,6 +542,27 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.AlwaysOverlapsStboxTgeo(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
+        }
+
+        public int? AlwaysOverlaps(TH3Index temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AlwaysOverlapsStboxTcellindex(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
+        }
+
+        public int? AlwaysOverlaps(TQuadbin temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AlwaysOverlapsStboxTcellindex(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
+        }
+
+        public int? AlwaysOverlaps(TS2Cell temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AlwaysOverlapsStboxTcellindex(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public double? Area(bool spheroid)
@@ -1129,7 +1171,7 @@ namespace MEOS.NET.Types
             return Meos.EverOverlapsStboxTcbuffer(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int? EOverlaps(TQuadbin temp)
+        public int? EOverlaps(TCellIndex temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
@@ -1192,6 +1234,27 @@ namespace MEOS.NET.Types
             return Meos.EverOverlapsStboxTgeo(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
+        public int? EOverlaps(TH3Index temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.EverOverlapsStboxTcellindex(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
+        }
+
+        public int? EOverlaps(TQuadbin temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.EverOverlapsStboxTcellindex(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
+        }
+
+        public int? EOverlaps(TS2Cell temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.EverOverlapsStboxTcellindex(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
+        }
+
         public bool Eq(STBox box2)
         {
             using var _held = MEOSHold.Of(this, box2);
@@ -1213,7 +1276,7 @@ namespace MEOS.NET.Types
             return Meos.EverOverlapsStboxTcbuffer(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int? EverOverlaps(TQuadbin temp)
+        public int? EverOverlaps(TCellIndex temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
@@ -1274,6 +1337,27 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, temp);
 
             return Meos.EverOverlapsStboxTgeo(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
+        }
+
+        public int? EverOverlaps(TH3Index temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.EverOverlapsStboxTcellindex(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
+        }
+
+        public int? EverOverlaps(TQuadbin temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.EverOverlapsStboxTcellindex(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
+        }
+
+        public int? EverOverlaps(TS2Cell temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.EverOverlapsStboxTcellindex(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public STBox? ExpandSpace(double d)

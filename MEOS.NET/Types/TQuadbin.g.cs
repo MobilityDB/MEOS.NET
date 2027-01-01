@@ -82,13 +82,6 @@ namespace MEOS.NET.Types
             return Meos.AlwaysNeTquadbinTquadbin(this.Ptr, temp2?.Ptr ?? IntPtr.Zero);
         }
 
-        public int? AOverlaps(STBox bbox)
-        {
-            using var _held = MEOSHold.Of(this, bbox);
-
-            return Meos.AlwaysOverlapsTcellindexStbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
-        }
-
         public bool Above(TQuadbin temp2)
         {
             using var _held = MEOSHold.Of(this, temp2);
@@ -143,13 +136,6 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, temp2);
 
             return Meos.AlwaysNeTquadbinTquadbin(this.Ptr, temp2?.Ptr ?? IntPtr.Zero);
-        }
-
-        public int? AlwaysOverlaps(STBox bbox)
-        {
-            using var _held = MEOSHold.Of(this, bbox);
-
-            return Meos.AlwaysOverlapsTcellindexStbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public Temporal? AtValue(Quadbin cell)
@@ -257,13 +243,6 @@ namespace MEOS.NET.Types
             return Meos.EverNeTquadbinTquadbin(this.Ptr, temp2?.Ptr ?? IntPtr.Zero);
         }
 
-        public int? EOverlaps(STBox bbox)
-        {
-            using var _held = MEOSHold.Of(this, bbox);
-
-            return Meos.EverOverlapsTcellindexStbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
-        }
-
         public Quadbin EndValue()
         {
             using var _held = MEOSHold.Of(this);
@@ -332,13 +311,6 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, temp2);
 
             return Meos.EverNeTquadbinTquadbin(this.Ptr, temp2?.Ptr ?? IntPtr.Zero);
-        }
-
-        public int? EverOverlaps(STBox bbox)
-        {
-            using var _held = MEOSHold.Of(this, bbox);
-
-            return Meos.EverOverlapsTcellindexStbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public Temporal? GridDistance(Temporal dest)
@@ -725,6 +697,42 @@ namespace MEOS.NET.Types
             }
 
             return MEOSFactory.WrapTemporal(Meos.TemporalTaggFinalfn(_state));
+        }
+
+        public static TemporalStats? TemporalStats(TQuadbin[] values, int nbins)
+        {
+            using var _held = MEOSHold.Of([.. values]);
+
+            IntPtr _state = IntPtr.Zero;
+            foreach (var _v in values)
+            {
+                if (_v is null)
+                {
+                    continue;
+                }
+
+                _state = Meos.TemporalStatsTransfn(_state, _v?.Ptr ?? IntPtr.Zero, nbins);
+            }
+
+            return MEOSFactory.WrapTemporalStats(Meos.TemporalStatsFinalfn(_state));
+        }
+
+        public static NDStats? TspatialStats(TQuadbin[] values, int nbins)
+        {
+            using var _held = MEOSHold.Of([.. values]);
+
+            IntPtr _state = IntPtr.Zero;
+            foreach (var _v in values)
+            {
+                if (_v is null)
+                {
+                    continue;
+                }
+
+                _state = Meos.TspatialStatsTransfn(_state, _v?.Ptr ?? IntPtr.Zero, nbins);
+            }
+
+            return MEOSFactory.WrapNDStats(Meos.TspatialStatsFinalfn(_state));
         }
 
         public static Temporal? WCount(TQuadbin[] values, Interval interv)

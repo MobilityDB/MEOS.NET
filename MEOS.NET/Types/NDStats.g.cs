@@ -56,13 +56,38 @@ namespace MEOS.NET.Types
             MEOSObject.Relinquish(this);
         }
 
-        public HistogramCells Histogram()
+        public List<TspatialStatsHistogram> Histogram()
         {
             using var _held = MEOSHold.Of(this);
 
             var _answered = Meos.TspatialStatsHistogram(this.Ptr);
 
-            return new HistogramCells(MEOSFactory.WrapSTBoxBlock(_answered.Item1), _answered.Item2);
+            var _p0 = MEOSFactory.WrapSTBoxBlock(_answered.Item1);
+            var _p1 = _answered.Item2;
+            var _rows = new List<TspatialStatsHistogram>(_p0.Length);
+            for (int _i = 0; _i < _p0.Length; _i++)
+            {
+                _rows.Add(new TspatialStatsHistogram(_p0[_i], _p1[_i]));
+            }
+
+            return _rows;
+        }
+
+        public List<GeoStatsHistogram> HistogramGeo()
+        {
+            using var _held = MEOSHold.Of(this);
+
+            var _answered = Meos.GeoStatsHistogram(this.Ptr);
+
+            var _p0 = MEOSFactory.WrapSTBoxBlock(_answered.Item1);
+            var _p1 = _answered.Item2;
+            var _rows = new List<GeoStatsHistogram>(_p0.Length);
+            for (int _i = 0; _i < _p0.Length; _i++)
+            {
+                _rows.Add(new GeoStatsHistogram(_p0[_i], _p1[_i]));
+            }
+
+            return _rows;
         }
 
         public double Joinsel(TemporalStats time1, string oper, NDStats space2, TemporalStats time2)

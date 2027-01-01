@@ -3069,6 +3069,9 @@ namespace MEOS.NET.Functions
         public static IntPtr SpanStatsDeserialize(IntPtr bytes, ulong size)
             => SafeExecution<IntPtr>(() => Native.SpanStatsDeserialize(bytes, size));
 
+        public static IntPtr SpanStatsFinalfn(IntPtr state)
+            => SafeExecution<IntPtr>(() => Native.SpanStatsFinalfn(state));
+
         public static void SpanStatsFree(IntPtr stats)
             => SafeExecution(() => Native.SpanStatsFree(stats));
 
@@ -3100,6 +3103,18 @@ namespace MEOS.NET.Functions
 
         public static IntPtr SpanStatsSerialize(IntPtr stats, IntPtr size_out)
             => SafeExecution<IntPtr>(() => Native.SpanStatsSerialize(stats, size_out));
+
+        public static IntPtr SpanStatsTransfn(IntPtr state, IntPtr s, int nbins)
+            => SafeExecution<IntPtr>(() => Native.SpanStatsTransfn(state, s, nbins));
+
+        public static IntPtr StatsCombinefn(IntPtr state1, IntPtr state2)
+            => SafeExecution<IntPtr>(() => Native.StatsCombinefn(state1, state2));
+
+        public static IntPtr StatsstateDeserialize(IntPtr bytes, ulong size)
+            => SafeExecution<IntPtr>(() => Native.StatsstateDeserialize(bytes, size));
+
+        public static IntPtr StatsstateSerialize(IntPtr state, IntPtr size_out)
+            => SafeExecution<IntPtr>(() => Native.StatsstateSerialize(state, size_out));
 
         public static long BigintGetBin(long value, long vsize, long vorigin)
             => SafeExecution<long>(() => Native.BigintGetBin(value, vsize, vorigin));
@@ -6179,6 +6194,9 @@ namespace MEOS.NET.Functions
         public static IntPtr TemporalStatsDeserialize(IntPtr bytes, ulong size)
             => SafeExecution<IntPtr>(() => Native.TemporalStatsDeserialize(bytes, size));
 
+        public static IntPtr TemporalStatsFinalfn(IntPtr state)
+            => SafeExecution<IntPtr>(() => Native.TemporalStatsFinalfn(state));
+
         public static void TemporalStatsFree(IntPtr stats)
             => SafeExecution(() => Native.TemporalStatsFree(stats));
 
@@ -6196,6 +6214,9 @@ namespace MEOS.NET.Functions
 
         public static IntPtr TemporalStatsTime(IntPtr stats)
             => SafeExecution<IntPtr>(() => Native.TemporalStatsTime(stats));
+
+        public static IntPtr TemporalStatsTransfn(IntPtr state, IntPtr temp, int nbins)
+            => SafeExecution<IntPtr>(() => Native.TemporalStatsTransfn(state, temp, nbins));
 
         public static IntPtr TemporalStatsValue(IntPtr stats)
             => SafeExecution<IntPtr>(() => Native.TemporalStatsValue(stats));

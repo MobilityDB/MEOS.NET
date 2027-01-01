@@ -57,6 +57,13 @@ namespace MEOS.NET.Types
             return Meos.AlwaysOverlapsTstzspansetTemporal(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
+        public int? AOverlaps(TJsonb temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AlwaysOverlapsTstzspansetTemporal(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
+        }
+
         public int? AOverlaps(TText temp)
         {
             using var _held = MEOSHold.Of(this, temp);
@@ -436,6 +443,13 @@ namespace MEOS.NET.Types
         }
 
         public int? AlwaysOverlaps(TBool temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.AlwaysOverlapsTstzspansetTemporal(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
+        }
+
+        public int? AlwaysOverlaps(TJsonb temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
@@ -1207,6 +1221,13 @@ namespace MEOS.NET.Types
             return Meos.EverOverlapsTstzspansetTemporal(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
+        public int? EOverlaps(TJsonb temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.EverOverlapsTstzspansetTemporal(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
+        }
+
         public int? EOverlaps(TText temp)
         {
             using var _held = MEOSHold.Of(this, temp);
@@ -1229,6 +1250,13 @@ namespace MEOS.NET.Types
         }
 
         public int? EverOverlaps(TBool temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return Meos.EverOverlapsTstzspansetTemporal(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
+        }
+
+        public int? EverOverlaps(TJsonb temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 

@@ -2786,8 +2786,37 @@ namespace MEOS.NET.Functions
         public static IntPtr GeoStatsDeserialize(IntPtr bytes, ulong size)
             => SafeExecution<IntPtr>(() => Native.GeoStatsDeserialize(bytes, size));
 
+        public static IntPtr GeoStatsFinalfn(IntPtr state)
+            => SafeExecution<IntPtr>(() => Native.GeoStatsFinalfn(state));
+
         public static void GeoStatsFree(IntPtr stats)
             => SafeExecution(() => Native.GeoStatsFree(stats));
+
+        public static (IntPtr[], double[]) GeoStatsHistogram(IntPtr stats)
+        {
+            IntPtr _out_values = Marshal.AllocHGlobal(IntPtr.Size);
+            IntPtr _count_count = Marshal.AllocHGlobal(sizeof(int));
+            try
+            {
+                IntPtr _resultPtr = SafeExecution<IntPtr>(() => Native.GeoStatsHistogram(stats, _out_values, _count_count));
+                int _n = Marshal.ReadInt32(_count_count);
+                IntPtr[] _resultArr = new IntPtr[_resultPtr == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < _resultArr.Length; _i++)
+                { _resultArr[_i] = IntPtr.Add(_resultPtr, _i * 80); }
+                IntPtr __out_values_arr = Marshal.ReadIntPtr(_out_values);
+                double[] __out_values_out = new double[__out_values_arr == IntPtr.Zero ? 0 : _n];
+                if (__out_values_arr != IntPtr.Zero)
+                { Marshal.Copy(__out_values_arr, __out_values_out, 0, _n); }
+
+                Native.MeosFree(__out_values_arr);
+                return (_resultArr, __out_values_out);
+            }
+            finally
+            {
+            Marshal.FreeHGlobal(_out_values);
+            Marshal.FreeHGlobal(_count_count);
+            }
+        }
 
         public static double GeoStatsJoinsel(IntPtr stats1, int oper, IntPtr stats2)
             => SafeExecution<double>(() => Native.GeoStatsJoinsel(stats1, oper, stats2));
@@ -2801,8 +2830,14 @@ namespace MEOS.NET.Functions
         public static IntPtr GeoStatsSerialize(IntPtr stats, IntPtr size_out)
             => SafeExecution<IntPtr>(() => Native.GeoStatsSerialize(stats, size_out));
 
+        public static IntPtr GeoStatsTransfn(IntPtr state, IntPtr gs, int nbins)
+            => SafeExecution<IntPtr>(() => Native.GeoStatsTransfn(state, gs, nbins));
+
         public static IntPtr TspatialStatsDeserialize(IntPtr bytes, ulong size)
             => SafeExecution<IntPtr>(() => Native.TspatialStatsDeserialize(bytes, size));
+
+        public static IntPtr TspatialStatsFinalfn(IntPtr state)
+            => SafeExecution<IntPtr>(() => Native.TspatialStatsFinalfn(state));
 
         public static void TspatialStatsFree(IntPtr stats)
             => SafeExecution(() => Native.TspatialStatsFree(stats));
@@ -2844,6 +2879,9 @@ namespace MEOS.NET.Functions
 
         public static IntPtr TspatialStatsSerialize(IntPtr stats, IntPtr size_out)
             => SafeExecution<IntPtr>(() => Native.TspatialStatsSerialize(stats, size_out));
+
+        public static IntPtr TspatialStatsTransfn(IntPtr state, IntPtr temp, int nbins)
+            => SafeExecution<IntPtr>(() => Native.TspatialStatsTransfn(state, temp, nbins));
 
         public static IntPtr StboxGetSpaceTile(IntPtr point, double xsize, double ysize, double zsize, IntPtr sorigin)
             => SafeExecution<IntPtr>(() => Native.StboxGetSpaceTile(point, xsize, ysize, zsize, sorigin));

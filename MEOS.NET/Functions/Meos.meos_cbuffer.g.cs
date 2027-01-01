@@ -355,6 +355,9 @@ namespace MEOS.NET.Functions
         public static IntPtr UnionSetCbuffer(IntPtr s, IntPtr cb)
             => SafeExecution<IntPtr>(() => Native.UnionSetCbuffer(s, cb));
 
+        public static double DistanceSetCbuffer(IntPtr s, IntPtr cb)
+            => SafeExecution<double>(() => Native.DistanceSetCbuffer(s, cb));
+
         public static double DistanceCbuffersetCbufferset(IntPtr s1, IntPtr s2)
             => SafeExecution<double>(() => Native.DistanceCbuffersetCbufferset(s1, s2));
 

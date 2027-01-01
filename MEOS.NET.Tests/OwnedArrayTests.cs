@@ -94,7 +94,7 @@ namespace MEOS.NET.Tests
             for (int i = 0; i < 100; i++)
             {
                 NDStats stats = NDStats.Make(trips, 10)!;
-                Assert.AreEqual(100.0, stats.Histogram().Values.Sum(), 1e-4);
+                Assert.AreEqual(100.0, stats.Histogram().Sum(c => c.Value), 1e-4);
                 if (i % 2 == 0)
                 {
                     stats.Free();

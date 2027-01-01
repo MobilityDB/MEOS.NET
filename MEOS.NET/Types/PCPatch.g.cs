@@ -273,6 +273,13 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapPCPointArray(Meos.PcpatchPoints(this.Ptr));
         }
 
+        public int SRID()
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.PcpatchSrid(this.Ptr);
+        }
+
         public Temporal? TEqual(TPCPatch temp)
         {
             using var _held = MEOSHold.Of(this, temp);

@@ -1041,6 +1041,13 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TcontainsGeoTcbuffer(this.Ptr, temp?.Ptr ?? IntPtr.Zero));
         }
 
+        public Temporal? TContains(TRGeometry temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSFactory.WrapTemporal(Meos.TcontainsGeoTrgeometry(this.Ptr, temp?.Ptr ?? IntPtr.Zero));
+        }
+
         public Temporal? TContains(TGeomPoint temp)
         {
             using var _held = MEOSHold.Of(this, temp);
@@ -1060,6 +1067,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, temp);
 
             return MEOSFactory.WrapTemporal(Meos.TcoversGeoTcbuffer(this.Ptr, temp?.Ptr ?? IntPtr.Zero));
+        }
+
+        public Temporal? TCovers(TRGeometry temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSFactory.WrapTemporal(Meos.TcoversGeoTrgeometry(this.Ptr, temp?.Ptr ?? IntPtr.Zero));
         }
 
         public Temporal? TCovers(TGeomPoint temp)
@@ -1209,6 +1223,13 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TtouchesGeoTcbuffer(this.Ptr, temp?.Ptr ?? IntPtr.Zero));
         }
 
+        public Temporal? TTouches(TRGeometry temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSFactory.WrapTemporal(Meos.TtouchesGeoTrgeometry(this.Ptr, temp?.Ptr ?? IntPtr.Zero));
+        }
+
         public Temporal? TTouches(TGeomPoint temp)
         {
             using var _held = MEOSHold.Of(this, temp);
@@ -1230,6 +1251,13 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TcontainsGeoTcbuffer(this.Ptr, temp?.Ptr ?? IntPtr.Zero));
         }
 
+        public Temporal? TemporalContains(TRGeometry temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSFactory.WrapTemporal(Meos.TcontainsGeoTrgeometry(this.Ptr, temp?.Ptr ?? IntPtr.Zero));
+        }
+
         public Temporal? TemporalContains(TGeomPoint temp)
         {
             using var _held = MEOSHold.Of(this, temp);
@@ -1249,6 +1277,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, temp);
 
             return MEOSFactory.WrapTemporal(Meos.TcoversGeoTcbuffer(this.Ptr, temp?.Ptr ?? IntPtr.Zero));
+        }
+
+        public Temporal? TemporalCovers(TRGeometry temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSFactory.WrapTemporal(Meos.TcoversGeoTrgeometry(this.Ptr, temp?.Ptr ?? IntPtr.Zero));
         }
 
         public Temporal? TemporalCovers(TGeomPoint temp)
@@ -1396,6 +1431,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, temp);
 
             return MEOSFactory.WrapTemporal(Meos.TtouchesGeoTcbuffer(this.Ptr, temp?.Ptr ?? IntPtr.Zero));
+        }
+
+        public Temporal? TemporalTouches(TRGeometry temp)
+        {
+            using var _held = MEOSHold.Of(this, temp);
+
+            return MEOSFactory.WrapTemporal(Meos.TtouchesGeoTrgeometry(this.Ptr, temp?.Ptr ?? IntPtr.Zero));
         }
 
         public Temporal? TemporalTouches(TGeomPoint temp)

@@ -1080,6 +1080,24 @@ namespace MEOS.NET.Types
         public static Geo? FromText(string wkt, int srid)
             => MEOSFactory.WrapGeo(Meos.GeoFromText(wkt, srid));
 
+        public static NDStats? GeoStats(Geo[] values, int nbins)
+        {
+            using var _held = MEOSHold.Of([.. values]);
+
+            IntPtr _state = IntPtr.Zero;
+            foreach (var _v in values)
+            {
+                if (_v is null)
+                {
+                    continue;
+                }
+
+                _state = Meos.GeoStatsTransfn(_state, _v?.Ptr ?? IntPtr.Zero, nbins);
+            }
+
+            return MEOSFactory.WrapNDStats(Meos.GeoStatsFinalfn(_state));
+        }
+
         public static Geo? MakelineGarray(Geo[] gsarr)
         {
             using var _held = MEOSHold.Of([.. gsarr]);

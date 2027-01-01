@@ -68,6 +68,13 @@ namespace MEOS.NET.Types
             return Meos.ContainsSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero);
         }
 
+        public double Distance(Pose pose)
+        {
+            using var _held = MEOSHold.Of(this, pose);
+
+            return Meos.DistanceSetPose(this.Ptr, pose?.Ptr ?? IntPtr.Zero);
+        }
+
         public double Distance(PoseSet s2)
         {
             using var _held = MEOSHold.Of(this, s2);

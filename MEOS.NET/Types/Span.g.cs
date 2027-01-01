@@ -435,6 +435,24 @@ namespace MEOS.NET.Types
         public static Span? FromHexWKB(string hexwkb)
             => MEOSFactory.WrapSpan(Meos.SpanFromHexwkb(hexwkb));
 
+        public static SpanStats? SpanStats(Span[] values, int nbins)
+        {
+            using var _held = MEOSHold.Of([.. values]);
+
+            IntPtr _state = IntPtr.Zero;
+            foreach (var _v in values)
+            {
+                if (_v is null)
+                {
+                    continue;
+                }
+
+                _state = Meos.SpanStatsTransfn(_state, _v?.Ptr ?? IntPtr.Zero, nbins);
+            }
+
+            return MEOSFactory.WrapSpanStats(Meos.SpanStatsFinalfn(_state));
+        }
+
         public static SpanSet? SpanUnionAgg(Span[] values)
         {
             using var _held = MEOSHold.Of([.. values]);
