@@ -68,6 +68,13 @@ namespace MEOS.NET.Types
             return Meos.ContainsSetSet(this.Ptr, s2?.Ptr ?? IntPtr.Zero);
         }
 
+        public double Distance(CBuffer cb)
+        {
+            using var _held = MEOSHold.Of(this, cb);
+
+            return Meos.DistanceSetCbuffer(this.Ptr, cb?.Ptr ?? IntPtr.Zero);
+        }
+
         public double Distance(CBufferSet s2)
         {
             using var _held = MEOSHold.Of(this, s2);

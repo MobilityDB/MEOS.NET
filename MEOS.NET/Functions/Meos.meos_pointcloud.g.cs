@@ -93,6 +93,9 @@ namespace MEOS.NET.Functions
         public static uint PcpointGetPcid(IntPtr pt)
             => SafeExecution<uint>(() => Native.PcpointGetPcid(pt));
 
+        public static int PcpointSrid(IntPtr pt)
+            => SafeExecution<int>(() => Native.PcpointSrid(pt));
+
         public static uint PcpointHash(IntPtr pt)
             => SafeExecution<uint>(() => Native.PcpointHash(pt));
 
@@ -268,6 +271,9 @@ namespace MEOS.NET.Functions
 
         public static uint PcpatchGetPcid(IntPtr pa)
             => SafeExecution<uint>(() => Native.PcpatchGetPcid(pa));
+
+        public static int PcpatchSrid(IntPtr pa)
+            => SafeExecution<int>(() => Native.PcpatchSrid(pa));
 
         public static uint PcpatchNumPoints(IntPtr pa)
             => SafeExecution<uint>(() => Native.PcpatchNumPoints(pa));
@@ -1044,6 +1050,12 @@ namespace MEOS.NET.Functions
         public static IntPtr TpcpatchMinusTpcboxFine(IntPtr temp, IntPtr bbox, bool border_inc)
             => SafeExecution<IntPtr>(() => Native.TpcpatchMinusTpcboxFine(temp, bbox, border_inc));
 
+        public static IntPtr TpcpatchAtGeometry(IntPtr temp, IntPtr gs)
+            => SafeExecution<IntPtr>(() => Native.TpcpatchAtGeometry(temp, gs));
+
+        public static IntPtr TpcpatchMinusGeometry(IntPtr temp, IntPtr gs)
+            => SafeExecution<IntPtr>(() => Native.TpcpatchMinusGeometry(temp, gs));
+
         public static uint TpcpatchPcid(IntPtr temp)
             => SafeExecution<uint>(() => Native.TpcpatchPcid(temp));
 
@@ -1055,6 +1067,34 @@ namespace MEOS.NET.Functions
 
         public static long TpcpatchNumPoints(IntPtr temp)
             => SafeExecution<long>(() => Native.TpcpatchNumPoints(temp));
+
+        public static (IntPtr[], long[]) TpcpatchPoints(IntPtr temp)
+        {
+            IntPtr _out_times = Marshal.AllocHGlobal(IntPtr.Size);
+            IntPtr _count_count = Marshal.AllocHGlobal(sizeof(int));
+            try
+            {
+                IntPtr _resultPtr = SafeExecution<IntPtr>(() => Native.TpcpatchPoints(temp, _out_times, _count_count));
+                int _n = Marshal.ReadInt32(_count_count);
+                IntPtr[] _resultArr = new IntPtr[_resultPtr == IntPtr.Zero ? 0 : _n];
+                for (int _i = 0; _i < _resultArr.Length; _i++)
+                { _resultArr[_i] = Marshal.ReadIntPtr(_resultPtr, _i * IntPtr.Size); }
+
+                Native.MeosFree(_resultPtr);
+                IntPtr __out_times_arr = Marshal.ReadIntPtr(_out_times);
+                long[] __out_times_out = new long[__out_times_arr == IntPtr.Zero ? 0 : _n];
+                if (__out_times_arr != IntPtr.Zero)
+                { Marshal.Copy(__out_times_arr, __out_times_out, 0, _n); }
+
+                Native.MeosFree(__out_times_arr);
+                return (_resultArr, __out_times_out);
+            }
+            finally
+            {
+            Marshal.FreeHGlobal(_out_times);
+            Marshal.FreeHGlobal(_count_count);
+            }
+        }
 
         public static IntPtr TpcpatchSwath(IntPtr temp, IntPtr maxt)
             => SafeExecution<IntPtr>(() => Native.TpcpatchSwath(temp, maxt));
@@ -1391,6 +1431,9 @@ namespace MEOS.NET.Functions
 
         public static bool EintersectsTpcpointGeo(IntPtr temp, IntPtr gs)
             => SafeExecution<bool>(() => Native.EintersectsTpcpointGeo(temp, gs));
+
+        public static bool EintersectsTpcpatchGeo(IntPtr temp, IntPtr gs)
+            => SafeExecution<bool>(() => Native.EintersectsTpcpatchGeo(temp, gs));
 
         public static double NadTpcpointGeo(IntPtr temp, IntPtr gs)
             => SafeExecution<double>(() => Native.NadTpcpointGeo(temp, gs));

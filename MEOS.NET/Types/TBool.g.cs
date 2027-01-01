@@ -628,5 +628,23 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TemporalTaggFinalfn(_state));
         }
 
+        public static TemporalStats? TemporalStats(TBool[] values, int nbins)
+        {
+            using var _held = MEOSHold.Of([.. values]);
+
+            IntPtr _state = IntPtr.Zero;
+            foreach (var _v in values)
+            {
+                if (_v is null)
+                {
+                    continue;
+                }
+
+                _state = Meos.TemporalStatsTransfn(_state, _v?.Ptr ?? IntPtr.Zero, nbins);
+            }
+
+            return MEOSFactory.WrapTemporalStats(Meos.TemporalStatsFinalfn(_state));
+        }
+
     }
 }

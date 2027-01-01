@@ -117,6 +117,13 @@ namespace MEOS.NET.Types
             return Meos.AlwaysOverlapsTpcpatchTpcbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
+        public Temporal? AtGeometry(Geo gs)
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return MEOSFactory.WrapTemporal(Meos.TpcpatchAtGeometry(this.Ptr, gs?.Ptr ?? IntPtr.Zero));
+        }
+
         public Temporal? AtTpcbox(TPCBox bbox, bool border_inc)
         {
             using var _held = MEOSHold.Of(this, bbox);
@@ -150,6 +157,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, temp2);
 
             return Meos.EverEqTpcpatchTpcpatch(this.Ptr, temp2?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
+        }
+
+        public bool EIntersects(Geometry gs)
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return Meos.EintersectsTpcpatchGeo(this.Ptr, gs?.Ptr ?? IntPtr.Zero);
         }
 
         public int? ENotEqual(PCPatch pa)
@@ -201,6 +215,13 @@ namespace MEOS.NET.Types
             return Meos.EverEqTpcpatchTpcpatch(this.Ptr, temp2?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
+        public bool EverIntersects(Geometry gs)
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return Meos.EintersectsTpcpatchGeo(this.Ptr, gs?.Ptr ?? IntPtr.Zero);
+        }
+
         public int? EverNotEqual(PCPatch pa)
         {
             using var _held = MEOSHold.Of(this, pa);
@@ -220,6 +241,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, bbox);
 
             return Meos.EverOverlapsTpcpatchTpcbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
+        }
+
+        public Temporal? MinusGeometry(Geo gs)
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return MEOSFactory.WrapTemporal(Meos.TpcpatchMinusGeometry(this.Ptr, gs?.Ptr ?? IntPtr.Zero));
         }
 
         public Temporal? MinusTpcbox(TPCBox bbox, bool border_inc)
@@ -255,6 +283,23 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this);
 
             return Meos.TpcpatchPcid(this.Ptr);
+        }
+
+        public List<Points> Points()
+        {
+            using var _held = MEOSHold.Of(this);
+
+            var _answered = Meos.TpcpatchPoints(this.Ptr);
+
+            var _p0 = MEOSFactory.WrapPCPointArray(_answered.Item1);
+            var _p1 = MEOSConvert.ToDateTimeArray(_answered.Item2);
+            var _rows = new List<Points>(_p1.Length);
+            for (int _i = 0; _i < _p1.Length; _i++)
+            {
+                _rows.Add(new Points(_p1[_i], _p0[_i]));
+            }
+
+            return _rows;
         }
 
         public uint StartNumPoints()
@@ -609,6 +654,42 @@ namespace MEOS.NET.Types
             }
 
             return MEOSFactory.WrapTemporal(Meos.TemporalTaggFinalfn(_state));
+        }
+
+        public static TemporalStats? TemporalStats(TPCPatch[] values, int nbins)
+        {
+            using var _held = MEOSHold.Of([.. values]);
+
+            IntPtr _state = IntPtr.Zero;
+            foreach (var _v in values)
+            {
+                if (_v is null)
+                {
+                    continue;
+                }
+
+                _state = Meos.TemporalStatsTransfn(_state, _v?.Ptr ?? IntPtr.Zero, nbins);
+            }
+
+            return MEOSFactory.WrapTemporalStats(Meos.TemporalStatsFinalfn(_state));
+        }
+
+        public static NDStats? TspatialStats(TPCPatch[] values, int nbins)
+        {
+            using var _held = MEOSHold.Of([.. values]);
+
+            IntPtr _state = IntPtr.Zero;
+            foreach (var _v in values)
+            {
+                if (_v is null)
+                {
+                    continue;
+                }
+
+                _state = Meos.TspatialStatsTransfn(_state, _v?.Ptr ?? IntPtr.Zero, nbins);
+            }
+
+            return MEOSFactory.WrapNDStats(Meos.TspatialStatsFinalfn(_state));
         }
 
         public static Temporal? WCount(TPCPatch[] values, Interval interv)

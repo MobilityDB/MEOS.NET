@@ -47,6 +47,20 @@ namespace MEOS.NET.Types
         public override string ToString()
             => this.AsText(15);
 
+        public int? AContains(Geometry gs)
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return Meos.AcontainsTrgeometryGeo(this.Ptr, gs?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
+        }
+
+        public int? AContains(TRGeometry temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.AcontainsTrgeometryTrgeometry(this.Ptr, temp2?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
+        }
+
         public int? ACovers(Geometry gs)
         {
             using var _held = MEOSHold.Of(this, gs);
@@ -54,7 +68,14 @@ namespace MEOS.NET.Types
             return Meos.AcoversTrgeometryGeo(this.Ptr, gs?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int? ADisjoint(Geometry gs)
+        public int? ACovers(TRGeometry temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.AcoversTrgeometryTrgeometry(this.Ptr, temp2?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
+        }
+
+        public int? ADisjoint(Geo gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
@@ -66,6 +87,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, temp2);
 
             return Meos.AdisjointTrgeometryTrgeometry(this.Ptr, temp2?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
+        }
+
+        public int? ADisjoint(Geometry gs)
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return Meos.AdisjointTrgeometryGeo(this.Ptr, gs?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public int? ADwithin(Geometry gs, double dist)
@@ -96,7 +124,7 @@ namespace MEOS.NET.Types
             return Meos.AlwaysEqTrgeometryTrgeometry(this.Ptr, temp2?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int? AIntersects(Geometry gs)
+        public int? AIntersects(Geo gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
@@ -108,6 +136,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, temp2);
 
             return Meos.AintersectsTrgeometryTrgeometry(this.Ptr, temp2?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
+        }
+
+        public int? AIntersects(Geometry gs)
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return Meos.AintersectsTrgeometryGeo(this.Ptr, gs?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public int? ANotEqual(Geometry gs)
@@ -129,6 +164,20 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, bbox);
 
             return Meos.AlwaysOverlapsTrgeometryStbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
+        }
+
+        public int? ATouches(Geo gs)
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return Meos.AtouchesTrgeometryGeo(this.Ptr, gs?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
+        }
+
+        public int? ATouches(TRGeometry temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.AtouchesTrgeometryTrgeometry(this.Ptr, temp2?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public int? ATouches(Geometry gs)
@@ -159,6 +208,20 @@ namespace MEOS.NET.Types
             return Meos.AfterTspatialTspatial(this.Ptr, temp2?.Ptr ?? IntPtr.Zero);
         }
 
+        public int? AlwaysContains(Geometry gs)
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return Meos.AcontainsTrgeometryGeo(this.Ptr, gs?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
+        }
+
+        public int? AlwaysContains(TRGeometry temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.AcontainsTrgeometryTrgeometry(this.Ptr, temp2?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
+        }
+
         public int? AlwaysCovers(Geometry gs)
         {
             using var _held = MEOSHold.Of(this, gs);
@@ -166,7 +229,14 @@ namespace MEOS.NET.Types
             return Meos.AcoversTrgeometryGeo(this.Ptr, gs?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int? AlwaysDisjoint(Geometry gs)
+        public int? AlwaysCovers(TRGeometry temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.AcoversTrgeometryTrgeometry(this.Ptr, temp2?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
+        }
+
+        public int? AlwaysDisjoint(Geo gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
@@ -178,6 +248,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, temp2);
 
             return Meos.AdisjointTrgeometryTrgeometry(this.Ptr, temp2?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
+        }
+
+        public int? AlwaysDisjoint(Geometry gs)
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return Meos.AdisjointTrgeometryGeo(this.Ptr, gs?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public int? AlwaysDwithin(Geometry gs, double dist)
@@ -208,7 +285,7 @@ namespace MEOS.NET.Types
             return Meos.AlwaysEqTrgeometryTrgeometry(this.Ptr, temp2?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int? AlwaysIntersects(Geometry gs)
+        public int? AlwaysIntersects(Geo gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
@@ -220,6 +297,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, temp2);
 
             return Meos.AintersectsTrgeometryTrgeometry(this.Ptr, temp2?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
+        }
+
+        public int? AlwaysIntersects(Geometry gs)
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return Meos.AintersectsTrgeometryGeo(this.Ptr, gs?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public int? AlwaysNotEqual(Geometry gs)
@@ -241,6 +325,20 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, bbox);
 
             return Meos.AlwaysOverlapsTrgeometryStbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
+        }
+
+        public int? AlwaysTouches(Geo gs)
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return Meos.AtouchesTrgeometryGeo(this.Ptr, gs?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
+        }
+
+        public int? AlwaysTouches(TRGeometry temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.AtouchesTrgeometryTrgeometry(this.Ptr, temp2?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public int? AlwaysTouches(Geometry gs)
@@ -376,6 +474,20 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TrgeometryCumulativeLength(this.Ptr));
         }
 
+        public int? EContains(Geometry gs)
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return Meos.EcontainsTrgeometryGeo(this.Ptr, gs?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
+        }
+
+        public int? EContains(TRGeometry temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.EcontainsTrgeometryTrgeometry(this.Ptr, temp2?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
+        }
+
         public int? ECovers(Geometry gs)
         {
             using var _held = MEOSHold.Of(this, gs);
@@ -383,7 +495,14 @@ namespace MEOS.NET.Types
             return Meos.EcoversTrgeometryGeo(this.Ptr, gs?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int? EDisjoint(Geometry gs)
+        public int? ECovers(TRGeometry temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.EcoversTrgeometryTrgeometry(this.Ptr, temp2?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
+        }
+
+        public int? EDisjoint(Geo gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
@@ -395,6 +514,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, temp2);
 
             return Meos.EdisjointTrgeometryTrgeometry(this.Ptr, temp2?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
+        }
+
+        public int? EDisjoint(Geometry gs)
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return Meos.EdisjointTrgeometryGeo(this.Ptr, gs?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public int? EDwithin(Geometry gs, double dist)
@@ -425,7 +551,7 @@ namespace MEOS.NET.Types
             return Meos.EverEqTrgeometryTrgeometry(this.Ptr, temp2?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int? EIntersects(Geometry gs)
+        public int? EIntersects(Geo gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
@@ -437,6 +563,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, temp2);
 
             return Meos.EintersectsTrgeometryTrgeometry(this.Ptr, temp2?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
+        }
+
+        public int? EIntersects(Geometry gs)
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return Meos.EintersectsTrgeometryGeo(this.Ptr, gs?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public int? ENotEqual(Geometry gs)
@@ -460,6 +593,20 @@ namespace MEOS.NET.Types
             return Meos.EverOverlapsTrgeometryStbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
+        public int? ETouches(Geo gs)
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return Meos.EtouchesTrgeometryGeo(this.Ptr, gs?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
+        }
+
+        public int? ETouches(TRGeometry temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.EtouchesTrgeometryTrgeometry(this.Ptr, temp2?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
+        }
+
         public int? ETouches(Geometry gs)
         {
             using var _held = MEOSHold.Of(this, gs);
@@ -474,6 +621,20 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapGeo(Meos.TrgeometryEndValue(this.Ptr));
         }
 
+        public int? EverContains(Geometry gs)
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return Meos.EcontainsTrgeometryGeo(this.Ptr, gs?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
+        }
+
+        public int? EverContains(TRGeometry temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.EcontainsTrgeometryTrgeometry(this.Ptr, temp2?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
+        }
+
         public int? EverCovers(Geometry gs)
         {
             using var _held = MEOSHold.Of(this, gs);
@@ -481,7 +642,14 @@ namespace MEOS.NET.Types
             return Meos.EcoversTrgeometryGeo(this.Ptr, gs?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int? EverDisjoint(Geometry gs)
+        public int? EverCovers(TRGeometry temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.EcoversTrgeometryTrgeometry(this.Ptr, temp2?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
+        }
+
+        public int? EverDisjoint(Geo gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
@@ -493,6 +661,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, temp2);
 
             return Meos.EdisjointTrgeometryTrgeometry(this.Ptr, temp2?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
+        }
+
+        public int? EverDisjoint(Geometry gs)
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return Meos.EdisjointTrgeometryGeo(this.Ptr, gs?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public int? EverDwithin(Geometry gs, double dist)
@@ -523,7 +698,7 @@ namespace MEOS.NET.Types
             return Meos.EverEqTrgeometryTrgeometry(this.Ptr, temp2?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int? EverIntersects(Geometry gs)
+        public int? EverIntersects(Geo gs)
         {
             using var _held = MEOSHold.Of(this, gs);
 
@@ -535,6 +710,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, temp2);
 
             return Meos.EintersectsTrgeometryTrgeometry(this.Ptr, temp2?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
+        }
+
+        public int? EverIntersects(Geometry gs)
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return Meos.EintersectsTrgeometryGeo(this.Ptr, gs?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public int? EverNotEqual(Geometry gs)
@@ -556,6 +738,20 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, bbox);
 
             return Meos.EverOverlapsTrgeometryStbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
+        }
+
+        public int? EverTouches(Geo gs)
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return Meos.EtouchesTrgeometryGeo(this.Ptr, gs?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
+        }
+
+        public int? EverTouches(TRGeometry temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.EtouchesTrgeometryTrgeometry(this.Ptr, temp2?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public int? EverTouches(Geometry gs)
@@ -903,6 +1099,34 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSTBoxBlock(Meos.TrgeometryStboxes(this.Ptr));
         }
 
+        public Temporal? TContains(Geometry gs)
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return MEOSFactory.WrapTemporal(Meos.TcontainsTrgeometryGeo(this.Ptr, gs?.Ptr ?? IntPtr.Zero));
+        }
+
+        public Temporal? TContains(TRGeometry temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return MEOSFactory.WrapTemporal(Meos.TcontainsTrgeometryTrgeometry(this.Ptr, temp2?.Ptr ?? IntPtr.Zero));
+        }
+
+        public Temporal? TCovers(Geometry gs)
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return MEOSFactory.WrapTemporal(Meos.TcoversTrgeometryGeo(this.Ptr, gs?.Ptr ?? IntPtr.Zero));
+        }
+
+        public Temporal? TCovers(TRGeometry temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return MEOSFactory.WrapTemporal(Meos.TcoversTrgeometryTrgeometry(this.Ptr, temp2?.Ptr ?? IntPtr.Zero));
+        }
+
         public Temporal? TDisjoint(Geometry gs)
         {
             using var _held = MEOSHold.Of(this, gs);
@@ -994,6 +1218,48 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TneTemporalTemporal(this.Ptr, temp2?.Ptr ?? IntPtr.Zero));
         }
 
+        public Temporal? TTouches(Geometry gs)
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return MEOSFactory.WrapTemporal(Meos.TtouchesTrgeometryGeo(this.Ptr, gs?.Ptr ?? IntPtr.Zero));
+        }
+
+        public Temporal? TTouches(TRGeometry temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return MEOSFactory.WrapTemporal(Meos.TtouchesTrgeometryTrgeometry(this.Ptr, temp2?.Ptr ?? IntPtr.Zero));
+        }
+
+        public Temporal? TemporalContains(Geometry gs)
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return MEOSFactory.WrapTemporal(Meos.TcontainsTrgeometryGeo(this.Ptr, gs?.Ptr ?? IntPtr.Zero));
+        }
+
+        public Temporal? TemporalContains(TRGeometry temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return MEOSFactory.WrapTemporal(Meos.TcontainsTrgeometryTrgeometry(this.Ptr, temp2?.Ptr ?? IntPtr.Zero));
+        }
+
+        public Temporal? TemporalCovers(Geometry gs)
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return MEOSFactory.WrapTemporal(Meos.TcoversTrgeometryGeo(this.Ptr, gs?.Ptr ?? IntPtr.Zero));
+        }
+
+        public Temporal? TemporalCovers(TRGeometry temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return MEOSFactory.WrapTemporal(Meos.TcoversTrgeometryTrgeometry(this.Ptr, temp2?.Ptr ?? IntPtr.Zero));
+        }
+
         public Temporal? TemporalDisjoint(Geometry gs)
         {
             using var _held = MEOSHold.Of(this, gs);
@@ -1062,6 +1328,20 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, temp2);
 
             return MEOSFactory.WrapTemporal(Meos.TneTemporalTemporal(this.Ptr, temp2?.Ptr ?? IntPtr.Zero));
+        }
+
+        public Temporal? TemporalTouches(Geometry gs)
+        {
+            using var _held = MEOSHold.Of(this, gs);
+
+            return MEOSFactory.WrapTemporal(Meos.TtouchesTrgeometryGeo(this.Ptr, gs?.Ptr ?? IntPtr.Zero));
+        }
+
+        public Temporal? TemporalTouches(TRGeometry temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return MEOSFactory.WrapTemporal(Meos.TtouchesTrgeometryTrgeometry(this.Ptr, temp2?.Ptr ?? IntPtr.Zero));
         }
 
         public STBox?[] TimeBoxes(Interval duration, DateTime torigin, bool bitmatrix, bool border_inc, Text zone)
@@ -1359,6 +1639,42 @@ namespace MEOS.NET.Types
             }
 
             return MEOSFactory.WrapTemporal(Meos.TemporalTaggFinalfn(_state));
+        }
+
+        public static TemporalStats? TemporalStats(TRGeometry[] values, int nbins)
+        {
+            using var _held = MEOSHold.Of([.. values]);
+
+            IntPtr _state = IntPtr.Zero;
+            foreach (var _v in values)
+            {
+                if (_v is null)
+                {
+                    continue;
+                }
+
+                _state = Meos.TemporalStatsTransfn(_state, _v?.Ptr ?? IntPtr.Zero, nbins);
+            }
+
+            return MEOSFactory.WrapTemporalStats(Meos.TemporalStatsFinalfn(_state));
+        }
+
+        public static NDStats? TspatialStats(TRGeometry[] values, int nbins)
+        {
+            using var _held = MEOSHold.Of([.. values]);
+
+            IntPtr _state = IntPtr.Zero;
+            foreach (var _v in values)
+            {
+                if (_v is null)
+                {
+                    continue;
+                }
+
+                _state = Meos.TspatialStatsTransfn(_state, _v?.Ptr ?? IntPtr.Zero, nbins);
+            }
+
+            return MEOSFactory.WrapNDStats(Meos.TspatialStatsFinalfn(_state));
         }
 
         public static Temporal? WCount(TRGeometry[] values, Interval interv)

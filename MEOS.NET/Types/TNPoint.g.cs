@@ -997,6 +997,42 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TemporalTaggFinalfn(_state));
         }
 
+        public static TemporalStats? TemporalStats(TNPoint[] values, int nbins)
+        {
+            using var _held = MEOSHold.Of([.. values]);
+
+            IntPtr _state = IntPtr.Zero;
+            foreach (var _v in values)
+            {
+                if (_v is null)
+                {
+                    continue;
+                }
+
+                _state = Meos.TemporalStatsTransfn(_state, _v?.Ptr ?? IntPtr.Zero, nbins);
+            }
+
+            return MEOSFactory.WrapTemporalStats(Meos.TemporalStatsFinalfn(_state));
+        }
+
+        public static NDStats? TspatialStats(TNPoint[] values, int nbins)
+        {
+            using var _held = MEOSHold.Of([.. values]);
+
+            IntPtr _state = IntPtr.Zero;
+            foreach (var _v in values)
+            {
+                if (_v is null)
+                {
+                    continue;
+                }
+
+                _state = Meos.TspatialStatsTransfn(_state, _v?.Ptr ?? IntPtr.Zero, nbins);
+            }
+
+            return MEOSFactory.WrapNDStats(Meos.TspatialStatsFinalfn(_state));
+        }
+
         public static Temporal? WCount(TNPoint[] values, Interval interv)
         {
             using var _held = MEOSHold.Of([.. values]);

@@ -495,6 +495,9 @@ namespace MEOS.NET.Functions
         public static IntPtr UnionSetNpoint(IntPtr s, IntPtr np)
             => SafeExecution<IntPtr>(() => Native.UnionSetNpoint(s, np));
 
+        public static double DistanceSetNpoint(IntPtr s, IntPtr np)
+            => SafeExecution<double>(() => Native.DistanceSetNpoint(s, np));
+
         public static double DistanceNpointsetNpointset(IntPtr s1, IntPtr s2)
             => SafeExecution<double>(() => Native.DistanceNpointsetNpointset(s1, s2));
 

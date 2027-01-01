@@ -17,7 +17,7 @@ Do not edit.
 
 ## The flat surface — `tools/codegen.py`
 
-### parameter nullability — 4728
+### parameter nullability — 4768
 
 `shape.nullable` names the parameters a function accepts NULL for, and the catalog carries no field saying a parameter is required. A pointer parameter named in neither reaches the surface with its contract unstated: the wrapper takes it, and nothing says whether zero is an argument or a fault.
 
@@ -41,6 +41,8 @@ Do not edit.
 | acontains_tgeo_geo | temp, gs |
 | acontains_tgeo_tgeo | temp1, temp2 |
 | acontains_tgeoarr_tgeoarr | arr1, arr2, count |
+| acontains_trgeometry_geo | temp, gs |
+| acontains_trgeometry_trgeometry | temp1, temp2 |
 | acovers_cbuffer_tcbuffer | cb, temp |
 | acovers_geo_tcbuffer | gs, temp |
 | acovers_geo_tgeo | gs, temp |
@@ -52,6 +54,7 @@ Do not edit.
 | acovers_tgeo_tgeo | temp1, temp2 |
 | acovers_tgeoarr_tgeoarr | arr1, arr2, count |
 | acovers_trgeometry_geo | temp, gs |
+| acovers_trgeometry_trgeometry | temp1, temp2 |
 | add_bigint_tbigint | tnumber |
 | add_date_interval | interv |
 | add_float_raster | rast |
@@ -388,6 +391,7 @@ Do not edit.
 | atouches_tgeoarr_tgeoarr | arr1, arr2, count |
 | atouches_tpoint_geo | temp, gs |
 | atouches_trgeometry_geo | temp, gs |
+| atouches_trgeometry_trgeometry | temp1, temp2 |
 | back_stbox_stbox | box1, box2 |
 | back_stbox_tspatial | bbox, temp |
 | back_tpcbox_tpcbox | box1, box2 |
@@ -777,10 +781,14 @@ Do not edit.
 | distance_posechainset_posechainset | s1, s2 |
 | distance_poseset_poseset | s1, s2 |
 | distance_set_bigint | s |
+| distance_set_cbuffer | s, cb |
 | distance_set_date | s |
 | distance_set_float | s |
 | distance_set_geo | s, gs |
 | distance_set_int | s |
+| distance_set_npoint | s, np |
+| distance_set_pose | s, pose |
+| distance_set_posechain | s, pc |
 | distance_set_set | s1, s2 |
 | distance_set_span | set, s |
 | distance_set_spanset | set, ss |
@@ -837,6 +845,8 @@ Do not edit.
 | econtains_tgeo_geo | temp, gs |
 | econtains_tgeo_tgeo | temp1, temp2 |
 | econtains_tgeoarr_tgeoarr | arr1, arr2, count |
+| econtains_trgeometry_geo | temp, gs |
+| econtains_trgeometry_trgeometry | temp1, temp2 |
 | ecovers_cbuffer_tcbuffer | cb, temp |
 | ecovers_geo_tcbuffer | gs, temp |
 | ecovers_geo_tgeo | gs, temp |
@@ -848,6 +858,7 @@ Do not edit.
 | ecovers_tgeo_tgeo | temp1, temp2 |
 | ecovers_tgeoarr_tgeoarr | arr1, arr2, count |
 | ecovers_trgeometry_geo | temp, gs |
+| ecovers_trgeometry_trgeometry | temp1, temp2 |
 | edisjoint_cbuffer_tcbuffer | cb, temp |
 | edisjoint_geo_tcbuffer | gs, temp |
 | edisjoint_geo_tgeo | gs, temp |
@@ -879,6 +890,7 @@ Do not edit.
 | eintersects_tgeo_geo | temp, gs |
 | eintersects_tgeo_tgeo | temp1, temp2 |
 | eintersects_tgeoarr_tgeoarr | arr1, arr2, count |
+| eintersects_tpcpatch_geo | temp, gs |
 | eintersects_tpcpoint_geo | temp, gs |
 | eintersects_trgeometry_geo | temp, gs |
 | eintersects_trgeometry_trgeometry | temp1, temp2 |
@@ -903,6 +915,7 @@ Do not edit.
 | etouches_tgeoarr_tgeoarr | arr1, arr2, count |
 | etouches_tpoint_geo | temp, gs |
 | etouches_trgeometry_geo | temp, gs |
+| etouches_trgeometry_trgeometry | temp1, temp2 |
 | ever_eq_base_temporal | temp |
 | ever_eq_bigint_tbigint | temp |
 | ever_eq_bool_tbool | temp |
@@ -1219,10 +1232,13 @@ Do not edit.
 | geo_split_n_stboxes | gs, count |
 | geo_srid | gs |
 | geo_stats_deserialize | bytes |
+| geo_stats_finalfn | state |
+| geo_stats_histogram | stats, values, count |
 | geo_stats_joinsel | stats1, stats2 |
 | geo_stats_make | geoarr |
 | geo_stats_sel | stats, bbox |
 | geo_stats_serialize | stats, size_out |
+| geo_stats_transfn | gs |
 | geo_stboxes | gs, count |
 | geo_timestamptz_to_stbox | gs |
 | geo_to_h3index_cell | point |
@@ -2202,6 +2218,7 @@ Do not edit.
 | pcpatch_num_points | pa |
 | pcpatch_point_n | pa |
 | pcpatch_points | pa, count |
+| pcpatch_srid | pa |
 | pcpatch_to_geog | pa |
 | pcpatch_to_geom | pa |
 | pcpatch_to_set | pa |
@@ -2237,6 +2254,7 @@ Do not edit.
 | pcpoint_make | values |
 | pcpoint_mem_size | pt |
 | pcpoint_ne | pt1, pt2 |
+| pcpoint_srid | pt |
 | pcpoint_to_set | pt |
 | pcpoint_to_tpcbox | pt |
 | pcpoint_transform | pt |
@@ -2485,7 +2503,9 @@ Do not edit.
 | raster_upper_left_y | rast |
 | raster_value | traj, rast, resample |
 | raster_value_count | rast, count |
+| raster_value_count_value | rast |
 | raster_value_gdal | traj, path |
+| raster_value_percent_value | rast |
 | raster_value_series | traj, rasts, spans |
 | raster_width | rast |
 | rasteralignstate_deserialize | bytes |
@@ -2738,11 +2758,13 @@ Do not edit.
 | span_sortkey_intl | s, size |
 | span_stats_bounds | stats, count |
 | span_stats_deserialize | bytes |
+| span_stats_finalfn | state |
 | span_stats_joinsel | stats1, stats2 |
 | span_stats_lengths | stats, count |
 | span_stats_make | spans |
 | span_stats_sel | stats, s |
 | span_stats_serialize | stats, size_out |
+| span_stats_transfn | s |
 | span_to_spanset | s |
 | span_to_tbox | s |
 | span_upper_inc | s |
@@ -2836,6 +2858,8 @@ Do not edit.
 | sptree_search_tpcbox | sptree, query, result |
 | sptreekind_from_string | str |
 | srs_srid | srs |
+| statsstate_deserialize | bytes |
+| statsstate_serialize | state, size_out |
 | stbox_above | box1, box2 |
 | stbox_adjacent | box1, box2 |
 | stbox_after | box1, box2 |
@@ -3131,24 +3155,30 @@ Do not edit.
 | tcontains_cbuffer_tcbuffer | cb, temp |
 | tcontains_geo_tcbuffer | gs, temp |
 | tcontains_geo_tgeo | gs, temp |
+| tcontains_geo_trgeometry | gs, temp |
 | tcontains_tcbuffer_cbuffer | temp, cb |
 | tcontains_tcbuffer_geo | temp, gs |
 | tcontains_tcbuffer_tcbuffer | temp1, temp2 |
 | tcontains_tgeo_geo | temp, gs |
 | tcontains_tgeo_tgeo | temp1, temp2 |
 | tcontains_tgeoarr_tgeoarr | arr1, arr2, count, periods |
+| tcontains_trgeometry_geo | temp, gs |
+| tcontains_trgeometry_trgeometry | temp1, temp2 |
 | tcontseq_after_timestamptz | seq |
 | tcontseq_before_timestamptz | seq |
 | tcontseq_restrict_minmax | seq |
 | tcovers_cbuffer_tcbuffer | cb, temp |
 | tcovers_geo_tcbuffer | gs, temp |
 | tcovers_geo_tgeo | gs, temp |
+| tcovers_geo_trgeometry | gs, temp |
 | tcovers_tcbuffer_cbuffer | temp, cb |
 | tcovers_tcbuffer_geo | temp, gs |
 | tcovers_tcbuffer_tcbuffer | temp1, temp2 |
 | tcovers_tgeo_geo | temp, gs |
 | tcovers_tgeo_tgeo | temp1, temp2 |
 | tcovers_tgeoarr_tgeoarr | arr1, arr2, count, periods |
+| tcovers_trgeometry_geo | temp, gs |
+| tcovers_trgeometry_trgeometry | temp1, temp2 |
 | tdiscseq_after_timestamptz | seq |
 | tdiscseq_before_timestamptz | seq |
 | tdiscseq_restrict_minmax | seq |
@@ -3339,11 +3369,13 @@ Do not edit.
 | temporal_start_timestamptz | temp |
 | temporal_start_value | temp |
 | temporal_stats_deserialize | bytes |
+| temporal_stats_finalfn | state |
 | temporal_stats_joinsel | stats1, stats2 |
 | temporal_stats_make | temparr |
 | temporal_stats_sel | stats, bbox |
 | temporal_stats_serialize | stats, size_out |
 | temporal_stats_time | stats |
+| temporal_stats_transfn | temp |
 | temporal_stats_value | stats |
 | temporal_stops | temp, minduration |
 | temporal_subtype | temp |
@@ -4135,6 +4167,7 @@ Do not edit.
 | tpcbox_ymin | bbox, result |
 | tpcbox_zmax | bbox, result |
 | tpcbox_zmin | bbox, result |
+| tpcpatch_at_geometry | temp, gs |
 | tpcpatch_at_tpcbox | temp, bbox |
 | tpcpatch_at_tpcbox_fine | temp, bbox |
 | tpcpatch_at_value | temp, pa |
@@ -4143,11 +4176,13 @@ Do not edit.
 | tpcpatch_from_base_temp | pa, temp |
 | tpcpatch_from_mfjson | mfjson |
 | tpcpatch_in | str |
+| tpcpatch_minus_geometry | temp, gs |
 | tpcpatch_minus_tpcbox | temp, bbox |
 | tpcpatch_minus_tpcbox_fine | temp, bbox |
 | tpcpatch_minus_value | temp, pa |
 | tpcpatch_num_points | temp |
 | tpcpatch_pcid | temp |
+| tpcpatch_points | temp, times, count |
 | tpcpatch_start_num_points | temp |
 | tpcpatch_start_value | temp |
 | tpcpatch_swath | temp |
@@ -4569,11 +4604,13 @@ Do not edit.
 | tspatial_set_stbox | temp, result |
 | tspatial_srid | temp |
 | tspatial_stats_deserialize | bytes |
+| tspatial_stats_finalfn | state |
 | tspatial_stats_histogram | stats, values, count |
 | tspatial_stats_joinsel | space1, time1, space2, time2 |
 | tspatial_stats_make | temparr |
 | tspatial_stats_sel | space, time, bbox |
 | tspatial_stats_serialize | stats, size_out |
+| tspatial_stats_transfn | temp |
 | tspatial_to_geomeas_intl | temp |
 | tspatial_to_stbox | temp |
 | tspatial_transform | temp |
@@ -4668,12 +4705,15 @@ Do not edit.
 | ttouches_cbuffer_tcbuffer | cb, temp |
 | ttouches_geo_tcbuffer | gs, temp |
 | ttouches_geo_tgeo | gs, temp |
+| ttouches_geo_trgeometry | gs, temp |
 | ttouches_tcbuffer_cbuffer | temp, cb |
 | ttouches_tcbuffer_geo | temp, gs |
 | ttouches_tcbuffer_tcbuffer | temp1, temp2 |
 | ttouches_tgeo_geo | temp, gs |
 | ttouches_tgeo_tgeo | temp1, temp2 |
 | ttouches_tgeoarr_tgeoarr | arr1, arr2, count, periods |
+| ttouches_trgeometry_geo | temp, gs |
+| ttouches_trgeometry_trgeometry | temp1, temp2 |
 | unicode_assigned | txt |
 | unicode_is_normalized | txt, fmt |
 | unicode_normalize_func | txt, fmt |
@@ -4824,11 +4864,24 @@ The function answers a type no class stands for and no scalar, value struct or a
 
 None in this run.
 
-### argument needs a class — 0
+### argument needs a class — 12
 
 The function takes a type no class stands for and no marshalling rule reads, so there is nothing for a caller to pass.
 
-None in this run.
+| class | member | what is missing |
+| --- | --- | --- |
+| Geometry | aDisjoint | adisjoint_trgeometry_geo takes its receiver as Temporal *, which is no Geometry |
+| Geometry | aIntersects | aintersects_trgeometry_geo takes its receiver as Temporal *, which is no Geometry |
+| Geometry | aTouches | atouches_trgeometry_geo takes its receiver as Temporal *, which is no Geometry |
+| Geometry | alwaysDisjoint | adisjoint_trgeometry_geo takes its receiver as Temporal *, which is no Geometry |
+| Geometry | alwaysIntersects | aintersects_trgeometry_geo takes its receiver as Temporal *, which is no Geometry |
+| Geometry | alwaysTouches | atouches_trgeometry_geo takes its receiver as Temporal *, which is no Geometry |
+| Geometry | eDisjoint | edisjoint_trgeometry_geo takes its receiver as Temporal *, which is no Geometry |
+| Geometry | eIntersects | eintersects_trgeometry_geo takes its receiver as Temporal *, which is no Geometry |
+| Geometry | eTouches | etouches_trgeometry_geo takes its receiver as Temporal *, which is no Geometry |
+| Geometry | everDisjoint | edisjoint_trgeometry_geo takes its receiver as Temporal *, which is no Geometry |
+| Geometry | everIntersects | eintersects_trgeometry_geo takes its receiver as Temporal *, which is no Geometry |
+| Geometry | everTouches | etouches_trgeometry_geo takes its receiver as Temporal *, which is no Geometry |
 
 ### overloads of one C# signature — 0
 

@@ -332,6 +332,13 @@ namespace MEOS.NET.Types
             return Meos.PcpointNe(this.Ptr, pt2?.Ptr ?? IntPtr.Zero);
         }
 
+        public int SRID()
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.PcpointSrid(this.Ptr);
+        }
+
         public Temporal? TEqual(TPCPoint temp)
         {
             using var _held = MEOSHold.Of(this, temp);

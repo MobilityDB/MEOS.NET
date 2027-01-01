@@ -578,6 +578,9 @@ namespace MEOS.NET.Functions
         public static IntPtr UnionSetPose(IntPtr s, IntPtr pose)
             => SafeExecution<IntPtr>(() => Native.UnionSetPose(s, pose));
 
+        public static double DistanceSetPose(IntPtr s, IntPtr pose)
+            => SafeExecution<double>(() => Native.DistanceSetPose(s, pose));
+
         public static double DistancePosesetPoseset(IntPtr s1, IntPtr s2)
             => SafeExecution<double>(() => Native.DistancePosesetPoseset(s1, s2));
 
@@ -1184,6 +1187,9 @@ namespace MEOS.NET.Functions
 
         public static IntPtr UnionSetPosechain(IntPtr s, IntPtr pc)
             => SafeExecution<IntPtr>(() => Native.UnionSetPosechain(s, pc));
+
+        public static double DistanceSetPosechain(IntPtr s, IntPtr pc)
+            => SafeExecution<double>(() => Native.DistanceSetPosechain(s, pc));
 
         public static double DistancePosechainsetPosechainset(IntPtr s1, IntPtr s2)
             => SafeExecution<double>(() => Native.DistancePosechainsetPosechainset(s1, s2));

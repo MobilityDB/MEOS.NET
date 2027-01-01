@@ -674,6 +674,20 @@ namespace MEOS.NET.Types
             }
         }
 
+        public uint ValueCountValue(int band, bool exclude_nodata, double searchvalue, double roundto)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.RasterValueCountValue(this.Ptr, band, exclude_nodata, searchvalue, roundto);
+        }
+
+        public double ValuePercentValue(int band, bool exclude_nodata, double searchvalue, double roundto)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return Meos.RasterValuePercentValue(this.Ptr, band, exclude_nodata, searchvalue, roundto);
+        }
+
         public int Width()
         {
             using var _held = MEOSHold.Of(this);
