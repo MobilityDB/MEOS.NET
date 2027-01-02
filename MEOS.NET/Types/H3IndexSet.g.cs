@@ -61,6 +61,13 @@ namespace MEOS.NET.Types
             return Meos.AlwaysEqH3indexsetTh3index(this.Ptr, th3idx?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
+        public Set? CompactCells()
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSet(Meos.H3CompactCells(this.Ptr));
+        }
+
         public bool Contained(H3IndexSet s2)
         {
             using var _held = MEOSHold.Of(this, s2);
@@ -157,6 +164,13 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this);
 
             return new H3Index(Meos.H3indexsetStartValue(this.Ptr));
+        }
+
+        public Set? UncompactCells(int resolution)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSet(Meos.H3UncompactCells(this.Ptr, resolution));
         }
 
         public Set? Union(H3Index cell)

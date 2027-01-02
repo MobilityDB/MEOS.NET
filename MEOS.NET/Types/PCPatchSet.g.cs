@@ -117,6 +117,13 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapPCPatch(Meos.PcpatchsetStartValue(this.Ptr));
         }
 
+        public Set? Transform(uint pcid)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapSet(Meos.PointcloudsetTransform(this.Ptr, pcid));
+        }
+
         public Set? Union(PCPatch pa)
         {
             using var _held = MEOSHold.Of(this, pa);

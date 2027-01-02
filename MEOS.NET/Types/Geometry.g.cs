@@ -915,6 +915,13 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapGeo(Meos.GeomOrientedEnvelope(this.Ptr));
         }
 
+        public Geo? PointN(int n)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapGeo(Meos.LinePointN(this.Ptr, n));
+        }
+
         public Geo? Symdifference2d(Geo gs2)
         {
             using var _held = MEOSHold.Of(this, gs2);

@@ -82,6 +82,48 @@ namespace MEOS.NET.Types
             return Meos.AlwaysOverlapsTpcpointTpcbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
+        public bool Above(TPCBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.AboveTpointcloudTpcbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero);
+        }
+
+        public bool Above(TPCPoint temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.AboveTpointcloudTpointcloud(this.Ptr, temp2?.Ptr ?? IntPtr.Zero);
+        }
+
+        public bool Adjacent(TPCBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.AdjacentTpointcloudTpcbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero);
+        }
+
+        public bool Adjacent(TPCPoint temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.AdjacentTpointcloudTpointcloud(this.Ptr, temp2?.Ptr ?? IntPtr.Zero);
+        }
+
+        public bool After(TPCBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.AfterTpointcloudTpcbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero);
+        }
+
+        public bool After(TPCPoint temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.AfterTpointcloudTpointcloud(this.Ptr, temp2?.Ptr ?? IntPtr.Zero);
+        }
+
         public int? AlwaysEqual(PCPoint pt)
         {
             using var _held = MEOSHold.Of(this, pt);
@@ -129,6 +171,76 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, pt);
 
             return MEOSFactory.WrapTemporal(Meos.TpcpointAtValue(this.Ptr, pt?.Ptr ?? IntPtr.Zero));
+        }
+
+        public bool Back(TPCBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.BackTpointcloudTpcbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero);
+        }
+
+        public bool Back(TPCPoint temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.BackTpointcloudTpointcloud(this.Ptr, temp2?.Ptr ?? IntPtr.Zero);
+        }
+
+        public bool Before(TPCBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.BeforeTpointcloudTpcbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero);
+        }
+
+        public bool Before(TPCPoint temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.BeforeTpointcloudTpointcloud(this.Ptr, temp2?.Ptr ?? IntPtr.Zero);
+        }
+
+        public bool Below(TPCBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.BelowTpointcloudTpcbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero);
+        }
+
+        public bool Below(TPCPoint temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.BelowTpointcloudTpointcloud(this.Ptr, temp2?.Ptr ?? IntPtr.Zero);
+        }
+
+        public bool Contained(TPCBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.ContainedTpointcloudTpcbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero);
+        }
+
+        public bool Contained(TPCPoint temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.ContainedTpointcloudTpointcloud(this.Ptr, temp2?.Ptr ?? IntPtr.Zero);
+        }
+
+        public bool Contains(TPCBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.ContainsTpointcloudTpcbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero);
+        }
+
+        public bool Contains(TPCPoint temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.ContainsTpointcloudTpointcloud(this.Ptr, temp2?.Ptr ?? IntPtr.Zero);
         }
 
         public int? EEqual(PCPoint pt)
@@ -222,6 +334,20 @@ namespace MEOS.NET.Types
             return Meos.EverOverlapsTpcpointTpcbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
+        public bool Front(TPCBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.FrontTpointcloudTpcbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero);
+        }
+
+        public bool Front(TPCPoint temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.FrontTpointcloudTpointcloud(this.Ptr, temp2?.Ptr ?? IntPtr.Zero);
+        }
+
         public Temporal? GetDim(string name)
         {
             using var _held = MEOSHold.Of(this);
@@ -250,6 +376,41 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TpcpointGetZ(this.Ptr));
         }
 
+        public bool Left(TPCBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.LeftTpointcloudTpcbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero);
+        }
+
+        public bool Left(TPCPoint temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.LeftTpointcloudTpointcloud(this.Ptr, temp2?.Ptr ?? IntPtr.Zero);
+        }
+
+        public TPCBox?[] MergeEachNTpcboxes(int elem_count)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTPCBoxBlock(Meos.TpointcloudMergeEachNTpcboxes(this.Ptr, elem_count));
+        }
+
+        public TPCBox?[] MergeNTpcboxes(int box_count)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTPCBoxBlock(Meos.TpointcloudMergeNTpcboxes(this.Ptr, box_count));
+        }
+
+        public TPCBox?[] MergeQueryTpcboxes(TPCBox query)
+        {
+            using var _held = MEOSHold.Of(this, query);
+
+            return MEOSFactory.WrapTPCBoxBlock(Meos.TpointcloudMergeQueryTpcboxes(this.Ptr, query?.Ptr ?? IntPtr.Zero));
+        }
+
         public Temporal? MinusTpcbox(TPCBox bbox, bool border_inc)
         {
             using var _held = MEOSHold.Of(this, bbox);
@@ -271,11 +432,193 @@ namespace MEOS.NET.Types
             return Meos.NadTpcpointGeo(this.Ptr, gs?.Ptr ?? IntPtr.Zero) switch { < 0 => (double?) null, var _answered => _answered };
         }
 
+        public double? Nad(TPCBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.NadTpointcloudTpcbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero) switch { < 0 => (double?) null, var _answered => _answered };
+        }
+
+        public double? Nad(TPCPoint temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.NadTpointcloudTpointcloud(this.Ptr, temp2?.Ptr ?? IntPtr.Zero) switch { < 0 => (double?) null, var _answered => _answered };
+        }
+
+        public bool Overabove(TPCBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.OveraboveTpointcloudTpcbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero);
+        }
+
+        public bool Overabove(TPCPoint temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.OveraboveTpointcloudTpointcloud(this.Ptr, temp2?.Ptr ?? IntPtr.Zero);
+        }
+
+        public bool Overafter(TPCBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.OverafterTpointcloudTpcbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero);
+        }
+
+        public bool Overafter(TPCPoint temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.OverafterTpointcloudTpointcloud(this.Ptr, temp2?.Ptr ?? IntPtr.Zero);
+        }
+
+        public bool Overback(TPCBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.OverbackTpointcloudTpcbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero);
+        }
+
+        public bool Overback(TPCPoint temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.OverbackTpointcloudTpointcloud(this.Ptr, temp2?.Ptr ?? IntPtr.Zero);
+        }
+
+        public bool Overbefore(TPCBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.OverbeforeTpointcloudTpcbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero);
+        }
+
+        public bool Overbefore(TPCPoint temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.OverbeforeTpointcloudTpointcloud(this.Ptr, temp2?.Ptr ?? IntPtr.Zero);
+        }
+
+        public bool Overbelow(TPCBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.OverbelowTpointcloudTpcbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero);
+        }
+
+        public bool Overbelow(TPCPoint temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.OverbelowTpointcloudTpointcloud(this.Ptr, temp2?.Ptr ?? IntPtr.Zero);
+        }
+
+        public bool Overfront(TPCBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.OverfrontTpointcloudTpcbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero);
+        }
+
+        public bool Overfront(TPCPoint temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.OverfrontTpointcloudTpointcloud(this.Ptr, temp2?.Ptr ?? IntPtr.Zero);
+        }
+
+        public bool Overlaps(TPCBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.OverlapsTpointcloudTpcbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero);
+        }
+
+        public bool Overlaps(TPCPoint temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.OverlapsTpointcloudTpointcloud(this.Ptr, temp2?.Ptr ?? IntPtr.Zero);
+        }
+
+        public bool Overleft(TPCBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.OverleftTpointcloudTpcbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero);
+        }
+
+        public bool Overleft(TPCPoint temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.OverleftTpointcloudTpointcloud(this.Ptr, temp2?.Ptr ?? IntPtr.Zero);
+        }
+
+        public bool Overright(TPCBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.OverrightTpointcloudTpcbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero);
+        }
+
+        public bool Overright(TPCPoint temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.OverrightTpointcloudTpointcloud(this.Ptr, temp2?.Ptr ?? IntPtr.Zero);
+        }
+
         public uint Pcid()
         {
             using var _held = MEOSHold.Of(this);
 
             return Meos.TpcpointPcid(this.Ptr);
+        }
+
+        public bool Right(TPCBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.RightTpointcloudTpcbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero);
+        }
+
+        public bool Right(TPCPoint temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.RightTpointcloudTpointcloud(this.Ptr, temp2?.Ptr ?? IntPtr.Zero);
+        }
+
+        public bool Same(TPCBox bbox)
+        {
+            using var _held = MEOSHold.Of(this, bbox);
+
+            return Meos.SameTpointcloudTpcbox(this.Ptr, bbox?.Ptr ?? IntPtr.Zero);
+        }
+
+        public bool Same(TPCPoint temp2)
+        {
+            using var _held = MEOSHold.Of(this, temp2);
+
+            return Meos.SameTpointcloudTpointcloud(this.Ptr, temp2?.Ptr ?? IntPtr.Zero);
+        }
+
+        public TPCBox?[] SplitEachNTpcboxes(int elem_count)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTPCBoxBlock(Meos.TpointcloudSplitEachNTpcboxes(this.Ptr, elem_count));
+        }
+
+        public TPCBox?[] SplitNTpcboxes(int box_count)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTPCBoxBlock(Meos.TpointcloudSplitNTpcboxes(this.Ptr, box_count));
         }
 
         public PCPoint? StartValue()
@@ -379,6 +722,20 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this);
 
             return MEOSFactory.WrapTemporal(Meos.TpcpointToTgeompoint(this.Ptr));
+        }
+
+        public TPCBox?[] Tpcboxes()
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTPCBoxBlock(Meos.TpointcloudTpcboxes(this.Ptr));
+        }
+
+        public Temporal? Transform(uint pcid)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.TpointcloudTransform(this.Ptr, pcid));
         }
 
         public List<PCPointTsTzSpanSet> Unnest()

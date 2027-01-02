@@ -11279,6 +11279,9 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "tpoint_linear_restrict_geom", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr TpointLinearRestrictGeom(IntPtr temp, IntPtr gs, [MarshalAs(UnmanagedType.U1)] bool atfunc);
 
+            [LibraryImport(DllPath, EntryPoint = "tpoint_linear_restrict_geom3d", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr TpointLinearRestrictGeom3d(IntPtr temp, IntPtr gs, [MarshalAs(UnmanagedType.U1)] bool atfunc);
+
             [LibraryImport(DllPath, EntryPoint = "geom_meos_coverage", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial int GeomMeosCoverage(IntPtr geom);
 

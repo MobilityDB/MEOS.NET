@@ -519,6 +519,27 @@ namespace MEOS.NET.Types
             return Meos.GeoLength(this.Ptr, spheroid) switch { < 0 => (double?) null, var _answered => _answered };
         }
 
+        public Geo? LineInterpolatePoint(double distance_fraction, bool repeat, bool spheroid)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapGeo(Meos.LineInterpolatePoint(this.Ptr, distance_fraction, repeat, spheroid));
+        }
+
+        public double? LineLocatePoint(Geo gs2, bool spheroid)
+        {
+            using var _held = MEOSHold.Of(this, gs2);
+
+            return Meos.LineLocatePoint(this.Ptr, gs2?.Ptr ?? IntPtr.Zero, spheroid) switch { < 0 => (double?) null, var _answered => _answered };
+        }
+
+        public Geo? LineSubstring(double origin, double to, bool spheroid)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapGeo(Meos.LineSubstring(this.Ptr, origin, to, spheroid));
+        }
+
         public double? MaxDistance(Geo gs2)
         {
             using var _held = MEOSHold.Of(this, gs2);

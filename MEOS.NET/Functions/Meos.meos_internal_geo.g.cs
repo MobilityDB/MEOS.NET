@@ -479,6 +479,9 @@ namespace MEOS.NET.Functions
         public static IntPtr TpointLinearRestrictGeom(IntPtr temp, IntPtr gs, bool atfunc)
             => SafeExecution<IntPtr>(() => Native.TpointLinearRestrictGeom(temp, gs, atfunc));
 
+        public static IntPtr TpointLinearRestrictGeom3d(IntPtr temp, IntPtr gs, bool atfunc)
+            => SafeExecution<IntPtr>(() => Native.TpointLinearRestrictGeom3d(temp, gs, atfunc));
+
         public static int GeomMeosCoverage(IntPtr geom)
             => SafeExecution<int>(() => Native.GeomMeosCoverage(geom));
 
