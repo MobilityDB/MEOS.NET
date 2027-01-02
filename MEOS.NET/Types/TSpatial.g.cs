@@ -423,5 +423,51 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapTemporal(Meos.TspatialTransformPipeline(this.Ptr, pipelinestr, srid, is_forward));
         }
 
+        public static string[] AsEWKTArray(Temporal[] temparr, int maxdd)
+        {
+            using var _held = MEOSHold.Of([.. temparr]);
+
+            MEOSConvert.RefuseNull(temparr);
+
+            IntPtr[] _temparrValues = new IntPtr[temparr.Length];
+            for (int i = 0; i < temparr.Length; i++)
+            {
+                _temparrValues[i] = temparr[i].Ptr;
+            }
+
+            GCHandle _temparr = GCHandle.Alloc(_temparrValues, GCHandleType.Pinned);
+            try
+            {
+                return Meos.TspatialarrAsEwkt(_temparr.AddrOfPinnedObject(), temparr.Length, maxdd);
+            }
+            finally
+            {
+                _temparr.Free();
+            }
+        }
+
+        public new static string[] AsTextArray(Temporal[] temparr, int maxdd)
+        {
+            using var _held = MEOSHold.Of([.. temparr]);
+
+            MEOSConvert.RefuseNull(temparr);
+
+            IntPtr[] _temparrValues = new IntPtr[temparr.Length];
+            for (int i = 0; i < temparr.Length; i++)
+            {
+                _temparrValues[i] = temparr[i].Ptr;
+            }
+
+            GCHandle _temparr = GCHandle.Alloc(_temparrValues, GCHandleType.Pinned);
+            try
+            {
+                return Meos.TspatialarrAsText(_temparr.AddrOfPinnedObject(), temparr.Length, maxdd);
+            }
+            finally
+            {
+                _temparr.Free();
+            }
+        }
+
     }
 }

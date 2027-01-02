@@ -716,6 +716,52 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSet(Meos.UnionCbufferSet(this.Ptr, s?.Ptr ?? IntPtr.Zero));
         }
 
+        public static string[] AsEWKTArray(CBuffer[] cbarr, int maxdd)
+        {
+            using var _held = MEOSHold.Of([.. cbarr]);
+
+            MEOSConvert.RefuseNull(cbarr);
+
+            IntPtr[] _cbarrValues = new IntPtr[cbarr.Length];
+            for (int i = 0; i < cbarr.Length; i++)
+            {
+                _cbarrValues[i] = cbarr[i].Ptr;
+            }
+
+            GCHandle _cbarr = GCHandle.Alloc(_cbarrValues, GCHandleType.Pinned);
+            try
+            {
+                return Meos.CbufferarrAsEwkt(_cbarr.AddrOfPinnedObject(), cbarr.Length, maxdd);
+            }
+            finally
+            {
+                _cbarr.Free();
+            }
+        }
+
+        public static string[] AsTextArray(CBuffer[] cbarr, int maxdd)
+        {
+            using var _held = MEOSHold.Of([.. cbarr]);
+
+            MEOSConvert.RefuseNull(cbarr);
+
+            IntPtr[] _cbarrValues = new IntPtr[cbarr.Length];
+            for (int i = 0; i < cbarr.Length; i++)
+            {
+                _cbarrValues[i] = cbarr[i].Ptr;
+            }
+
+            GCHandle _cbarr = GCHandle.Alloc(_cbarrValues, GCHandleType.Pinned);
+            try
+            {
+                return Meos.CbufferarrAsText(_cbarr.AddrOfPinnedObject(), cbarr.Length, maxdd);
+            }
+            finally
+            {
+                _cbarr.Free();
+            }
+        }
+
         public static CBuffer? FromBinary(byte[] wkb)
         {
             GCHandle _wkb = GCHandle.Alloc(wkb, GCHandleType.Pinned);

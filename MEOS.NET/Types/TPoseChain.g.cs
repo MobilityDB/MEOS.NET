@@ -194,27 +194,6 @@ namespace MEOS.NET.Types
             return Meos.ContainsTspatialTspatial(this.Ptr, temp2?.Ptr ?? IntPtr.Zero);
         }
 
-        public int? EDwithin(Geography gs, double dist, bool spheroid)
-        {
-            using var _held = MEOSHold.Of(this, gs);
-
-            return Meos.EdwithinTgeoGeo(this.Ptr, gs?.Ptr ?? IntPtr.Zero, dist, spheroid) switch { < 0 => (int?) null, var _answered => _answered };
-        }
-
-        public int? EDwithin(Geometry gs, double dist, bool spheroid)
-        {
-            using var _held = MEOSHold.Of(this, gs);
-
-            return Meos.EdwithinTgeoGeo(this.Ptr, gs?.Ptr ?? IntPtr.Zero, dist, spheroid) switch { < 0 => (int?) null, var _answered => _answered };
-        }
-
-        public int? EDwithin(TPoseChain temp2, double dist, bool spheroid)
-        {
-            using var _held = MEOSHold.Of(this, temp2);
-
-            return Meos.EdwithinTgeoTgeo(this.Ptr, temp2?.Ptr ?? IntPtr.Zero, dist, spheroid) switch { < 0 => (int?) null, var _answered => _answered };
-        }
-
         public int? EEqual(PoseChain posechain)
         {
             using var _held = MEOSHold.Of(this, posechain);
@@ -227,27 +206,6 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, temp2);
 
             return Meos.EverEqTposechainTposechain(this.Ptr, temp2?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
-        }
-
-        public int? EIntersects(Geography gs)
-        {
-            using var _held = MEOSHold.Of(this, gs);
-
-            return Meos.EintersectsTgeoGeo(this.Ptr, gs?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
-        }
-
-        public int? EIntersects(Geometry gs)
-        {
-            using var _held = MEOSHold.Of(this, gs);
-
-            return Meos.EintersectsTgeoGeo(this.Ptr, gs?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
-        }
-
-        public int? EIntersects(TPoseChain temp2)
-        {
-            using var _held = MEOSHold.Of(this, temp2);
-
-            return Meos.EintersectsTgeoTgeo(this.Ptr, temp2?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public int? ENotEqual(PoseChain posechain)
@@ -278,27 +236,6 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapPoseChain(Meos.TposechainEndValue(this.Ptr));
         }
 
-        public int? EverDwithin(Geography gs, double dist, bool spheroid)
-        {
-            using var _held = MEOSHold.Of(this, gs);
-
-            return Meos.EdwithinTgeoGeo(this.Ptr, gs?.Ptr ?? IntPtr.Zero, dist, spheroid) switch { < 0 => (int?) null, var _answered => _answered };
-        }
-
-        public int? EverDwithin(Geometry gs, double dist, bool spheroid)
-        {
-            using var _held = MEOSHold.Of(this, gs);
-
-            return Meos.EdwithinTgeoGeo(this.Ptr, gs?.Ptr ?? IntPtr.Zero, dist, spheroid) switch { < 0 => (int?) null, var _answered => _answered };
-        }
-
-        public int? EverDwithin(TPoseChain temp2, double dist, bool spheroid)
-        {
-            using var _held = MEOSHold.Of(this, temp2);
-
-            return Meos.EdwithinTgeoTgeo(this.Ptr, temp2?.Ptr ?? IntPtr.Zero, dist, spheroid) switch { < 0 => (int?) null, var _answered => _answered };
-        }
-
         public int? EverEqual(PoseChain posechain)
         {
             using var _held = MEOSHold.Of(this, posechain);
@@ -311,27 +248,6 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, temp2);
 
             return Meos.EverEqTposechainTposechain(this.Ptr, temp2?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
-        }
-
-        public int? EverIntersects(Geography gs)
-        {
-            using var _held = MEOSHold.Of(this, gs);
-
-            return Meos.EintersectsTgeoGeo(this.Ptr, gs?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
-        }
-
-        public int? EverIntersects(Geometry gs)
-        {
-            using var _held = MEOSHold.Of(this, gs);
-
-            return Meos.EintersectsTgeoGeo(this.Ptr, gs?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
-        }
-
-        public int? EverIntersects(TPoseChain temp2)
-        {
-            using var _held = MEOSHold.Of(this, temp2);
-
-            return Meos.EintersectsTgeoTgeo(this.Ptr, temp2?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
         public int? EverNotEqual(PoseChain posechain)
@@ -873,6 +789,29 @@ namespace MEOS.NET.Types
             }
 
             return MEOSFactory.WrapTemporal(Meos.TemporalAppendFinalfn(_state));
+        }
+
+        public static string AsGeoPoseArray(Temporal[] temparr, int maxdd)
+        {
+            using var _held = MEOSHold.Of([.. temparr]);
+
+            MEOSConvert.RefuseNull(temparr);
+
+            IntPtr[] _temparrValues = new IntPtr[temparr.Length];
+            for (int i = 0; i < temparr.Length; i++)
+            {
+                _temparrValues[i] = temparr[i].Ptr;
+            }
+
+            GCHandle _temparr = GCHandle.Alloc(_temparrValues, GCHandleType.Pinned);
+            try
+            {
+                return Meos.TposechainarrAsGeopose(_temparr.AddrOfPinnedObject(), temparr.Length, maxdd);
+            }
+            finally
+            {
+                _temparr.Free();
+            }
         }
 
         public static STBox? Extent(TPoseChain[] values)

@@ -17,7 +17,7 @@ Do not edit.
 
 ## The flat surface — `tools/codegen.py`
 
-### parameter nullability — 4768
+### parameter nullability — 4769
 
 `shape.nullable` names the parameters a function accepts NULL for, and the catalog carries no field saying a parameter is required. A pointer parameter named in neither reaches the surface with its contract unstated: the wrapper takes it, and nothing says whether zero is an argument or a fault.
 
@@ -1711,7 +1711,8 @@ Do not edit.
 | meos_set_ways_csv | path |
 | meos_typeof_hexwkb | hexwkb |
 | meos_version | size_out |
-| meosoper_from_string | name |
+| meosoper_find | str |
+| meosoper_from_string | str |
 | meospixtype_from_string | str |
 | meostype_from_string | name |
 | mi_span_span | s1, s2, result |

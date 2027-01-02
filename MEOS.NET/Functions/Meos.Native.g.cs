@@ -5689,8 +5689,11 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "meosoper_name", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr MeosoperName(int oper);
 
+            [LibraryImport(DllPath, EntryPoint = "meosoper_find", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial int MeosoperFind(string str);
+
             [LibraryImport(DllPath, EntryPoint = "meosoper_from_string", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial int MeosoperFromString(string name);
+            internal static partial int MeosoperFromString(string str);
 
             [LibraryImport(DllPath, EntryPoint = "meos_typeof_hexwkb", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial int MeosTypeofHexwkb(string hexwkb);

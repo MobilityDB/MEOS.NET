@@ -366,6 +366,52 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSet(Meos.UnionNpointSet(this.Ptr, s?.Ptr ?? IntPtr.Zero));
         }
 
+        public static string[] AsEWKTArray(NPoint[] nparr, int maxdd)
+        {
+            using var _held = MEOSHold.Of([.. nparr]);
+
+            MEOSConvert.RefuseNull(nparr);
+
+            IntPtr[] _nparrValues = new IntPtr[nparr.Length];
+            for (int i = 0; i < nparr.Length; i++)
+            {
+                _nparrValues[i] = nparr[i].Ptr;
+            }
+
+            GCHandle _nparr = GCHandle.Alloc(_nparrValues, GCHandleType.Pinned);
+            try
+            {
+                return Meos.NpointarrAsEwkt(_nparr.AddrOfPinnedObject(), nparr.Length, maxdd);
+            }
+            finally
+            {
+                _nparr.Free();
+            }
+        }
+
+        public static string[] AsTextArray(NPoint[] nparr, int maxdd)
+        {
+            using var _held = MEOSHold.Of([.. nparr]);
+
+            MEOSConvert.RefuseNull(nparr);
+
+            IntPtr[] _nparrValues = new IntPtr[nparr.Length];
+            for (int i = 0; i < nparr.Length; i++)
+            {
+                _nparrValues[i] = nparr[i].Ptr;
+            }
+
+            GCHandle _nparr = GCHandle.Alloc(_nparrValues, GCHandleType.Pinned);
+            try
+            {
+                return Meos.NpointarrAsText(_nparr.AddrOfPinnedObject(), nparr.Length, maxdd);
+            }
+            finally
+            {
+                _nparr.Free();
+            }
+        }
+
         public static NPoint? FromBinary(byte[] wkb)
         {
             GCHandle _wkb = GCHandle.Alloc(wkb, GCHandleType.Pinned);
