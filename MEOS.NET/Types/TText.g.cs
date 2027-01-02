@@ -738,6 +738,55 @@ namespace MEOS.NET.Types
             }
         }
 
+        public Temporal? TjsonArrayElement(int idx, string null_handle)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.TjsonArrayElement(this.Ptr, idx, Meos.NullhandletypeFromString(null_handle)));
+        }
+
+        public Temporal? TjsonArrayLength()
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.TjsonArrayLength(this.Ptr));
+        }
+
+        public Temporal? TjsonExtractPath(Text?[] path_elems, string null_handle)
+        {
+            using var _held = MEOSHold.Of([this, .. path_elems]);
+
+            IntPtr[] _path_elemsValues = new IntPtr[path_elems.Length];
+            for (int i = 0; i < path_elems.Length; i++)
+            {
+                _path_elemsValues[i] = path_elems[i]?.Ptr ?? IntPtr.Zero;
+            }
+
+            GCHandle _path_elems = GCHandle.Alloc(_path_elemsValues, GCHandleType.Pinned);
+            try
+            {
+                return MEOSFactory.WrapTemporal(Meos.TjsonExtractPath(this.Ptr, _path_elems.AddrOfPinnedObject(), path_elems.Length, Meos.NullhandletypeFromString(null_handle)));
+            }
+            finally
+            {
+                _path_elems.Free();
+            }
+        }
+
+        public Temporal? TjsonObjectField(Text key, string null_handle)
+        {
+            using var _held = MEOSHold.Of(this, key);
+
+            return MEOSFactory.WrapTemporal(Meos.TjsonObjectField(this.Ptr, key?.Ptr ?? IntPtr.Zero, Meos.NullhandletypeFromString(null_handle)));
+        }
+
+        public Temporal? TjsonStripNulls(bool strip_in_arrays)
+        {
+            using var _held = MEOSHold.Of(this);
+
+            return MEOSFactory.WrapTemporal(Meos.TjsonStripNulls(this.Ptr, strip_in_arrays));
+        }
+
         public Temporal? ToTjsonb()
         {
             using var _held = MEOSHold.Of(this);
