@@ -478,6 +478,52 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSet(Meos.UnionPosechainSet(this.Ptr, s?.Ptr ?? IntPtr.Zero));
         }
 
+        public static string[] AsEWKTArray(PoseChain[] posechainarr, int maxdd)
+        {
+            using var _held = MEOSHold.Of([.. posechainarr]);
+
+            MEOSConvert.RefuseNull(posechainarr);
+
+            IntPtr[] _posechainarrValues = new IntPtr[posechainarr.Length];
+            for (int i = 0; i < posechainarr.Length; i++)
+            {
+                _posechainarrValues[i] = posechainarr[i].Ptr;
+            }
+
+            GCHandle _posechainarr = GCHandle.Alloc(_posechainarrValues, GCHandleType.Pinned);
+            try
+            {
+                return Meos.PosechainarrAsEwkt(_posechainarr.AddrOfPinnedObject(), posechainarr.Length, maxdd);
+            }
+            finally
+            {
+                _posechainarr.Free();
+            }
+        }
+
+        public static string[] AsTextArray(PoseChain[] posechainarr, int maxdd)
+        {
+            using var _held = MEOSHold.Of([.. posechainarr]);
+
+            MEOSConvert.RefuseNull(posechainarr);
+
+            IntPtr[] _posechainarrValues = new IntPtr[posechainarr.Length];
+            for (int i = 0; i < posechainarr.Length; i++)
+            {
+                _posechainarrValues[i] = posechainarr[i].Ptr;
+            }
+
+            GCHandle _posechainarr = GCHandle.Alloc(_posechainarrValues, GCHandleType.Pinned);
+            try
+            {
+                return Meos.PosechainarrAsText(_posechainarr.AddrOfPinnedObject(), posechainarr.Length, maxdd);
+            }
+            finally
+            {
+                _posechainarr.Free();
+            }
+        }
+
         public static PoseChain? FromBinary(byte[] wkb)
         {
             GCHandle _wkb = GCHandle.Alloc(wkb, GCHandleType.Pinned);

@@ -46,8 +46,11 @@ namespace MEOS.NET.Functions
         public static string? MeosoperName(int oper)
             => Marshal.PtrToStringUTF8(SafeExecution<IntPtr>(() => Native.MeosoperName(oper)));
 
-        public static int MeosoperFromString(string name)
-            => SafeExecution<int>(() => Native.MeosoperFromString(name));
+        public static int MeosoperFind(string str)
+            => SafeExecution<int>(() => Native.MeosoperFind(str));
+
+        public static int MeosoperFromString(string str)
+            => SafeExecution<int>(() => Native.MeosoperFromString(str));
 
         public static int MeosTypeofHexwkb(string hexwkb)
             => SafeExecution<int>(() => Native.MeosTypeofHexwkb(hexwkb));

@@ -1384,6 +1384,29 @@ namespace MEOS.NET.Types
             return MEOSFactory.WrapSet(Meos.TemporalValueset(this.Ptr));
         }
 
+        public static string[] AsTextArray(Temporal[] temparr, int maxdd)
+        {
+            using var _held = MEOSHold.Of([.. temparr]);
+
+            MEOSConvert.RefuseNull(temparr);
+
+            IntPtr[] _temparrValues = new IntPtr[temparr.Length];
+            for (int i = 0; i < temparr.Length; i++)
+            {
+                _temparrValues[i] = temparr[i].Ptr;
+            }
+
+            GCHandle _temparr = GCHandle.Alloc(_temparrValues, GCHandleType.Pinned);
+            try
+            {
+                return Meos.TemparrOut(_temparr.AddrOfPinnedObject(), temparr.Length, maxdd);
+            }
+            finally
+            {
+                _temparr.Free();
+            }
+        }
+
         public static Temporal? FromBinary(byte[] wkb)
         {
             GCHandle _wkb = GCHandle.Alloc(wkb, GCHandleType.Pinned);

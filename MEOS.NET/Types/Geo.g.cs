@@ -379,7 +379,7 @@ namespace MEOS.NET.Types
             return Meos.EdisjointGeoTgeo(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int? EDwithin(TSpatial temp, double dist, bool spheroid)
+        public int? EDwithin(TGeo temp, double dist, bool spheroid)
         {
             using var _held = MEOSHold.Of(this, temp);
 
@@ -393,7 +393,7 @@ namespace MEOS.NET.Types
             return Meos.EverEqGeoTgeo(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int? EIntersects(TSpatial temp)
+        public int? EIntersects(TGeo temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
@@ -442,7 +442,7 @@ namespace MEOS.NET.Types
             return Meos.EdisjointGeoTgeo(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int? EverDwithin(TSpatial temp, double dist, bool spheroid)
+        public int? EverDwithin(TGeo temp, double dist, bool spheroid)
         {
             using var _held = MEOSHold.Of(this, temp);
 
@@ -456,7 +456,7 @@ namespace MEOS.NET.Types
             return Meos.EverEqGeoTgeo(this.Ptr, temp?.Ptr ?? IntPtr.Zero) switch { < 0 => (int?) null, var _answered => _answered };
         }
 
-        public int? EverIntersects(TSpatial temp)
+        public int? EverIntersects(TGeo temp)
         {
             using var _held = MEOSHold.Of(this, temp);
 
@@ -944,6 +944,52 @@ namespace MEOS.NET.Types
             using var _held = MEOSHold.Of(this, s);
 
             return MEOSFactory.WrapSet(Meos.UnionGeoSet(this.Ptr, s?.Ptr ?? IntPtr.Zero));
+        }
+
+        public static string[] AsEWKTArray(Geo[] geoarr, int maxdd)
+        {
+            using var _held = MEOSHold.Of([.. geoarr]);
+
+            MEOSConvert.RefuseNull(geoarr);
+
+            IntPtr[] _geoarrValues = new IntPtr[geoarr.Length];
+            for (int i = 0; i < geoarr.Length; i++)
+            {
+                _geoarrValues[i] = geoarr[i].Ptr;
+            }
+
+            GCHandle _geoarr = GCHandle.Alloc(_geoarrValues, GCHandleType.Pinned);
+            try
+            {
+                return Meos.GeoarrAsEwkt(_geoarr.AddrOfPinnedObject(), geoarr.Length, maxdd);
+            }
+            finally
+            {
+                _geoarr.Free();
+            }
+        }
+
+        public static string[] AsTextArray(Geo[] geoarr, int maxdd)
+        {
+            using var _held = MEOSHold.Of([.. geoarr]);
+
+            MEOSConvert.RefuseNull(geoarr);
+
+            IntPtr[] _geoarrValues = new IntPtr[geoarr.Length];
+            for (int i = 0; i < geoarr.Length; i++)
+            {
+                _geoarrValues[i] = geoarr[i].Ptr;
+            }
+
+            GCHandle _geoarr = GCHandle.Alloc(_geoarrValues, GCHandleType.Pinned);
+            try
+            {
+                return Meos.GeoarrAsText(_geoarr.AddrOfPinnedObject(), geoarr.Length, maxdd);
+            }
+            finally
+            {
+                _geoarr.Free();
+            }
         }
 
         public static uint[] ClusterDBSCAN(Geo[] geoms, double tolerance, int minpoints)

@@ -519,6 +519,52 @@ namespace MEOS.NET.Types
             return new Ypr(_p0[0], _p0[1], _p0[2]);
         }
 
+        public static string[] AsEWKTArray(Pose[] posearr, int maxdd)
+        {
+            using var _held = MEOSHold.Of([.. posearr]);
+
+            MEOSConvert.RefuseNull(posearr);
+
+            IntPtr[] _posearrValues = new IntPtr[posearr.Length];
+            for (int i = 0; i < posearr.Length; i++)
+            {
+                _posearrValues[i] = posearr[i].Ptr;
+            }
+
+            GCHandle _posearr = GCHandle.Alloc(_posearrValues, GCHandleType.Pinned);
+            try
+            {
+                return Meos.PosearrAsEwkt(_posearr.AddrOfPinnedObject(), posearr.Length, maxdd);
+            }
+            finally
+            {
+                _posearr.Free();
+            }
+        }
+
+        public static string[] AsTextArray(Pose[] posearr, int maxdd)
+        {
+            using var _held = MEOSHold.Of([.. posearr]);
+
+            MEOSConvert.RefuseNull(posearr);
+
+            IntPtr[] _posearrValues = new IntPtr[posearr.Length];
+            for (int i = 0; i < posearr.Length; i++)
+            {
+                _posearrValues[i] = posearr[i].Ptr;
+            }
+
+            GCHandle _posearr = GCHandle.Alloc(_posearrValues, GCHandleType.Pinned);
+            try
+            {
+                return Meos.PosearrAsText(_posearr.AddrOfPinnedObject(), posearr.Length, maxdd);
+            }
+            finally
+            {
+                _posearr.Free();
+            }
+        }
+
         public static Pose? FromBinary(byte[] wkb)
         {
             GCHandle _wkb = GCHandle.Alloc(wkb, GCHandleType.Pinned);
