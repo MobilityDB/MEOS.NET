@@ -6096,14 +6096,14 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "geogpoint_make2d", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr GeogpointMake2d(int srid, double x, double y);
 
-            [LibraryImport(DllPath, EntryPoint = "geogpoint_make3dz", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr GeogpointMake3dz(int srid, double x, double y, double z);
+            [LibraryImport(DllPath, EntryPoint = "geogpoint_make3d", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr GeogpointMake3d(int srid, double x, double y, double z);
 
             [LibraryImport(DllPath, EntryPoint = "geompoint_make2d", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr GeompointMake2d(int srid, double x, double y);
 
-            [LibraryImport(DllPath, EntryPoint = "geompoint_make3dz", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr GeompointMake3dz(int srid, double x, double y, double z);
+            [LibraryImport(DllPath, EntryPoint = "geompoint_make3d", StringMarshalling = StringMarshalling.Utf8)]
+            internal static partial IntPtr GeompointMake3d(int srid, double x, double y, double z);
 
             [LibraryImport(DllPath, EntryPoint = "geom_to_geog", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr GeomToGeog(IntPtr geom);
@@ -13971,10 +13971,10 @@ namespace MEOS.NET.Functions
             [LibraryImport(DllPath, EntryPoint = "pose_copy", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr PoseCopy(IntPtr pose);
 
-            [LibraryImport(DllPath, EntryPoint = "pose_make_2d", StringMarshalling = StringMarshalling.Utf8)]
+            [LibraryImport(DllPath, EntryPoint = "pose_make2d", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr PoseMake2d(double x, double y, double theta, [MarshalAs(UnmanagedType.U1)] bool geodetic, int srid);
 
-            [LibraryImport(DllPath, EntryPoint = "pose_make_3d", StringMarshalling = StringMarshalling.Utf8)]
+            [LibraryImport(DllPath, EntryPoint = "pose_make3d", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr PoseMake3d(double x, double y, double z, double W, double X, double Y, double Z, [MarshalAs(UnmanagedType.U1)] bool geodetic, int srid);
 
             [LibraryImport(DllPath, EntryPoint = "pose_make_point2d", StringMarshalling = StringMarshalling.Utf8)]

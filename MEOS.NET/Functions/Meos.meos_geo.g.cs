@@ -357,14 +357,14 @@ namespace MEOS.NET.Functions
         public static IntPtr GeogpointMake2d(int srid, double x, double y)
             => SafeExecution<IntPtr>(() => Native.GeogpointMake2d(srid, x, y));
 
-        public static IntPtr GeogpointMake3dz(int srid, double x, double y, double z)
-            => SafeExecution<IntPtr>(() => Native.GeogpointMake3dz(srid, x, y, z));
+        public static IntPtr GeogpointMake3d(int srid, double x, double y, double z)
+            => SafeExecution<IntPtr>(() => Native.GeogpointMake3d(srid, x, y, z));
 
         public static IntPtr GeompointMake2d(int srid, double x, double y)
             => SafeExecution<IntPtr>(() => Native.GeompointMake2d(srid, x, y));
 
-        public static IntPtr GeompointMake3dz(int srid, double x, double y, double z)
-            => SafeExecution<IntPtr>(() => Native.GeompointMake3dz(srid, x, y, z));
+        public static IntPtr GeompointMake3d(int srid, double x, double y, double z)
+            => SafeExecution<IntPtr>(() => Native.GeompointMake3d(srid, x, y, z));
 
         public static IntPtr GeomToGeog(IntPtr geom)
             => SafeExecution<IntPtr>(() => Native.GeomToGeog(geom));
